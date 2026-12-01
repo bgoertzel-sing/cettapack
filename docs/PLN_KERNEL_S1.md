@@ -270,6 +270,10 @@ demand, not committed).
 Kernel: ingestion 0.11 s; 14110 facts, 12500 rules; demand marks 7260 of 26610 atoms; And 820,
 MP 410. All 20 answers are bit-exact against an independent Python reference (pln_ref memo with
 left-fold And x MP over the main rules). Chainer equivalence and timing on w4: in progress.
+Kernel w4 timing (kernel/pln_bench.c, BENCH_REPS=1000, RUNS=3, run while the chainer w4 pilot used
+another core, so indicative only): demand+supply for the 20-query batch 385.3 / 427.1 / 441.7 us;
+whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.18-0.19 s, max RSS
+~8.5 MB; printed output byte-identical across runs (sha256 6c870702...).
 
 ## 6. Provisional go/no-go (vm2 numbers; pop-os RUNS=5 pending)
 
