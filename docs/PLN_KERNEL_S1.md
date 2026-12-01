@@ -269,7 +269,12 @@ twice (repeated queries). Output: 39920 compileadds (w3 3957, 10.1x), 810 base f
 demand, not committed).
 Kernel: ingestion 0.11 s; 14110 facts, 12500 rules; demand marks 7260 of 26610 atoms; And 820,
 MP 410. All 20 answers are bit-exact against an independent Python reference (pln_ref memo with
-left-fold And x MP over the main rules). Chainer equivalence and timing on w4: in progress.
+left-fold And x MP over the main rules).
+Chainer pilot on w4 (1 run, cetta-base, same runner command as run_workloads, timeout 1800): exit 0,
+wall 1132.21 s, user 986.57 s, max RSS 1.07 GB, stderr empty. Its 20 answer TVs are bit-exact equal to
+the kernel's 20 answers, in order (stdout sha256 08d2acb4..., 52441 lines, not committed).
+Indicative w4 ratio: chainer ~1132 s vs kernel ingestion 0.11 s (+ 0.20 s build; query phase not timed
+separately on w4, it is included in bench/s1/run_s1_popos.sh).
 Kernel w4 timing (kernel/pln_bench.c, BENCH_REPS=1000, RUNS=3, run while the chainer w4 pilot used
 another core, so indicative only): demand+supply for the 20-query batch 385.3 / 427.1 / 441.7 us;
 whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.18-0.19 s, max RSS
@@ -281,7 +286,8 @@ whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.1
 |---|---|
 | kernel arithmetic vs MeTTa, per firing, w1-w3 (2.3) | 1790/1790 bit-exact (tolerance 0) |
 | w3 answers, full KB incl. noise (2.2) | 3/3 bit-exact |
-| w4 answers vs independent reference (5) | 20/20 bit-exact; chainer w4 comparison PENDING |
+| w4 answers (5) | 20/20 bit-exact vs independent reference AND vs chainer (1 pilot run) |
+| w4 time, indicative (5) | chainer 1132 s wall (1 run); kernel ingest 0.11 s + build 0.20 s |
 | w2 answers, static kernel (2.5) | 3/6 bit-exact; Q1 1.7e-3 and Q4 6e-8 differ (search-order priors; bit-exact with consumed priors); Q11 needs Inversion |
 | w2 completeness (2.5) | chainer answers 5/10 positive goals; kernel finds paths for the other 5 |
 | w3 time, indicative (4) | chainer 53.4-57.4 s wall; kernel ingest 0.02-0.05 s + build 0.20 s + query ~13 us |

@@ -1,0 +1,7 @@
+pilot: w4 pilot exit=0 time=1132.21 986.57 5.27 1097568 W4PILOT_DONE 
+exit=0 time=1132.21 986.57 5.27 1097568 stdout_lines=52441 stderr_bytes=0
+
+chainer answer lines 20 non-empty 20 kernel answers 20
+bit-exact (in order) 20 / 20
+08d2acb40d281af0
+WATCH_DONE
