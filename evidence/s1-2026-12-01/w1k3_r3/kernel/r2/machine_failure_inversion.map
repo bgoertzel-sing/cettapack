@@ -1,0 +1,19 @@
+0 pressDefect = (Defective press)
+1 feederFeedsPress = (Feeds feeder press)
+2 feederDefect = (Defective feeder)
+3 and
+4 by propagateUpstreamFailure = (UpstreamFailure press)
+5 connective = (Or (Defective press) (UpstreamFailure press))
+6 or
+7 by failureStopsOutput = (NoOutput press)
+8 feederFeedsPress = (Feeds feeder press)
+9 feederDefect = (Defective feeder)
+10 and
+11 by propagateUpstreamFailure = (UpstreamFailure press)
+12 observedPressStopped = (NoOutput press)
+13 inverted failureStopsOutput = (Or (Defective press) (UpstreamFailure press))
+14 proj 0 = (Defective press)
+Q 0 machineForwardKb (Or (Defective press) (UpstreamFailure press)) exp [('0.8200000000000001', '0.9318166197352297')]
+Q 1 machineForwardKb (NoOutput press) exp [('0.8200000000000001', '0.9318166193205277')]
+Q 2 machineInverseKb (Or (Defective press) (UpstreamFailure press)) exp [('0.82', '0.8970590810311')]
+Q 3 machineInverseKb (Defective press) exp [('0.7', '0.7962833508893552')]

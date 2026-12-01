@@ -1,0 +1,16 @@
+# w1 paired RUNS=3 (vm2, cold processes, wall s, median of 3; kernel = export_kb3 + pln_kernel3 eval; build separate)
+example                                   chainer   export   kernel  k_total     ratio
+deductionrevision                            3.05     0.05     0.00     0.05       61x
+flyingraven                                  7.51     0.03     0.01     0.05      150x
+raveninduction                               3.62     0.08     0.02     0.10       36x
+base_rate_acceptance_game_pettachainer       8.87     0.02     0.00     0.06      148x
+direct                                       0.73     0.02     0.00     0.02       36x
+existential_residual                         1.36     0.03     0.00     0.03       45x
+machine_failure_inversion                    1.22     0.05     0.01     0.05       24x
+raveninduction_implication_pettachainer      0.85     0.02     0.04     0.06       14x
+smokes                                      17.52     0.06     0.01     0.07      250x
+stationops_fold_inverse                      0.98     0.06     0.03     0.08       12x
+toothbrush                                   1.84     0.02     0.02     0.04       46x
+per-round sums chainer [48.160000000000004, 43.400000000000006, 59.60999999999999] kernel(export+eval) [0.81, 0.75, 0.5] build [0.35, 0.27, 0.26]
+suite median: chainer 48.16 s, kernel export+eval 0.75 s, +build 0.27 s -> 47x (incl. build)
+note: timer resolution 0.01 s; kernel eval mostly at/below resolution -> ratios per example are lower bounds/indicative only

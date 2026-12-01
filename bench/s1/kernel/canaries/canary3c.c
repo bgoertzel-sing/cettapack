@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "tvf3.h"
-static TV OR(TV i, TV a){ TV r={ (i.s+a.s)-(i.s*a.s), (i.c<=0.0||a.c<=0.0)?0.0:prod_conf(1.0-i.s,ivar(i.s,i.c),1.0-a.s,ivar(a.s,a.c),(i.s+a.s)-(i.s*a.s)) }; return r; }
 int main(void){ TV f1={1.0,0.9}, f0={0.0,0.9}, P={1.0,0.9}, N={0.0,1.0};
  TV m1=MP(AND(f1,f1),P,N), m0=MP(AND(f1,f0),P,N);
  TV hi=m1.c>=m0.c?m1:m0, lo=m1.c>=m0.c?m0:m1, r=MERGE(hi,lo);
