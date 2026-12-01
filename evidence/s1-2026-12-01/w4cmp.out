@@ -1,0 +1,7 @@
+stdout lines 52441
+HEAD 0 true
+HEAD 1 (: (kb MAIN Nil) (bench-base-fact s1Bench 1 1) (BenchFact s1Bench 1 1) (STV 1.0 0.5252))
+HEAD 2 (: (kb MAIN Nil) (bench-pln-atom s1Bench (base-fact 1 1)) (BenchPLNAtom s1Bench (: (bench-base-fact s1Bench 1 1) (BenchFact s1Bench 1 1) (STV 1.0 0.5252))) (STV
+chainer answers 20 empty lines 0 kernel answers 20
+bit-exact 20
+W4CMP_DONE
