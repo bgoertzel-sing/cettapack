@@ -27,6 +27,9 @@ for w in w3 w4; do
       "$OUT/kernel/pln_bench" "$OUT/kernel/$w.kb" > "$OUT/kernel/$w.r$r.out" 2> "$OUT/kernel/$w.r$r.err"
   done
 done
+# 3b. w1 end to end through export_kb3 + pln_kernel3 (paired, arm order alternating; see kernel/run_w1_k3.sh)
+RUNS=$RUNS TIME_BIN=$TIME_BIN bash "$K/run_w1_k3.sh" "$OUT/w1" > "$OUT/w1.log" 2>&1
+python3 "$K/sum_w1_k3.py" "$OUT/w1" "$RUNS" > "$OUT/w1/SUMMARY.txt"
 # 4. answers: kernel TVs vs chainer TVs (last STV of each answer line), bit-exact compare
 python3 - "$OUT" <<'PY' > "$OUT/SUMMARY.txt"
 import re,sys,glob,os; o=sys.argv[1]; P=r'\(STV ([-0-9.eE]+) ([-0-9.eE]+)\)'
@@ -39,4 +42,4 @@ for f in sorted(glob.glob(o+'/*/*.time')+glob.glob(o+'/chainer/*/*.time')): prin
 for f in sorted(glob.glob(o+'/kernel/*.err')): print(f[len(o)+1:], ' '.join(l.strip() for l in open(f) if 'BENCH' in l))
 PY
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name '*.metta' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
-cat "$OUT/SUMMARY.txt"
+cat "$OUT/SUMMARY.txt" "$OUT/w1/SUMMARY.txt"

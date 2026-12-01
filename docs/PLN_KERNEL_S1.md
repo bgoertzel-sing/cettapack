@@ -199,6 +199,36 @@ without reproducing the chainer's fold scheduling. This is the main go/no-go ris
 "more converged" but not identical, so equivalence needs a stated tolerance or the chainer's
 semantics have to be pinned to final-fold values first.
 
+### 2.6 w1 end-to-end through the C kernel (kernel/export_kb3.py + kernel/pln_kernel3.c)
+pln_kernel3.c extends v2 with the ops w1 needs: Inversion (CTV pos/neg halves), Not, revision/merge,
+Or fold and OrProjection (ExistentialResidual), weighted base-rate folds with prior (in the chainer's
+float summation order), and member-inheritance lifts. export_kb3.py compiles each example's
+compileadd/test/query forms into a demand DAG. Each formula got its own canary first, and each one matched
+the chainer to 17 significant digits (kernel/canaries).
+Unit = one test/query answer (conclusion + STV). "Exact" = identical IEEE doubles. Reference = PeTTaChainer
+b0e24f9b traced r1 stdout.
+
+| example | result |
+|---|---|
+| direct | 3/3 exact |
+| machine_failure_inversion | 4/4 exact |
+| toothbrush | 1/1 exact |
+| raveninduction_implication_pettachainer | 2/2 exact (CTV pos+neg) |
+| raveninduction | 1/1 exact |
+| deductionrevision | 3/3 exact |
+| smokes | 1/1 exact |
+| existential_residual | 5/5 exact (2 rounds; per-query KB snapshot, felix added between rounds) |
+| **total** | **20/20 exact over 8 examples** |
+| flyingraven | DIFF EXPLAINED: the chainer refines the Bird/flies fold base rates mid-search from partial derived answers, so the values depend on search order. The kernel builds the direct path only: (0.98999624927280083, 0.90006320640002524) vs the chainer's Sam answer (0.9636833710184354, 0.902011854694304). Sam was reconstructed exactly by hand as MERGE(MP@L118, Not(MP@L78)); the refined flies base rate needs >= 3 mid-search children (out/k3/fr_search*.py). |
+| base_rate_acceptance_game_pettachainer | DIFF EXPLAINED: the ProbePaysOff base rate is refolded across the 6 accept-tv queries of one shared KB. The static value is (0.9, 0.000999); the chainer used (0.2939, 0.0121) at Fast and (0.2296, 0.0121) at Local. The static kernel equals the chainer's first accept fire per family in strength (Rel .82, Cheap .66, HV .82, Fast .2, Local .1, Fragile 0). 4/6 booleans match; Fast and Local flip only because of the drift. |
+| stationops_fold_inverse | OUT OF KERNEL SCOPE: its 3 tests check numbers from Compute atoms (WeightedSubsetPosteriorDP/Marginal), not STVs. The TV side (10 And + 5 MP over (1,1) facts) is covered by the A/M ops. |
+
+Both diffs have the same mechanism as w2 Q1/Q4 (2.5): base rates whose value depends on search or query order.
+A static demand/supply fixpoint cannot reproduce them without replaying the chainer's fold scheduling.
+Known limit: export_kb3's generic join does not scale to w4 (39920 compileadds, timeout at 300 s), so w4 uses
+the v2 path (export_kb2 + pln_kernel2). An indexed exporter is an M6 item.
+Timing for this run is in section 4.1.
+
 ## 3. Integration point (decision)
 Options considered:
 1. Formula-level: native C bridge for the 5 kernel schemas behind `cpu-call` (petta_libpl.c standard
@@ -253,6 +283,33 @@ time binary (TIME_BIN, default /usr/bin/time) can now be overridden from the env
 both unset the behaviour is the same as S0. vm2 has no /usr/bin/time, so the runs here used
 TIME_BIN=shim/gnutime.
 
+### 4.1 w1 end to end, paired RUNS=3 (bench/s1/kernel/run_w1_k3.sh; out/w1k3_r3)
+Cold processes, rounds paired, arm order alternating (odd rounds chainer first). Chainer = base cetta image,
+one process per example. Kernel = gcc build of pln_kernel3 (once per round) + export_kb3 + pln_kernel3 per
+example, each timed. A RUNS=1 pilot ran first. Structural check on pilot and all 3 rounds x 11 examples:
+DAG and kernel output byte-identical to the reference, chainer exit 0, no failed tests.
+
+| example | chainer wall (median) | kernel export + eval (median) | ratio |
+|---|---|---|---|
+| deductionrevision | 3.05 s | 0.05 s | 61x |
+| flyingraven | 7.51 s | 0.05 s | 150x |
+| raveninduction | 3.62 s | 0.10 s | 36x |
+| base_rate_acceptance_game_pettachainer | 8.87 s | 0.06 s | 148x |
+| direct | 0.73 s | 0.02 s | 36x |
+| existential_residual | 1.36 s | 0.03 s | 45x |
+| machine_failure_inversion | 1.22 s | 0.05 s | 24x |
+| raveninduction_implication_pettachainer | 0.85 s | 0.06 s | 14x |
+| smokes | 17.52 s | 0.07 s | 250x |
+| stationops_fold_inverse | 0.98 s | 0.08 s | 12x |
+| toothbrush | 1.84 s | 0.04 s | 46x |
+
+Suite per round: chainer 48.16 / 43.40 / 59.61 s; kernel export+eval 0.81 / 0.75 / 0.50 s; build 0.35 / 0.27 / 0.26 s.
+Suite median: chainer 48.16 s vs kernel 0.75 s + build 0.27 s, about 47x including the build. INDICATIVE only:
+shared vm2 host, timer resolution 0.01 s, and kernel eval is mostly at or below that resolution, so the
+per-example ratios are rough. The w1 ratio is much smaller than w3/w4 because w1 programs are tiny and the chainer's time there is
+mostly process start-up and ingestion. The flyingraven and brag rows time the kernel's static answer, which differs
+from the chainer's (2.6).
+
 ## 5. w4 static-KB workload (bench/s1/gen_w4.py)
 Generator: bench/s1/gen_w4.py wraps bench/s0/gen_workloads.gen_benchgen unchanged; seed 20261201
 committed in the script; paths 10, depth 4, width 3; each of the 10 BenchTarget queries is issued
@@ -277,29 +334,46 @@ whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.1
 | evidence | result |
 |---|---|
 | kernel arithmetic vs MeTTa, per firing, w1-w3 (2.3) | 1790/1790 bit-exact (tolerance 0) |
+| w1 answers end to end, export_kb3 + pln_kernel3 (2.6) | 20/20 bit-exact over 8 examples; 2 examples diff explained (search/query-order base rates); 1 out of kernel scope (Compute atoms) |
+| w1 time, paired RUNS=3 (4.1) | suite median chainer 48.16 s vs kernel export+eval 0.75 s + build 0.27 s (~47x incl. build) |
 | w3 answers, full KB incl. noise (2.2) | 3/3 bit-exact |
-| w4 answers (5) | 20/20 bit-exact vs independent reference AND vs chainer (1 pilot run) |
-| w4 time, indicative (5) | chainer 1132 s wall (1 run); kernel ingest 0.11 s + build 0.20 s + query 167-168 us/batch (pln_bench x3, reproduced by review 1) |
-| w2 answers, static kernel (2.5) | 3/6 bit-exact; Q1 1.7e-3 and Q4 6e-8 differ (search-order priors; bit-exact with consumed priors); Q11 needs Inversion |
-| w2 completeness (2.5) | chainer answers 5/10 positive goals; kernel finds paths for the other 5 |
 | w3 time, indicative (4) | chainer 53.4-57.4 s wall; kernel ingest 0.02-0.05 s + build 0.20 s + query ~13 us |
+| w4 answers (5) | 20/20 bit-exact vs independent reference and vs chainer |
+| w4 time, paired RUNS=3 (5.1) | W4R3_PENDING |
+| w2 answers, static kernel (2.5) | 3/6 bit-exact; waived for S1, see 6.2 |
 
-Provisional decision: GO for a scoped M6 build on the static Implication/And/CTV fragment
-(w3/w4 shape), where the kernel is exact and 2-3 orders of magnitude faster end to end, with ingestion
-dominating the kernel side. NO-GO, for now, on claiming full PeTTaChainer equivalence.
-Scope of the exact-and-fast evidence: w3 and w4 are tree-shaped, single-proof chains with one rule
-per node. They have no revision, no shared sub-goals, no Inversion, no scaffolds and no base-rate folds.
-The GO above covers only that fragment. Workloads with revision, shared sub-goals or folds (w1, w2)
-are not yet run end to end through the C kernel, so nothing here shows the kernel is exact or fast on them.
-The open items are:
-1. the equivalence criterion for search-order-dependent priors (w2 Q1/Q4). Either pin the chainer to
-   final-fold values or accept a stated tolerance;
-2. the completeness criterion: the kernel returns a superset of the chainer's answers on w2;
+### 6.1 Decision, scoped to fragments
+GO for a scoped M6 build on the rule families below, where the kernel is bit-exact against the chainer and
+one to three orders of magnitude faster end to end on vm2 (indicative).
+Covered (exact on w1/w3/w4): CTV modus ponens, And (and And-fold), ImplicationCTV built from base rates,
+CTV Inversion (pos and neg halves), Not, revision/merge of alternative proofs, Or-fold and OrProjection
+(KnownExistential / ExistentialResidual / ExistentialClaim), weighted base-rate fold with concept prior
+(chainer summation order), BaseRateTv (wsum/csum, csum/(csum+800)), member-inheritance lifts with a
+hypothetical subject.
+Not covered (NO-GO for claiming equivalence):
+1. base rates refolded mid-search or across queries from derived answers (flyingraven, base_rate_acceptance_game,
+   w2 Q1/Q4). A static fixpoint gives the first-fire value; matching the chainer would mean replaying its scheduling;
+2. Compute atoms (WeightedSubsetPosteriorDP/Marginal, stationops). These are non-TV numbers; the kernel would call out;
 3. proof-term emission identical to the chainer's (not in S1);
-4. in-process integration (bridge predicate + flat KB maintained at compileadd) replacing the
-   external pre-pass, and C coverage of Inversion, scaffolds and base-rate folds.
-The decision is provisional until the pop-os RUNS=5 run (bench/s1/run_s1_popos.sh) confirms the
-timing ratio.
+4. exporter scaling: export_kb3's generic join times out on w4 (39920 compileadds). w4 runs on the v2 path. An indexed exporter is an M6 item.
+
+### 6.2 w2 waiver
+w2 is not run end to end through pln_kernel3 in S1. The static Python kernel (2.5) gives 3/6 bit-exact.
+Q1 (1.7e-3) and Q4 (6e-8) differ only through search-order-dependent priors (not-covered item 1), and they are bit-exact
+when the kernel is given the priors the chainer actually consumed. Q11 needed Inversion, which pln_kernel3 now has but
+which was not re-run on w2. Completeness also differs: the chainer answers 5/10 positive goals and the kernel finds paths for the
+other 5. Settling w2 needs an equivalence rule for order-dependent priors (pin the chainer to final-fold values or
+accept a stated tolerance) and a completeness rule (superset allowed or not). Both are decisions for M6, not S1 data.
+
+### 6.3 Bridge and chainer ingestion split: deferred to M6
+The kernel runs as an external pre-pass (export, then a C process). The in-process bridge (predicate + flat KB
+maintained at compileadd) and a chainer ingestion-only timing are deferred to M6. The S0 profiles (S0_PROFILE 4.2)
+bound what the bridge can gain. On w3 (static KB, ingestion-heavy), add-to-kb is 23% inclusive, externalize-compiled-addition
+9% and internalize-runtime-addition 4%, so ingestion is roughly a quarter of chainer time and inference/search
+the rest. On w1 and w2 the time is search machinery (advance-frontier-waiter-heap 60% / 36% inclusive,
+commit-proof-candidate-heap 56% on w1). Formula arithmetic is not a hot row on any of them. The kernel's gain therefore comes from
+replacing search, not arithmetic, and an in-process bridge must keep ingestion off the critical path to keep it.
+The decision stays provisional until the pop-os RUNS=5 run (bench/s1/run_s1_popos.sh) confirms the ratios.
 
 ## 7. Deviations and evidence
 - bench/s0/run_workloads.sh: `CHAINER_REV` is now `${CHAINER_REV:-b0e24f9b...}`, so it can be
@@ -313,3 +387,13 @@ timing ratio.
   tally scripts tally_fires.py / fold_tally.py; see bench/s1/trace/README.md.
 - The vm2-only w4 chainer pilot scripts (w4_pilot.sh, w4_watch.sh; they hold vm2 absolute paths and a
   PID) are moved out of bench/s1/kernel into evidence/s1-2026-12-01/chainer_w4/ as a record only.
+- w1 end to end (2.6, 4.1): harness bench/s1/kernel/run_w1_k3.sh + sum_w1_k3.py. The vm2 RUNS=1 pilot and
+  RUNS=3 run passed the structural check (3 rounds x 11 examples: DAG and kernel output byte-identical to
+  reference, chainer exit 0, no failed tests). Per-formula canaries are in bench/s1/kernel/canaries/.
+  A second, independently written w1 harness (interleaved, build counted once) gave 57.4x on the 8
+  exact examples, consistent with 4.1. It is kept as a vm2 cross-check only and is not committed.
+- w4 paired (5): harness bench/s1/kernel/run_w4_k.sh (kernel2 path, because export_kb3 does not scale to w4).
+  The kernel-only RUNS=1 pilot passed the structural check: 20/20 answers bit-exact vs the chainer pilot.
+  w4 file sha256 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4 (gen_w4.py, seed committed).
+- Gross outliers in build wall time (5.3 s and 12.3 s wall at about 0.1 s user) come from shared-host IO
+  contention on vm2. Build is reported as a median and kept separate from ingestion and eval.
