@@ -74,7 +74,7 @@ Kernel-relevant property: all five are total pure functions of unboxed (s,c) pai
 
 ### 1.5 Rule schemas in the note's form
 The machine-readable file `docs/pln_kernel_s1_schemas.json` has one entry per schema that fires on
-w1-w3 (11 entries) with the note's fields: `name`, `premise_ports`, `conclusion_ports`,
+w1-w3 (15 entries: 11 formula schemas plus the 4 aggregate folds of 1.6) with the note's fields: `name`, `premise_ports`, `conclusion_ports`,
 `tv_formula`, `monotonicity_or_approximation`, `cache_key_fields`, `allowed_lowerings`, plus
 `signature_at` / `clauses_at` (file:line at b0e24f9b), `firings` (per workload, per file),
 `firings_total` and `s1_kernel_scope`.
@@ -160,15 +160,7 @@ kernel/pln_kernel2.c, gcc -O2 -ffp-contract=off -std=c11) recomputes each one. R
 ImplicationCTV STV 100/100, Inversion 323/323 (incl. EMPTY and consistency-check rejections),
 MemberInheritance 21/21; TOTAL 1790/1790 bit-exact, 0 mismatches. Tolerance 0 is therefore justified:
 with -ffp-contract=off and the MeTTa operation order kept, IEEE doubles reproduce SWI-Prolog floats exactly.
-
-The C arithmetic itself is checked the same way: kernel/fire_export.py writes all 1790 kernel-scope
-firings (MeTTa inputs + MeTTa cpu-out results) to kernel/fires_v5.txt, and kernel/pln_fire_check.c
-(same functions and operation order as pln_kernel2.c, gcc -O2 -ffp-contract=off) recomputes them:
-ModusPonens 918/918, And 119/119, ImplicationCTV CTV pass-through 309/309, ImplicationCTV STV
-100/100, CTVInversion 323/323 (value or EMPTY), MemberInheritanceEvidence 21/21.
-TOTAL 1790/1790 bit-exact, 0 mismatches. Tolerance for the equivalence step is therefore 0 for the
-kernel-scope arithmetic; any non-zero difference in step 3 must come from fold order or structure,
-not from the C formulas.
+Any non-zero difference in step 3 must therefore come from fold order or structure, not from the C formulas.
 
 ### 2.4 w2 base-rate priors: static values suffice for the answers
 The w2 prior folds (weighted-base-rate-with-prior-in-universe, 66 firings) are
@@ -287,14 +279,19 @@ whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.1
 | kernel arithmetic vs MeTTa, per firing, w1-w3 (2.3) | 1790/1790 bit-exact (tolerance 0) |
 | w3 answers, full KB incl. noise (2.2) | 3/3 bit-exact |
 | w4 answers (5) | 20/20 bit-exact vs independent reference AND vs chainer (1 pilot run) |
-| w4 time, indicative (5) | chainer 1132 s wall (1 run); kernel ingest 0.11 s + build 0.20 s |
+| w4 time, indicative (5) | chainer 1132 s wall (1 run); kernel ingest 0.11 s + build 0.20 s + query 167-168 us/batch (pln_bench x3, reproduced by review 1) |
 | w2 answers, static kernel (2.5) | 3/6 bit-exact; Q1 1.7e-3 and Q4 6e-8 differ (search-order priors; bit-exact with consumed priors); Q11 needs Inversion |
 | w2 completeness (2.5) | chainer answers 5/10 positive goals; kernel finds paths for the other 5 |
 | w3 time, indicative (4) | chainer 53.4-57.4 s wall; kernel ingest 0.02-0.05 s + build 0.20 s + query ~13 us |
 
 Provisional decision: GO for a scoped M6 build on the static Implication/And/CTV fragment
 (w3/w4 shape), where the kernel is exact and 2-3 orders of magnitude faster end to end, with ingestion
-dominating the kernel side. NO-GO, for now, on claiming full PeTTaChainer equivalence. The open items are:
+dominating the kernel side. NO-GO, for now, on claiming full PeTTaChainer equivalence.
+Scope of the exact-and-fast evidence: w3 and w4 are tree-shaped, single-proof chains with one rule
+per node. They have no revision, no shared sub-goals, no Inversion, no scaffolds and no base-rate folds.
+The GO above covers only that fragment. Workloads with revision, shared sub-goals or folds (w1, w2)
+are not yet run end to end through the C kernel, so nothing here shows the kernel is exact or fast on them.
+The open items are:
 1. the equivalence criterion for search-order-dependent priors (w2 Q1/Q4). Either pin the chainer to
    final-fold values or accept a stated tolerance;
 2. the completeness criterion: the kernel returns a superset of the chainer's answers on w2;
@@ -310,5 +307,9 @@ timing ratio.
   traced runs (traced copy of PeTTaChainer; revs 53c15e5a v2, 17616f1 v3, 794a89d v4, 2fdcf9f v5),
   each under its own VARIANT/image directory.
 - Evidence: evidence/s1-2026-12-01/ (firing/fold tallies, kernel outputs, the per-firing check log,
-  w3 chainer timing logs), with SHA256SUMS. The large trace stdouts are not committed; they can be
-  regenerated with the traced revs.
+  w3 chainer timing logs), with SHA256SUMS. The large trace stdouts are not committed. They can be
+  regenerated from the branch: bench/s1/trace/ holds the five trace patches (0001-0005, format-patch
+  of b0e24f9b..2fdcf9f), run_trace.sh (applies them with git am, runs w1-w3 RUNS=1, tallies) and the
+  tally scripts tally_fires.py / fold_tally.py; see bench/s1/trace/README.md.
+- The vm2-only w4 chainer pilot scripts (w4_pilot.sh, w4_watch.sh; they hold vm2 absolute paths and a
+  PID) are moved out of bench/s1/kernel into evidence/s1-2026-12-01/chainer_w4/ as a record only.

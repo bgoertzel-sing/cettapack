@@ -457,10 +457,10 @@
    },
    "firings_total": 372,
    "allowed_lowerings": [
-    "native C fold (wsum,msum accumulators)",
-    "MeTTa reference (fallback)"
+    "MeTTa reference (current; S1 kernel has no C fold)",
+    "native C fold (wsum,msum accumulators) - planned for M6, not implemented in S1"
    ],
-   "s1_kernel_scope": true
+   "s1_kernel_scope": false
   },
   {
    "head": "finish-aggregate:weighted-base-rate-with-prior-in-universe",
@@ -500,10 +500,10 @@
    },
    "firings_total": 186,
    "allowed_lowerings": [
-    "native C fold (wsum,msum accumulators)",
-    "MeTTa reference (fallback)"
+    "MeTTa reference (current; S1 kernel has no C fold)",
+    "native C fold (wsum,msum accumulators) - planned for M6, not implemented in S1"
    ],
-   "s1_kernel_scope": true
+   "s1_kernel_scope": false
   },
   {
    "head": "finish-aggregate:member-inheritance",
