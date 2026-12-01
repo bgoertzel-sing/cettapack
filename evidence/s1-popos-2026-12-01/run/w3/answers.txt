@@ -1,0 +1,6 @@
+r1 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r2 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r3 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r4 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r5 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+all_rounds_ok

@@ -15,15 +15,26 @@ Optional: BENCH_REPS (default 1000) sets how many timed demand+supply repetition
 kernel process. TIME_BIN overrides the time binary.
 
 ## What it does
-1. Generates w4 with bench/s1/gen_w4.py. The seed 20261201 is fixed in the script; paths 10,
-   depth 4, each query issued twice. Expected file sha256 prefix: 45a0711a.
-2. Chainer: w3 through bench/s0/run_workloads.sh base (RUNS times), then w4 with the same cetta
-   command line (timeout 3600). Each run is a fresh process.
-3. Kernel: builds bench/s1/kernel/pln_bench.c once (timed). For each workload and run, it times
-   ingestion (export_kb2.py: compileadd text -> flat KB) and the kernel run separately. The kernel
-   prints `BENCH reps=N ns_per_batch=...` on stderr, which is the in-process query time.
-4. Writes SUMMARY.txt with the answer counts, a bit-exact TV compare of kernel vs chainer (last STV
-   of each answer line), and every time line. Writes SHA256SUMS over all outputs except the .metta file.
+Every workload is paired per round, and the arm order alternates by round (odd rounds chainer first,
+even rounds kernel first). Every process is cold (a fresh process per run).
+1. Generates w4 with bench/s1/gen_w4.py and checks it against the expected sha256 prefix 45a0711a.
+   The seed 20261201 is fixed in the script; paths 10, depth 4, each query issued twice.
+2. Prepares build/s0/image-base and the w3 workload with bench/s0/run_workloads.sh base, RUNS=0
+   (no chainer runs there).
+3. w1: kernel/run_w1_k3.sh (11 examples timed, 8 in scope), then kernel/check_w1_k3.py per round.
+   The check compares the kernel with the chainer's actual printed values from the same round, i.e. the
+   part before ", should" on each `is` line, and not with the examples' expected values (review 3 finding 2).
+4. w3 and w4: kernel/run_pair_k2.sh (review 3 finding 1; the earlier version ran all chainer runs first
+   and all kernel runs after them). The kernel arm rebuilds pln_kernel2 every round and times the build,
+   the ingestion (export_kb2.py) and the query process (pln_kernel2) separately. All three are counted
+   in the end-to-end kernel time. pln_bench (built once) then gives the in-process query time per batch
+   (BENCH_REPS, default 1000), which is reported separately and not counted. answers.txt holds the
+   per-round bit-exact compare (last STV of each chainer answer line vs the kernel's Q lines). A count
+   mismatch, a non-exact answer or a non-zero exit fails that round.
+5. kernel/sum_s1_popos.py writes SUMMARY.txt from the time files only: the median [min..max] over
+   rounds of the chainer time and of the kernel build, export, query and total times, the paired speedup
+   per round (chainer_r / kernel_r) and the per-round equivalence lines. SHA256SUMS covers all outputs
+   except the .metta files. The script exits 1 if any equivalence check fails.
 
 ## Files
 - gen_w4.py: w4 static-KB generator. It wraps bench/s0/gen_workloads.gen_benchgen unchanged.

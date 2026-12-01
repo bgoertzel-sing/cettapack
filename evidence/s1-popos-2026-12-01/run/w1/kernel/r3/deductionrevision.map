@@ -1,0 +1,20 @@
+0 hyp = (Inheritance HYP* A)
+1 mii aInheritsB = (Inheritance HYP* B)
+2 by ii:bInheritsD
+3 mii aInheritsC = (Inheritance HYP* C)
+4 by ii:cInheritsD
+5 rev = (Inheritance HYP* D)
+6 hyppos = (A HYP*)
+7 by aImpliesB = (B HYP*)
+8 by bImpliesD
+9 by aImpliesC = (C HYP*)
+10 by cImpliesD
+11 rev = (D HYP*)
+12 hypneg = (A HYP*)
+13 by aImpliesB = (B HYP*)
+14 by bImpliesD
+15 by aImpliesC = (C HYP*)
+16 by cImpliesD
+17 rev = (D HYP*)
+Q 0 deductionRevisionKb (Inheritance A D) exp [('0.49999983333327785', '0.22475956376843811')]
+Q 1 deductionRevisionImplicationKb (Implication (A $x) (D $x)) exp [('0.125', '0.9692294378874315'), ('0.0', '0.9999367205825538')]

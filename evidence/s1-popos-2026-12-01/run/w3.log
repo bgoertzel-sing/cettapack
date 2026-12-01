@@ -1,0 +1,16 @@
+chainer r1 07:39:13 exit=0 time=59.47 59.14 0.31 318180 load=3.20 3.07 2.75
+kernel r1 07:39:13 build_exit=0 export_exit=0 kernel_exit=0 build=0.08 0.07 0.01 25796 export=0.02 0.01 0.00 11632 kernel=0.00 0.00 0.00 2160 ns_per_batch=11008.2 load=3.20 3.07 2.75
+kernel r2 07:39:13 build_exit=0 export_exit=0 kernel_exit=0 build=0.08 0.07 0.01 25832 export=0.02 0.02 0.00 11612 kernel=0.00 0.00 0.00 2160 ns_per_batch=12006.4 load=3.10 3.05 2.74
+chainer r2 07:40:13 exit=0 time=59.52 59.14 0.34 317232 load=2.98 3.04 2.76
+chainer r3 07:41:13 exit=0 time=60.14 59.78 0.32 318508 load=3.38 3.14 2.81
+kernel r3 07:41:13 build_exit=0 export_exit=0 kernel_exit=0 build=0.09 0.08 0.01 25684 export=0.02 0.01 0.00 11616 kernel=0.00 0.00 0.00 2160 ns_per_batch=12389.0 load=3.38 3.14 2.81
+kernel r4 07:41:13 build_exit=0 export_exit=0 kernel_exit=0 build=0.09 0.08 0.00 25660 export=0.02 0.01 0.00 11704 kernel=0.00 0.00 0.00 2160 ns_per_batch=13420.3 load=3.35 3.14 2.81
+chainer r4 07:42:12 exit=0 time=58.88 58.51 0.32 318436 load=3.47 3.22 2.86
+chainer r5 07:43:12 exit=0 time=59.58 59.10 0.34 318092 load=3.31 3.21 2.88
+kernel r5 07:43:12 build_exit=0 export_exit=0 kernel_exit=0 build=0.08 0.07 0.01 25692 export=0.02 0.01 0.00 11668 kernel=0.00 0.00 0.00 2160 ns_per_batch=11269.4 load=3.31 3.21 2.88
+r1 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r2 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r3 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r4 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+r5 chainer_answers 3 kernel_answers 3 bit_exact 3 chainer_exit 0 kernel_exits 0,0,0 bench_out_same True OK
+all_rounds_ok

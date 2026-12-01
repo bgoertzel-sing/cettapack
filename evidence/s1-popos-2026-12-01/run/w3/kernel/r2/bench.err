@@ -1,0 +1,2 @@
+BENCH reps=1000 ns_per_batch=12006.4 sink=152.291
+atoms=2637 rules=1239 demanded_atoms=720 demanded_rule_visits=639 fires_and=78 fires_mp=39

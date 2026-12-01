@@ -356,7 +356,7 @@ Structural check: chainer exit 0 in every round, and 20/20 answers bit-exact ker
 Chainer median 1292.50 s vs kernel build 2.95 + export 0.36 + eval 0.01 s: about 389x incl. build, 3493x excl. build; answers 20/20 bit-exact in all 3 rounds. INDICATIVE: shared vm2 host; build wall outliers come from IO contention (user time about 0.1 s);
 eval is at the 0.01 s timer resolution.
 
-## 6. Provisional go/no-go (vm2 numbers; pop-os RUNS=5 pending)
+## 6. Provisional go/no-go (vm2 numbers; pop-os RUNS=5 numbers in section 8)
 
 | evidence | result |
 |---|---|
@@ -426,3 +426,43 @@ The decision stays provisional until the pop-os RUNS=5 run (bench/s1/run_s1_popo
   w4 file sha256 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4 (gen_w4.py, seed committed).
 - Gross outliers in build wall time (5.3 s and 12.3 s wall at about 0.1 s user) come from shared-host IO
   contention on vm2. Build is reported as a median and kept separate from ingestion and eval.
+
+## 8. pop-os paired RUNS=5 (quotable; bench/s1/run_s1_popos.sh; evidence/s1-popos-2026-12-01)
+Task t-2026-12-01-cettapack-pln-kernel-s1-popos. Host pop-os (8 cores, gcc 11.4.0, Python 3.10.12, GNU time);
+cettapack 92360bc (this branch: 27ae36c + the two script fixes); cetta-base sha256 7446c483... (the S0/P build,
+source tree ac09fd5c = a fresh a9b3a811 + upstream/cetta/0001-0004 apply; SWI-Prolog 10.0.2), PeTTaChainer b0e24f9b,
+PeTTa e038e4db lib overlay. w3 sha256 8fca85cd..., w4 sha256 45a0711a....
+Every workload is paired per round with the arm order alternating (odd rounds chainer first), and every process is cold.
+The kernel is rebuilt every round, and build, export and query are each timed and all counted.
+Values are median [min..max] over 5 rounds, wall s. Paired speedup = chainer_r / (build_r + export_r + query_r), median over rounds.
+
+| workload | chainer | kernel build | kernel export | kernel query | kernel total | paired speedup |
+|---|---|---|---|---|---|---|
+| w1, 8 in-scope examples (sums) | 22.81 [22.23..24.57] | 0.12 [0.11..0.13] | 0.09 [0.09..0.12] | 0.00 [0.00..0.00] | 0.22 [0.21..0.25] | 103.7x [98.3..112.2] |
+| w3 (benchgen, 3 queries) | 59.52 [58.88..60.14] | 0.08 [0.08..0.09] | 0.02 [0.02..0.02] | 0.00 [0.00..0.00] | 0.10 [0.10..0.11] | 594.7x [535.3..595.8] |
+| w4 (static KB, 20 queries) | 1230.34 [1179.71..1291.32] | 0.09 [0.09..0.10] | 0.11 [0.11..0.12] | 0.01 [0.01..0.01] | 0.21 [0.21..0.23] | 5770.8x [5129.2..6149.1] |
+
+In-process query time (pln_bench, BENCH_REPS=1000, not part of the totals): w3 12.01 [11.01..13.42] us per batch,
+w4 161.14 [145.23..180.72] us per batch. pln_kernel3 (w1) has no in-process timer; its per-example eval is below the 0.01 s
+timer resolution, as is the w3 query process. The kernel totals are therefore dominated by build and export, and the speedups move
+by about 10% depending on whether one 0.01 s tick lands in a round.
+Scope: the w1 headline uses the 8 like-for-like examples (deductionrevision, raveninduction, direct, existential_residual,
+machine_failure_inversion, raveninduction_implication_pettachainer, smokes, toothbrush). Excluded, though still timed by the harness:
+flyingraven (chainer 7.55 s median; DIFF: mid-search base-rate refinement, and no Not op), base_rate_acceptance_game_pettachainer
+(6.26 s; EMPTY arm: boolean accepted? tests not parsed) and stationops_fold_inverse (0.53 s; EMPTY arm: Compute atoms). See 2.6.
+Equivalence, per round, against the chainer output of the same round: w1 20/20 exact on the 8 examples in all 5 rounds, checked
+against the chainer's actual printed values (check_w1_k3.py, finding 2). w3 3/3 and w4 20/20 bit-exact in all 5 rounds, with
+chainer exit 0, all kernel exits 0, and pln_bench output identical to pln_kernel2.
+Host load during the run (07:35-09:26Z): 1-minute loadavg median 3.71, range 2.69-5.93 (222 samples, host/s1-popos-load.txt;
+top snapshots in host/s1-popos-top.txt). The background was pop-upgrade spinning about one core for the whole run, the openclaw
+gateway in bursts, and other agents' python jobs. Nothing else from this task ran. The w4 chainer is single-threaded (user time
+about 99.6% of wall), and its rounds spread +-5%.
+Compared with vm2: w1 42x -> 104x and w4 389x -> 5771x. Most of the w4 change is the kernel build (vm2 median 2.95 s
+from IO outliers vs 0.09 s here). The chainer w4 medians are similar (1292 vs 1230 s).
+Regenerate: `python3 bench/s1/kernel/sum_s1_popos.py evidence/s1-popos-2026-12-01/run 5` reproduces run/SUMMARY.txt
+byte for byte. The five w4 chainer stdouts (15.6 MB each) are not committed. Their sha256 values are in w4_chainer_stdout.sha256,
+and the full set is in /srv/hive-evidence/t-2026-12-01-cettapack-pln-kernel-s1-popos/ (run/SHA256SUMS lists them).
+Pilot (sanity gate): w1 RUNS=1 and w3 RUNS=2 through the same scripts (evidence pilot/). The first pilot attempt lost all
+chainer outputs because a relative OUTDIR broke inside the chainer's `cd` into the image. The equivalence checks refused it
+(0/18, MISSING chainer reference), and the harnesses now make OUTDIR absolute. check_w1_k3.py negative test: one perturbed
+digit in a chainer 'is' value -> FAIL, exit 1; a missing chainer stdout -> FAIL (MISSING).

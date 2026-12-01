@@ -1,0 +1,9 @@
+0 hyp = (Inheritance HYP* Edward)
+1 mii smokesEdward
+2 friendAnnaEdward = (Inheritance (Product Anna HYP*) friend)
+3 smokesAnna = (Inheritance Anna (IntSet smokes))
+4 lift-and
+5 lift friendSmokingRule
+6 rev = (Inheritance HYP* (IntSet smokes))
+7 by smokingCancerRule = (Inheritance HYP* (IntSet cancerous))
+Q 0 smokesKb (Inheritance Edward (IntSet cancerous)) exp [('0.4200001198164605', '0.9335532708383407')]

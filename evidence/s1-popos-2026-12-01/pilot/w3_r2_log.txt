@@ -1,0 +1,4 @@
+chainer r1 07:33:38 exit=0 time=59.72 59.32 0.32 317616 load=2.80 2.72 2.52
+kernel r1 07:33:38 build_exit=0 export_exit=0 kernel_exit=0 build=0.09 0.08 0.00 25860 export=0.02 0.01 0.00 11600 kernel=0.00 0.00 0.00 2160 ns_per_batch=12293.2 load=2.80 2.72 2.52
+kernel r2 07:33:38 build_exit=0 export_exit=0 kernel_exit=0 build=0.09 0.07 0.01 25812 export=0.02 0.01 0.00 11608 kernel=0.00 0.00 0.00 2160 ns_per_batch=12793.2 load=2.80 2.72 2.52
+chainer r2 07:34:36 exit=0 time=58.42 58.05 0.35 317212 load=3.25 2.86 2.58

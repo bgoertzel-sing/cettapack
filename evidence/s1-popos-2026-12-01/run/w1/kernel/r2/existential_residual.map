@@ -1,0 +1,51 @@
+0 fidoDog = (Dog fido)
+1 by dogChasesCat = (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))
+2 miloCat = (Cat milo)
+3 fidoRarelyChasesMilo = (Chases fido milo)
+4 connective = (And (Cat milo) (Chases fido milo))
+5 lunaCat = (Cat luna)
+6 fidoRarelyChasesLuna = (Chases fido luna)
+7 connective = (And (Cat luna) (Chases fido luna))
+8 or-fold
+9 by exposeKnownWitnesses = (KnownWitnessDisjunction fido)
+10 fidoDog = (Dog fido)
+11 by dogChasesCat = (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))
+12 miloCat = (Cat milo)
+13 fidoRarelyChasesMilo = (Chases fido milo)
+14 connective = (And (Cat milo) (Chases fido milo))
+15 lunaCat = (Cat luna)
+16 fidoRarelyChasesLuna = (Chases fido luna)
+17 connective = (And (Cat luna) (Chases fido luna))
+18 or-fold
+19 eres
+20 by exposeOtherWitness = (OtherWitnessEstimate fido)
+21 miloCat = (Cat milo)
+22 fidoRarelyChasesMilo = (Chases fido milo)
+23 connective = (And (Cat milo) (Chases fido milo))
+24 lunaCat = (Cat luna)
+25 fidoRarelyChasesLuna = (Chases fido luna)
+26 connective = (And (Cat luna) (Chases fido luna))
+27 felixCat = (Cat felix)
+28 fidoOftenChasesFelix = (Chases fido felix)
+29 connective = (And (Cat felix) (Chases fido felix))
+30 or-fold
+31 by exposeKnownWitnesses = (KnownWitnessDisjunction fido)
+32 fidoDog = (Dog fido)
+33 by dogChasesCat = (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))
+34 miloCat = (Cat milo)
+35 fidoRarelyChasesMilo = (Chases fido milo)
+36 connective = (And (Cat milo) (Chases fido milo))
+37 lunaCat = (Cat luna)
+38 fidoRarelyChasesLuna = (Chases fido luna)
+39 connective = (And (Cat luna) (Chases fido luna))
+40 felixCat = (Cat felix)
+41 fidoOftenChasesFelix = (Chases fido felix)
+42 connective = (And (Cat felix) (Chases fido felix))
+43 or-fold
+44 eres
+45 by exposeOtherWitness = (OtherWitnessEstimate fido)
+Q 0 existentialExampleKb@q0 (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0)))) exp ['from-r1-stdout']
+Q 1 existentialExampleKb@q1 (KnownWitnessDisjunction fido) exp ['from-r1-stdout']
+Q 2 existentialExampleKb@q2 (OtherWitnessEstimate fido) exp ['from-r1-stdout']
+Q 3 existentialExampleKb@q3 (KnownWitnessDisjunction fido) exp ['from-r1-stdout']
+Q 4 existentialExampleKb@q4 (OtherWitnessEstimate fido) exp ['from-r1-stdout']
