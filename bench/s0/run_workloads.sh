@@ -28,7 +28,7 @@ RUN_FIRST=${RUN_FIRST:-1}
 SCRATCH=${S0_SCRATCH:-$ROOT/../../scratch}
 CHAINER_REPO=${CHAINER_REPO:-$SCRATCH/survey/PeTTaChainer}
 PETTA_REPO=${PETTA_REPO:-$SCRATCH/survey/PeTTa}
-CHAINER_REV=b0e24f9b9d7106ccabf51917f1703abf3ab8c570
+CHAINER_REV=${CHAINER_REV:-b0e24f9b9d7106ccabf51917f1703abf3ab8c570}
 PETTA_REV=e038e4dbb587e48fdb9d14990966108d38fde0b3
 WMTM_FIXTURE=${WMTM_FIXTURE:-$SCRATCH/survey/wmtm/tests/fixtures/synthetic/wmtm_state.json}
 WMTM_FIXTURE_SHA256=bf85b582248fd8d2480499e54b00ef2ab8fec48f14f367649805ea69b2ba7875
@@ -85,7 +85,7 @@ for w in "${WORKLOADS[@]}"; do
       prof=()
       [ "$VARIANT" = on ] && prof=(CETTA_FNPROF_OUT="$OUT/$w/$tag.fnprof.json")
       set +e
-      ( cd "$IMG" && env CETTA_PETTA_SEARCH_MACHINE=1 "${prof[@]}" /usr/bin/time -f '%e %U %S %M' -o "$OUT/$w/$tag.time" \
+      ( cd "$IMG" && env CETTA_PETTA_SEARCH_MACHINE=1 "${prof[@]}" "${TIME_BIN:-/usr/bin/time}" -f '%e %U %S %M' -o "$OUT/$w/$tag.time" \
           timeout "${TIMEOUT:-1800}" ./cetta --lang petta --profile extended --space-engine native "$f" \
           > "$OUT/$w/$tag.stdout" 2> "$OUT/$w/$tag.stderr" )
       echo "$?" > "$OUT/$w/$tag.exit"
