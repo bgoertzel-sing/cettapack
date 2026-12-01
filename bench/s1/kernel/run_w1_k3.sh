@@ -12,7 +12,7 @@ IMG=$ROOT/build/s0/image-base
 [ -x "$IMG/cetta" ] || { echo "no $IMG/cetta (bench/s0/build_s0_cetta.sh base)" >&2; exit 1; }
 W1=(deductionrevision flyingraven raveninduction base_rate_acceptance_game_pettachainer direct existential_residual
     machine_failure_inversion raveninduction_implication_pettachainer smokes stationops_fold_inverse toothbrush)
-mkdir -p "$OUT"
+mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)   # absolute: the chainer arm runs from inside the image (a relative OUT lost its outputs)
 { echo "cettapack_head=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null)"; echo "cetta_sha256=$(sha256sum "$IMG/cetta" | cut -d' ' -f1)"
   echo "kernel_src_sha256=$(sha256sum "$K/pln_kernel3.c" "$K/tvf3.h" "$K/export_kb3.py" | cut -d' ' -f1 | paste -sd,)"
   echo "cc=$($CC --version | head -n1) host=$(hostname) date=$(date -u +%FT%TZ) runs=$RUNS"; } > "$OUT/env.txt"
