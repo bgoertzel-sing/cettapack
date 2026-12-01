@@ -329,6 +329,21 @@ another core, so indicative only): demand+supply for the 20-query batch 385.3 / 
 whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.18-0.19 s, max RSS
 ~8.5 MB; printed output byte-identical across runs (sha256 6c870702...).
 
+### 5.1 w4 paired RUNS=3 (bench/s1/kernel/run_w4_k.sh; out/w4k_r3)
+Cold processes, rounds paired, arm order alternating (odd rounds chainer first). Kernel = kernel2 path
+(export_kb2 + pln_kernel2), with build, ingestion (export) and eval each timed. w4 sha256 45a0711a... (gen_w4.py).
+Structural check: chainer exit 0 in every round, and 20/20 answers bit-exact kernel vs chainer in every round (answers.txt).
+
+| phase | r1 | r2 | r3 | median |
+|---|---|---|---|---|
+| chainer wall | 1292.50 | 1185.21 | 1365.64 | 1292.50 s |
+| kernel build | 12.27 | 0.16 | 2.95 | 2.95 s |
+| kernel ingestion (export_kb2) | 0.66 | 0.11 | 0.36 | 0.36 s |
+| kernel eval (pln_kernel2) | 0.01 | 0.01 | 0.01 | 0.01 s |
+
+Chainer median 1292.50 s vs kernel build 2.95 + export 0.36 + eval 0.01 s: about 389x incl. build, 3493x excl. build; answers 20/20 bit-exact in all 3 rounds. INDICATIVE: shared vm2 host; build wall outliers come from IO contention (user time about 0.1 s);
+eval is at the 0.01 s timer resolution.
+
 ## 6. Provisional go/no-go (vm2 numbers; pop-os RUNS=5 pending)
 
 | evidence | result |
@@ -339,7 +354,7 @@ whole process (load KB + 1000 reps + output) 0.48 / 0.45 / 0.47 s wall, user 0.1
 | w3 answers, full KB incl. noise (2.2) | 3/3 bit-exact |
 | w3 time, indicative (4) | chainer 53.4-57.4 s wall; kernel ingest 0.02-0.05 s + build 0.20 s + query ~13 us |
 | w4 answers (5) | 20/20 bit-exact vs independent reference and vs chainer |
-| w4 time, paired RUNS=3 (5.1) | W4R3_PENDING |
+| w4 time, paired RUNS=3 (5.1) | chainer median 1292.50 s vs kernel build 2.95 + export 0.36 + eval 0.01 s: about 389x incl. build, 3493x excl. build; answers 20/20 bit-exact in all 3 rounds |
 | w2 answers, static kernel (2.5) | 3/6 bit-exact; waived for S1, see 6.2 |
 
 ### 6.1 Decision, scoped to fragments
