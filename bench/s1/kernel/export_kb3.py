@@ -34,7 +34,8 @@ KB={}; tests=[]; unsup=set()
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[]})
 for f in top:
     if f[0]=='compileadd' and len(f)==3 and isinstance(f[2],tuple) and f[2][0]==':':
-        k=K(f[1]); _,nm,body,tv=f[2]
+        k=K(f[1]); _,nm,body,tv=f[2]; nm=S(nm) if isinstance(nm,tuple) else nm
+        nm=S(nm) if isinstance(nm,tuple) else nm
         if isinstance(body,tuple) and body[0]=='Implication':
             ant=body[1]; ctv=(stv(tv[1]),stv(tv[2])) if tv[0]=='CTV' else None; sv=stv(tv) if tv[0]=='STV' else None
             kind={'And':'and','Or':'or','Exists':'ex','KnownExistential':'kex','ExistentialResidual':'eres'}.get(ant[0],'one')
@@ -50,6 +51,8 @@ for f in top:
     elif f[0]=='set-concept-prior-confidence': K(f[1])['pc']=float(f[2])
     elif f[0]=='query' and len(f)==4 and isinstance(f[3],tuple) and f[3][0]==':':
         kb0=K(f[2]); key='%s@q%d'%(f[2],len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; tests.append((key,f[3][2],['from-r1-stdout']))
+    elif f[0]=='collapse' and len(f)==2 and isinstance(f[1],tuple) and f[1][0]=='query' and len(f[1])==4 and isinstance(f[1][3],tuple) and f[1][3][0]==':':
+        tests.append((f[1][2],f[1][3][2],[]))
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
         q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((q[2],q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
 def c2n(c): return (c*800)/(1-min(c,0.9999))
@@ -74,9 +77,18 @@ def br(kb,t):
     for p,tv in KB[kb]['br']:
         if match(p,t,{}) is not None: return tv
     return fold_br(KB[kb].get('base',kb),t)
+_IX=[None,None]
+def cands(p,pool):
+    if _IX[0] is not pool:
+        d={}
+        for a in pool:
+            if isinstance(a,tuple) and a and not isv(a[0]): d.setdefault((len(a),a[0]),[]).append(a)
+        _IX[0]=pool; _IX[1]=d
+    if isinstance(p,tuple) and p and not isv(p[0]): return _IX[1].get((len(p),p[0]),[])
+    return pool
 def joins(body,b,pool):
     if not body: yield b; return
-    for a in pool:
+    for a in cands(sub(body[0],b),pool):
         nb=match(body[0],a,b)
         if nb is not None: yield from joins(body[1:],nb,pool)
 der={}; AT={}; LIFT={}; NOFOLD=(0.5,1e-06)
@@ -100,7 +112,7 @@ def ground(kb,k,D0=None):
                 elif old[0][2]!=gb: D[h]=[d for d in D[h] if not mine(d)]+[(r['kind'],r,gb,None)]; ch=True
                 continue
             if r['kind']=='ex':
-                for a in pool:
+                for a in cands(r['parts'][0],pool):
                     b=match(r['parts'][0],a,{})
                     if b is None: continue
                     h=sub(r['head'],b)
@@ -114,7 +126,7 @@ def ground(kb,k,D0=None):
                 if hasv(h) or hasv(gb) or ('mp',r['nm'],gb) in seen: continue
                 seen.add(('mp',r['nm'],gb)); D.setdefault(h,[]).append(('mp',r,list(gb),sub(r['ant'],b))); atoms.add(h); ch=True
             if r['kind'] in ('one','or'):
-                for a in pool:
+                for a in cands(r['head'],pool):
                     b=match(r['head'],a,{})
                     if b is None: continue
                     ga=sub(r['ant'],b)
@@ -166,6 +178,10 @@ def node(kb,a):
         ch=[node(kb,g) for g in gb]
         if None in ch: continue
         e=U(ch)
+        if kind!='proj':
+            try: rn=r['nm'] if isinstance(r,dict) else (r[0] if isinstance(r,(tuple,list)) else r)
+            except Exception: rn=repr(r)
+            e=e|{'rule:'+str(rn)}
         if kind=='mii':
             bb=br(kb,a)
             if bb is None: unsup.add('mii-no-base '+S(a)); continue
@@ -208,6 +224,7 @@ def node(kb,a):
         i=new('%s @ %d %s'%('R' if disj else 'X',len(src),' '.join(map(str,src))),U(src),'rev')
     ids[key]=i; mp[i]+=' = '+S(a); return i
 for qi,(kb,pat,exp) in enumerate(tests):
+    ids.clear()
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
         def VS(x): return {x} if isv(x) else (set().union(*[VS(y) for y in x]) if isinstance(x,tuple) and x else set())

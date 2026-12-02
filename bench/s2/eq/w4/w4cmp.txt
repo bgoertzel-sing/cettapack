@@ -1,0 +1,1 @@
+w4 kernel3(w4idx) vs kernel2: same 20 of 20
