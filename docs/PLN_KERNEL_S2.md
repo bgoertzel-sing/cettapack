@@ -1,0 +1,41 @@
+# PLN kernel S2 (M6 build, vm2): Not / accepted?, search-dependent base rates, in-process CeTTa wiring, w1-w4 equivalence
+
+Task t-2026-12-02-cettapack-pln-kernel-s2-m6-v2 (carries over v1 t-2026-12-01-...-s2-m6, cancelled).
+Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, cut from 27ae36c (S1 HEAD; main 0e83e7f does not contain S1). CeTTa base a9b3a811. Never pushed.
+
+## Summary
+(TO FILL when steps 1, 3, 4 and timings land: one or two plain paragraphs: coverage of w1 (11), w2 verdict, in-process routing, speedup, go/no-go.)
+
+## 1. Step 1: Not, accepted? forms, Compute atoms (owner: v2.claim thread)
+(TO FILL: exporter + kernel ops, w1 all 11 examples compared, diffs explained.)
+
+## 2. Step 2 (c): search-dependent base rates
+Source: bench/s2/trace/STEP2_SUMMARY.md (details MECHANISM.md, SAM_flyingraven.md, BRAG_trace.md, W2_trace.md).
+- brag (6 accepted? queries): NOT search-dependent. A static fold in KB order (direct fact first, then rule children in insertion order) is bit-exact. Matching costs only a kernel change.
+- w2 Q1, Q4: search-dependent (budget). The c_soil / c_promoted folds are committed once at the unrefined prior and never refined within budget 100.
+- flyingraven Sam: search-dependent (arrival order). The merge takes an early Not snapshot.
+- Both values per query are in STEP2_SUMMARY.md, and the replays reproduce the chainer bit-exactly from the consumed inputs.
+- Cost of matching w2 Q1/Q4 and Sam: re-implementing the chainer's agenda (priorities, budget, harvest seeding), i.e. reproducing the search. No tolerance is picked. The design question goes to andy and Ben through cos.
+
+## 3. Step 3 (d): in-process wiring (patch 0013)
+Source: upstream/cetta-s2/README.md + 0013 patch.
+- Apply order on a9b3a811: upstream/cetta 0001-0004, cetta-s0 0005, cetta-np 0009 and 0010, cetta-s2 0013.
+- 0013 adds src/cettapack_pln.{c,h}, src/cettapack_tvf3.h, a Makefile entry and the petta_libpl.c foreign predicates cettapack_pln_load/lookup/answers. A query whose (kb, goal) is in scope and not on the deny list is answered by the kernel in the same process; anything else falls through to the chainer.
+(TO FILL: routing counts per workload, fallback check on denied queries.)
+
+## 4. Step 4: equivalence and timing
+### 4.1 w1 (all 11) (TO FILL)
+### 4.2 w2: the chainer answer depends on the search budget
+Source: bench/s2/eq/W2_BUDGET.md (every value, full precision).
+- Stable from b500 through b2000: Q0 and Q4 only.
+- Q1, Q6 and Q10 are equal at b500 and b1000 but move at b2000. Q6 goes from .99997/.0181 to .7547/.0242 once it reaches 110 inversions and the note*_impl paths. Q10 goes from .64951/.05893 to empty.
+- Q6 at b4000: killed after 1278 s. At b8000: timeout at 3000 s. Neither gave an answer, so no stabilising budget was found.
+- Q2, Q3, Q8, Q11, Q12 and Q13 already move between b500 and b1000.
+- Cost on vm2: all 14 queries at b500 190.9 s, at b1000 585.5 s, at b2000 more than 900 s (timeout). A single query at b2000 takes 133-497 s.
+- Native kernel3 computes the full closure, so it equals the chainer only where the chainer has reached that closure. Exporter fix R1Q (rule ids in evidence sets, memo reset per query) is bit-exact against b1000 on Q4, Q5, Q7, Q9 and Q10. Q0 residual: an extra native path (the inh_clear / note8 inversion chain) wins the max-conf, while child 28 alone is bit-exact. Q6 residual: search-dependent c_soil base rate. Routing: search_dep_s2 deny list goes to the chainer.
+- Discarded: the prune heuristics fitted to unconverged answers, and the blanket "hyp leaves get evidence" fix (it breaks 4 w1 examples).
+### 4.3 w3 (TO FILL) ; 286 base-rate folds: closed in bench/s2/trace/W3_FOLDS.md (286 fold-fires, 261 consumed, consumer table by formula/slot)
+### 4.4 w4 (owner: w4v2.claim) (TO FILL)
+### 4.5 Paired timings vm2 RUNS=3, build included (owner: t3v2.claim) (TO FILL)
+
+## 5. Go/no-go for stage 3 (TO FILL)
