@@ -1,0 +1,11 @@
+base_rate_acceptance_game_pettachainer chainer_routes=0
+deductionrevision chainer_routes=0
+direct chainer_routes=0
+existential_residual chainer_routes=5
+flyingraven chainer_routes=3
+machine_failure_inversion chainer_routes=0
+raveninduction chainer_routes=0
+raveninduction_implication_pettachainer chainer_routes=0
+smokes chainer_routes=0
+stationops_fold_inverse chainer_routes=3
+toothbrush chainer_routes=0

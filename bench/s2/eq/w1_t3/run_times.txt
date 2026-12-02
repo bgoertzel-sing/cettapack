@@ -1,0 +1,11 @@
+base_rate_acceptance_game_pettachainer rc=0 ms=12303
+deductionrevision rc=0 ms=287
+direct rc=0 ms=161
+existential_residual rc=0 ms=1584
+flyingraven rc=0 ms=9183
+machine_failure_inversion rc=0 ms=392
+raveninduction rc=0 ms=324
+raveninduction_implication_pettachainer rc=0 ms=208
+smokes rc=0 ms=459
+stationops_fold_inverse rc=0 ms=511
+toothbrush rc=0 ms=270

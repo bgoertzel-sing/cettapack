@@ -1,0 +1,11 @@
+base_rate_acceptance_game_pettachainer native=0
+deductionrevision native=2
+direct native=3
+existential_residual native=0
+flyingraven native=0
+machine_failure_inversion native=4
+raveninduction native=1
+raveninduction_implication_pettachainer native=1
+smokes native=1
+stationops_fold_inverse native=0
+toothbrush native=1
