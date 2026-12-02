@@ -1,0 +1,7 @@
+# source /hive/protomega/work/pln-s1/out/s1tr5/w3-benchgen/s0_w3_benchgen.r1.stdout folds 286 cpu 867
+# fold names {'base-rate': 286}
+# fold outputs: no-evidence 200
+# consumers: (fold, formula, arg index among input STVs after output) -> count, example (fold line, cpu line)
+252 ('base-rate', 'ImplicationCTVFormula', 0) (41, 42)
+199 ('base-rate', 'CTVInversionFormula', 0) (41, 43)
+# folds with no consumer: {('base-rate', 'no-evidence'): 200, ('base-rate', 'unconsumed'): 30}

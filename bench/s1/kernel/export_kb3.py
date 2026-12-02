@@ -196,6 +196,10 @@ def node(kb,a):
             if bb is None: bb=(0.0,0.0)
             if ba is None: unsup.add('stv-impl-without-base-rate '+r['nm']); continue
             src.append(new('C @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,'by '+r['nm']))
+    na=('Not',a)
+    if not (isinstance(a,tuple) and a and a[0]=='Not') and na in der[kb]:
+        x=node(kb,na)
+        if x is not None: src.append(new('G @ 1 %d'%x,ev[x],'negated'))
     busy.discard(key)
     if not src: return None
     if len(src)==1: i=src[0]

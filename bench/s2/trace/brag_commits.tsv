@@ -1,0 +1,71 @@
+2	(ReliableGood $V0)	3	()	('0.9', '0.012345679012345678')	false
+4	(ReliableProbePaysOff $V0)	6	()	-	false
+9	(ReliableProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+16	(ReliableProbePaysOff $V0)	6	15	('0.8089887640471995', '0.01100259611545461')	false
+26	(ReliableGood $V0)	3	11	('0.9', '0.012345679012345678')	false
+30	(ReliableGood contractReliable)	19	()	('0.8952352941165265', '4.9743864067110894e-06')	false
+32	(AcceptContract contractReliable)	20	()	('0.8952352941165265', '4.974386406679909e-06')	false
+44	(ReliableProbePaysOff $V0)	6	27	('0.743877551036603', '0.012101753516124815')	false
+56	(ReliableGood $V0)	3	11	('0.9', '0.012345679012345678')	false
+60	(AcceptContract contractReliable)	20	37	('0.9413899955587415', '1.6844219445232746e-06')	true
+62	(ReliableGood contractReliable)	19	36	('0.9413899955587415', '1.6844219445376663e-06')	true
+71	(CheapGood $V0)	3	()	('0.7', '0.012345679012345678')	false
+73	(CheapProbePaysOff $V0)	6	()	-	false
+78	(CheapProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+85	(CheapProbePaysOff $V0)	6	15	('0.8112676056365596', '0.00879692726834127')	false
+95	(CheapGood $V0)	3	11	('0.7', '0.012345679012345678')	false
+99	(CheapGood contractCheap)	19	()	('0.6954291044765842', '1.0150511531624104e-05')	false
+101	(AcceptContract contractCheap)	20	()	('0.6954291044765842', '1.01505115315914e-05')	false
+113	(CheapProbePaysOff $V0)	6	25	('0.6153061224858335', '0.01210175351565391')	false
+125	(CheapGood $V0)	3	11	('0.7', '0.012345679012345678')	false
+129	(AcceptContract contractCheap)	20	35	('0.8554970505106633', '1.3956280530052203e-06')	true
+131	(CheapGood contractCheap)	19	34	('0.8554970505106633', '1.3956280530102161e-06')	true
+140	(HighVolumeGood $V0)	3	()	('0.9', '0.012345679012345678')	false
+142	(HighVolumeProbePaysOff $V0)	6	()	-	false
+147	(HighVolumeProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+154	(HighVolumeProbePaysOff $V0)	6	15	('0.8089887640471995', '0.01100259611545461')	false
+164	(HighVolumeGood $V0)	3	11	('0.9', '0.012345679012345678')	false
+168	(HighVolumeGood contractHighVolume)	19	()	('0.8952352941165265', '4.9743864067110894e-06')	false
+170	(AcceptContract contractHighVolume)	20	()	('0.8952352941165265', '4.974386406679909e-06')	false
+182	(HighVolumeProbePaysOff $V0)	6	27	('0.743877551036603', '0.012101753516124815')	false
+194	(HighVolumeGood $V0)	3	11	('0.9', '0.012345679012345678')	false
+198	(AcceptContract contractHighVolume)	20	37	('0.9413899955587415', '1.6844219445232746e-06')	true
+200	(HighVolumeGood contractHighVolume)	19	36	('0.9413899955587415', '1.6844219445376663e-06')	true
+209	(FastGood $V0)	3	()	('0.2', '0.012345679012345678')	false
+211	(FastProbePaysOff $V0)	6	()	-	false
+216	(FastProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+226	(FastGood $V0)	3	11	('0.2', '0.012345679012345678')	false
+230	(FastGood contractFast)	16	()	('0.2', '1.7004190770155347e-05')	false
+232	(AcceptContract contractFast)	17	()	('0.2', '1.700419077003384e-05')	false
+242	(FastProbePaysOff $V0)	6	15	('0.8307692307751042', '0.003239471716303651')	false
+254	(FastGood $V0)	3	11	('0.2', '0.012345679012345678')	false
+258	(AcceptContract contractFast)	17	25	('0.1969696969692919', '1.6398530880484238e-05')	true
+260	(FastGood contractFast)	16	24	('0.1969696969692919', '1.6398530880599956e-05')	true
+268	(FastProbePaysOff $V0)	6	32	('0.29387755106459684', '0.01210175351447665')	false
+280	(FastGood $V0)	3	11	('0.2', '0.012345679012345678')	false
+284	(AcceptContract contractFast)	17	25	('0.4956647398110692', '1.2112431165063286e-06')	true
+286	(FastGood contractFast)	16	24	('0.4956647398110692', '1.2112431165082508e-06')	true
+295	(LocalGood $V0)	3	()	('0.1', '0.012345679012345678')	false
+297	(LocalProbePaysOff $V0)	6	()	-	false
+302	(LocalProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+312	(LocalGood $V0)	3	11	('0.1', '0.012345679012345678')	false
+316	(LocalGood contractLocal)	16	()	('0.1', '1.7620906433862733e-05')	false
+318	(AcceptContract contractLocal)	17	()	('0.1', '1.7620906433590398e-05')	false
+328	(LocalProbePaysOff $V0)	6	15	('0.847058823536281', '0.0021204939500466227')	false
+340	(LocalGood $V0)	3	11	('0.1', '0.012345679012345678')	false
+344	(AcceptContract contractLocal)	17	25	('0.09807692307682112', '1.8235639121901362e-05')	false
+349	(LocalGood contractLocal)	16	24	('0.09807692307682112', '1.8235639122197336e-05')	false
+363	(LocalProbePaysOff $V0)	6	31	('0.2295918367727533', '0.012101753514241202')	false
+375	(LocalGood $V0)	3	11	('0.1', '0.012345679012345678')	false
+379	(AcceptContract contractLocal)	17	41	('0.3161960264382091', '1.478350999468436e-06')	true
+381	(LocalGood contractLocal)	16	43	('0.3161960264382091', '1.4783509994711345e-06')	true
+390	(FragileGood $V0)	3	()	('0.0', '0.012345679012345678')	false
+392	(FragileProbePaysOff $V0)	6	()	-	false
+397	(FragileProbePaysOff $V0)	6	12	('0.9', '0.0009990009990009992')	false
+407	(FragileGood $V0)	3	11	('0.0', '0.012345679012345678')	false
+411	(FragileGood contractFragile)	15	()	('0.0', '2.3266394562450014e-05')	false
+413	(AcceptContract contractFragile)	16	()	('0.0', '2.3266345360239512e-05')	false
+419	(FragileProbePaysOff $V0)	6	15	('0.16530612247837756', '0.01210175351400575')	false
+429	(FragileGood $V0)	3	11	('0.0', '0.012345679012345678')	false
+431	(FragileGood contractFragile)	15	24	('0.0', '3.6775535494019703e-07')	true
+433	(AcceptContract contractFragile)	16	25	('0.0', '3.677550570110718e-07')	true

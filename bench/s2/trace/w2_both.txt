@@ -1,0 +1,6 @@
+Q1 e_savings->c_soil chainer=(0.9999705729689781, 0.001584014126279703)
+   as-searched (default 1/64 on c_soil) = (0.9999705729689781, 0.001584014126279703)  EXACT
+   settled (concept prior everywhere) = (0.9999855063288536, 0.003309415667589288)  ds=1.49e-05 dc=0.00173
+Q4 e_resets->c_tower chainer=(0.9999856707680543, 0.0016164172995856547)
+   as-searched (default 1/64 on c_promoted) = (0.9999856707680543, 0.0016164172995856547)  EXACT
+   settled (concept prior everywhere) = (0.9999856707680543, 0.001616356137434517)  ds=0 dc=-6.12e-08
