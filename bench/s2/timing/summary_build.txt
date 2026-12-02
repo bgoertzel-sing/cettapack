@@ -1,0 +1,15 @@
+workload chainer_med kern+build_med ratio_build_incl build_med
+base_rate_acceptance_game_pettachainer 8483 7439 1.14 252
+deductionrevision 2412 500 4.82 169
+direct 1029 414 2.49 97
+existential_residual 1286 1766 0.73 168
+flyingraven 8034 8064 1.00 85
+machine_failure_inversion 1067 404 2.64 153
+raveninduction 3273 384 8.52 82
+raveninduction_implication_pettachainer 874 426 2.05 267
+s0_w2_wmtm 20752 34157 0.61 28956
+s0_w3_benchgen 62019 42488 1.46 911
+smokes 13428 750 17.90 195
+stationops_fold_inverse 794 976 0.81 219
+toothbrush 1440 579 2.49 250
+TOTAL(sum of medians) 124891 98347 1.27
