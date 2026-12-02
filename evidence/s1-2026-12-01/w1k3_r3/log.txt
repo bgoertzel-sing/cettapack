@@ -1,0 +1,69 @@
+chainer r1 deductionrevision exit=0 time=3.21 2.11 0.04 71868
+chainer r1 flyingraven exit=0 time=7.51 6.73 0.09 84412
+chainer r1 raveninduction exit=0 time=2.92 2.54 0.06 74988
+chainer r1 base_rate_acceptance_game_pettachainer exit=0 time=10.10 5.64 0.07 70952
+chainer r1 direct exit=0 time=0.73 0.56 0.05 59008
+chainer r1 existential_residual exit=0 time=1.36 1.14 0.05 61656
+chainer r1 machine_failure_inversion exit=0 time=1.11 0.81 0.05 58764
+chainer r1 raveninduction_implication_pettachainer exit=0 time=0.76 0.67 0.05 59456
+chainer r1 smokes exit=0 time=17.64 11.95 0.28 153900
+chainer r1 stationops_fold_inverse exit=0 time=0.98 0.46 0.03 55348
+chainer r1 toothbrush exit=0 time=1.84 1.08 0.04 63440
+kernel r1 build exit=0 time=0.35 0.13 0.01 33120
+kernel r1 deductionrevision export_exit=0 kernel_exit=0 export=0.03 0.02 0.00 10028 kernel=0.00 0.00 0.00 8812
+kernel r1 flyingraven export_exit=0 kernel_exit=0 export=0.03 0.02 0.00 10172 kernel=0.04 0.00 0.00 8884
+kernel r1 raveninduction export_exit=0 kernel_exit=0 export=0.08 0.01 0.01 10012 kernel=0.02 0.00 0.00 8660
+kernel r1 base_rate_acceptance_game_pettachainer export_exit=0 kernel_exit=0 export=0.09 0.02 0.01 10088 kernel=0.00 0.00 0.00 8792
+kernel r1 direct export_exit=0 kernel_exit=0 export=0.02 0.01 0.01 9900 kernel=0.00 0.00 0.00 8920
+kernel r1 existential_residual export_exit=0 kernel_exit=0 export=0.03 0.01 0.01 10020 kernel=0.00 0.00 0.00 8972
+kernel r1 machine_failure_inversion export_exit=0 kernel_exit=0 export=0.02 0.01 0.01 9980 kernel=0.02 0.00 0.00 8852
+kernel r1 raveninduction_implication_pettachainer export_exit=0 kernel_exit=0 export=0.02 0.02 0.00 10064 kernel=0.04 0.00 0.00 8596
+kernel r1 smokes export_exit=0 kernel_exit=0 export=0.03 0.02 0.00 10080 kernel=0.04 0.00 0.00 8692
+kernel r1 stationops_fold_inverse export_exit=0 kernel_exit=0 export=0.18 0.01 0.02 9804 kernel=0.03 0.00 0.00 8876
+kernel r1 toothbrush export_exit=0 kernel_exit=0 export=0.05 0.01 0.02 10172 kernel=0.04 0.00 0.00 8660
+kernel r2 build exit=0 time=0.27 0.10 0.04 32992
+kernel r2 deductionrevision export_exit=0 kernel_exit=0 export=0.08 0.01 0.01 10012 kernel=0.00 0.00 0.00 8836
+kernel r2 flyingraven export_exit=0 kernel_exit=0 export=0.03 0.02 0.01 10048 kernel=0.01 0.00 0.00 8804
+kernel r2 raveninduction export_exit=0 kernel_exit=0 export=0.14 0.02 0.00 9980 kernel=0.04 0.00 0.00 8924
+kernel r2 base_rate_acceptance_game_pettachainer export_exit=0 kernel_exit=0 export=0.02 0.02 0.01 10080 kernel=0.00 0.00 0.00 8972
+kernel r2 direct export_exit=0 kernel_exit=0 export=0.02 0.02 0.00 9972 kernel=0.00 0.00 0.00 8868
+kernel r2 existential_residual export_exit=0 kernel_exit=0 export=0.05 0.01 0.01 10160 kernel=0.00 0.00 0.00 8856
+kernel r2 machine_failure_inversion export_exit=0 kernel_exit=0 export=0.06 0.01 0.01 10196 kernel=0.01 0.00 0.00 8624
+kernel r2 raveninduction_implication_pettachainer export_exit=0 kernel_exit=0 export=0.06 0.01 0.01 9960 kernel=0.04 0.00 0.00 8648
+kernel r2 smokes export_exit=0 kernel_exit=0 export=0.08 0.03 0.00 10180 kernel=0.01 0.00 0.00 8712
+kernel r2 stationops_fold_inverse export_exit=0 kernel_exit=0 export=0.06 0.02 0.00 10028 kernel=0.02 0.00 0.00 8568
+kernel r2 toothbrush export_exit=0 kernel_exit=0 export=0.02 0.02 0.00 9840 kernel=0.00 0.00 0.00 8900
+chainer r2 deductionrevision exit=0 time=2.92 2.16 0.05 70700
+chainer r2 flyingraven exit=0 time=7.33 6.61 0.10 85040
+chainer r2 raveninduction exit=0 time=3.62 2.51 0.07 75632
+chainer r2 base_rate_acceptance_game_pettachainer exit=0 time=8.04 5.55 0.13 70968
+chainer r2 direct exit=0 time=0.69 0.55 0.05 59668
+chainer r2 existential_residual exit=0 time=1.32 1.13 0.06 61280
+chainer r2 machine_failure_inversion exit=0 time=1.22 0.78 0.05 58132
+chainer r2 raveninduction_implication_pettachainer exit=0 time=0.85 0.69 0.04 59104
+chainer r2 smokes exit=0 time=13.82 11.69 0.17 153492
+chainer r2 stationops_fold_inverse exit=0 time=1.13 0.46 0.03 55724
+chainer r2 toothbrush exit=0 time=2.46 1.11 0.02 62796
+chainer r3 deductionrevision exit=0 time=3.05 2.13 0.05 71276
+chainer r3 flyingraven exit=0 time=16.63 6.85 0.14 85352
+chainer r3 raveninduction exit=0 time=4.35 2.56 0.06 75132
+chainer r3 base_rate_acceptance_game_pettachainer exit=0 time=8.87 5.57 0.09 70504
+chainer r3 direct exit=0 time=0.86 0.56 0.04 59688
+chainer r3 existential_residual exit=0 time=2.66 1.23 0.04 61232
+chainer r3 machine_failure_inversion exit=0 time=1.98 0.86 0.04 58836
+chainer r3 raveninduction_implication_pettachainer exit=0 time=1.48 0.71 0.04 59444
+chainer r3 smokes exit=0 time=17.52 11.83 0.20 153536
+chainer r3 stationops_fold_inverse exit=0 time=0.53 0.43 0.04 54984
+chainer r3 toothbrush exit=0 time=1.68 1.06 0.04 63104
+kernel r3 build exit=0 time=0.26 0.11 0.03 32872
+kernel r3 deductionrevision export_exit=0 kernel_exit=0 export=0.05 0.02 0.00 10004 kernel=0.00 0.00 0.00 8976
+kernel r3 flyingraven export_exit=0 kernel_exit=0 export=0.05 0.02 0.01 10240 kernel=0.00 0.00 0.00 8652
+kernel r3 raveninduction export_exit=0 kernel_exit=0 export=0.06 0.01 0.01 9888 kernel=0.00 0.00 0.00 8712
+kernel r3 base_rate_acceptance_game_pettachainer export_exit=0 kernel_exit=0 export=0.02 0.02 0.01 10256 kernel=0.04 0.00 0.00 8528
+kernel r3 direct export_exit=0 kernel_exit=0 export=0.02 0.01 0.00 9884 kernel=0.00 0.00 0.00 8692
+kernel r3 existential_residual export_exit=0 kernel_exit=0 export=0.03 0.01 0.01 10048 kernel=0.00 0.00 0.00 8584
+kernel r3 machine_failure_inversion export_exit=0 kernel_exit=0 export=0.05 0.02 0.00 9976 kernel=0.00 0.00 0.00 8908
+kernel r3 raveninduction_implication_pettachainer export_exit=0 kernel_exit=0 export=0.02 0.01 0.01 9820 kernel=0.00 0.00 0.00 8584
+kernel r3 smokes export_exit=0 kernel_exit=0 export=0.06 0.02 0.00 10108 kernel=0.00 0.00 0.00 8688
+kernel r3 stationops_fold_inverse export_exit=0 kernel_exit=0 export=0.02 0.02 0.00 9936 kernel=0.04 0.00 0.00 8624
+kernel r3 toothbrush export_exit=0 kernel_exit=0 export=0.02 0.02 0.00 9992 kernel=0.02 0.00 0.00 8684

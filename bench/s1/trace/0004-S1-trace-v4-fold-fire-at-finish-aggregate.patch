@@ -1,0 +1,40 @@
+From 794a89d490c5f0b7a70d6e6d47d97a7477279d9d Mon Sep 17 00:00:00 2001
+From: protomega <protomega@local>
+Date: Tue, 1 Dec 2026 01:10:34 +0000
+Subject: [PATCH 4/5] S1 trace v4: fold-fire at finish-aggregate
+
+---
+ pettachainer/metta/backward_chainer.metta | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pettachainer/metta/backward_chainer.metta b/pettachainer/metta/backward_chainer.metta
+index ed074a36..1fbd5916 100644
+--- a/pettachainer/metta/backward_chainer.metta
++++ b/pettachainer/metta/backward_chainer.metta
+@@ -292,10 +292,10 @@
+ ;; the finish token determines both the accumulator and result types.  Keep the
+ ;; dispatcher itself dynamic and validate only at the selected typed boundary;
+ ;; `aggregate-finish` above remains the fully typed API for direct callers.
+-(: finish-aggregate
++(: finish-aggregate-raw
+    (-[semidet]-> Expression Expression Atom))
+ 
+-(= (finish-aggregate $finish $acc)
++(= (finish-aggregate-raw $finish $acc)
+    (case $finish (
+       (identity $acc)
+       (dist-average
+@@ -2531,3 +2531,10 @@
+       (map-flat
+          chainer-run-results
+          $runs)))
++
++;; S1 trace v4: log every aggregate finish (FoldAllCompiled / GroupedFoldAllCompiled bypass cpu-call).
++(: finish-aggregate
++   (-[semidet]-> Expression Expression Atom))
++(= (finish-aggregate $finish $acc)
++   (let $r (finish-aggregate-raw $finish $acc)
++      (let $_t (println! (fold-fire $finish $r)) $r)))
+-- 
+2.56.0
+

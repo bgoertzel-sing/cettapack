@@ -1,0 +1,14 @@
+0 fatherAB = (Father a b)
+1 fatherBC = (Father b c)
+2 and
+3 by fathersFatherGrandfather
+4 fatherAY = (Father a y)
+5 motherYC = (Mother y c)
+6 and
+7 by fathersMotherGrandfather
+8 rev = (Grandfather a c)
+9 or-fold
+10 by grandfatherOld = (Old a)
+Q 0 directKb (Grandfather a c) exp [('0.2501166485375841', '0.9230240565975534')]
+Q 1 directKb (Grandfather $who c) exp [('0.2501166485375841', '0.9230240565975534')]
+Q 2 directKb (Old $who) exp [('0.2501166485375841', '0.9230240245003262')]

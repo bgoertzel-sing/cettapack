@@ -1,0 +1,25 @@
+From 17616f1190de0acba74ddaa92295a65e98ca8247 Mon Sep 17 00:00:00 2001
+From: protomega <protomega@local>
+Date: Tue, 1 Dec 2026 01:03:53 +0000
+Subject: [PATCH 3/5] S1 trace v3: cpu-fire prints args
+
+---
+ pettachainer/metta/chainer_utils.metta | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pettachainer/metta/chainer_utils.metta b/pettachainer/metta/chainer_utils.metta
+index 064fb738..53a7df5c 100644
+--- a/pettachainer/metta/chainer_utils.metta
++++ b/pettachainer/metta/chainer_utils.metta
+@@ -536,7 +536,7 @@
+ (= (next-pid) (next-search-id bwd_pid))
+ 
+ (: cpu-call (-[nondet]-> Number $formula $arguments  $result))
+-(= (cpu-call $_steps $fun $args) (let $_t (println! (cpu-fire $fun)) (reduce (reduce (cons $fun $args)))))
++(= (cpu-call $_steps $fun $args) (let $_t (println! (cpu-fire $fun $args)) (reduce (reduce (cons $fun $args)))))
+ 
+ (: proof-stats-by-id
+    (-[semidet]-> Number (Number (List Evidence))))
+-- 
+2.56.0
+

@@ -1,0 +1,17 @@
+pln_bench.c: In function 'supply':
+   34 |     if(!ok) continue; TV a=A[r->prem[0]].tv; for(int i=1;i<r->np;i++){ a=And(a,A[r->prem[i]].tv); fires_and++; }
+      |     ^~
+   34 |     if(!ok) continue; TV a=A[r->prem[0]].tv; for(int i=1;i<r->np;i++){ a=And(a,A[r->prem[i]].tv); fires_and++; }
+      |                       ^~
+GCC_EXIT=0
+BENCH reps=10000 ns_per_batch=13204.2 sink=1522.91
+atoms=2637 rules=1239 demanded_atoms=720 demanded_rule_visits=639 fires_and=78 fires_mp=39
+BENCH reps=10000 ns_per_batch=13094.9 sink=1522.91
+atoms=2637 rules=1239 demanded_atoms=720 demanded_rule_visits=639 fires_and=78 fires_mp=39
+BENCH reps=10000 ns_per_batch=12938.3 sink=1522.91
+atoms=2637 rules=1239 demanded_atoms=720 demanded_rule_visits=639 fires_and=78 fires_mp=39
+4b67769097abac8a
+4b67769097abac8a
+4b67769097abac8a
+4b67769097abac8a
+BENCH_DONE

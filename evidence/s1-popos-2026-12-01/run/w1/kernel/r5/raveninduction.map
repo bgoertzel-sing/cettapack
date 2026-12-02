@@ -1,0 +1,7 @@
+0 hyp = (Inheritance HYP* raven)
+1 inverted ii:rv1RavenObserved = (Inheritance HYP* rv1)
+2 by ii:rv1BlackObserved
+3 inverted ii:rv2RavenObserved = (Inheritance HYP* rv2)
+4 by ii:rv2BlackObserved
+5 rev = (Inheritance HYP* (IntSet black))
+Q 0 ravenDerivedKb (Inheritance raven (IntSet black)) exp [('0.36411477909368595', '0.642069567846394')]

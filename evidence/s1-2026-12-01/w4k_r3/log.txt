@@ -1,0 +1,6 @@
+chainer r1 exit=0 time=1292.50 990.41 6.24 1098868
+kernel r1 build_exit=0 export_exit=0 kernel_exit=0 build=12.27 0.08 0.07 29516 export=0.66 0.08 0.02 29040 kernel=0.01 0.01 0.00 8568
+kernel r2 build_exit=0 export_exit=0 kernel_exit=0 build=0.16 0.09 0.02 29780 export=0.11 0.09 0.02 29084 kernel=0.01 0.01 0.00 8668
+chainer r2 exit=0 time=1185.21 990.38 6.77 1096996
+chainer r3 exit=0 time=1365.64 1023.58 10.95 1096208
+kernel r3 build_exit=0 export_exit=0 kernel_exit=0 build=2.95 0.09 0.05 29488 export=0.36 0.08 0.04 28836 kernel=0.01 0.01 0.00 8644

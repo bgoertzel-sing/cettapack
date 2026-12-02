@@ -1,0 +1,13 @@
+0 hyppos = (Raven HYP*)
+1 inverted rv1ImpliesRaven = (Rv1 HYP*)
+2 by rv1ImpliesBlack
+3 inverted rv2ImpliesRaven = (Rv2 HYP*)
+4 by rv2ImpliesBlack
+5 rev = (Black HYP*)
+6 hypneg = (Raven HYP*)
+7 inverted rv1ImpliesRaven = (Rv1 HYP*)
+8 by rv1ImpliesBlack
+9 inverted rv2ImpliesRaven = (Rv2 HYP*)
+10 by rv2ImpliesBlack
+11 rev = (Black HYP*)
+Q 0 ravenInductionImplicationKb (Implication (Raven $x) (Black $x)) exp [('0.43377973868275976', '0.5234813517279882'), ('0.1894448281191785', '0.4177956832421612')]

@@ -1,0 +1,3 @@
+r1 chainer_answers 20 kernel_answers 20 bit_exact 20
+r2 chainer_answers 20 kernel_answers 20 bit_exact 20
+r3 chainer_answers 20 kernel_answers 20 bit_exact 20

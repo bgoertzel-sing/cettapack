@@ -1,0 +1,17 @@
+0 hyp = (Inheritance HYP* X)
+1 mii xPlastic = (Inheritance HYP* madeOfPlastic)
+2 xLighter = (Operation HYP* opLighter)
+3 lift-and
+4 lift lighterHeatsPlastic = (Inheritance HYP* heated)
+5 by heatedMelts = (Inheritance HYP* melted)
+6 by meltedPliable = (Inheritance HYP* pliable)
+7 xReshape = (Operation HYP* opReshape)
+8 lift-and
+9 lift reshapePliableScrewlike = (Inheritance HYP* screwlike)
+10 xWait = (Operation HYP* opWait)
+11 lift-and
+12 lift waitHardensScrewlike = (Inheritance HYP* hardened)
+13 xUnscrew = (Operation HYP* opUnscrew)
+14 lift-and
+15 lift unscrewRemovesHardened = (Inheritance HYP* removed)
+Q 0 toothbrushKb (Inheritance X removed) exp [('0.8959832714414285', '0.9897979854412593')]

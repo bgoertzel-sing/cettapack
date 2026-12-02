@@ -1,0 +1,582 @@
+{
+ "source": "PeTTaChainer b0e24f9b pettachainer/metta",
+ "counter": "cpu-call L539 let+println! (cpu-fire FUN), traced rev 53c15e5a; stdout-minus-fire == untraced ref on w1 11/11, w2, w3",
+ "schemas": [
+  {
+   "head": "CTVModusPonensFormula",
+   "signature_at": "tv_formulas.metta:62",
+   "clauses_at": [
+    "tv_formulas.metta:64",
+    "tv_formulas.metta:66"
+   ],
+   "firings": {
+    "w1-examples": {
+     "base_rate_acceptance_game_pettachainer": 90,
+     "deductionrevision": 23,
+     "direct": 8,
+     "existential_residual": 20,
+     "flyingraven": 136,
+     "machine_failure_inversion": 8,
+     "raveninduction": 68,
+     "raveninduction_implication_pettachainer": 14,
+     "smokes": 35,
+     "stationops_fold_inverse": 5,
+     "toothbrush": 22
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm": 151
+    },
+    "w3-benchgen": {
+     "s0_w3_benchgen": 338
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 429,
+    "w2-wmtm": 151,
+    "w3-benchgen": 338
+   },
+   "firings_total": 918,
+   "name": "CTVModusPonensFormula",
+   "premise_ports": [
+    "A:TV (antecedent; CTV->pos branch)",
+    "I:CTV(A->B)"
+   ],
+   "conclusion_ports": [
+    "B:STV"
+   ],
+   "tv_formula": "sB=bs_a*sA+bs_na*(1-sA); c by first-order variance (ideal-mp-confidence)",
+   "monotonicity_or_approximation": "strength monotone in sA iff bs_a>=bs_na, linear in bs_a,bs_na; confidence = first-order (delta-method) APPROXIMATION",
+   "cache_key_fields": "[schema, atom(A), atom(I), tv(A), tv(I)]",
+   "allowed_lowerings": [
+    "native C unboxed (s,c) doubles",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": true
+  },
+  {
+   "head": "ImplicationCTVFormula",
+   "signature_at": "tv_formulas.metta:243",
+   "clauses_at": [
+    "tv_formulas.metta:246"
+   ],
+   "firings": {
+    "w1-examples": {
+     "base_rate_acceptance_game_pettachainer": 31,
+     "deductionrevision": 6,
+     "direct": 2,
+     "existential_residual": 4,
+     "flyingraven": 15,
+     "machine_failure_inversion": 2,
+     "raveninduction": 6,
+     "raveninduction_implication_pettachainer": 3,
+     "smokes": 7,
+     "toothbrush": 2
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm": 79
+    },
+    "w3-benchgen": {
+     "s0_w3_benchgen": 252
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 78,
+    "w2-wmtm": 79,
+    "w3-benchgen": 252
+   },
+   "firings_total": 409,
+   "name": "ImplicationCTVFormula",
+   "premise_ports": [
+    "A:OptionalSTV",
+    "B:OptionalSTV",
+    "I:STV|CTV(A->B)"
+   ],
+   "conclusion_ports": [
+    "I:CTV"
+   ],
+   "tv_formula": "CTV passes through; STV(s,c)->CTV(STV s c, HeuristicNegativeBranch(normA,normB,STV s c)), neg conf=0.25*min(cA,cB,cI)",
+   "monotonicity_or_approximation": "HEURISTIC negative branch (approximation); exact pass-through for CTV",
+   "cache_key_fields": "[schema, atom(I), tv(A), tv(B), tv(I)]",
+   "allowed_lowerings": [
+    "native C unboxed (s,c) doubles",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": true
+  },
+  {
+   "head": "CTVInversionFormula",
+   "signature_at": "tv_formulas.metta:284",
+   "clauses_at": [
+    "tv_formulas.metta:285",
+    "tv_formulas.metta:286",
+    "tv_formulas.metta:303"
+   ],
+   "firings": {
+    "w1-examples": {
+     "base_rate_acceptance_game_pettachainer": 30,
+     "deductionrevision": 6,
+     "direct": 2,
+     "existential_residual": 4,
+     "flyingraven": 15,
+     "machine_failure_inversion": 2,
+     "raveninduction": 6,
+     "raveninduction_implication_pettachainer": 3,
+     "smokes": 6,
+     "toothbrush": 2
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm": 48
+    },
+    "w3-benchgen": {
+     "s0_w3_benchgen": 199
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 76,
+    "w2-wmtm": 48,
+    "w3-benchgen": 199
+   },
+   "firings_total": 323,
+   "name": "CTVInversionFormula",
+   "premise_ports": [
+    "A:TV",
+    "B:TV",
+    "I:CTV(A->B)"
+   ],
+   "conclusion_ports": [
+    "I_inv:CTV(B->A) | EMPTY"
+   ],
+   "tv_formula": "s_pos=min(1,sb_a*sA/sB), s_neg=min(1,(1-sb_a)*sA/(1-sB)); conf via delta-method ratio variance; EMPTY on no-evidence or Frechet inconsistency",
+   "monotonicity_or_approximation": "non-monotone (ratio); confidence APPROXIMATION; EMPTY is a guarded outcome",
+   "cache_key_fields": "[schema, atom(I), tv(A), tv(B), tv(I)]",
+   "allowed_lowerings": [
+    "native C unboxed (s,c) doubles",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": true
+  },
+  {
+   "head": "AndFormula",
+   "signature_at": "tv_formulas.metta:88",
+   "clauses_at": [
+    "tv_formulas.metta:89"
+   ],
+   "firings": {
+    "w1-examples": {
+     "direct": 6,
+     "existential_residual": 10,
+     "machine_failure_inversion": 4,
+     "smokes": 3,
+     "stationops_fold_inverse": 10,
+     "toothbrush": 8
+    },
+    "w3-benchgen": {
+     "s0_w3_benchgen": 78
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 41,
+    "w3-benchgen": 78
+   },
+   "firings_total": 119,
+   "name": "AndFormula",
+   "premise_ports": [
+    "A:TV",
+    "B:TV"
+   ],
+   "conclusion_ports": [
+    "AndAB:STV"
+   ],
+   "tv_formula": "s=sA*sB; c=0 if cA<=0 or cB<=0 else ideal-prod-confidence",
+   "monotonicity_or_approximation": "monotone in sA,sB; assumes independence (APPROXIMATION)",
+   "cache_key_fields": "[schema, atom(A), atom(B), tv(A), tv(B)]",
+   "allowed_lowerings": [
+    "native C unboxed (s,c) doubles",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": true
+  },
+  {
+   "head": "MemberInheritanceEvidenceFormula",
+   "signature_at": "compiled_query_runtime.metta:59",
+   "clauses_at": [
+    "compiled_query_runtime.metta:60"
+   ],
+   "firings": {
+    "w1-examples": {
+     "deductionrevision": 1,
+     "flyingraven": 3,
+     "raveninduction": 1,
+     "smokes": 1,
+     "toothbrush": 1
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm": 14
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 7,
+    "w2-wmtm": 14
+   },
+   "firings_total": 21,
+   "name": "MemberInheritanceEvidenceFormula",
+   "premise_ports": [
+    "M:TV (member evidence)"
+   ],
+   "conclusion_ports": [
+    "Inh:TV | EMPTY"
+   ],
+   "tv_formula": "identity; no-evidence -> EMPTY",
+   "monotonicity_or_approximation": "exact, monotone",
+   "cache_key_fields": "[schema, atom(M), tv(M)]",
+   "allowed_lowerings": [
+    "native C unboxed (s,c) doubles",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": true
+  },
+  {
+   "head": "NotFormula",
+   "signature_at": "tv_formulas.metta:153",
+   "clauses_at": [
+    "tv_formulas.metta:154"
+   ],
+   "firings": {
+    "w1-examples": {
+     "flyingraven": 16
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 16
+   },
+   "firings_total": 16,
+   "name": "NotFormula",
+   "premise_ports": [
+    "A:STV"
+   ],
+   "conclusion_ports": [
+    "NotA:STV"
+   ],
+   "tv_formula": "(1-s, c)",
+   "monotonicity_or_approximation": "exact, antitone in s",
+   "cache_key_fields": "[schema, atom(A), tv(A)]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "ExistentialResidualFormula",
+   "signature_at": "tv_formulas.metta:149",
+   "clauses_at": [
+    "tv_formulas.metta:150"
+   ],
+   "firings": {
+    "w1-examples": {
+     "existential_residual": 7
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 7
+   },
+   "firings_total": 7,
+   "name": "ExistentialResidualFormula",
+   "premise_ports": [
+    "E:STV",
+    "D:STV"
+   ],
+   "conclusion_ports": [
+    "U:STV"
+   ],
+   "tv_formula": "= OrProjection(E,D)",
+   "monotonicity_or_approximation": "see OrProjection",
+   "cache_key_fields": "[schema, atom(E), atom(D), tv(E), tv(D)]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "WeightedSubsetPosteriorDP",
+   "signature_at": "fold_inverse.metta:272",
+   "clauses_at": [
+    "fold_inverse.metta:275"
+   ],
+   "firings": {
+    "w1-examples": {
+     "stationops_fold_inverse": 3
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 3
+   },
+   "firings_total": 3,
+   "name": "WeightedSubsetPosteriorDP",
+   "premise_ports": [
+    "see clauses_at"
+   ],
+   "conclusion_ports": [
+    "STV"
+   ],
+   "tv_formula": "subset-posterior DP (MeTTa reference)",
+   "monotonicity_or_approximation": "not lowered in S1 (2-3 firings, w1 only)",
+   "cache_key_fields": "[schema, args]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "WeightedSubsetPosteriorMarginal",
+   "signature_at": "fold_inverse.metta:390",
+   "clauses_at": [
+    "fold_inverse.metta:392"
+   ],
+   "firings": {
+    "w1-examples": {
+     "stationops_fold_inverse": 2
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 2
+   },
+   "firings_total": 2,
+   "name": "WeightedSubsetPosteriorMarginal",
+   "premise_ports": [
+    "see clauses_at"
+   ],
+   "conclusion_ports": [
+    "STV"
+   ],
+   "tv_formula": "subset-posterior marginal (MeTTa reference)",
+   "monotonicity_or_approximation": "not lowered in S1 (2 firings, w1 only)",
+   "cache_key_fields": "[schema, args]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "OrProjection",
+   "signature_at": "tv_formulas.metta:129",
+   "clauses_at": [
+    "tv_formulas.metta:130"
+   ],
+   "firings": {
+    "w1-examples": {
+     "machine_failure_inversion": 2
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 2
+   },
+   "firings_total": 2,
+   "name": "OrProjection",
+   "premise_ports": [
+    "E:STV",
+    "D:STV"
+   ],
+   "conclusion_ports": [
+    "U:STV"
+   ],
+   "tv_formula": "sU=clamp((sE-sD)/(1-sD)); conf by first-order variance; sD>=1 -> STV 0 0",
+   "monotonicity_or_approximation": "monotone in sE, antitone in sD; conf APPROXIMATION",
+   "cache_key_fields": "[schema, atom(E), atom(D), tv(E), tv(D)]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "OrFormula",
+   "signature_at": "tv_formulas.metta:95",
+   "clauses_at": [
+    "tv_formulas.metta:96"
+   ],
+   "firings": {
+    "w1-examples": {
+     "machine_failure_inversion": 2
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 2
+   },
+   "firings_total": 2,
+   "name": "OrFormula",
+   "premise_ports": [
+    "A:STV",
+    "B:STV"
+   ],
+   "conclusion_ports": [
+    "OrAB:STV"
+   ],
+   "tv_formula": "s=sA+sB-sA*sB; conf ideal-prod-confidence (or-stv-fields)",
+   "monotonicity_or_approximation": "monotone; independence APPROXIMATION",
+   "cache_key_fields": "[schema, atom(A), atom(B), tv(A), tv(B)]",
+   "allowed_lowerings": [
+    "MeTTa reference only (S1)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "finish-aggregate:base-rate",
+   "name": "base-rate",
+   "aggregate_fold": true,
+   "premise_ports": [
+    "member TVs folded over a pattern (BaseRateEvidence wsum csum)"
+   ],
+   "conclusion_ports": [
+    "STV | no-evidence"
+   ],
+   "tv_formula": "s=wsum/csum, c=count-confidence(csum); csum<=0 -> no-evidence",
+   "monotonicity_or_approximation": "exact mean; monotone in members",
+   "cache_key_fields": "[finish, kb, pattern, member TVs]",
+   "clauses_at": [
+    "tv_formulas.metta BaseRateTv"
+   ],
+   "signature_at": "backward_chainer.metta:295",
+   "firings": {
+    "w1-examples": {
+     "base_rate_acceptance_game_pettachainer:no-evidence": 6,
+     "base_rate_acceptance_game_pettachainer:tv": 65,
+     "deductionrevision:no-evidence": 4,
+     "direct:no-evidence": 1,
+     "direct:tv": 2,
+     "existential_residual:no-evidence": 1,
+     "existential_residual:tv": 6,
+     "smokes:tv": 1
+    },
+    "w3-benchgen": {
+     "s0_w3_benchgen:no-evidence": 200,
+     "s0_w3_benchgen:tv": 86
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 86,
+    "w3-benchgen": 286
+   },
+   "firings_total": 372,
+   "allowed_lowerings": [
+    "MeTTa reference (current; S1 kernel has no C fold)",
+    "native C fold (wsum,msum accumulators) - planned for M6, not implemented in S1"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "finish-aggregate:weighted-base-rate-with-prior-in-universe",
+   "name": "weighted-base-rate-with-prior-in-universe",
+   "aggregate_fold": true,
+   "premise_ports": [
+    "prior:STV",
+    "members: WeightedTv(mass STV, value TV)",
+    "U: universe size"
+   ],
+   "conclusion_ports": [
+    "STV | no-evidence"
+   ],
+   "tv_formula": "acc: mass=m*mc*c, wsum+=s*mass, msum+=mass; ev=(wsum/msum, min(1,msum/U)); result=merge(prior,ev) count-weighted",
+   "monotonicity_or_approximation": "monotone in member s; conf additive in mass (approximation: mass heuristic)",
+   "cache_key_fields": "[finish, kb, pattern, prior, member TVs]",
+   "clauses_at": [
+    "tv_formulas.metta L185-236, L337-345"
+   ],
+   "signature_at": "backward_chainer.metta:295",
+   "firings": {
+    "w1-examples": {
+     "deductionrevision:tv": 12,
+     "flyingraven:tv": 50,
+     "raveninduction:tv": 18,
+     "smokes:no-evidence": 4,
+     "smokes:tv": 34,
+     "toothbrush:tv": 2
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm:tv": 66
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 120,
+    "w2-wmtm": 66
+   },
+   "firings_total": 186,
+   "allowed_lowerings": [
+    "MeTTa reference (current; S1 kernel has no C fold)",
+    "native C fold (wsum,msum accumulators) - planned for M6, not implemented in S1"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "finish-aggregate:member-inheritance",
+   "name": "member-inheritance",
+   "aggregate_fold": true,
+   "premise_ports": [
+    "Member evidence TVs"
+   ],
+   "conclusion_ports": [
+    "TV | no-evidence"
+   ],
+   "tv_formula": "WeightedUniverseBaseRateTv over member-inheritance samples",
+   "monotonicity_or_approximation": "exact; all observed firings returned no-evidence",
+   "cache_key_fields": "[finish, kb, subj, concept]",
+   "clauses_at": [
+    "compile.metta L2448-2478, chainer_utils L1180-1215"
+   ],
+   "signature_at": "backward_chainer.metta:295",
+   "firings": {
+    "w1-examples": {
+     "deductionrevision:no-evidence": 1,
+     "flyingraven:no-evidence": 3,
+     "raveninduction:no-evidence": 1,
+     "smokes:no-evidence": 68,
+     "toothbrush:no-evidence": 1
+    },
+    "w2-wmtm": {
+     "s0_w2_wmtm:no-evidence": 14
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 74,
+    "w2-wmtm": 14
+   },
+   "firings_total": 88,
+   "allowed_lowerings": [
+    "native C fold (wsum,msum accumulators)",
+    "MeTTa reference (fallback)"
+   ],
+   "s1_kernel_scope": false
+  },
+  {
+   "head": "finish-aggregate:identity",
+   "name": "identity",
+   "aggregate_fold": true,
+   "premise_ports": [
+    "acc"
+   ],
+   "conclusion_ports": [
+    "acc"
+   ],
+   "tv_formula": "identity",
+   "monotonicity_or_approximation": "exact",
+   "cache_key_fields": "[finish, acc]",
+   "clauses_at": [
+    "backward_chainer.metta L298 finish-aggregate"
+   ],
+   "signature_at": "backward_chainer.metta:295",
+   "firings": {
+    "w1-examples": {
+     "direct:tv": 2,
+     "existential_residual:tv": 14
+    }
+   },
+   "firings_total_by_workload": {
+    "w1-examples": 16
+   },
+   "firings_total": 16,
+   "allowed_lowerings": [
+    "none needed"
+   ],
+   "s1_kernel_scope": false
+  }
+ ],
+ "fold_counter": "finish-aggregate wrapper (fold-fire FINISH RESULT), traced rev 794a89d; stdout-minus-trace == untraced ref on w1 11/11, w2, w3"
+}

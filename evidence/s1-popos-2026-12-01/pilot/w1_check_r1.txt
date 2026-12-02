@@ -1,0 +1,12 @@
+base_rate_acceptance_game_pettachainer     0/0 exact vs chainer actual  [EMPTY ARM (boolean accepted? forms not parsed)]
+deductionrevision                          3/3 exact vs chainer actual
+direct                                     3/3 exact vs chainer actual
+existential_residual                       5/5 exact vs chainer actual
+flyingraven                                0/3 exact vs chainer actual  [DIFF (base-rate refinement mid-search; Not rule dropped)]
+machine_failure_inversion                  4/4 exact vs chainer actual
+raveninduction                             1/1 exact vs chainer actual
+raveninduction_implication_pettachainer    2/2 exact vs chainer actual
+smokes                                     1/1 exact vs chainer actual
+stationops_fold_inverse                    0/0 exact vs chainer actual  [EMPTY ARM (out of kernel scope, Compute atoms)]
+toothbrush                                 1/1 exact vs chainer actual
+TOTAL in-scope exact vs chainer actual 20/20 over 8 examples

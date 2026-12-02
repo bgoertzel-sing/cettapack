@@ -1,0 +1,8 @@
+BENCH reps=1000 ns_per_batch=385349.3 sink=324.005 proc 0.48 0.18 0.00 8452 
+BENCH reps=1000 ns_per_batch=427121.8 sink=324.005 proc 0.45 0.19 0.00 8680 
+BENCH reps=1000 ns_per_batch=441671.3 sink=324.005 proc 0.47 0.18 0.00 8724 
+6c87070247e5cc16
+6c87070247e5cc16
+6c87070247e5cc16
+6c87070247e5cc16
+BENCH4_DONE

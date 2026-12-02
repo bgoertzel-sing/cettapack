@@ -1,0 +1,25 @@
+From 2fdcf9fe5432b15cfcd77bf8faf8e72bb47938df Mon Sep 17 00:00:00 2001
+From: protomega <protomega@local>
+Date: Tue, 1 Dec 2026 01:16:36 +0000
+Subject: [PATCH 5/5] S1 trace v5: cpu-out prints each formula result
+
+---
+ pettachainer/metta/chainer_utils.metta | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pettachainer/metta/chainer_utils.metta b/pettachainer/metta/chainer_utils.metta
+index 53a7df5c..10a955ce 100644
+--- a/pettachainer/metta/chainer_utils.metta
++++ b/pettachainer/metta/chainer_utils.metta
+@@ -536,7 +536,7 @@
+ (= (next-pid) (next-search-id bwd_pid))
+ 
+ (: cpu-call (-[nondet]-> Number $formula $arguments  $result))
+-(= (cpu-call $_steps $fun $args) (let $_t (println! (cpu-fire $fun $args)) (reduce (reduce (cons $fun $args)))))
++(= (cpu-call $_steps $fun $args) (let $_t (println! (cpu-fire $fun $args)) (let $r (reduce (reduce (cons $fun $args))) (let $_u (println! (cpu-out $fun $r)) $r))))
+ 
+ (: proof-stats-by-id
+    (-[semidet]-> Number (Number (List Evidence))))
+-- 
+2.56.0
+

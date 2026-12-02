@@ -1,0 +1,7 @@
+# w4 paired RUNS=3 (vm2, cold processes, wall s; kernel2 path)
+chainer  1292.50 1185.21 1365.64
+build    12.27 0.16 2.95
+export   0.66 0.11 0.36
+eval     0.01 0.01 0.01
+median chainer 1292.50 s; kernel build 2.95 + export 0.36 + eval 0.01 = 3.32 s -> 389x incl build, 3493x excl build
+complete

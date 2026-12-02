@@ -1,0 +1,18 @@
+1790 firings exported
+kernel/pln_fire_check.c: In function 'main':
+kernel/pln_fire_check.c:37:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   37 |     if(fscanf(f,"%d",&ne)!=1) return 3; for(int i=0;i<ne/2;i++) rd(f,&e[i]);
+      |     ^~
+kernel/pln_fire_check.c:37:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   37 |     if(fscanf(f,"%d",&ne)!=1) return 3; for(int i=0;i<ne/2;i++) rd(f,&e[i]);
+      |                                         ^~~
+GCC_EXIT=0
+M 918/918
+A 119/119
+P 309/309
+I 100/100
+V 323/323
+E 21/21
+TOTAL 1790/1790 bit-exact (mismatch 0)
+CHECK_EXIT=0
+FCHECK_DONE

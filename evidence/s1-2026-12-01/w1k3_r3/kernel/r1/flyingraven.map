@@ -1,0 +1,11 @@
+0 hyp = (Inheritance HYP* Sam)
+1 mii samRaven = (Inheritance HYP* Raven)
+2 by ii:ravenBird = (Inheritance HYP* Bird)
+3 by ii:birdFlies = (Inheritance HYP* (IntSet flies))
+4 hyp = (Inheritance HYP* Pingu)
+5 mii pinguPenguin = (Inheritance HYP* Penguin)
+6 by ii:penguinBird = (Inheritance HYP* Bird)
+7 by ii:birdFlies = (Inheritance HYP* (IntSet flies))
+Q 0 flyingRavenKb (Inheritance Sam (IntSet flies)) exp [('0.9636833710184354', '0.902011854694304')]
+Q 1 flyingRavenKb (Inheritance Pingu (IntSet flies)) exp [('0.49640488254968673', '0.9475028689003524')]
+Q 2 flyingRavenKb (Inheritance Pingu (IntSet flies)) exp [('0.49640488254968673', '0.9475028689003524')]
