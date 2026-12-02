@@ -1,0 +1,13 @@
+base_rate_acceptance_game_pettachainer export_rc=0 ms=78 dag=SAME map=SAME
+deductionrevision export_rc=0 ms=24 dag=SAME map=SAME
+direct export_rc=0 ms=54 dag=SAME map=SAME
+existential_residual export_rc=0 ms=25 dag=SAME map=SAME
+flyingraven export_rc=0 ms=61 dag=SAME map=SAME
+machine_failure_inversion export_rc=0 ms=130 dag=SAME map=SAME
+raveninduction export_rc=0 ms=41 dag=SAME map=SAME
+raveninduction_implication_pettachainer export_rc=0 ms=33 dag=SAME map=SAME
+smokes export_rc=0 ms=72 dag=SAME map=SAME
+stationops_fold_inverse export_rc=0 ms=112 dag=SAME map=SAME
+toothbrush export_rc=0 ms=84 dag=SAME map=SAME
+s0_w2_wmtm export_rc=0 ms=28420 dag=SAME map=SAME
+s0_w3_benchgen export_rc=0 ms=1131 dag=SAME map=SAME

@@ -1,0 +1,12 @@
+existential_residual FOUND (: (by dogChasesCat fidoDog) (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0)))) (STV
+existential_residual FOUND (: (by exposeKnownWitnesses (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoR
+existential_residual FOUND (: (by exposeOtherWitness (conjunction (by dogChasesCat fidoDog) (disjunction (conjunction miloCat fidoRarelyC
+existential_residual FOUND (: (by exposeKnownWitnesses (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoR
+existential_residual FOUND (: (by exposeOtherWitness (conjunction (by dogChasesCat fidoDog) (disjunction (conjunction miloCat fidoRarelyC
+flyingraven FOUND (: (inheritance-implication-fold (total-implication (merge/revision (by (inheritance-implication birdFlies) (b
+flyingraven FOUND (: (inheritance-implication-fold (total-implication (merge/revision (by (inheritance-implication birdFlies) (b
+flyingraven FOUND (: (inheritance-implication-fold (total-implication (merge/revision (by (inheritance-implication birdFlies) (b
+stationops_fold_inverse MISSING (: (by diagnose (conjunction candidates observed cpu)) (FaultPosterior (WeightedSubsetDP 5 ((WeightedCandidate
+stationops_fold_inverse MISSING (: (by projectModuleProbability (conjunction (by diagnose (conjunction candidates observed cpu)) pumpModule cp
+stationops_fold_inverse MISSING (: (by projectModuleProbability (conjunction (by diagnose (conjunction candidates observed cpu)) motorModule c
+fallback items 11 found_in_plain 8
