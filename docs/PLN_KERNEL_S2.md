@@ -21,7 +21,14 @@ Source: bench/s2/trace/STEP2_SUMMARY.md (details MECHANISM.md, SAM_flyingraven.m
 - brag (6 accepted? queries): NOT search-dependent. A static fold in KB order (direct fact first, then rule children in insertion order) is bit-exact. Matching costs only a kernel change.
 - w2 Q1, Q4: search-dependent (budget). The c_soil / c_promoted folds are committed once at the unrefined prior and never refined within budget 100.
 - flyingraven Sam: search-dependent (arrival order). The merge takes an early Not snapshot.
-- Both values per query are in STEP2_SUMMARY.md, and the replays reproduce the chainer bit-exactly from the consumed inputs.
+- Both values per affected query (from STEP2_SUMMARY.md). The replays w2_q1_replay.py, w2_q4_replay.py and fr_sam6.py reproduce the chainer values bit-exactly from the inputs it consumed:
+
+| query | chainer (s, c) | static kernel (s, c) | diff |
+|---|---|---|---|
+| w2 Q1 | (0.9999705729689781, 0.001584014126279703) | (0.9999855063288536, 0.003309415667589288) | s +1.49e-5, c +1.73e-3 |
+| w2 Q4 | (0.9999856707680543, 0.0016164172995856547) | (0.9999856707680543, 0.001616356137434517) | s 0, c -6.12e-8 |
+| flyingraven Sam | (0.9636833710184354, 0.902011854694304) | (0.9636833603974223, 0.9020118556783278) | s -1.06e-8, c +9.84e-10 |
+
 - Cost of matching w2 Q1/Q4 and Sam: re-implementing the chainer's agenda (priorities, budget, harvest seeding), i.e. reproducing the search. No tolerance is picked. The design question goes to andy and Ben through cos.
 
 ## 3. Step 3 (d): in-process wiring (patch 0013)
