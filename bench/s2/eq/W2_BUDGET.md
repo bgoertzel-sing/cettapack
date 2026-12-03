@@ -111,40 +111,40 @@ Per query: PeTTaChainer answer at query budgets 100 (production file), 500, 1000
 - Wall time (vm2, CeTTa CLI, CETTA_PETTA_SEARCH_MACHINE=1): all 14 queries b500 190.9 s; b1000 585.5 s; all 14 at b2000 timed out (900 s). Single query at b2000: Q4 133 s, Q0 141 s, Q10 260 s, Q1 345 s, Q6 497 s. Q6 at b4000 was killed after 1278 s and at b8000 timed out after 3000 s, with no answer from either.
 - Stable through b2000: Q0 and Q4 only. Q1, Q6 and Q10 are equal at b500 and b1000 but move at b2000 (Q6 .99997/.0181 -> .7547/.0242 as it reaches 110 inversions and the note*_impl paths; Q10 .64951/.05893 -> empty). Q2, Q3, Q8, Q11, Q12 and Q13 already move between b500 and b1000.
 - So "b500 == b1000" is not a settledness criterion. The chainer's w2 answer is a function of the search budget, and no feasible budget gives a fixed point for Q6.
-- Native kernel3 computes the full closure (every reachable path, revised or max-conf as in the rule schema). It equals a chainer value only where the chainer has reached the same closure. No tolerance is picked. Routing (corrected, rev1 F6): queries listed in search_dep_s2.txt go to the chainer; the others (Q5, Q7, Q9, Q10) go native. Native values for those are not equal to production b100; they equal the chainer at b1000. See the shipped budget table below.
+- Native kernel3 computes the full closure (every reachable path, revised or max-conf as in the rule schema). It equals a chainer value only where the chainer has reached the same closure. No tolerance is picked. Routing (corrected, rev1 F6): the shipped wrappers deny only the 2 statements in search_dep.txt (Q1, Q4), so the other 12 w2 queries go native. None of their native values equals production b100. See the shipped budget table below.
 
-## Shipped budget (b100) vs native R1Q, with routing (rev1 F6)
+## Shipped budget (b100) vs native R1Q, with routing (rev1 F6, corrected 19:40)
 
-Production runs w2 at query budget 100. Routing = bench/s2/inproc/search_dep_s2.txt (listed -> chainer, else native).
+Production runs w2 at query budget 100. The committed w2 wrappers (bench/s2/eq/*/gen_*_wrap*.py) read bench/s2/inproc/search_dep.txt, which denies only 2 w2 statements; search_dep_s2.txt (12 w2 statements) exists but is not wired in. Columns: 'shipped route' = search_dep.txt; 'with s2 list' = search_dep_s2.txt.
 
-| Q | routed | b100 (production) | native R1Q | R1Q == b100? | R1Q == b1000? |
-|---|---|---|---|---|---|
-| Q0 | chainer | EMPTY | 0.99995652783906019/0.015075030036874337 | no (b100 empty) | no |
-| Q1 | chainer | 0.9999705729689781/0.001584014126279703 | 0.66397455407113093/0.081358688605447232 | no | no |
-| Q2 | chainer | EMPTY | 0.71755070440131064/0.8846136562379513 | no (b100 empty) | no |
-| Q3 | chainer | EMPTY | 0.71755110472530581/0.88471766015471043 | no (b100 empty) | no |
-| Q4 | chainer | 0.9999856707680543/0.0016164172995856547 | 0.99996034636092102/0.018330502435836529 | no | bit-equal |
-| Q5 | native | 0.9999866804247465/0.003709296822108301 | 0.99996258787630254/0.018113827909713217 | no | bit-equal |
-| Q6 | chainer | EMPTY | 0.9999774008787935/0.025888893960524403 | no (b100 empty) | no |
-| Q7 | native | 0.9999845098272977/0.003017356808345859 | 0.999956491085774/0.015446441385260761 | no | bit-equal |
-| Q8 | chainer | EMPTY | 0.7175533242431521/0.88525652620066375 | no (b100 empty) | no |
-| Q9 | native | 0.9999970400943881/0.02064475208676655 | 0.99999168619473389/0.080173800801085729 | no | bit-equal |
-| Q10 | native | EMPTY | 0.64950989015662164/0.058929143429957288 | no (b100 empty) | bit-equal |
-| Q11 | chainer | 0.6776926295540597/0.029506284868927018 | 0.44997566526576654/0.054478240307235838 | no | no |
-| Q12 | chainer | EMPTY | 0.70916130385864962/0.073764577890701649 | no (b100 empty) | no |
-| Q13 | chainer | EMPTY | 0.99980323900246981/0.0036887623477468924 | no (b100 empty) | no |
+| Q | shipped route | with s2 list | b100 (production) | native R1Q | R1Q == b100? | R1Q == b1000? |
+|---|---|---|---|---|---|---|
+| Q0 | native | chainer | EMPTY | 0.99995652783906019/0.015075030036874337 | no (b100 empty) | no |
+| Q1 | chainer | chainer | 0.9999705729689781/0.001584014126279703 | 0.66397455407113093/0.081358688605447232 | no | no |
+| Q2 | native | chainer | EMPTY | 0.71755070440131064/0.8846136562379513 | no (b100 empty) | no |
+| Q3 | native | chainer | EMPTY | 0.71755110472530581/0.88471766015471043 | no (b100 empty) | no |
+| Q4 | chainer | chainer | 0.9999856707680543/0.0016164172995856547 | 0.99996034636092102/0.018330502435836529 | no | bit-equal |
+| Q5 | native | native | 0.9999866804247465/0.003709296822108301 | 0.99996258787630254/0.018113827909713217 | no | bit-equal |
+| Q6 | native | chainer | EMPTY | 0.9999774008787935/0.025888893960524403 | no (b100 empty) | no |
+| Q7 | native | native | 0.9999845098272977/0.003017356808345859 | 0.999956491085774/0.015446441385260761 | no | bit-equal |
+| Q8 | native | chainer | EMPTY | 0.7175533242431521/0.88525652620066375 | no (b100 empty) | no |
+| Q9 | native | native | 0.9999970400943881/0.02064475208676655 | 0.99999168619473389/0.080173800801085729 | no | bit-equal |
+| Q10 | native | native | EMPTY | 0.64950989015662164/0.058929143429957288 | no (b100 empty) | bit-equal |
+| Q11 | native | chainer | 0.6776926295540597/0.029506284868927018 | 0.44997566526576654/0.054478240307235838 | no | no |
+| Q12 | native | chainer | EMPTY | 0.70916130385864962/0.073764577890701649 | no (b100 empty) | no |
+| Q13 | native | chainer | EMPTY | 0.99980323900246981/0.0036887623477468924 | no (b100 empty) | no |
 
 Findings:
-- At the shipped budget no w2 query has a native value equal to production. Routed native: Q5, Q7, Q9, Q10.
-- Q5, Q7 and Q9 bit-equal the chainer at b1000 but not production b100; native confidence is higher (e.g. Q9 .0206 -> .0802). For Q10, production b100 is empty and native gives .6495/.0589, which equals b1000.
-- With this routing, w2 output differs from the shipped file on these queries. Native gives the chainer's b1000 answer. This is an output change, not equivalence to production.
-- To be bit-equal to production: either route all of w2 to the chainer, or ship w2 at budget >= 1000 and treat b1000 as the reference (all 14 queries: 585.5 s at b1000 vs 190.9 s at b500).
+- No w2 query has a native value equal to production b100.
+- As shipped (search_dep.txt), 12 queries are answered natively (Q0, Q2, Q3, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13), so w2 output changes against production on all 12. Most of them are empty at b100, or differ in c.
+- With search_dep_s2.txt, native would cover only Q5, Q7, Q9, Q10. These are bit-equal to the chainer at b1000 but still differ from b100.
+- Options (decision for the reviewer/andy, not taken here): (a) route all of w2 to the chainer, which keeps output identical; (b) ship w2 at budget >= 1000 with the s2 deny list, so native matches the reference on the native-routed queries. Cost of b1000 for all 14 queries: 585.5 s, against 190.9 s at b500.
 
-## Q0 trace (rev1 F6): native differs from the chainer at every budget; routed to the chainer
+## Q0 trace (rev1 F6): native differs from the chainer at every budget
 
 - The chainer's value is the same at b500, b1000 and b2000: 0.9999214372739427/0.014180462091315927. It is bit-equal to dag child 28 (C by ii:inh_promoted), i.e. the inheritance-implication fold of 2 proofs via promoted <- tracking <- under <- mem_nested.
 - Native R1Q is 0.99995652783906019/0.015075030036874337. That is dag child 31 (ii:inh_clear via inh_carbon <- node 29), where node 29 = V 'inverted note8_impl'. The kernel takes the max-conf child, which is 31.
 - Child 31's subtree is depth ~10 and has 6+ inversions. In the whole b1000 trace the chainer inverts note8_impl only once, and in none of the 14 collapse answers. So the chainer never finishes the path to child 31 inside its search. The native kernel does, because it works on the full closure.
 - Cause: search reach (native = full closure), not a combination-rule mismatch. Child 28 is bit-equal, so the rule matches.
-- Routing: Q0 is on search_dep_s2.txt, so it goes to the chainer and the shipped output is unchanged. At b100 production Q0 is EMPTY.
+- Routing: Q0 is on search_dep_s2.txt but not on search_dep.txt, and search_dep.txt is the list the shipped wrappers read. So Q0 is answered natively as shipped, with child 31's value, while production b100 is EMPTY. With the s2 list wired in, it would go to the chainer.
 - Source: notes.txt 2026-12-01 23:47-23:52 (w2cmp), dag/map from tmp/k3 (R1Q exporter).
