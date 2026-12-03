@@ -139,3 +139,12 @@ Findings:
 - Q5, Q7 and Q9 bit-equal the chainer at b1000 but not production b100; native confidence is higher (e.g. Q9 .0206 -> .0802). For Q10, production b100 is empty and native gives .6495/.0589, which equals b1000.
 - With this routing, w2 output differs from the shipped file on these queries. Native gives the chainer's b1000 answer. This is an output change, not equivalence to production.
 - To be bit-equal to production: either route all of w2 to the chainer, or ship w2 at budget >= 1000 and treat b1000 as the reference (all 14 queries: 585.5 s at b1000 vs 190.9 s at b500).
+
+## Q0 trace (rev1 F6): native differs from the chainer at every budget; routed to the chainer
+
+- The chainer's value is the same at b500, b1000 and b2000: 0.9999214372739427/0.014180462091315927. It is bit-equal to dag child 28 (C by ii:inh_promoted), i.e. the inheritance-implication fold of 2 proofs via promoted <- tracking <- under <- mem_nested.
+- Native R1Q is 0.99995652783906019/0.015075030036874337. That is dag child 31 (ii:inh_clear via inh_carbon <- node 29), where node 29 = V 'inverted note8_impl'. The kernel takes the max-conf child, which is 31.
+- Child 31's subtree is depth ~10 and has 6+ inversions. In the whole b1000 trace the chainer inverts note8_impl only once, and in none of the 14 collapse answers. So the chainer never finishes the path to child 31 inside its search. The native kernel does, because it works on the full closure.
+- Cause: search reach (native = full closure), not a combination-rule mismatch. Child 28 is bit-equal, so the rule matches.
+- Routing: Q0 is on search_dep_s2.txt, so it goes to the chainer and the shipped output is unchanged. At b100 production Q0 is EMPTY.
+- Source: notes.txt 2026-12-01 23:47-23:52 (w2cmp), dag/map from tmp/k3 (R1Q exporter).
