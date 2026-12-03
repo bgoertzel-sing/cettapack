@@ -51,6 +51,29 @@ Source: bench/s2/eq/w4 (commits 254a580, 21f29e1).
 - Fix: export_kb3.py is now exactly R1Q plus an order-preserving (arity, head) candidate index. Its dag and map are byte-identical to R1Q on all 11 w1 examples, w2 and w3 (bench/s2/eq/regen_254a580.log, 13/13 SAME, rc=0). The w3 export drops from 8.7 s to 1.0 s.
 - w4: export rc=0 in 93.6 s; pln_kernel3 rc=0 in 68 ms (fires A=1600, M=800).
 - Answers: 20/20 (f, c) are string-exact against the S1 kernel2 answers (w4cmp.txt). In S1, kernel2 was 20/20 bit-exact against the chainer over 3 runs (evidence/s1-2026-12-01/w4k_r3). The w4 metta sha 45a0711a is the same as in S1.
-### 4.5 Paired timings vm2 RUNS=3, build included (owner: t3v2.claim) (TO FILL)
+### 4.5 Paired timings vm2 RUNS=3, build included
+Source: bench/s2/timing (commit 9441a61; run tmp/t3p 19:29-19:41 on 12-02). Same cetta binary for both arms. The arms are interleaved per workload. Each round rebuilds export + proofs + wrapper, and that build time is added to the kernel arm.
+- Sanity: 78/78 runs rc=0. The rebuilt dags are byte-identical to the reference 39/39 times (DAGSAME).
+- Sum of medians: chainer 124.9 s, kernel 65.6 s, build 31.8 s. That is 1.90x without the build and 1.27x with it.
+- The w2 build is 29.0 s of export, about 91% of all build time, so w2 is 0.61x with the build included. w3 is 1.46x. S1 reported about 4x on w3 because it left out loading the KB. Here the wrapper keeps all 3957 compileadds so the chainer fallback works, and the kernel arm pays for that load too.
+- Superseded: fc7a8a8 (w1_pair). Its s2t3 wrappers were regenerated in the middle of that run (19:25:25), so it mixes two wrapper versions. 723f818 duplicates 9441a61.
+- Caveat: the kernel-arm times for existential_residual, deductionrevision and machine_failure_inversion used wrappers with the query-order bug (see section 3/ordfix). They will be re-timed after the fix.
+
+| workload | chainer ms | kern+build ms | x (build incl) | build ms |
+|---|---|---|---|---|
+| base_rate_acceptance_game_pettachainer | 8483 | 7439 | 1.14 | 252 |
+| deductionrevision | 2412 | 500 | 4.82 | 169 |
+| direct | 1029 | 414 | 2.49 | 97 |
+| existential_residual | 1286 | 1766 | 0.73 | 168 |
+| flyingraven | 8034 | 8064 | 1.00 | 85 |
+| machine_failure_inversion | 1067 | 404 | 2.64 | 153 |
+| raveninduction | 3273 | 384 | 8.52 | 82 |
+| raveninduction_implication_pettachainer | 874 | 426 | 2.05 | 267 |
+| s0_w2_wmtm | 20752 | 34157 | 0.61 | 28956 |
+| s0_w3_benchgen | 62019 | 42488 | 1.46 | 911 |
+| smokes | 13428 | 750 | 17.90 | 195 |
+| stationops_fold_inverse | 794 | 976 | 0.81 | 219 |
+| toothbrush | 1440 | 579 | 2.49 | 250 |
+| **total (sum of medians)** | 124891 | 98347 | 1.27 | |
 
 ## 5. Go/no-go for stage 3 (TO FILL)
