@@ -1,0 +1,1 @@
+in-process w4 (s2t3_s1_w4 wrapper, started 00:35:00): rc=0, 20 route lines all native, stdout finished 00:52:57 (~1077 s). time file wall 16654829 ms is NOT a run time: timeout 1800 never fired, consistent with the host being suspended 01:05-05:12. Re-time separately.
