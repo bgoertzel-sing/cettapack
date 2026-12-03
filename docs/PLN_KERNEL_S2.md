@@ -29,7 +29,12 @@ Routing, first kernel run of the paired timing (source bench/s2/eq/t3/ROUTING.tx
 - The wrapper keeps every compileadd so that the fallback still works. As a result the kernel arm also pays the cetta KB ingest (see 4.5).
 
 ## 4. Step 4: equivalence and timing
-### 4.1 w1 (all 11) (TO FILL)
+### 4.1 w1 (all 11)
+Source: bench/s2/eq/w1t3 (commit ab6dd08).
+- The wrappers (s2t3_<n>) were regenerated from dags built by the committed exporter 21f29e1. All 11 run with rc=0.
+- Native answers: 15/15 TV-EQ against the expected proofs and values from exp_proofs/cmp_native, with 0 TV-DIFF and 0 NOEXP.
+- Fallback answers: 11/11 OK (see section 3).
+- Diffs explained: the earlier s2w1 wrappers loaded tmp/k3 proofs made before R1Q. When the proofs are rebuilt from the R1Q dags, 7 of 11 are identical and 4 differ: deductionrevision (same proof, different order), existential_residual (2 fewer proofs), flyingraven (3 down to 2) and machine_failure_inversion (a different first proof, an Or form). All 4 still give TV-EQ answers, or route to the fallback, under the R1Q dags.
 ### 4.2 w2: the chainer answer depends on the search budget
 Source: bench/s2/eq/W2_BUDGET.md (every value, full precision).
 - Stable from b500 through b2000: Q0 and Q4 only.
@@ -40,7 +45,12 @@ Source: bench/s2/eq/W2_BUDGET.md (every value, full precision).
 - Native kernel3 computes the full closure, so it equals the chainer only where the chainer has reached that closure. Exporter fix R1Q (rule ids in evidence sets, memo reset per query) is bit-exact against b1000 on Q4, Q5, Q7, Q9 and Q10. Q0 residual: an extra native path (the inh_clear / note8 inversion chain) wins the max-conf, while child 28 alone is bit-exact. Q6 residual: search-dependent c_soil base rate. Routing: search_dep_s2 deny list goes to the chainer.
 - Discarded: the prune heuristics fitted to unconverged answers, and the blanket "hyp leaves get evidence" fix (it breaks 4 w1 examples).
 ### 4.3 w3 (TO FILL) ; 286 base-rate folds: closed in bench/s2/trace/W3_FOLDS.md (286 fold-fires, 261 consumed, consumer table by formula/slot)
-### 4.4 w4 (owner: w4v2.claim) (TO FILL)
+### 4.4 w4
+Source: bench/s2/eq/w4 (commits 254a580, 21f29e1).
+- Before: export_kb3's generic join timed out on w4 (39920 compileadds, 300 s). Cause: ground() matched every pattern against the whole pool (about 25000 Implications against about 40k atoms).
+- Fix: export_kb3.py is now exactly R1Q plus an order-preserving (arity, head) candidate index. Its dag and map are byte-identical to R1Q on all 11 w1 examples, w2 and w3 (bench/s2/eq/regen_254a580.log, 13/13 SAME, rc=0). The w3 export drops from 8.7 s to 1.0 s.
+- w4: export rc=0 in 93.6 s; pln_kernel3 rc=0 in 68 ms (fires A=1600, M=800).
+- Answers: 20/20 (f, c) are string-exact against the S1 kernel2 answers (w4cmp.txt). In S1, kernel2 was 20/20 bit-exact against the chainer over 3 runs (evidence/s1-2026-12-01/w4k_r3). The w4 metta sha 45a0711a is the same as in S1.
 ### 4.5 Paired timings vm2 RUNS=3, build included (owner: t3v2.claim) (TO FILL)
 
 ## 5. Go/no-go for stage 3 (TO FILL)
