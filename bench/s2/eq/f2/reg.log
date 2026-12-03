@@ -1,0 +1,37 @@
+base_rate_acceptance_game_pettachainer R1Q rc=0
+base_rate_acceptance_game_pettachainer R1U rc=0
+base_rate_acceptance_game_pettachainer SAME
+deductionrevision R1Q rc=0
+deductionrevision R1U rc=0
+deductionrevision SAME
+direct R1Q rc=0
+direct R1U rc=0
+direct SAME
+existential_residual R1Q rc=0
+existential_residual R1U rc=0
+existential_residual SAME
+flyingraven R1Q rc=0
+flyingraven R1U rc=0
+flyingraven SAME
+machine_failure_inversion R1Q rc=0
+machine_failure_inversion R1U rc=0
+machine_failure_inversion SAME
+raveninduction R1Q rc=0
+raveninduction R1U rc=0
+raveninduction SAME
+raveninduction_implication_pettachainer R1Q rc=0
+raveninduction_implication_pettachainer R1U rc=0
+raveninduction_implication_pettachainer SAME
+smokes R1Q rc=0
+smokes R1U rc=0
+smokes SAME
+stationops_fold_inverse R1Q rc=0
+stationops_fold_inverse R1U rc=0
+stationops_fold_inverse SAME
+toothbrush R1Q rc=0
+toothbrush R1U rc=0
+toothbrush SAME
+s0_w2_wmtm R1Q rc=0
+s0_w2_wmtm R1U rc=0
+s0_w2_wmtm SAME
+ALLDONE
