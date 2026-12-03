@@ -13,3 +13,7 @@
 (= (pln-query $steps $kb $stmt)
    (let $n (pln-native-answers $kb $stmt)
      (if (== $n ()) (route chainer (pln-chainer-answers $steps $kb $stmt)) (route native $n))))
+;; rev1 F4: per-query snapshot maps key the kb as <kb>@q<N>; native lookup uses that key, chainer fallback uses the plain kb
+(= (pln-query-k $steps $nk $kb $stmt)
+   (let $n (pln-native-answers $nk $stmt)
+     (if (== $n ()) (route chainer (pln-chainer-answers $steps $kb $stmt)) (route native $n))))
