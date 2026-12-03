@@ -2,6 +2,7 @@
 
 Task t-2026-12-02-cettapack-pln-kernel-s2-m6-v2 (carries over v1 t-2026-12-01-...-s2-m6, cancelled).
 Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, cut from 27ae36c (S1 HEAD; main 0e83e7f does not contain S1). CeTTa base a9b3a811. Never pushed.
+Refs: cettapack base 0e83e7fa57eb (main), branch cut from 27ae36c (S1 HEAD), evidence HEAD 6726059749d2 (41 commits on top of 0e83e7fa). The only later commit adds this line, and the result post gives the final HEAD.
 
 ## Summary
 The task asked whether the stage-2 PLN kernel, wired into CeTTa in-process with a chainer fallback (patch 0013), gives the same answers as the PeTTa chainer on w1-w4 and whether it is worth taking to stage 3. Answers: w1 all 11 examples run (rc=0); the 15 natively answered queries equal the chainer (TV-EQ), and the 11 fallback answers are correct (8 verbatim, 3 within the example's asserts), after fixing a wrapper bug that moved queries behind later fact adds and gave 2 wrong existential_residual answers (c2cdf23). w3: 3/3 answers byte-identical. w4: 20/20 bit-exact (export now finishes, 93.6 s, after an indexing fix). w2 cannot be matched by design: the chainer's own answer changes with its search budget (Q6 never converged up to b8000), while the kernel computes the full closure; R1Q matches b1000 on Q4/5/7/9/10 and the search-dependent queries stay on the deny list. Not is native; accepted? and Compute/Exists forms go to the fallback.
