@@ -112,3 +112,30 @@ Per query: PeTTaChainer answer at query budgets 100 (production file), 500, 1000
 - Stable through b2000: Q0 and Q4 only. Q1, Q6 and Q10 are equal at b500 and b1000 but move at b2000 (Q6 .99997/.0181 -> .7547/.0242 as it reaches 110 inversions and the note*_impl paths; Q10 .64951/.05893 -> empty). Q2, Q3, Q8, Q11, Q12 and Q13 already move between b500 and b1000.
 - So "b500 == b1000" is not a settledness criterion. The chainer's w2 answer is a function of the search budget, and no feasible budget gives a fixed point for Q6.
 - Native kernel3 computes the full closure (every reachable path, revised or max-conf as in the rule schema). It equals a chainer value only where the chainer has reached the same closure. No tolerance is picked. Routing: all w2 queries except the ones listed in search_dep_s2 go to the chainer (see ROUTING in the results doc).
+
+## Shipped budget (b100) vs native R1Q, with routing (rev1 F6)
+
+Production runs w2 at query budget 100. Routing = bench/s2/inproc/search_dep_s2.txt (listed -> chainer, else native).
+
+| Q | routed | b100 (production) | native R1Q | R1Q == b100? | R1Q == b1000? |
+|---|---|---|---|---|---|
+| Q0 | chainer | EMPTY | 0.99995652783906019/0.015075030036874337 | no (b100 empty) | no |
+| Q1 | chainer | 0.9999705729689781/0.001584014126279703 | 0.66397455407113093/0.081358688605447232 | no | no |
+| Q2 | chainer | EMPTY | 0.71755070440131064/0.8846136562379513 | no (b100 empty) | no |
+| Q3 | chainer | EMPTY | 0.71755110472530581/0.88471766015471043 | no (b100 empty) | no |
+| Q4 | chainer | 0.9999856707680543/0.0016164172995856547 | 0.99996034636092102/0.018330502435836529 | no | bit-equal |
+| Q5 | native | 0.9999866804247465/0.003709296822108301 | 0.99996258787630254/0.018113827909713217 | no | bit-equal |
+| Q6 | chainer | EMPTY | 0.9999774008787935/0.025888893960524403 | no (b100 empty) | no |
+| Q7 | native | 0.9999845098272977/0.003017356808345859 | 0.999956491085774/0.015446441385260761 | no | bit-equal |
+| Q8 | chainer | EMPTY | 0.7175533242431521/0.88525652620066375 | no (b100 empty) | no |
+| Q9 | native | 0.9999970400943881/0.02064475208676655 | 0.99999168619473389/0.080173800801085729 | no | bit-equal |
+| Q10 | native | EMPTY | 0.64950989015662164/0.058929143429957288 | no (b100 empty) | bit-equal |
+| Q11 | chainer | 0.6776926295540597/0.029506284868927018 | 0.44997566526576654/0.054478240307235838 | no | no |
+| Q12 | chainer | EMPTY | 0.70916130385864962/0.073764577890701649 | no (b100 empty) | no |
+| Q13 | chainer | EMPTY | 0.99980323900246981/0.0036887623477468924 | no (b100 empty) | no |
+
+Findings:
+- At the shipped budget no w2 query has a native value equal to production. Routed native: Q5, Q7, Q9, Q10.
+- Q5, Q7 and Q9 bit-equal the chainer at b1000 but not production b100; native confidence is higher (e.g. Q9 .0206 -> .0802). For Q10, production b100 is empty and native gives .6495/.0589, which equals b1000.
+- With this routing, w2 output differs from the shipped file on these queries. Native gives the chainer's b1000 answer. This is an output change, not equivalence to production.
+- To be bit-equal to production: either route all of w2 to the chainer, or ship w2 at budget >= 1000 and treat b1000 as the reference (all 14 queries: 585.5 s at b1000 vs 190.9 s at b500).
