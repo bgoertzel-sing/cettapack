@@ -43,6 +43,10 @@ def queries(f):
         qs.append((m.group(1),m.group(2),f[st:k]))
     return qs
 n=sys.argv[1]; s=open('%s/%s.metta'%(E,n)).read()
+_d=__import__('os').path.dirname(__import__('os').path.abspath(__file__))
+CO=set(l.strip() for l in open(_d+'/../../inproc/chainer_only.txt') if l.strip() and not l.startswith('#'))
+if n in CO:
+    open('%s/s2t3_%s.metta'%(E,n),'w').write(s); print(n,'chainer_only: all queries to chainer'); sys.exit(0)
 keep=[];qforms=[]
 for f in tops(s):
     if f.startswith('!') and '(query ' in f: qforms+=queries(f)
