@@ -111,7 +111,7 @@ Per query: PeTTaChainer answer at query budgets 100 (production file), 500, 1000
 - Wall time (vm2, CeTTa CLI, CETTA_PETTA_SEARCH_MACHINE=1): all 14 queries b500 190.9 s; b1000 585.5 s; all 14 at b2000 timed out (900 s). Single query at b2000: Q4 133 s, Q0 141 s, Q10 260 s, Q1 345 s, Q6 497 s. Q6 at b4000 was killed after 1278 s and at b8000 timed out after 3000 s, with no answer from either.
 - Stable through b2000: Q0 and Q4 only. Q1, Q6 and Q10 are equal at b500 and b1000 but move at b2000 (Q6 .99997/.0181 -> .7547/.0242 as it reaches 110 inversions and the note*_impl paths; Q10 .64951/.05893 -> empty). Q2, Q3, Q8, Q11, Q12 and Q13 already move between b500 and b1000.
 - So "b500 == b1000" is not a settledness criterion. The chainer's w2 answer is a function of the search budget, and no feasible budget gives a fixed point for Q6.
-- Native kernel3 computes the full closure (every reachable path, revised or max-conf as in the rule schema). It equals a chainer value only where the chainer has reached the same closure. No tolerance is picked. Routing: all w2 queries except the ones listed in search_dep_s2 go to the chainer (see ROUTING in the results doc).
+- Native kernel3 computes the full closure (every reachable path, revised or max-conf as in the rule schema). It equals a chainer value only where the chainer has reached the same closure. No tolerance is picked. Routing (corrected, rev1 F6): queries listed in search_dep_s2.txt go to the chainer; the others (Q5, Q7, Q9, Q10) go native. Native values for those are not equal to production b100; they equal the chainer at b1000. See the shipped budget table below.
 
 ## Shipped budget (b100) vs native R1Q, with routing (rev1 F6)
 
