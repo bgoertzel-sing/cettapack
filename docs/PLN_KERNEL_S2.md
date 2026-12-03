@@ -21,7 +21,12 @@ Source: bench/s2/trace/STEP2_SUMMARY.md (details MECHANISM.md, SAM_flyingraven.m
 Source: upstream/cetta-s2/README.md + 0013 patch.
 - Apply order on a9b3a811: upstream/cetta 0001-0004, cetta-s0 0005, cetta-np 0009 and 0010, cetta-s2 0013.
 - 0013 adds src/cettapack_pln.{c,h}, src/cettapack_tvf3.h, a Makefile entry and the petta_libpl.c foreign predicates cettapack_pln_load/lookup/answers. A query whose (kb, goal) is in scope and not on the deny list is answered by the kernel in the same process; anything else falls through to the chainer.
-(TO FILL: routing counts per workload, fallback check on denied queries.)
+Routing, first kernel run of the paired timing (source bench/s2/eq/t3/ROUTING.txt = bench/s2/timing/routing.txt):
+- The kernel answers 28 queries itself: w1 13, w2 12 and w3 3. Another 13 fall back to the chainer: w1 11 and w2 2. Other routes: 0.
+- The w1 queries that fall back are existential_residual (5 Exists forms), flyingraven (3, 2 of them on the deny list) and stationops_fold_inverse (3, WeightedSubsetDP compute). w2 has 2 queries on the deny list. base_rate_acceptance_game has no query, so it has no route lines.
+- The w1 native route lines number 13 but the compare counts 15 answers, because one route line can carry more than one answer.
+- Fallback check (bench/s2/eq/w1t3/fbcheck.log): each w1 chainer-routed answer was compared with a plain run of the unwrapped example on the same cetta. 8 of 11 appear word for word. The other 3 are in stationops, whose plain run prints only test verdicts (3/3 pass). Their values are inside the asserted ranges (stationops_assert_check.txt): pump 0.7772727 in (0.7772, 0.7773), motor 0.2227273 in (0.2227, 0.2228), and mass cell 0.022 in (0.0219, 0.0221). Result: fallback 11/11 OK.
+- The wrapper keeps every compileadd so that the fallback still works. As a result the kernel arm also pays the cetta KB ingest (see 4.5).
 
 ## 4. Step 4: equivalence and timing
 ### 4.1 w1 (all 11) (TO FILL)
