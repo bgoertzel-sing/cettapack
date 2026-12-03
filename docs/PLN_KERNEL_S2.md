@@ -7,7 +7,7 @@ Refs: cettapack base 0e83e7fa57eb (main), branch cut from 27ae36c (S1 HEAD), evi
 ## Summary
 The task asked whether the stage-2 PLN kernel, wired into CeTTa in-process with a chainer fallback (patch 0013), gives the same answers as the PeTTa chainer on w1-w4 and whether it is worth taking to stage 3. Answers: w1 all 11 examples run (rc=0); the 15 natively answered queries equal the chainer (TV-EQ), and the 11 fallback answers are correct (8 verbatim, 3 within the example's asserts), after fixing a wrapper bug that moved queries behind later fact adds and gave 2 wrong existential_residual answers (c2cdf23). w3: 3/3 answers byte-identical. w4: 20/20 bit-exact (export now finishes, 93.6 s, after an indexing fix). w2 cannot be matched by design: the chainer's own answer changes with its search budget (Q6 never converged up to b8000), while the kernel computes the full closure; R1Q matches b1000 on Q4/5/7/9/10 and the search-dependent queries stay on the deny list. Not is native; accepted? and Compute/Exists forms go to the fallback.
 
-End to end, build included, RUNS=3 paired: 1.27x faster overall (124.9 s vs 98.3 s, sum of medians), w3 1.46x, w2 0.62x (slower: export dominates). The S1 ~4x on w3 left out the KB ingest that the in-process wrapper still pays to keep the fallback working. Go/no-go: GO for stage 3, on the conditions in section 5 (move/cache the export, native accepted?, andy's decision on the search-dependent queries). Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, base 0e83e7fa (cut from S1 27ae36c), not pushed.
+End to end, build included, RUNS=3 paired: 1.27x faster overall (124.9 s vs 98.3 s, sum of medians), w3 1.46x, w2 0.61x (slower: export dominates). The S1 ~4x on w3 left out the KB ingest that the in-process wrapper still pays to keep the fallback working. Go/no-go: GO for stage 3, on the conditions in section 5 (move/cache the export, native accepted?, andy's decision on the search-dependent queries). Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, base 0e83e7fa (cut from S1 27ae36c), not pushed.
 
 ## 1. Step 1: Not, accepted? forms, Compute atoms (owner: v2.claim thread)
 Exporter and kernel (bench/s1/kernel/export_kb3.py = R1Q + (arity, head) index, pln_kernel3.c):
@@ -98,7 +98,7 @@ toothbrush                                      1440       329       250    4.38
 SUM medians ms: chainer 124891 kern 65637 build 31804 -> 1.90x, 1.28x incl build
 ```
 - Sum of per-workload medians: chainer 124.9 s vs kern+build 98.3 s = 1.27x.
-- Slower with build included: w2 0.62x (its 29 s export dominates), existential_residual 0.73x and stationops 0.81x (all-fallback examples: wrapper overhead, no native answers). flyingraven 1.00x (all fallback).
+- Slower with build included: w2 0.61x (its 29 s export dominates), existential_residual 0.73x and stationops 0.81x (all-fallback examples: wrapper overhead, no native answers). flyingraven 1.00x (all fallback).
 - w3 is 1.46x, not S1's ~4x: S1 timed the kernel without the cetta KB ingest. The in-process wrapper keeps all 3957 compileadds so the fallback works, so the kern arm pays the ingest too. This is the like-for-like end-to-end number.
 Source: bench/s2/timing (commit 9441a61; run tmp/t3p 19:29-19:41 on 12-02). Same cetta binary for both arms. The arms are interleaved per workload. Each round rebuilds export + proofs + wrapper, and that build time is added to the kernel arm.
 - Sanity: 78/78 runs rc=0. The rebuilt dags are byte-identical to the reference 39/39 times (DAGSAME).
