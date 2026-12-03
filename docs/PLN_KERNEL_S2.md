@@ -44,7 +44,11 @@ Source: bench/s2/eq/W2_BUDGET.md (every value, full precision).
 - Cost on vm2: all 14 queries at b500 190.9 s, at b1000 585.5 s, at b2000 more than 900 s (timeout). A single query at b2000 takes 133-497 s.
 - Native kernel3 computes the full closure, so it equals the chainer only where the chainer has reached that closure. Exporter fix R1Q (rule ids in evidence sets, memo reset per query) is bit-exact against b1000 on Q4, Q5, Q7, Q9 and Q10. Q0 residual: an extra native path (the inh_clear / note8 inversion chain) wins the max-conf, while child 28 alone is bit-exact. Q6 residual: search-dependent c_soil base rate. Routing: search_dep_s2 deny list goes to the chainer.
 - Discarded: the prune heuristics fitted to unconverged answers, and the blanket "hyp leaves get evidence" fix (it breaks 4 w1 examples).
-### 4.3 w3 (TO FILL) ; 286 base-rate folds: closed in bench/s2/trace/W3_FOLDS.md (286 fold-fires, 261 consumed, consumer table by formula/slot)
+### 4.3 w3
+Source: bench/s2/eq/timing/w3_chainer_answers.txt and w3_kern_route_answers_unwrapped.txt.
+- All 3 w3 queries route native. The 3 kernel answers are byte-identical to the 3 chainer answers (cmp), proofs included: (STV 1.0 0.05085472120822434), (STV 1.0 0.05706801292975959), (STV 1.0 0.04436822887274694).
+- The 286 base-rate folds are traced in bench/s2/trace/W3_FOLDS.md: 286 fold-fires, 261 consumed, consumer table by formula and slot.
+- Export with the committed exporter: 1.0 s (was 8.7 s before the index).
 ### 4.4 w4
 Source: bench/s2/eq/w4 (commits 254a580, 21f29e1).
 - Before: export_kb3's generic join timed out on w4 (39920 compileadds, 300 s). Cause: ground() matched every pattern against the whole pool (about 25000 Implications against about 40k atoms).
@@ -52,6 +56,28 @@ Source: bench/s2/eq/w4 (commits 254a580, 21f29e1).
 - w4: export rc=0 in 93.6 s; pln_kernel3 rc=0 in 68 ms (fires A=1600, M=800).
 - Answers: 20/20 (f, c) are string-exact against the S1 kernel2 answers (w4cmp.txt). In S1, kernel2 was 20/20 bit-exact against the chainer over 3 runs (evidence/s1-2026-12-01/w4k_r3). The w4 metta sha 45a0711a is the same as in S1.
 ### 4.5 Paired timings vm2 RUNS=3, build included
+Source: bench/s2/eq/timing (SUMMARY.txt, times.tsv, build.tsv, run_paired.sh; same numbers as bench/s2/timing/summary_build.txt).
+Method: one fresh cetta process per run, chainer arm (plain example) and kern arm (s2t3 wrapper: kernel + chainer fallback) interleaved per workload; per round the dag/map/proofs are rebuilt with the committed exporter and that build time is added to the kern arm (x+bld). Wall ms via date +%s%N (/usr/bin/time missing). Per-run timeout 300 s. All 78 runs rc=0; rebuilt dags 39/39 identical to R1Q.
+```
+workload                                     chainer      kern     build       x   x+bld rcs
+base_rate_acceptance_game_pettachainer          8483      7106       252    1.19    1.15 0,0,0/0,0,0 n=3
+deductionrevision                               2412       330       169    7.31    4.83 0,0,0/0,0,0 n=3
+direct                                          1029       219        97    4.70    3.26 0,0,0/0,0,0 n=3
+existential_residual                            1286      1516       168    0.85    0.76 0,0,0/0,0,0 n=3
+flyingraven                                     8034      7979        85    1.01    1.00 0,0,0/0,0,0 n=3
+machine_failure_inversion                       1067       332       153    3.21    2.20 0,0,0/0,0,0 n=3
+raveninduction                                  3273       235        82   13.93   10.32 0,0,0/0,0,0 n=3
+raveninduction_implication_pettachainer          874       223       267    3.92    1.78 0,0,0/0,0,0 n=3
+s0_w2_wmtm                                     20752      4640     28956    4.47    0.62 0,0,0/0,0,0 n=3
+s0_w3_benchgen                                 62019     41596       911    1.49    1.46 0,0,0/0,0,0 n=3
+smokes                                         13428       455       195   29.51   20.66 0,0,0/0,0,0 n=3
+stationops_fold_inverse                          794       677       219    1.17    0.89 0,0,0/0,0,0 n=3
+toothbrush                                      1440       329       250    4.38    2.49 0,0,0/0,0,0 n=3
+SUM medians ms: chainer 124891 kern 65637 build 31804 -> 1.90x, 1.28x incl build
+```
+- Sum of per-workload medians: chainer 124.9 s vs kern+build 98.3 s = 1.27x.
+- Slower with build included: w2 0.62x (its 29 s export dominates), existential_residual 0.73x and stationops 0.81x (all-fallback examples: wrapper overhead, no native answers). flyingraven 1.00x (all fallback).
+- w3 is 1.46x, not S1's ~4x: S1 timed the kernel without the cetta KB ingest. The in-process wrapper keeps all 3957 compileadds so the fallback works, so the kern arm pays the ingest too. This is the like-for-like end-to-end number.
 Source: bench/s2/timing (commit 9441a61; run tmp/t3p 19:29-19:41 on 12-02). Same cetta binary for both arms. The arms are interleaved per workload. Each round rebuilds export + proofs + wrapper, and that build time is added to the kernel arm.
 - Sanity: 78/78 runs rc=0. The rebuilt dags are byte-identical to the reference 39/39 times (DAGSAME).
 - Sum of medians: chainer 124.9 s, kernel 65.6 s, build 31.8 s. That is 1.90x without the build and 1.27x with it.
