@@ -1,8 +1,8 @@
 import sys
 sys.argv=['x','dummy']
-exec(open('/hive/protomega/work/pln-s2/tmp/t3p/gen_lib.py').read())
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../../inproc/gen_lib.py')).read())
 E='/hive/protomega/work/pln-s2/tmp/img-s2/examples'
-for n in open('/hive/protomega/work/pln-s2/tmp/k3/w1.names').read().split()+['s0_w2_wmtm','s0_w3_benchgen']:
+for n in open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../../inproc/w1.names')).read().split()+['s0_w2_wmtm','s0_w3_benchgen']:
     fs=tops(open('%s/%s.metta'%(E,n)).read())
     qi=[i for i,f in enumerate(fs) if f.startswith('!') and '(query ' in f]
     if not qi: print(n,'queries 0'); continue

@@ -46,7 +46,7 @@ n=sys.argv[1]; s=open('%s/%s.metta'%(E,n)).read()
 DEN=set(l.split(' ',1)[1].strip() for l in open(K+'/search_dep.txt') if l.startswith(n+' '))
 PF=[l for l in open('%s/%s.proofs.metta'%(K,n)).read().strip().split('\n') if not any(l.startswith('(pln-proof "%s"'%d) for d in DEN)]
 print(n,'denied',len(DEN))
-pre=['\n'.join(PF),open('/hive/protomega/work/pln-s2/tmp/pln_wrap2.metta').read().strip(),'!(callPredicate (Predicate (cettapack_pln_load "%s/%s.dag" "%s/%s.map")))'%(K,n,K,n)]
+pre=['\n'.join(PF),open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../../inproc/pln_wrap2.metta')).read().strip(),'!(callPredicate (Predicate (cettapack_pln_load "%s/%s.dag" "%s/%s.map")))'%(K,n,K,n)]
 o=[];loaded=False;nq=0;nafter=0
 for f in tops(s):
     if f.startswith('!') and '(query ' in f:
