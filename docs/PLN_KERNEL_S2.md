@@ -44,7 +44,13 @@ Source: bench/s2/eq/W2_BUDGET.md (every value, full precision).
 - Cost on vm2: all 14 queries at b500 190.9 s, at b1000 585.5 s, at b2000 more than 900 s (timeout). A single query at b2000 takes 133-497 s.
 - Native kernel3 computes the full closure, so it equals the chainer only where the chainer has reached that closure. Exporter fix R1Q (rule ids in evidence sets, memo reset per query) is bit-exact against b1000 on Q4, Q5, Q7, Q9 and Q10. Q0 residual: an extra native path (the inh_clear / note8 inversion chain) wins the max-conf, while child 28 alone is bit-exact. Q6 residual: search-dependent c_soil base rate. Routing: search_dep_s2 deny list goes to the chainer.
 - Discarded: the prune heuristics fitted to unconverged answers, and the blanket "hyp leaves get evidence" fix (it breaks 4 w1 examples).
-### 4.3 w3
+### 4.3 w3 (s0_w3_benchgen)
+Source: bench/s2/eq/timing (w3_chainer_answers.txt, w3_kern_route_answers_unwrapped.txt), bench/s2/timing/routing.txt, bench/s2/trace/W3_FOLDS.md.
+- Routing in the first kernel run (t3p kern r1): all 3 queries native, 0 sent to the chainer fallback.
+- Answers: the 3 kernel answers (taken out of their route payloads) are byte-identical to the 3 chainer answers (cmp SAME).
+- The 286 base-rate folds (the open item from S1) are closed in W3_FOLDS.md: 286 fold-fires, all base-rate. 200 have no evidence and 86 carry an STV. 261 are consumed, almost all by ImplicationCTVFormula slot 0 (199 no-evidence uses) plus ImplicationCTV slot 1 and CTVInversion slot 1. The other 25 are never consumed: they are refinement snapshots replaced before any consumer fired. The older W3.md (script v2) says 24; W3_FOLDS.md (v3, attributes each use to the most recent fold) is the final count.
+- Timing (section 4.5): chainer 62.0 s vs kernel+build 42.5 s, so 1.46x. The in-process wrapper keeps all 3957 compileadds for the fallback, so the kernel arm pays for the KB load as well.
+- The query-order bug does not affect w3: the static check finds no non-query forms after its first query.
 Source: bench/s2/eq/timing/w3_chainer_answers.txt and w3_kern_route_answers_unwrapped.txt.
 - All 3 w3 queries route native. The 3 kernel answers are byte-identical to the 3 chainer answers (cmp), proofs included: (STV 1.0 0.05085472120822434), (STV 1.0 0.05706801292975959), (STV 1.0 0.04436822887274694).
 - The 286 base-rate folds are traced in bench/s2/trace/W3_FOLDS.md: 286 fold-fires, 261 consumed, consumer table by formula and slot.
