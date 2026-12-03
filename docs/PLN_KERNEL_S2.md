@@ -7,7 +7,12 @@ Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, cut from 27ae36c (S1 HEA
 (TO FILL when steps 1, 3, 4 and timings land: one or two plain paragraphs: coverage of w1 (11), w2 verdict, in-process routing, speedup, go/no-go.)
 
 ## 1. Step 1: Not, accepted? forms, Compute atoms (owner: v2.claim thread)
-(TO FILL: exporter + kernel ops, w1 all 11 examples compared, diffs explained.)
+Exporter and kernel (bench/s1/kernel/export_kb3.py = R1Q + (arity, head) index, pln_kernel3.c):
+- Kernel ops: L leaf, A And left-fold, O Or-fold, M CTV modus ponens, C/W/V STV implication and inversion, R revision fold (disjoint evidence), X overlap (max conf), G Not.
+- Not: export_kb3.py L215-218. When (Not a) is derived in the same KB, its node joins the sources of a as a G (negation) source, then everything is revised with R/X. The flyingraven Sam case uses this path; it is search-dependent (section 2), so it is on the deny list and goes to the fallback.
+- accepted?: NOT wired natively. base_rate_acceptance_game asks its 6 queries through accepted? forms, the wrapper finds 0 (query ...) forms, so the whole example runs on the chainer (no route lines; timing 1.15x build-included is just load-order noise). Section 2 shows a static KB-order fold reproduces all 6 brag answers bit-exactly, so a native accepted? path is feasible, but it is not built in this stage.
+- Compute atoms (WeightedSubsetDP in stationops_fold_inverse) and Exists forms (existential_residual) are not in the kernel; they route to the chainer fallback and pass (section 3).
+- w1: all 11 examples compared, diffs explained in 4.1.
 
 ## 2. Step 2 (c): search-dependent base rates
 Source: bench/s2/trace/STEP2_SUMMARY.md (details MECHANISM.md, SAM_flyingraven.md, BRAG_trace.md, W2_trace.md).
