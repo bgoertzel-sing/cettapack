@@ -4,7 +4,9 @@ Task t-2026-12-02-cettapack-pln-kernel-s2-m6-v2 (carries over v1 t-2026-12-01-..
 Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, cut from 27ae36c (S1 HEAD; main 0e83e7f does not contain S1). CeTTa base a9b3a811. Never pushed.
 
 ## Summary
-(TO FILL when steps 1, 3, 4 and timings land: one or two plain paragraphs: coverage of w1 (11), w2 verdict, in-process routing, speedup, go/no-go.)
+The task asked whether the stage-2 PLN kernel, wired into CeTTa in-process with a chainer fallback (patch 0013), gives the same answers as the PeTTa chainer on w1-w4 and whether it is worth taking to stage 3. Answers: w1 all 11 examples run (rc=0); the 15 natively answered queries equal the chainer (TV-EQ), and the 11 fallback answers are correct (8 verbatim, 3 within the example's asserts). w3: 3/3 answers byte-identical. w4: 20/20 bit-exact (export now finishes, 93.6 s, after an indexing fix). w2 cannot be matched by design: the chainer's own answer changes with its search budget (Q6 never converged up to b8000), while the kernel computes the full closure; R1Q matches b1000 on Q4/5/7/9/10 and the search-dependent queries stay on the deny list. Not is native; accepted? and Compute/Exists forms go to the fallback.
+
+End to end, build included, RUNS=3 paired: 1.27x faster overall (124.9 s vs 98.3 s, sum of medians), w3 1.46x, w2 0.62x (slower: export dominates). The S1 ~4x on w3 left out the KB ingest that the in-process wrapper still pays to keep the fallback working. Go/no-go: GO for stage 3, on the conditions in section 5 (move/cache the export, native accepted?, andy's decision on the search-dependent queries). Branch hive/t-2026-12-02-cettapack-pln-kernel-s2-m6-v2, base 0e83e7fa (cut from S1 27ae36c), not pushed.
 
 ## 1. Step 1: Not, accepted? forms, Compute atoms (owner: v2.claim thread)
 Exporter and kernel (bench/s1/kernel/export_kb3.py = R1Q + (arity, head) index, pln_kernel3.c):
@@ -113,4 +115,9 @@ Source: bench/s2/timing (commit 9441a61; run tmp/t3p 19:29-19:41 on 12-02). Same
 | toothbrush | 1440 | 579 | 2.49 | 250 |
 | **total (sum of medians)** | 124891 | 98347 | 1.27 | |
 
-## 5. Go/no-go for stage 3 (TO FILL)
+## 5. Go/no-go for stage 3
+GO, with conditions.
+- Correctness holds where it can: w1 11/11 (native 15/15 TV-EQ, fallback 11/11), w3 3/3 byte-identical, w4 20/20 bit-exact. The in-process routing + fallback works with 0 nonzero exit codes over 78 timed runs.
+- w2 is not a kernel defect: the reference itself is budget-dependent and unconverged. Matching it means reproducing the chainer's agenda; that design decision is with andy (section 2). Until then those queries stay on the deny list (fallback).
+- Speed is modest end to end (1.27x) because the wrapper still ingests the full KB for the fallback and the exporter runs outside cetta. Stage 3 should (1) build the dag in-process or cache it per KB (w2 export 29 s is the main loss), (2) load the KB lazily only when a query falls back, (3) add a native accepted? path (brag is static-fold bit-exact, section 2), (4) cover Compute/Exists or keep them on fallback.
+- NO-GO trigger: if (1)+(2) do not lift w2 above 1x, the kernel only pays off on chain-heavy workloads (w4 class) and stage 3 should narrow to those.
