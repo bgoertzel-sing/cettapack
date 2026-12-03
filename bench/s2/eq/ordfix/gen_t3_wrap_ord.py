@@ -48,6 +48,13 @@ PF=[l for l in open('%s/%s.proofs.metta'%(K,n)).read().strip().split('\n') if no
 print(n,'denied',len(DEN))
 pre=['\n'.join(PF),open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../../inproc/pln_wrap2.metta')).read().strip(),'!(callPredicate (Predicate (cettapack_pln_load "%s/%s.dag" "%s/%s.map")))'%(K,n,K,n)]
 MK=set(l.split()[2] for l in open('%s/%s.map'%(K,n)) if l.startswith('Q ') and len(l.split())>2)
+QI={int(l.split()[1]):l.split()[2] for l in open('%s/%s.map'%(K,n)) if l.startswith('Q ') and len(l.split())>2}
+if any('@q' in v for v in QI.values()):
+    PA=[l for l in open('%s/%s.proofs.metta'%(K,n)).read().strip().split('\n')]
+    assert len(PA)==len(QI), ('proof lines vs Q lines',len(PA),len(QI))
+    PK=['(pln-proof-k %s '%QI[i]+l[len('(pln-proof '):] for i,l in enumerate(PA) if l.startswith('(pln-proof ') and not any(l.startswith('(pln-proof "%s"'%d) for d in DEN)]
+    pre[0]='\n'.join(PK)
+    print(n,'snapshot-scoped proofs',len(PK))
 print(n,'map_qkeys',sorted(k for k in MK if '@q' in k))
 o=[];loaded=False;nq=0;nafter=0
 for f in tops(s):

@@ -15,5 +15,16 @@
      (if (== $n ()) (route chainer (pln-chainer-answers $steps $kb $stmt)) (route native $n))))
 ;; rev1 F4: per-query snapshot maps key the kb as <kb>@q<N>; native lookup uses that key, chainer fallback uses the plain kb
 (= (pln-query-k $steps $nk $kb $stmt)
-   (let $n (pln-native-answers $nk $stmt)
+   (let $n (pln-native-answers-k $nk $stmt)
      (if (== $n ()) (route chainer (pln-chainer-answers $steps $kb $stmt)) (route native $n))))
+;; rev1 F4 part 2: snapshot-scoped proofs. With per-query snapshots the same statement can have
+;; different proofs in different snapshots (q1 vs q3), so the proof fact carries the snapshot key.
+(= (pln-join-k $nk $s $L)
+   (let (ans $b (stv $f $c)) (superpose $L)
+     (match &self (pln-proof-k $nk $b $atom $prf) (: $prf $atom (STV $f $c)))))
+(= (pln-join-k $nk $s ((ans $b1 (stv $f1 $c1)) (ans $b2 (stv $f2 $c2))))
+   (match &self (pln-proof-k $nk $s $atom $prf) (: $prf $atom (CTV (STV $f1 $c1) (STV $f2 $c2)))))
+(= (pln-native-answers-k $nk $stmt)
+   (let* (($s (repr $stmt)) ($k (repr $nk)))
+     (collapse (let $r (callPredicate (Predicate (cettapack_pln_answers $k $s $L)))
+       (pln-join-k $nk $s $L)))))
