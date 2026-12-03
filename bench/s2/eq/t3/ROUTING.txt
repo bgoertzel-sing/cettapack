@@ -1,4 +1,4 @@
-base_rate_acceptance_game_pettachainer native=0 chainer=0
+base_rate_acceptance_game_pettachainer native=6 chainer=0 (rev1 F2: s2t5_brag accept-tv wrapper, R1U dag; see bench/s2/eq/f2)
 deductionrevision native=2 chainer=0
 direct native=3 chainer=0
 existential_residual native=0 chainer=5

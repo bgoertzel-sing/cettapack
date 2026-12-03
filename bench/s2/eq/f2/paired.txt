@@ -1,0 +1,4 @@
+r1 chainer(rc ms)=0 7405 export=0 2961 native=0 722
+r2 chainer(rc ms)=0 8016 export=0 1132 native=0 480
+r3 chainer(rc ms)=0 7886 export=0 987 native=0 735
+DONE
