@@ -1,0 +1,4 @@
+(answer (: smokesAnna (Inheritance Anna (IntSet smokes)) (STV 1.0 0.9)))
+(answer (: smokesEdward (Inheritance Edward (IntSet smokes)) (STV 1.0 0.9)))
+(answer (: (by friendSmokingRule (conjunction friendAnnaBob smokesAnna)) (Inheritance Bob (IntSet smokes)) (STV 0.4 0.8999997299393606)))
+(answer (: (by friendSmokingRule (conjunction friendAnnaFrank smokesAnna)) (Inheritance Frank (IntSet smokes)) (STV 0.4 0.8999997299393606)))
