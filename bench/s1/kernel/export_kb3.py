@@ -92,8 +92,11 @@ def joins(body,b,pool):
         nb=match(body[0],a,b)
         if nb is not None: yield from joins(body[1:],nb,pool)
 der={}; AT={}; LIFT={}; NOFOLD=(0.5,1e-06)
+class OSet(dict):
+    # insertion-ordered set: pool=list(atoms) must not depend on PYTHONHASHSEED (sc-p1 acceptance 8)
+    def add(self,x): self[x]=None
 def ground(kb,k,D0=None):
-    atoms=set(k['facts']); D=D0 or {}; seen=set()
+    atoms=OSet.fromkeys(k['facts']); D=D0 or {}; seen=set()
     for h in list(D): atoms.add(h)
     for it in range(30):
         ch=False; pool=list(atoms)
