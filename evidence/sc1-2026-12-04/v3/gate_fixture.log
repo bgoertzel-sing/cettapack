@@ -1,0 +1,25 @@
+replay 3957 defs
+s0_w3_benchgen CAPTURE_EXPANDS_TO_PLAIN
+s0_w3_benchgen replay rc=0 ms=15501 lines=5200
+s0_w3_benchgen route rc=0 ms=117 lines=4
+s0_w3_benchgen replay GATE_PASS
+s0_w3_benchgen route GATE_FAIL (diff lines: 5196)
+s0_w3_benchgen replayfb rc=0 ms=91100 lines=5200
+s0_w3_benchgen replayfb GATE_PASS
+replay 8 defs
+deductionrevision CAPTURE_EXPANDS_TO_PLAIN
+deductionrevision replay rc=1 ms=260 lines=2
+deductionrevision route rc=1 ms=91 lines=2
+deductionrevision replay GATE_FAIL (diff lines: 29)
+deductionrevision route GATE_FAIL (diff lines: 29)
+deductionrevision replayfb rc=0 ms=2478 lines=29
+deductionrevision replayfb GATE_PASS
+replay 10 defs
+smokes CAPTURE_EXPANDS_TO_PLAIN
+smokes replay rc=1 ms=110 lines=1
+smokes route rc=1 ms=82 lines=1
+smokes replay GATE_FAIL (diff lines: 40)
+smokes route GATE_FAIL (diff lines: 40)
+smokes replayfb rc=0 ms=17384 lines=39
+smokes replayfb GATE_PASS
+GATE_DONE
