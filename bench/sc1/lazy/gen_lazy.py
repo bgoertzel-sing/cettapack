@@ -88,7 +88,12 @@ eager=[];lazy=[];loaded=False;nq=0;g=0;cur=[];groups=[]
 def flush():
     global cur
     if cur:
-        p=os.path.abspath('%s.g%d.metta'%(outp,len(groups))); open(p,'w').write('\n'.join(cur)+'\n'); groups.append(p); cur=[]
+        # v3 fix: a nested import! of top-level !(compileadd ...) directives leaves the chainer KB empty
+        # (forced fallback returned ()), while compileadd called from a function body works. So each deferred
+        # compileadd becomes a definition (= (pln-deferred G J) (compileadd ...)), run in order on ingest.
+        G=len(groups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
+        open(p,'w').write(''.join('(= (pln-deferred %d %d) %s)\n'%(G,j,c[1:]) for j,c in enumerate(cur)))
+        groups.append((p,len(cur))); cur=[]
 for f in tops(src):
     if f.startswith('!') and '(query ' in f:
         if not loaded: eager.extend(pre); lazy.extend(pre); loaded=True
@@ -97,7 +102,7 @@ for f in tops(src):
             nk='%s@q%d'%(kb,nq)
             if nk in MK: eager.append('!(pln-query-k %s %s %s %s)'%(N,nk,kb,st))
             else: eager.append('!(pln-query %s %s %s)'%(N,kb,st))
-            ps=' '.join('"%s"'%p for p in groups)
+            ps=' '.join('("%s" %d)'%(p,n) for p,n in groups)
             if nk in MK: lazy.append('!(pln-query-lazy-k %s %s %s %s (%s))'%(N,nk,kb,st,ps))
             else: lazy.append('!(pln-query-lazy %s %s %s (%s))'%(N,kb,st,ps))
             nq+=1
