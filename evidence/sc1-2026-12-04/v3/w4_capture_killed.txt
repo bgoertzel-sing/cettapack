@@ -1,0 +1,2 @@
+# accept.sh 2026-12-04T21:28:24Z host=ec8713155fbf nproc=4 load=7.86 7.85 7.35 RUNS=3 cetta=06693ec07f3a35ac
+capture (chainer-equivalent whole-file run) started 21:28:40, killed 21:47:30 at ~19 min (20-min CeTTa cap), 0 bytes stdout (buffered). S1 chainer w4: 1132-1292 s on vm2, 52441 stdout lines.
