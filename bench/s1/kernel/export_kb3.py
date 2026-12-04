@@ -14,7 +14,7 @@ def parse(ts):
     return out
 def T(x): return tuple(T(y) for y in x) if isinstance(x,list) else x
 def S(x): return '('+' '.join(S(y) for y in x)+')' if isinstance(x,tuple) else x
-def isv(x): return isinstance(x,str) and x.startswith('$')
+def isv(x): return type(x) is str and x[:1]=='$'
 def hasv(x): return isv(x) or (isinstance(x,tuple) and any(hasv(y) for y in x))
 def match(p,g,b):
     if isv(p):
@@ -59,7 +59,13 @@ def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
     return (((a[0]*n1)+(b[0]*n2))/c, c/(c+800))
+_FB={}
 def fold_br(bk,t):
+    # memo: KB facts are fixed once parsing is done (sc-p1 Do 2a)
+    kx=(bk,t)
+    if kx not in _FB: _FB[kx]=_fold_br(bk,t)
+    return _FB[kx]
+def _fold_br(bk,t):
     if not (isinstance(t,tuple) and len(t)==3 and t[0]=='Inheritance'): return None
     F=KB[bk]['facts']; inh=[(a,v) for a,v in F.items() if isinstance(a,tuple) and a[0]=='Inheritance' and len(a)==3]
     subj=set(a[1] for a,v in inh); con=set()
@@ -79,18 +85,33 @@ def br(kb,t):
     return fold_br(KB[kb].get('base',kb),t)
 _IX=[None,None]
 def cands(p,pool):
+    # index by (arity, head) and (arity, head, position, constant); lists keep pool order (sc-p1 Do 2a)
     if _IX[0] is not pool:
-        d={}
+        d={}; d2={}
         for a in pool:
-            if isinstance(a,tuple) and a and not isv(a[0]): d.setdefault((len(a),a[0]),[]).append(a)
-        _IX[0]=pool; _IX[1]=d
-    if isinstance(p,tuple) and p and not isv(p[0]): return _IX[1].get((len(p),p[0]),[])
+            if isinstance(a,tuple) and a and not isv(a[0]):
+                d.setdefault((len(a),a[0]),[]).append(a)
+                for i in range(1,len(a)):
+                    if type(a[i]) is str: d2.setdefault((len(a),a[0],i,a[i]),[]).append(a)
+        _IX[0]=pool; _IX[1]=d; _IX.append(None) if len(_IX)<3 else None; _IX[2]=d2
+    if isinstance(p,tuple) and p and not isv(p[0]):
+        best=_IX[1].get((len(p),p[0]),[])
+        for i in range(1,len(p)):
+            if type(p[i]) is str and p[i][:1]!='$':
+                l=_IX[2].get((len(p),p[0],i,p[i]),[])
+                if len(l)<len(best): best=l
+                if not best: break
+        return best
     return pool
-def joins(body,b,pool):
+def joins(body,b,pool,delta=None,hn=True):
+    # semi-naive (sc-p1 Do 2a): with delta, only joins using >=1 atom new since the last round; same order as naive
     if not body: yield b; return
+    last=len(body)==1
     for a in cands(sub(body[0],b),pool):
+        nw=hn or a in delta
+        if last and not nw: continue
         nb=match(body[0],a,b)
-        if nb is not None: yield from joins(body[1:],nb,pool)
+        if nb is not None: yield from joins(body[1:],nb,pool,delta,nw)
 der={}; AT={}; LIFT={}; NOFOLD=(0.5,1e-06)
 class OSet(dict):
     # insertion-ordered set: pool=list(atoms) must not depend on PYTHONHASHSEED (sc-p1 acceptance 8)
@@ -98,8 +119,9 @@ class OSet(dict):
 def ground(kb,k,D0=None):
     atoms=OSet.fromkeys(k['facts']); D=D0 or {}; seen=set()
     for h in list(D): atoms.add(h)
+    prev=set()
     for it in range(30):
-        ch=False; pool=list(atoms)
+        ch=False; pool=list(atoms); delta=set(pool)-prev; prev=set(pool)
         for r in k['rules']:
             if r['kind'] in ('kex','eres'):
                 idx={x:i for i,x in enumerate(k['facts'])}; cj=[]
@@ -116,6 +138,7 @@ def ground(kb,k,D0=None):
                 continue
             if r['kind']=='ex':
                 for a in cands(r['parts'][0],pool):
+                    if a not in delta: continue
                     b=match(r['parts'][0],a,{})
                     if b is None: continue
                     h=sub(r['head'],b)
@@ -124,12 +147,13 @@ def ground(kb,k,D0=None):
                     if not e: D.setdefault(h,[]).append(('ex',r,[a],None)); atoms.add(h); ch=True
                     elif a not in e[0][2]: e[0][2].append(a); ch=True
                 continue
-            for b in joins(r['parts'],{},pool):
+            for b in joins(r['parts'],{},pool,delta,False):
                 gb=tuple(sub(x,b) for x in r['parts']); h=sub(r['head'],b)
                 if hasv(h) or hasv(gb) or ('mp',r['nm'],gb) in seen: continue
                 seen.add(('mp',r['nm'],gb)); D.setdefault(h,[]).append(('mp',r,list(gb),sub(r['ant'],b))); atoms.add(h); ch=True
             if r['kind'] in ('one','or'):
                 for a in cands(r['head'],pool):
+                    if a not in delta: continue
                     b=match(r['head'],a,{})
                     if b is None: continue
                     ga=sub(r['ant'],b)

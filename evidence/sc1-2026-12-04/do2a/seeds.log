@@ -1,0 +1,10 @@
+s0_w2_wmtm seed=1 SAME
+s0_w2_wmtm seed=7 SAME
+s0_w2_wmtm seed=42 SAME
+s0_w3_benchgen seed=1 SAME
+s0_w3_benchgen seed=7 SAME
+s0_w3_benchgen seed=42 SAME
+smokes seed=1 SAME
+smokes seed=7 SAME
+smokes seed=42 SAME
+SEED_DONE
