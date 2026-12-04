@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Summarize accept.sh output: warm table, router decision (whole-file gate), cost ledger.
+usage: summ.py OUTDIR   (reads OUTDIR/log.txt and OUTDIR/o/*.gen.log)
+Router rule (acceptance 7): a file is routed-exact iff the replayed routed file printed every line exactly as the
+chainer-only run, with the same rc, in every round (and the expanded capture equals plain). Otherwise the router
+runs the chainer-only program, so its warm time is the plain time plus the signature check.
+Ledger (ms): Cs = in-process C export (cexport run - empty run, floor 0) + proofs + wrapper gen + replay build;
+Vs = the capture run (cold chainer-equivalent run that is also the gate reference); Di = kernel load per run
+(load arm - skel arm); Tij = per-query answer time ((replay - load) / queries); B = chainer median; E = warm
+median incl. signature check; K = (Cs+Vs)/(B-E) runs to break even (routed files only)."""
+import sys, re, os, statistics as st
+D = sys.argv[1]; L = open(os.path.join(D, 'log.txt')).read().split('\n')
+cold = {}; runs = {}; gate = {}; order = []
+for l in L:
+    if l.startswith('COLD '):
+        t = l.split(); n = t[1]; order.append(n); cold[n] = dict(x.split('=', 1) for x in t[2:])
+    elif l.startswith('GATE '):
+        t = l.split(); gate.setdefault(t[1], []).append((t[3].split('=')[1], t[4].split('=')[1]))
+    else:
+        m = re.match(r'^(\S+) (\w+) r(\d+) rc=(\d+) ms=(\d+) sig_ms=(\d+)', l)
+        if m: runs.setdefault((m.group(1), m.group(2)), []).append((int(m.group(4)), int(m.group(5)), int(m.group(6))))
+def med(n, a, add_sig=False):
+    v = runs.get((n, a), []); return st.median([ms + (sg if add_sig else 0) for rc, ms, sg in v]) if v else None
+def nq(n):
+    try: return int(re.search(r'queries (\d+)', open(os.path.join(D, 'o', n + '.gen.log')).read()).group(1))
+    except Exception: return 0
+rows = []; SB = SR = SK = 0.0
+print('| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |')
+print('|---|---|---|---|---|---|---|---|---|')
+for n in order:
+    B = med(n, 'plain'); E = med(n, 'replay', True); g = gate.get(n, [])
+    ok = bool(g) and all(a == 'PASS' and c in ('EQ', '-') for a, c in g)
+    sig = st.median([sg for rc, ms, sg in runs.get((n, 'replay'), [])] or [0])
+    R = E if ok else B + sig
+    SB += B; SK += E; SR += R
+    rcs = '%s/%s' % (','.join(str(x[0]) for x in runs.get((n, 'plain'), [])), ','.join(str(x[0]) for x in runs.get((n, 'replay'), [])))
+    print('| %s | %.0f | %.0f | %.2f | %s | %s | %.0f | %.2f | %s |' % (n, B, E, B / E, ' '.join(a for a, c in g), 'yes' if ok else 'no', R, B / R, rcs))
+    rows.append((n, B, E, ok))
+print('\nSum of medians: chainer %.0f ms, router %.0f ms -> %.2fx; kernel arm regardless of gate %.0f ms -> %.2fx' % (SB, SR, SB / SR, SK, SB / SK))
+print('\n| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |')
+print('|---|---|---|---|---|---|---|---|---|')
+for n, B, E, ok in rows:
+    c = cold[n]; cexp = max(0, int(c['cexport_run_ms']) - int(c['empty_run_ms']))
+    Cs = cexp + int(c['proofs_ms']) + int(c['gen_ms']) + int(c['mkreplay_ms']); Vs = int(c['capture_ms'])
+    sk, ld, rp = med(n, 'skel'), med(n, 'load'), med(n, 'replay'); q = nq(n)
+    Di = (ld - sk) if sk is not None and ld is not None else float('nan')
+    Tij = ((rp - ld) / q) if ld is not None and q else float('nan')
+    K = (Cs + Vs) / (B - E) if ok and B > E else float('nan')
+    print('| %s | %d | %d | %.0f | %.1f | %d | %.0f | %.0f | %s |' % (n, Cs, Vs, Di, Tij, q, B, E, '%.2f' % K if K == K else ('n/a (not routed)' if not ok else 'n/a')))
+print('\nCold detail: export_py_ms (python export_kb3 inside sigcache MISS), cexport = in-process C export (0014) run minus empty run:')
+for n in order: c = cold[n]; print('  %s export_py=%s cexport_run=%s empty=%s sig_hit=%s (inner %s)' % (n, c['export_py_ms'], c['cexport_run_ms'], c['empty_run_ms'], c['sig_hit_ms'], c['sig_hit_inner_ms']))

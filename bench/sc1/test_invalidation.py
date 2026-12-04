@@ -41,8 +41,23 @@ if tv[0] == 'STV': tv[1] = repr(round(1.0 - float(tv[1]), 4)) if float(tv[1]) !=
 else: tv[1][1] = repr(round(1.0 - float(tv[1][1]), 4)) if float(tv[1][1]) != 0.5 else '0.51'
 st, k = run(fs, 'rule'); res['edits'].append({'e': 'rule', 'kind': 'rule', 'status': st, 'new_key': k not in seen}); seen.add(k)
 k2 = os.path.join(wd, 'kernel_rebuilt'); shutil.copy(kernel, k2); open(k2, 'ab').write(b'\n# rebuild\n')
-st, k = run(forms, 'kernel', kern=k2); res['edits'].append({'e': 'kernel', 'kind': 'kernel', 'status': st, 'new_key': k not in seen})
+st, k = run(forms, 'kernel', kern=k2); res['edits'].append({'e': 'kernel', 'kind': 'kernel', 'status': st, 'new_key': k not in seen}); seen.add(k)
+# v3: replayed static output depends on the chainer build too. With CHAINER=<image dir>, the key includes it, and a
+# one-byte edit of one chainer source must also give a new key (53 variants then).
+CH = os.environ.get('CHAINER')
+if CH:
+    ch2 = os.path.join(wd, 'chainer_edit'); shutil.rmtree(ch2, ignore_errors=True); os.makedirs(os.path.join(ch2, 'lib'))
+    for r_, _, ns in os.walk(CH):
+        for f in ns:
+            rel = os.path.relpath(os.path.join(r_, f), CH)
+            if f.endswith('.metta') and (r_ == CH or rel.split(os.sep)[0] == 'lib'): shutil.copy(os.path.join(CH, rel), os.path.join(ch2, rel))
+    open(os.path.join(ch2, 'compile.metta'), 'a').write('\n;; sc1 chainer edit\n')
+    def runc(fs, tag, chainer):
+        p = os.path.join(wd, tag + '.metta'); write(fs, p)
+        st, key, dag, mp, ms = sc.get_or_build(p, cache, exporter, kernel, tvlib, chainer=chainer); return st, key
+    st, kb = runc(forms, 'chainer_base', CH); seen.add(kb)
+    st, k = runc(forms, 'chainer_edit', ch2); res['edits'].append({'e': 'chainer', 'kind': 'chainer', 'status': st, 'new_key': k not in seen})
 ok = sum(1 for x in res['edits'] if x['status'] == 'MISS' and x['new_key'])
-res['pass'] = ok == len(res['edits']) == 52 and res['control_same_sig']
+res['pass'] = ok == len(res['edits']) == (53 if CH else 52) and res['control_same_sig']
 res['summary'] = '%d/%d edits MISS with new signature; stale HITs %d; control same-sig %s' % (ok, len(res['edits']), sum(1 for x in res['edits'] if x['status'] == 'HIT'), res['control_same_sig'])
 json.dump(res, open(os.path.join(wd, 'invalidation.json'), 'w'), indent=1); print(res['summary'], 'PASS' if res['pass'] else 'FAIL')

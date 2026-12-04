@@ -29,7 +29,13 @@ def qkb(f):
     return q[2] if len(q)>2 else '?'
 def H(b): return hashlib.sha256(b).hexdigest()
 def fileh(p): return H(open(p,'rb').read()) if p else H(b'')
-def signature(example, exporter, kernel, tvlib=None, deny=None):
+def dirh(d):
+    # chainer build (v3, for replayed static output): sha over the sorted .metta files of the image dir and lib/
+    if not d: return None
+    fs=sorted(os.path.relpath(os.path.join(r,f),d) for r,_,ns in os.walk(d) for f in ns
+              if f.endswith('.metta') and (r==d or os.path.relpath(r,d).split(os.sep)[0]=='lib'))
+    return H('\n'.join('%s %s'%(f,fileh(os.path.join(d,f))) for f in fs).encode())
+def signature(example, exporter, kernel, tvlib=None, deny=None, chainer=None):
     top=[f for f in parse(tok(open(example).read())) if isinstance(f,list)]
     st=[]; dy=[]
     for f in top:
@@ -37,10 +43,11 @@ def signature(example, exporter, kernel, tvlib=None, deny=None):
         else: st.append(S(f))
     comp={'kb':H('\n'.join(st).encode()),'exporter':fileh(exporter),'kernel':fileh(kernel),
           'tvlib':fileh(tvlib),'deny':fileh(deny)}
+    if chainer: comp['chainer']=dirh(chainer)
     sig=H(json.dumps(comp,sort_keys=True).encode())
     return {'sig':sig,'dyn':H('\n'.join(dy).encode()),'components':comp,'n_static':len(st),'n_query':len(dy)}
-def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeout=300):
-    t0=time.time(); s=signature(example,exporter,kernel,tvlib,deny)
+def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeout=300, chainer=None):
+    t0=time.time(); s=signature(example,exporter,kernel,tvlib,deny,chainer)
     key=s['sig'][:32]+'-'+s['dyn'][:16]; d=os.path.join(cache,key)
     dag,mp=os.path.join(d,'kb.dag'),os.path.join(d,'kb.map')
     if os.path.exists(os.path.join(d,'manifest.json')):
@@ -58,7 +65,8 @@ def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeou
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('example'); a.add_argument('--cache',default='cache/sc1')
     a.add_argument('--exporter',required=True); a.add_argument('--kernel',required=True)
-    a.add_argument('--tvlib'); a.add_argument('--deny'); a.add_argument('--sig-only',action='store_true'); o=a.parse_args()
-    if o.sig_only: print(json.dumps(signature(o.example,o.exporter,o.kernel,o.tvlib,o.deny),sort_keys=True)); sys.exit(0)
-    st,key,dag,mp,ms=get_or_build(o.example,o.cache,o.exporter,o.kernel,o.tvlib,o.deny)
+    a.add_argument('--tvlib'); a.add_argument('--deny'); a.add_argument('--chainer',help='image dir: hash its .metta + lib/*.metta into the key (needed when replayed static output is cached)')
+    a.add_argument('--sig-only',action='store_true'); o=a.parse_args()
+    if o.sig_only: print(json.dumps(signature(o.example,o.exporter,o.kernel,o.tvlib,o.deny,o.chainer),sort_keys=True)); sys.exit(0)
+    st,key,dag,mp,ms=get_or_build(o.example,o.cache,o.exporter,o.kernel,o.tvlib,o.deny,chainer=o.chainer)
     print(st,key,dag,mp,'%.1f'%ms)

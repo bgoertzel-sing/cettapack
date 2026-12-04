@@ -1,0 +1,380 @@
+{
+ "example": "/hive/protomega2/work/tmp/scp1/img2/examples/base_rate_acceptance_game_pettachainer.metta",
+ "seed": 1204,
+ "n_facts": 66,
+ "n_rules": 12,
+ "base": "MISS",
+ "control_same_sig": true,
+ "edits": [
+  {
+   "e": 0,
+   "kind": "add",
+   "form": 61,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 1,
+   "kind": "remove",
+   "form": 62,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 2,
+   "kind": "tv",
+   "form": 51,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 3,
+   "kind": "add",
+   "form": 73,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 4,
+   "kind": "remove",
+   "form": 28,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 5,
+   "kind": "tv",
+   "form": 40,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 6,
+   "kind": "add",
+   "form": 20,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 7,
+   "kind": "remove",
+   "form": 57,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 8,
+   "kind": "tv",
+   "form": 38,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 9,
+   "kind": "add",
+   "form": 68,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 10,
+   "kind": "remove",
+   "form": 30,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 11,
+   "kind": "tv",
+   "form": 72,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 12,
+   "kind": "add",
+   "form": 58,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 13,
+   "kind": "remove",
+   "form": 70,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 14,
+   "kind": "tv",
+   "form": 32,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 15,
+   "kind": "add",
+   "form": 24,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 16,
+   "kind": "remove",
+   "form": 48,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 17,
+   "kind": "tv",
+   "form": 23,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 18,
+   "kind": "add",
+   "form": 14,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 19,
+   "kind": "remove",
+   "form": 2,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 20,
+   "kind": "tv",
+   "form": 47,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 21,
+   "kind": "add",
+   "form": 22,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 22,
+   "kind": "remove",
+   "form": 33,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 23,
+   "kind": "tv",
+   "form": 5,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 24,
+   "kind": "add",
+   "form": 74,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 25,
+   "kind": "remove",
+   "form": 19,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 26,
+   "kind": "tv",
+   "form": 67,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 27,
+   "kind": "add",
+   "form": 60,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 28,
+   "kind": "remove",
+   "form": 35,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 29,
+   "kind": "tv",
+   "form": 53,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 30,
+   "kind": "add",
+   "form": 75,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 31,
+   "kind": "remove",
+   "form": 26,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 32,
+   "kind": "tv",
+   "form": 52,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 33,
+   "kind": "add",
+   "form": 45,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 34,
+   "kind": "remove",
+   "form": 44,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 35,
+   "kind": "tv",
+   "form": 56,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 36,
+   "kind": "add",
+   "form": 65,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 37,
+   "kind": "remove",
+   "form": 66,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 38,
+   "kind": "tv",
+   "form": 34,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 39,
+   "kind": "add",
+   "form": 71,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 40,
+   "kind": "remove",
+   "form": 78,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 41,
+   "kind": "tv",
+   "form": 27,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 42,
+   "kind": "add",
+   "form": 64,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 43,
+   "kind": "remove",
+   "form": 46,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 44,
+   "kind": "tv",
+   "form": 50,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 45,
+   "kind": "add",
+   "form": 49,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 46,
+   "kind": "remove",
+   "form": 55,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 47,
+   "kind": "tv",
+   "form": 69,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 48,
+   "kind": "add",
+   "form": 17,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": 49,
+   "kind": "remove",
+   "form": 25,
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": "rule",
+   "kind": "rule",
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": "kernel",
+   "kind": "kernel",
+   "status": "MISS",
+   "new_key": true
+  },
+  {
+   "e": "chainer",
+   "kind": "chainer",
+   "status": "MISS",
+   "new_key": true
+  }
+ ],
+ "pass": true,
+ "summary": "53/53 edits MISS with new signature; stale HITs 0; control same-sig True"
+}
