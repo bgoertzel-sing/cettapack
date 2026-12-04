@@ -32,7 +32,7 @@
    (let $_ (pln-ensure-loaded)
      (let $n (pln-native-any $kb $nk $stmt)
        (if (== $n ())
-           (let $_2 (pln-ingest-upto 0 $ps) (query $steps $kb $pat))
+           (let $_2 (pln-ingest-upto 0 $ps) (let $_3 (add-atom &self (pln-fell-back $kb $stmt)) (query $steps $kb $pat)))
            (let $a (superpose $n) (unify $a $pat $pat (empty)))))))
 ;; capture (cold): run a static compileadd and tag its results; replay (warm) prints the same results.
 (= (pln-cap $j $rs) (cap $j $rs))

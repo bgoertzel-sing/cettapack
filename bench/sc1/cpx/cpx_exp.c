@@ -288,13 +288,14 @@ static Ev ev_union(const Ev *xs, int k){
 static Ev ev_add(Ev e, int x){ Ev one={&x,1}; Ev two[2]={e,one}; return ev_union(two,2); }
 static int ev_disj(const Ev *a, const Ev *b){ int i=0,j=0; while(i<a->n&&j<b->n){ if(a->a[i]==b->a[j]) return 0; if(a->a[i]<b->a[j]) i++; else j++; } return 1; }
 /* ---- output ---- */
-static Buf OUT, MP; static int nout; static Ev *EV; static int cev; 
-static char **mpl; static int cmpl;
+static Buf OUT; static int nout; static Ev *EV; static int cev; 
+static char **mpl;
 static int new_node(const char *line, Ev e, const char *lab){
   int i=nout++; char num[16]; snprintf(num,sizeof num,"%d",i);
   for(const char *p=line;*p;p++){ if(*p=='@') buf_puts(&OUT,num); else buf_put(&OUT,p,1); } buf_put(&OUT,"\n",1);
   if(i>=cev){ cev=cev?cev*2:1024; EV=realloc(EV,cev*sizeof(Ev)); mpl=realloc(mpl,cev*sizeof(char*)); }
-  EV[i]=e; size_t L=strlen(lab)+strlen(num)+2; mpl[i]=malloc(L); snprintf(mpl[i],L,"%s %s",num,lab); return i;
+  EV[i].n=e.n; EV[i].a=malloc((e.n+1)*sizeof(int)); if(e.n) memcpy(EV[i].a,e.a,e.n*sizeof(int));   /* own copy: callers share e between nodes */
+  size_t L=strlen(lab)+strlen(num)+2; mpl[i]=malloc(L); snprintf(mpl[i],L,"%s %s",num,lab); return i;
 }
 static void ids_join(Buf *b, const int *ch, int n){ char t[16]; for(int i=0;i<n;i++){ if(i) buf_put(b," ",1); snprintf(t,sizeof t,"%d",ch[i]); buf_puts(b,t); } }
 static void fmt_nums(Buf *b, const double *v, int n){ char t[40]; for(int i=0;i<n;i++){ py_repr_double(t,v[i]); buf_put(b," ",1); buf_puts(b,t); } }
@@ -412,8 +413,26 @@ static void vs(T x, OSet *o){ if(cpx_isv(x)) oset_add(o,x); else if(cpx_is_tup(x
 static int scmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(char*const*)y); }
 typedef struct { T t; char *s; } TS;
 static int tscmp(const void *x, const void *y){ return strcmp(((const TS*)x)->s,((const TS*)y)->s); }
+/* ---- reset all exporter state (in-process use calls cpx_export repeatedly) ---- */
+static void derlist_free(KBs *k){ for(int i=0;i<k->ndl;i++){ for(int j=0;j<k->dl[i].n;j++) free(k->dl[i].d[j].gb.a); free(k->dl[i].d); } free(k->dl); }
+void cpx_reset(void){
+  /* rules are shared between KBs (pointer copies); collect unique ones before freeing */
+  IMap seen={0}; Rule **rs=NULL; int nrs=0;
+  for(int i=0;i<nkb;i++){ KBs *k=&KB[i];
+    for(int j=0;j<k->nr;j++){ Rule *r=k->r[j]; int key=(int)(nrs); (void)key; int dup=0; for(int q=0;q<nrs&&!dup;q++) dup=rs[q]==r; if(!dup){ rs=realloc(rs,(nrs+1)*sizeof(Rule*)); rs[nrs++]=r; } }
+    free(k->f); imap_free(&k->fix); free(k->r); free(k->br); imap_free(&k->dix); derlist_free(k); free(k->dkeys.a); oset_free(&k->at); imap_free(&k->lift); }
+  for(int q=0;q<nrs;q++){ free(rs[q]->parts); free(rs[q]); } free(rs); imap_free(&seen);
+  free(KB); KB=NULL; nkb=ckb=0; imap_free(&kbix);
+  for(int i=0;i<ntests;i++) free(tests[i].exp); free(tests); tests=NULL; ntests=ctests=0;
+  for(int i=0;i<nuns;i++) free(uns[i]); free(uns); uns=NULL; nuns=cuns=0;
+  buf_free(&OUT); for(int i=0;i<nout;i++){ free(mpl[i]); free(EV[i].a); } free(mpl); mpl=NULL; free(EV); EV=NULL; nout=cev=0;
+  pmap_clear(&IDS); pmap_clear(&BUSY); pmap_clear(&fbmemo); free(fbv); fbv=NULL; nfbv=cfbv=0;
+  for(int i=0;i<IX.nL;i++) free(IX.L[i].a); free(IX.L); pmap_clear(&IX.m1); pmap_clear(&IX.m2); memset(&IX,0,sizeof IX);
+  cpx_term_reset();
+}
 /* ---- entry: program text -> dag, map, err ---- */
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
+  cpx_reset();
   cpx_reset_all();
   const char *e=getenv("K3_SHAPE_ALL"); SHAPE_ALL=!e||!strcmp(e,"1");
   syms(); T *top; int ntop=cpx_parse(text,&top); load_program(top,ntop); free(top);
