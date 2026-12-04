@@ -2,18 +2,30 @@
 """Summarize accept.sh output: warm table, router decision (whole-file gate), cost ledger.
 usage: summ.py OUTDIR   (reads OUTDIR/log.txt and OUTDIR/o/*.gen.log)
 Router rule (acceptance 7): a file is routed-exact iff the replayed routed file printed every line exactly as the
-chainer-only run, with the same rc, in every round (and the expanded capture equals plain). Otherwise the router
+chainer-only run, with the same rc, in every round (and the expanded capture equals plain), AND (cost rule) the
+round-1 replay plus signature check was faster than the cold capture run. Otherwise the router
 runs the chainer-only program, so its warm time is the plain time plus the signature check.
 Ledger (ms): Cs = in-process C export (cexport run - empty run, floor 0) + proofs + wrapper gen + replay build;
 Vs = the capture run (cold chainer-equivalent run that is also the gate reference); Di = kernel load per run
 (load arm - skel arm); Tij = per-query answer time ((replay - load) / queries); B = chainer median; E = warm
 median incl. signature check; K = (Cs+Vs)/(B-E) runs to break even (routed files only)."""
 import sys, re, os, statistics as st
-D = sys.argv[1]; L = open(os.path.join(D, 'log.txt')).read().split('\n')
+D = sys.argv[1]; L = []
+for d in D.split(','): L += open(os.path.join(d, 'log.txt')).read().split('\n')
+D = D.split(',')[0]
+# optional: C signature check timings (csig.sh log) replace the python sigcache check in the router column
+CS = {}
+if len(sys.argv) > 2:
+    for l in open(sys.argv[2]):
+        m = re.match(r'^CSIG (\S+) warm\d=HIT wall_ms=(\d+)', l)
+        if m: CS.setdefault(m.group(1), []).append(int(m.group(2)))
 cold = {}; runs = {}; gate = {}; order = []
 for l in L:
     if l.startswith('COLD '):
-        t = l.split(); n = t[1]; order.append(n); cold[n] = dict(x.split('=', 1) for x in t[2:])
+        t = l.split(); n = t[1]; cold[n] = dict(x.split('=', 1) for x in t[2:])
+        if n in order: order.remove(n)
+        order.append(n); gate.pop(n, None)
+        for k in [k for k in runs if k[0] == n]: del runs[k]
     elif l.startswith('GATE '):
         t = l.split(); gate.setdefault(t[1], []).append((t[3].split('=')[1], t[4].split('=')[1]))
     else:
@@ -31,12 +43,21 @@ for n in order:
     B = med(n, 'plain'); E = med(n, 'replay', True); g = gate.get(n, [])
     ok = bool(g) and all(a == 'PASS' and c in ('EQ', '-') for a, c in g)
     sig = st.median([sg for rc, ms, sg in runs.get((n, 'replay'), [])] or [0])
+    if n in CS: sig = st.median(CS[n]); E = med(n, 'replay') + sig
+    # cost rule (cold ledger only, no warm medians): route iff the round-1 replay plus signature check beat the cold
+    # capture run (the chainer-equivalent run the router made anyway). A gate PASS that is slower stays on the chainer.
+    r1 = runs.get((n, 'replay'), [])
+    vs = int(cold.get(n, {}).get('capture_ms', 0) or 0)
+    cost_ok = bool(r1) and vs > 0 and r1[0][1] + sig < vs
+    gate_ok = ok; ok = gate_ok and cost_ok
     R = E if ok else B + sig
     SB += B; SK += E; SR += R
     rcs = '%s/%s' % (','.join(str(x[0]) for x in runs.get((n, 'plain'), [])), ','.join(str(x[0]) for x in runs.get((n, 'replay'), [])))
-    print('| %s | %.0f | %.0f | %.2f | %s | %s | %.0f | %.2f | %s |' % (n, B, E, B / E, ' '.join(a for a, c in g), 'yes' if ok else 'no', R, B / R, rcs))
+    kx = '%.2f' % (B / E) if all(x[0] == 0 for x in runs.get((n, 'replay'), [])) else 'n/a (replay rc!=0)'
+    print('| %s | %.0f | %.0f | %s | %s | %s | %.0f | %.2f | %s |' % (n, B, E, kx, ' '.join(a for a, c in g), 'yes' if ok else ('no (cost)' if gate_ok else 'no'), R, B / R, rcs))
     rows.append((n, B, E, ok))
-print('\nSum of medians: chainer %.0f ms, router %.0f ms -> %.2fx; kernel arm regardless of gate %.0f ms -> %.2fx' % (SB, SR, SB / SR, SK, SB / SK))
+print('\nSignature check in the router column: %s' % ('C t_cc HIT wall median (csig.sh)' if CS else 'python sigcache.py HIT wall'))
+print('Sum of medians: chainer %.0f ms, router %.0f ms -> %.2fx' % (SB, SR, SB / SR))
 print('\n| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |')
 print('|---|---|---|---|---|---|---|---|---|')
 for n, B, E, ok in rows:
