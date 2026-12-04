@@ -7,7 +7,32 @@ b0e24f9b, PeTTa lib e038e4db (image: bench/sc1/make_image.sh). Host: protomega2 
 NOT vm2. cos (block answer 21:01) allowed timings here, labelled, with no rerun elsewhere.
 
 ## Summary
-@@SUMMARY@@
+Ben asked for Phase 1a of the revised CeTTa supercompilation plan. The goal: compile the PLN knowledge base once per
+static signature, cache the result, and answer later runs from the cache. The parts are done on branch
+hive/t-2026-12-04-cettapack-sc-p1-staging-v3: deterministic exporter, signature and cache (python and C), exporter
+speedup (w2 export 29.0 s -> 1.5 s in python, 0.08-0.12 s in C), in-process export patch 0014, lazy KB ingest,
+partial-stream fallback rule, cost ledger, and a router with a whole-file gate. The router uses the cached kernel
+for a file only if, every round, the routed run prints exactly what the chainer prints and is cheaper. Otherwise
+it runs the chainer.
+
+Exit tests, measured on protomega2 (shared, loaded; cos allowed this, not vm2):
+- Met:
+  - correctness: 12 files TV-equal, w3 byte-identical, w2 equal, w4 20/20 answers bit-exact
+  - w3 196.9x (target >= 10x)
+  - no workload below 0.95x (minimum 1.00x)
+  - cold ledger for every workload; w2 export <= 3 s; break-even K = 1.05 runs for w3
+  - invalidation 53/53, 0 stale
+  - partial-stream fixture equal to plain
+  - exporter determinism
+- Missed: the overall warm target. The sum of medians is 2.08x against the >= 3.0x target (S2: 1.27x). Six files
+  give the same TVs as the chainer but print different proof terms, so under today's byte-exact contract they stay
+  on the chainer, together with w2 and flyingraven. Routing them needs a Phase 2 contract decision: compare TVs
+  only, or make the kernel emit the chainer's proof terms.
+- w4: the routed file answers all 20 queries bit-exact in about 0.2-0.3 s warm (3 s cold), against about
+  1300 s for the chainer (S1, vm2). The whole-file capture the gate needs takes longer than the 20-min CeTTa cap,
+  so it was not run, and w4 stays on the chainer until one ~22-min capture is allowed.
+- Not done here: let/let* coverage, and linking the C signature check into cetta (today it is a separate 1-10 ms
+  process).
 
 ## 1. What was built (Do 1-5, 8)
 | Do | what | where | commit |
@@ -126,13 +151,25 @@ Cold detail: export_py_ms (python export_kb3 inside sigcache MISS), cexport = in
   toothbrush export_py=175.5 cexport_run=29 empty=6 sig_hit=76 (inner 41.1)
   base_rate_acceptance_game_pettachainer export_py=96.0 cexport_run=29 empty=7 sig_hit=75 (inner 40.9)
 
+### w4 (bench/sc1/accept/w4_route.sh, v3/w4_route.log, a8da035)
+Routed file (20 directive queries in place, compileadds deferred, kernel loaded lazily), RUNS=3:
+- rc 0 in every round; 2954 ms in round 1 (cold page cache), then 196 and 285 ms. r1 and r3 stdout byte-identical.
+- All 20 answers are bit-exact, compared as IEEE doubles (w4cmp2.py), with the S1 kernel reference in every round.
+  In S1 that reference was 20/20 bit-exact against the chainer over 3 rounds, on the same w4 file (sha 45a0711a).
+- Against the S1 chainer median of 1292.5 s (vm2), that is roughly 4500x. This compares across hosts, and the routed
+  file does not print the chainer's 52,420 compileadd result lines (52,441 stdout lines vs 21).
+- The whole-file gate was NOT run for w4. It needs one chainer-equivalent capture (S1: 1132-1292 s), which is over the
+  20-min CeTTa cap. The v3 capture started 21:28:40 and was killed at ~19 min with no output
+  (v3/w4_capture_killed.txt). Under the gate rule the router keeps w4 on the chainer today. Also, the plain stdout is
+  not sha-equal (compileadd lines), so a byte gate would fail unless the contract compares answer lines only.
+
 ### Acceptance items
 | # | item | result |
 |---|---|---|
-| 1 | correctness | Routed files are byte-identical to the chainer by the gate. Kernel answers TV-EQ (bench/sc1/accept/tveq.py, proofs ignored): deductionrevision 2/2, direct 3/3, flyingraven 3/3, raveninduction 1/1, raveninduction_impl 1/1, smokes 1/1, toothbrush 1/1, machine_failure_inversion 2/4 exact + 2 with a duplicated answer (kernel returns the same (stmt, TV) twice, chainer once). w3 3/3 byte-identical (gate PASS). w2 equals production b100 (chainer-only, gate PASS). w4: @@W4C@@ |
+| 1 | correctness | Routed files are byte-identical to the chainer by the gate. Kernel answers TV-EQ (bench/sc1/accept/tveq.py, proofs ignored): deductionrevision 2/2, direct 3/3, flyingraven 3/3, raveninduction 1/1, raveninduction_impl 1/1, smokes 1/1, toothbrush 1/1, machine_failure_inversion 2/4 exact + 2 with a duplicated answer (kernel returns the same (stmt, TV) twice, chainer once). w3 3/3 byte-identical (gate PASS). w2 equals production b100 (chainer-only, gate PASS). w4: w4 20/20 bit-exact (IEEE) vs the S1 kernel ref |
 | 2 | warm sum of medians >= 3.0x | **not met: 2.08x** (138.7 s -> 66.8 s). Above the 2.0x stop line. The gap is the gate, not kernel speed (section 5) |
-| 3 | w3 >= 10x, w4 >= 100x, none < 0.95x | w3 196.9x; w4 @@W4X@@; lowest router ratio 1.00x (non-routed files run the chainer program + about 2 ms signature check). Without the cost check, stationops (0.87x), flyingraven and w2 (0.97x) would be routed slower |
-| 4 | cold: ledger, w2 in-process export <= 3 s, K <= 2 for w3/w4 | ledger table above; w2 C export 80 ms (t_cc cold) / 124 ms (0014 in-process export run minus empty run); w3 K = 1.05; w4 @@W4K@@ |
+| 3 | w3 >= 10x, w4 >= 100x, none < 0.95x | w3 196.9x; w4 about 4500x vs the S1 chainer (cross-host, answers only, not gated; see w4 above); lowest router ratio 1.00x (non-routed files run the chainer program + about 2 ms signature check). Without the cost check, stationops (0.87x), flyingraven and w2 (0.97x) would be routed slower |
+| 4 | cold: ledger, w2 in-process export <= 3 s, K <= 2 for w3/w4 | ledger table above; w2 C export 80 ms (t_cc cold) / 124 ms (0014 in-process export run minus empty run); w3 K = 1.05; w4 not measured: no capture under the 20-min cap; estimate K about 1.0 (Vs about B) |
 | 5 | invalidation | 53/53 (50 single-atom KB edits, 1 rule edit, 1 kernel rebuild, 1 chainer source edit), 0 stale HITs, control keeps the key (evidence/sc1-2026-12-04/v3/invalidation_chainer.json) |
 | 6 | partial-stream fixture | 4/4 arms answer-equal to plain, no duplicates, nothing missing; mismatch refused (bench/sc1/stream/RESULTS.md) |
 | 7 | whole-file gate | per file above. PASS: existential_residual, flyingraven, s0_w2_wmtm, s0_w3_benchgen, stationops_fold_inverse, toothbrush, base_rate_acceptance_game. FAIL: deductionrevision, direct, machine_failure_inversion, raveninduction, raveninduction_impl, smokes (proof-term operand order; TVs equal). Forced-fallback fixture PASS (w3, deductionrevision, smokes). Capture expanded == plain byte for byte in every round of every workload |
