@@ -134,6 +134,11 @@ open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
 # Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
 # still needs; see RESULTS.md).
 route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
+# A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
+# rewritten and needs the chainer KB whenever it runs. Then the routed file keeps every compileadd in place
+# (no deferral, no replay); only the directive queries are answered in place.
+DEFQ=any((not f.startswith('!')) and '(query ' in f for f in tops(src))
+print('query in a definition: %s (compileadds kept in place)'%DEFQ if DEFQ else 'query in a definition: no',file=sys.stderr)
 def rflush():
     global rcur
     if rcur:
@@ -157,7 +162,7 @@ for f in tops(src):
         out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
         cap.append(f)   # capture = the chainer-only program: queries stay as written
     else:
-        if is_cadd(f):
+        if is_cadd(f) and not DEFQ:
             rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
         else: route.append(f); tmpl.append(f); cap.append(f)
 rflush()
