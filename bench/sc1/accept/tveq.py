@@ -61,8 +61,10 @@ else:
     for l in open(sys.argv[2]):
         if not l.startswith('(tvcmp '): continue
         t = parse(tok(l))[0]; a = sorted(anns(t[2], [])); b = sorted(anns(t[3], [])); n += 1
+        raw = not a and not b  # no (: proof stmt TV) in either side (e.g. a numeric probability): compare the values
+        if raw: a = [S(alpha(t[2], {}))]; b = [S(alpha(t[3], {}))]
         eq = a == b and len(a) > 0; seteq = (not eq) and len(a) > 0 and set(a) == set(b); ok += eq; dup += seteq
-        print('tvcmp %s %s kernel=%d expected=%d' % (t[1], 'TV-EQ' if eq else 'TV-EQ-SET(dup)' if seteq else 'DIFF', len(a), len(b)))
+        print('tvcmp %s %s kernel=%d expected=%d' % (t[1], ('RAW-EQ' if raw else 'TV-EQ') if eq else 'TV-EQ-SET(dup)' if seteq else 'DIFF', len(a), len(b)))
         if not eq: print('  kernel  ', a[:4]); print('  expected', b[:4])
     fb = [l.strip() for l in open(sys.argv[2]) if l.startswith('(tvroutes ')]
     print('TVEQ %d/%d' % (ok, n), 'set-eq-with-dups %d' % dup, 'fallbacks:', fb[0][len('(tvroutes '):-1] if fb else '?')
