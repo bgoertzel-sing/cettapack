@@ -80,6 +80,19 @@ else:
     for b,p in PA:
         if (b,p) in seen: continue
         seen.add((b,p)); PF.append('(pln-proof "%s" %s %s)'%(cv(b),b,p))
+# deny list (S2 bench/s2/inproc/search_dep*.txt, lines '<example> <statement>'): statements with
+# search-dependent base rates are never answered natively; their proof facts are dropped, so the native join
+# returns nothing and the query falls back (as in S2 ordfix gen_t3_wrap_ord.py).
+NAME=os.path.basename(ex)[:-len('.metta')] if ex.endswith('.metta') else os.path.basename(ex)
+DEN=set()
+for df in ('search_dep.txt','search_dep_s2.txt'):
+    fp=os.path.join(HERE,'..','..','s2','inproc',df)
+    if os.path.exists(fp):
+        DEN|=set(l.split(' ',1)[1].strip() for l in open(fp) if l.startswith(NAME+' '))
+def denied(line):
+    return any(line.startswith('(pln-proof "%s"'%d) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(d),line) for d in DEN)
+nPF=len(PF); PF=[l for l in PF if not denied(l)]
+print('denied',len(DEN),'proof facts dropped',nPF-len(PF),file=sys.stderr)
 W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().strip()
 LZ=open(os.path.join(HERE,'pln_lazy.metta')).read().strip()
 pre=['\n'.join(PF),W,LZ,'!(callPredicate (Predicate (cettapack_pln_load "%s" "%s")))'%(os.path.abspath(dag),os.path.abspath(mp))]
@@ -113,6 +126,50 @@ for f in tops(src):
 flush()
 open(outp+'.eager.metta','w').write('\n'.join(eager)+'\n')
 open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
+
+# sc-p1 v3: print-faithful routed file (PREFIX.route.metta) for the whole-file gate. Every directive stays as
+# written; only each (query N KB PAT) subterm is replaced in place by (pln-qi N KB NK PAT STMT GROUPS), which
+# returns the native answers (unified with PAT) or, on fallback, ingests the preceding groups and runs the
+# original (query N KB PAT). The kernel is loaded lazily on the first query, so no extra printed line.
+# Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
+# still needs; see RESULTS.md).
+route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
+def rflush():
+    global rcur
+    if rcur:
+        G=len(rgroups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
+        rgroups.append((p,len(rcur))); rcur=[]
+for f in tops(src):
+    if f.startswith('!') and '(query ' in f:
+        if not rloaded:
+            hd=[pre[0],W,LZ,'(= (pln-load-args) ("%s" "%s"))'%(os.path.abspath(dag),os.path.abspath(mp))]
+            route.extend(hd); tmpl.extend(hd); rloaded=True
+        rflush()
+        out=[];outc=[];last=0
+        for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f):
+            e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
+            st=queries(f[m.start():e])[0][2]
+            pat=f[m.start():e]; pat=pat[pat.index('(:'):pat.rindex(')')].strip()
+            nk='%s@q%d'%(kb,rq); nk=nk if nk in MK else kb; rq+=1
+            ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
+            out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
+            outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
+        out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
+        cap.append(f)   # capture = the chainer-only program: queries stay as written
+    else:
+        if is_cadd(f):
+            rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
+        else: route.append(f); tmpl.append(f); cap.append(f)
+rflush()
+# capture file (cold, also the gate reference): the chainer-only program, except that each static compileadd
+# prints its results as one tagged line (cap J (r1 r2 ...)). Expanding every tagged line into its elements
+# must give the plain program's stdout byte for byte (checked per workload by run_gate.sh).
+cap.insert(0,'(= (pln-cap $j $rs) (cap $j $rs))')
+tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
+open(outp+'.replay.tmpl','w').write('\n'.join(tmpl)+'\n')
+open(outp+'.capture.metta','w').write('\n'.join(cap)+'\n')
+assert rq==nq, (rq,nq)
+open(outp+'.route.metta','w').write('\n'.join(route)+'\n')
 # forced-fallback variants (fixture for the chainer path): no kernel load, so every native lookup is empty
 LD=pre[-1]
 open(outp+'.eagerfb.metta','w').write('\n'.join(x for x in eager if x!=LD)+'\n')
