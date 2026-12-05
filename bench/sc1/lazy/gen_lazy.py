@@ -65,21 +65,24 @@ def cv(s):
     def f(m):
         v=m.group(0); ids.setdefault(v,len(ids)); return '$V%d'%ids[v]
     return re.sub(r'\$[A-Za-z0-9_]+',f,s)
-PA=[]
+PA=[]; PQ=[]
 for l in open(p2o):
     l=l.rstrip('\n')
     if not l.startswith('Q '): continue
-    r=l.split(' ',2)[2]; e=term_end(r,0); PA.append((r[:e],r[e:].strip()))
+    r=l.split(' ',2)[2]; e=term_end(r,0); PA.append((r[:e],r[e:].strip())); PQ.append(int(l.split()[1]))
 QI={int(l.split()[1]):l.split()[2] for l in open(mp) if l.startswith('Q ') and len(l.split())>2}
 MK=set(QI.values())
 snap=any('@q' in v for v in QI.values())
 if snap:
-    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[i],cv(b),b,p) for i,(b,p) in enumerate(PA)]
+    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[qi],cv(b),b,p) for qi,(b,p) in zip(PQ,PA)]
 else:
+    # v3.2 (review 2): proof facts are keyed by KB even without snapshots. Keyed by statement only, a
+    # file with two KBs proving the same statement got both KBs' proofs (machine_failure_inversion).
     seen=set(); PF=[]
-    for b,p in PA:
-        if (b,p) in seen: continue
-        seen.add((b,p)); PF.append('(pln-proof "%s" %s %s)'%(cv(b),b,p))
+    for qi,(b,p) in zip(PQ,PA):
+        k=QI.get(qi)
+        if k is None or (k,b,p) in seen: continue
+        seen.add((k,b,p)); PF.append('(pln-proof-k %s "%s" %s %s)'%(k,cv(b),b,p))
 # deny list (S2 bench/s2/inproc/search_dep*.txt, lines '<example> <statement>'): statements with
 # search-dependent base rates are never answered natively; their proof facts are dropped, so the native join
 # returns nothing and the query falls back (as in S2 ordfix gen_t3_wrap_ord.py).
@@ -89,6 +92,9 @@ for df in ('search_dep.txt','search_dep_s2.txt'):
     fp=os.path.join(HERE,'..','..','s2','inproc',df)
     if os.path.exists(fp):
         DEN|=set(l.split(' ',1)[1].strip() for l in open(fp) if l.startswith(NAME+' '))
+# fixture hook (v3.2 Do 4 test): extra denied statements, one per line, from $GEN_LAZY_DENY
+if os.environ.get('GEN_LAZY_DENY'):
+    DEN|=set(l.strip() for l in open(os.environ['GEN_LAZY_DENY']) if l.strip())
 def denied(line):
     return any(line.startswith('(pln-proof "%s"'%d) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(d),line) for d in DEN)
 nPF=len(PF); PF=[l for l in PF if not denied(l)]
@@ -113,11 +119,10 @@ for f in tops(src):
         flush()
         for N,kb,st in queries(f):
             nk='%s@q%d'%(kb,nq)
-            if nk in MK: eager.append('!(pln-query-k %s %s %s %s)'%(N,nk,kb,st))
-            else: eager.append('!(pln-query %s %s %s)'%(N,kb,st))
+            if nk not in MK: nk=kb
+            eager.append('!(pln-query-k %s %s %s %s)'%(N,nk,kb,st))
             ps=' '.join('("%s" %d)'%(p,n) for p,n in groups)
-            if nk in MK: lazy.append('!(pln-query-lazy-k %s %s %s %s (%s))'%(N,nk,kb,st,ps))
-            else: lazy.append('!(pln-query-lazy %s %s %s (%s))'%(N,kb,st,ps))
+            lazy.append('!(pln-query-lazy-k %s %s %s %s (%s))'%(N,nk,kb,st,ps))
             nq+=1
     else:
         eager.append(f)

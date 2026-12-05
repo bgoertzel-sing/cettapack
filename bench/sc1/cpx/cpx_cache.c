@@ -127,14 +127,38 @@ static void entry_dir(const char *program, const char *cache, const CpxOpt *o, S
 }
 /* replay check (review 1): the captured replay file's sha256 is stored in the entry (replay.sha, by cpx_put_replay).
    On a HIT with opt->replay set, the file about to run is hashed in full and must match; else status 2 (run the chainer). */
+/* v3.2 (review 2 finding 3): the replay file loads a dag/map by absolute path (cettapack_pln_load "<dag>" "<map>").
+   cpx_put_replay also stores "<sha> <path>" for each loaded file; replay_ok re-hashes them, so the dag/map that is
+   actually loaded is checked, not only the replay text. */
+static int loaded_paths(const char *replay, char dag[4096], char map[4096]){
+  size_t n; char *s=slurp(replay,&n); dag[0]=map[0]=0; if(!s) return 0;
+  /* the loader reads its paths from (= (pln-load-args) ("<dag>" "<map>")) (gen_lazy.py), older files inline them */
+  const char *k="(= (pln-load-args) (\"", *q=strstr(s,k); int ok=0;
+  if(!q){ k="cettapack_pln_load \""; q=strstr(s,k); }
+  if(q){ q+=strlen(k); const char *e=strchr(q,'"');
+    if(e&&e-q<4096){ memcpy(dag,q,e-q); dag[e-q]=0; q=strchr(e+1,'"');
+      if(q){ q++; e=strchr(q,'"'); if(e&&e-q<4096){ memcpy(map,q,e-q); map[e-q]=0; ok=1; } } } }
+  if(!ok && strstr(s,"cettapack_pln_load")) ok=-1; /* loads a dag but the paths were not found: refuse, never skip */
+  free(s); return ok;
+}
 static int replay_ok(const char *dir, const char *replay){
-  char p[4300], want[65]={0}, got[65]; snprintf(p,sizeof p,"%s/replay.sha",dir); FILE *f=fopen(p,"r"); if(!f) return 0;
-  int r=fread(want,1,64,f)==64; fclose(f); if(!r) return 0; file_hash(replay,got); return !strcmp(want,got);
+  char p[4300], want[65]={0}, got[65], line[8300]; snprintf(p,sizeof p,"%s/replay.sha",dir); FILE *f=fopen(p,"r"); if(!f) return 0;
+  int r=fread(want,1,64,f)==64; if(!r){ fclose(f); return 0; } file_hash(replay,got); if(strcmp(want,got)){ fclose(f); return 0; }
+  int nl=0; if(!fgets(line,sizeof line,f)) { fclose(f); return 0; } /* rest of line 1 */
+  if(!fgets(line,sizeof line,f)) { fclose(f); return 0; } /* line 2: replay path */
+  while(fgets(line,sizeof line,f)){ char h[65], path[8200];
+    if(sscanf(line,"%64s %8199[^\n]",h,path)!=2){ fclose(f); return 0; }
+    file_hash(path,got); if(strcmp(h,got)){ fclose(f); return 0; } nl++; }
+  fclose(f); return nl==0||nl==2; /* the replay sha above fixes which of the two applies */
 }
 int cpx_put_replay(const char *program, const char *cache, const CpxOpt *o, char *key_out){
   Sig s; char dir[4096], man[4200], p[4300], h[65]; int ok; entry_dir(program,cache,o,&s,key_out,dir,&ok); if(!ok||!o->replay) return -1;
   snprintf(man,sizeof man,"%s/manifest.json",dir); if(access(man,R_OK)) return -2;
-  file_hash(o->replay,h); char t[4400]; int L=snprintf(t,sizeof t,"%s\n%s\n",h,o->replay);
+  char dag[4096], map[4096], hd[65], hm[65]; int ld=loaded_paths(o->replay,dag,map); /* 0: chainer-only replay, loads nothing */
+  if(ld<0) return -4;
+  file_hash(o->replay,h); char t[13000]; int L;
+  if(ld){ file_hash(dag,hd); file_hash(map,hm); L=snprintf(t,sizeof t,"%s\n%s\n%s %s\n%s %s\n",h,o->replay,hd,dag,hm,map); }
+  else L=snprintf(t,sizeof t,"%s\n%s\n",h,o->replay);
   snprintf(p,sizeof p,"%s/replay.sha",dir); return write_file(p,t,L);
 }
 /* status: 0 = HIT (and replay valid if asked), 1 = MISS (exported + stored), 2 = HIT but replay missing/changed, <0 error. */

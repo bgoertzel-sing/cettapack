@@ -165,6 +165,17 @@ static TV2 fold_br(int bk, T t){
   int i=pmap_get(&fbmemo,bk,t,-1); if(i>=0) return fbv[i];
   TV2 r=fold_br_(bk,t); if(nfbv==cfbv){ cfbv=cfbv?cfbv*2:256; fbv=realloc(fbv,cfbv*sizeof(TV2)); } fbv[nfbv]=r; pmap_put(&fbmemo,bk,t,nfbv++); return r;
 }
+/* v3.2 (cos answer 3 Q2), = export_kb3.py br_prov: the base-rate proof PeTTaChainer prints in (inverted R with PA PB):
+   cpu for a set-base-rate or prior-only base rate, (foldall-proof n1 n2 ..) for one folded over member facts (KB order). */
+static void br_prov(int kb, T t, Buf *o){
+  KBs *k=&KB[kb];
+  for(int i=0;i<k->nbr;i++){ Bind b={0}; if(match(k->br[i].pat,t,&b)){ buf_puts(o,"cpu"); return; } }
+  if(!(cpx_is_tup(t)&&cpx_len(t)==3&&cpx_at(t,0)==s_inh)){ buf_puts(o,"cpu"); return; }
+  KBs *bk=&KB[k->base<0?kb:k->base]; int n=0;
+  for(int i=0;i<bk->nf;i++){ T a=bk->f[i].key; if(cpx_is_tup(a)&&cpx_len(a)==3&&cpx_at(a,0)==s_inh&&cpx_at(a,2)==cpx_at(t,2)){
+      buf_puts(o,n?" ":"(foldall-proof "); buf_puts(o,cpx_name(bk->f[i].nm)); n++; } }
+  buf_puts(o,n?")":"cpu");
+}
 static TV2 br(int kb, T t){
   KBs *k=&KB[kb];
   for(int i=0;i<k->nbr;i++){ Bind b={0}; if(match(k->br[i].pat,t,&b)){ TV2 r={1,k->br[i].s,k->br[i].c}; return r; } }
@@ -314,7 +325,7 @@ static int node_der(int kb, T a, Der *d, IVec *src, Buf *ln){
   KBs *k=&KB[kb]; int n=d->gb.n; int *ch=malloc((n+1)*sizeof(int));
   for(int i=0;i<n;i++){ ch[i]=node(kb,d->gb.a[i]); if(ch[i]<0){ free(ch); return 0; } }
   k=&KB[kb]; Ev *es=malloc((n+1)*sizeof(Ev)); for(int i=0;i<n;i++) es[i]=EV[ch[i]]; Ev e=ev_union(es,n); free(es);
-  Rule *r=d->r; char lab[600];
+  Rule *r=d->r; char lab[8192];
   if(d->kind!=DK_PROJ){ const char *rn=d->kind==DK_MII?cpx_name(d->mf.nm):cpx_name(r->nm); snprintf(lab,sizeof lab,"rule:%s",rn); e=ev_add(e,SY(lab)); }
   ln->n=0;
   if(d->kind==DK_MII){
@@ -350,7 +361,9 @@ static int node_der(int kb, T a, Der *d, IVec *src, Buf *ln){
   if(d->kind==DK_INV){ TV2 ba=br(kb,d->ga), bb=br(kb,d->gb.a[0]);
     if(r->has_ctv){ double v[8]={ba.s,ba.c,bb.s,bb.c,r->P[0],r->P[1],r->N[0],r->N[1]}; snprintf(t,sizeof t,"V @ %d",x); buf_puts(ln,t); fmt_nums(ln,v,8); }
     else { double v[6]={ba.s,ba.c,bb.s,bb.c,r->sv[0],r->sv[1]}; snprintf(t,sizeof t,"W @ %d",x); buf_puts(ln,t); fmt_nums(ln,v,6); }
-    snprintf(lab,sizeof lab,"inverted %s",cpx_name(r->nm)); }
+    Buf pa={0}, pb={0}; br_prov(kb,d->ga,&pa); br_prov(kb,d->gb.a[0],&pb);
+    int L=snprintf(lab,sizeof lab,"inverted %s with %s %s",cpx_name(r->nm),pa.p,pb.p); buf_free(&pa); buf_free(&pb);
+    if(L>=(int)sizeof lab){ unsup("inverted-label-too-long"); free(ch); return 0; } }
   else if(r->has_ctv){ double v[4]={r->P[0],r->P[1],r->N[0],r->N[1]}; snprintf(t,sizeof t,"M @ %d",x); buf_puts(ln,t); fmt_nums(ln,v,4); snprintf(lab,sizeof lab,"by %s",cpx_name(r->nm)); }
   else { TV2 ba=br_ga(kb,d->ga), bb=br(kb,a); if(!bb.ok){ bb.s=0.0; bb.c=0.0; }
     if(!ba.ok){ snprintf(lab,sizeof lab,"stv-impl-without-base-rate %s",cpx_name(r->nm)); unsup(lab); free(ch); return 0; }

@@ -83,6 +83,15 @@ def br(kb,t):
     for p,tv in KB[kb]['br']:
         if match(p,t,{}) is not None: return tv
     return fold_br(KB[kb].get('base',kb),t)
+def br_prov(kb,t):
+    # v3.2 (cos answer 3 Q2): the base-rate proof PeTTaChainer prints in (inverted R with PA PB): cpu for a
+    # set-base-rate or prior-only base rate, (foldall-proof n1 n2 ..) for one folded over member facts (KB order).
+    for p,tv in KB[kb]['br']:
+        if match(p,t,{}) is not None: return 'cpu'
+    bk=KB[kb].get('base',kb)
+    if not (isinstance(t,tuple) and len(t)==3 and t[0]=='Inheritance'): return 'cpu'
+    F=KB[bk]['facts']; ns=[v[0] for a,v in F.items() if isinstance(a,tuple) and a[0]=='Inheritance' and len(a)==3 and a[2]==t[2]]
+    return '(foldall-proof %s)'%' '.join(ns) if ns else 'cpu'
 _IX=[None,None]
 def cands(p,pool):
     # index by (arity, head) and (arity, head, position, constant); lists keep pool order (sc-p1 Do 2a)
@@ -231,8 +240,9 @@ def node(kb,a):
         else: x=new('%s @ %d %s'%('A' if r['kind']=='and' else 'B',len(ch),' '.join(map(str,ch))),e,r['kind'])
         if kind=='inv':
             ba,bb=br(kb,ga),br(kb,gb[0])
-            if r['ctv']: P,N=r['ctv']; src.append(new('V @ %d %r %r %r %r %r %r %r %r'%((x,)+ba+bb+P+N),e,'inverted '+r['nm']))
-            else: src.append(new('W @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,'inverted '+r['nm']))
+            wl='inverted %s with %s %s'%(r['nm'],br_prov(kb,ga),br_prov(kb,gb[0]))
+            if r['ctv']: P,N=r['ctv']; src.append(new('V @ %d %r %r %r %r %r %r %r %r'%((x,)+ba+bb+P+N),e,wl))
+            else: src.append(new('W @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,wl))
         elif r['ctv']: P,N=r['ctv']; src.append(new('M @ %d %r %r %r %r'%((x,)+P+N),e,'by '+r['nm']))
         else:
             ba,bb=br(kb,ga),br(kb,a)

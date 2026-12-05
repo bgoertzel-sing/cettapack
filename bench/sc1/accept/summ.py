@@ -57,11 +57,14 @@ for n in order:
     cost_ok = bool(r1) and vs > 0 and r1[0][1] + sig < vs
     # review 1: the full-key C check (t_cc, sigst) must HIT with a valid replay sha in every round, and the file must
     # have a native answer at all (queries > 0 and proof facts kept > 0); else the routed run is the chainer's own.
-    key_ok = (n not in sst) or all(x == 'HIT' for x in sst[n])
+    key_ok = (n not in sst) or all(x in ('HIT', 'KEEP') for x in sst[n])
+    # v3.2 fix (a): rounds after a round-1 keep decision take the builtin keep-marker pre-check (sigst=KEEP), not t_cc.
+    kept_sig = [sg for (rc, ms, sg), x in zip(runs.get((n, 'replay'), []), sst.get(n, [])) if x == 'KEEP']
+    keep = bool(kept_sig)
     native = nq(n) > 0 and kept(n) != 0
-    gate_ok = ok and key_ok; ok = gate_ok and cost_ok and native
+    gate_ok = ok and key_ok; ok = gate_ok and cost_ok and native and not keep
     why = 'yes' if ok else ('no (no native answer)' if gate_ok and cost_ok else ('no (cost)' if gate_ok else ('no (key)' if not key_ok else 'no')))
-    R = E if ok else B + sig
+    R = E if ok else B + (st.median(kept_sig) if keep else sig)
     SB += B; SK += E; SR += R
     rcs = '%s/%s' % (','.join(str(x[0]) for x in runs.get((n, 'plain'), [])), ','.join(str(x[0]) for x in runs.get((n, 'replay'), [])))
     kx = '%.2f' % (B / E) if all(x[0] == 0 for x in runs.get((n, 'replay'), [])) else 'n/a (replay rc!=0)'

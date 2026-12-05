@@ -1,11 +1,16 @@
 import sys,re
 dag,mp=sys.argv[1],sys.argv[2]
-N={};Q=[]
+N={};Q=[];D={}
 for l in open(dag):
     t=l.split()
     if not t or t[0]=='N': continue
     if t[0]=='Q': Q.append((int(t[1]),[int(x) for x in t[3:3+int(t[2])]])); continue
     op,i=t[0],int(t[1])
+    if op=='L': D[i]=(op,[],[float(t[2]),float(t[3])])
+    elif op in 'CWV': D[i]=(op,[int(t[2])],[float(x) for x in t[3:]])
+    elif op=='M': D[i]=(op,[int(t[2])],[float(x) for x in t[3:7]])
+    elif op=='P': D[i]=(op,[int(t[2]),int(t[3])],[])
+    elif op in 'AROGBX': D[i]=(op,[int(x) for x in t[3:3+int(t[2])]],[])
     if op in 'AROGB': N[i]=(op,[int(x) for x in t[3:3+int(t[2])]])
     elif op=='P': N[i]=(op,[int(t[2]),int(t[3])])
     elif op in 'MCWV': N[i]=(op,[int(t[2])])
@@ -18,6 +23,9 @@ for l in open(mp):
     if m: QS[int(m.group(1))]=m.group(3); continue
     m=re.match(r'^(\d+) (.*?)(?: = (.*))?$',l)
     if m: T[int(m.group(1))]=(m.group(2),m.group(3))
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import tv_order
+HYP={i for i,(lab,_) in T.items() if lab=='hyp'}
+TIE=[False]; EV={False:tv_order.Eval(D,HYP,False),True:tv_order.Eval(D,HYP,True)}; NEG=[False]
 def hasC(i): op,ch=N[i]; return op=='C' or any(hasC(x) for x in (ch or []))
 def P(i,ctx):
     op,ch=N[i]; nm=T.get(i,('?',None))[0]
@@ -30,14 +38,25 @@ def P(i,ctx):
         return '(?C %s)'%nm
     c=[P(x,ctx) for x in ch]
     if op=='G': return '(negated %s)'%c[0]
-    if op=='W' and nm.startswith('inverted ii:'): return '((inverted (inheritance-implication %s) with WITH*) %s)'%(nm[12:],c[0])
-    if op=='W' and nm.startswith('inverted '): return '((inverted %s with WITH*) %s)'%(nm[9:],c[0])
+    if op in 'WV' and nm.startswith('inverted '):
+        # v3.2: the exporter's label carries the base-rate proofs ('inverted NAME with PA PB'); older maps have none
+        name,_,w=nm[9:].partition(' with ')
+        if name.startswith('ii:'): name='(inheritance-implication %s)'%name[3:]
+        return '((inverted %s with %s) %s)'%(name,w or 'WITH*',c[0])
     if op=='B': return '(conjunction %s)'%' '.join(c)
-    if op=='V' and nm.startswith('inverted '): return '((inverted %s with WITH*) %s)'%(nm[9:],c[0])
     if op=='P' and nm.startswith('eres'): return '(conjunction %s %s)'%(c[0],c[1])
     if op=='P' and nm.startswith('proj '): return '((proj %s %s) %s)'%(nm[5:],c[0],c[1])
     if op=='A': return '(conjunction %s)'%' '.join(c)
     if op=='O': return '(disjunction %s)'%' '.join(c)
+    if op=='R' and len(ch)==2:
+        # v3.2 (cos answer 3 Q2): RevisionMergeProof prints the more confident proof first (ties: arrival order,
+        # here the kernel's child order; two point TVs (c>=1) keep the order too). TVs in this rendering context.
+        ta,tb=EV[NEG[0]](ch[0]),EV[NEG[0]](ch[1])
+        if ta[1]<tb[1] and not (ta[1]>=1.0 and tb[1]>=1.0): c=[c[1],c[0]]
+        # equal confidences: the chainer keeps arrival order, which depends on its search (deductionrevision ctx 2
+        # vs 3). Not predictable here, so the query gets no native proof and falls back to the chainer.
+        if ta[1]==tb[1] and not (ta[1]>=1.0 and tb[1]>=1.0): TIE[0]=True
+        return '(merge/revision %s)'%' '.join(c)
     if op=='R': return '(merge/revision %s)'%' '.join(c)
     if op=='M' and nm.startswith('lift ') and N[ch[0]][0]=='A':
         cc=[P(x,ctx) for x in N[ch[0]][1]]
@@ -47,9 +66,13 @@ def P(i,ctx):
     return '(?%s)'%op
 k=0
 for qi,roots in Q:
+    TIE[0]=False
     if len(roots)==2: pr='(total-implication %s %s)'%(P(roots[0],k),P(roots[1],k+1)); k+=2
-    elif hasC(roots[0]): pr='(inheritance-implication-fold (total-implication %s %s))'%(P(roots[0],k),P(roots[0],k+1)); k+=2
+    elif hasC(roots[0]):
+        a=P(roots[0],k); NEG[0]=True; b=P(roots[0],k+1); NEG[0]=False
+        pr='(inheritance-implication-fold (total-implication %s %s))'%(a,b); k+=2
     else: pr=P(roots[0],k)
     ns=T.get(roots[0],(None,None))[1]
     st=ns if (ns and 'HYP*' not in ns) else QS.get(qi)
+    if TIE[0]: sys.stderr.write('TIE %d %s: merge/revision operands with equal confidence, order is search-dependent; no native proof\n'%(qi,st)); continue
     print('Q',qi,st,pr)

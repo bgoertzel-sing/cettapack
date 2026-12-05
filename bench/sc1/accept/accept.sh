@@ -10,7 +10,7 @@ H=$(cd $(dirname $0) && pwd); SC1=$(cd $H/.. && pwd); ROOT=$(cd $SC1/../.. && pw
 OUT=${1:?outdir}; shift; mkdir -p $OUT/o; RUNS=${RUNS:-3}; TMO=${TMO:-1200}
 IMG=${IMG:-/hive/protomega2/work/tmp/scp1/img2}; X=$IMG/examples
 export LD_LIBRARY_PATH=/hive/protomega2/work/toolchain/env/lib:${LD_LIBRARY_PATH:-}
-EXP=$ROOT/bench/s1/kernel/export_kb3.py; KERN=$IMG/cetta; CACHE=$OUT/cache; CCACHE=$OUT/ccache; TV=$IMG/tv_formulas.metta
+EXP=$ROOT/bench/s1/kernel/export_kb3.py; KERN=$IMG/cetta; CACHE=$OUT/cache; CCACHE=$OUT/ccache; KEEP=$OUT/ccache/keep; TV=$IMG/tv_formulas.metta
 # review 1: full replay key = static forms + queries + exporter + cetta binary (kernel) + PeTTaChainer image
 # (.metta in IMG + lib/, includes tv_formulas.metta) + TV lib + deny list. The router check is the C t_cc (TCC),
 # which also checks the sha256 of the captured replay file stored in its cache entry (t_cc put).
@@ -48,12 +48,24 @@ for n in "$@"; do
     [ $((r % 2)) = 0 ] && ARMS=$(echo $ARMS | tr ' ' '\n' | tac | tr '\n' ' ')
     for a in $ARMS; do
       f=$X/acc_$n.$a.metta; [ $a = plain ] && f=$X/$n.metta
-      sst=-; if [ $a = replay ]; then s=$(now); cr=$($TCC cc $X/$n.metta $CCACHE $KEYOPT --replay $f); vs=$(ms $s); sst=${cr%% *}; echo "$cr" > $OUT/o/$n.r$r.sig; [ "$sst" = HIT ] || f=$X/$n.metta; else vs=0; fi
-      set -- $(crun $n.$a.r$r $f); echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out) sigst=$sst" | tee -a $OUT/log.txt
+      sst=-; if [ $a = replay ] && [ -f $KEEP/$n ]; then
+        # v3.2 fix (a): pre-check for files the router keeps on the chainer. Shell builtins only, no process. Running the
+        # original file is correct whatever the key, so a stale marker can only cost speed, never output. Edited file -> full check.
+        s=$(now); if [ -f $KEEP/$n ] && [ ! $X/$n.metta -nt $KEEP/$n ]; then sst=KEEP; f=$X/$n.metta; fi; vs=$(ms $s); echo "${sst} keep-marker" > $OUT/o/$n.r$r.sig
+      fi
+      if [ $a = replay ] && [ "$sst" != KEEP ]; then s=$(now); cr=$($TCC cc $X/$n.metta $CCACHE $KEYOPT --replay $f); vs=$(ms $s); sst=${cr%% *}; echo "$cr" > $OUT/o/$n.r$r.sig; [ "$sst" = HIT ] || f=$X/$n.metta; elif [ $a != replay ]; then vs=0; fi
+      set -- $(crun $n.$a.r$r $f); [ $a = replay ] && { rp1=$2; vs1=$vs; sst1=$sst; }; echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out) sigst=$sst" | tee -a $OUT/log.txt
     done
     g=FAIL; cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.replay.r$r.out && [ "$(grep "^$n plain r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" = "$(grep "^$n replay r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" ] && g=PASS
     c=-; [ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.capexp.out && c=EQ || c=DIFF; }
     echo "GATE $n r$r replay_vs_plain=$g capture_expanded_vs_plain=$c" | tee -a $OUT/log.txt
+    # v3.2 fix (a): after round 1 the router decides (same rules as summ.py: gate, capture, key HIT, cost, native answer).
+    # Files kept on the chainer get a keep marker; later rounds take the builtin pre-check instead of the t_cc process.
+    if [ $r = 1 ]; then keep=0; [ $g = PASS ] || keep=1; [ "$c" = DIFF ] && keep=1; [ $co = 1 ] && keep=1; [ "$sst1" = HIT ] || keep=1
+      [ "${t_cap:-0}" -gt 0 ] 2>/dev/null && [ $((rp1+vs1)) -ge $t_cap ] && keep=1; [ "${t_cap:-0}" = 0 ] && keep=1
+      grep -Eq 'kept 0( |$)|queries 0( |$)' $OUT/o/$n.gen.log && keep=1
+      if [ $keep = 1 ]; then mkdir -p $KEEP; touch $KEEP/$n; echo "KEEP $n after r1 (chainer)" | tee -a $OUT/log.txt; fi
+    fi
     r=$((r+1))
   done
 done
