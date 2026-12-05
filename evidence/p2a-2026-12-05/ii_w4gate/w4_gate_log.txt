@@ -1,0 +1,9 @@
+# w4_gate 2026-12-05T09:37:18Z load=5.48 5.33 5.33 TMO=2400 ref=08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2 w4=45a0711a
+CSIG cold MISS 7a315615bd744f4b7034383f45d84fdd-1697058aaf86ea18 sig_ms=239.98 export_ms=890.74 /hive/protomega2/work/tmp/p2a/w4g/ccache/7a315615bd744f4b7034383f45d84fdd-1697058aaf86ea18/kb.dag wall_ms=1196
+CAPTURE rc=0 ms=1449141 lines=39941
+PUT 7a315615bd744f4b7034383f45d84fdd-1697058aaf86ea18
+COLD s1_w4 sig_py_ms=48967 csig_ms=1196 proofs_ms=56 gen_ms=2718 capture_ms=1449141 mkreplay_ms=2740 capture_expanded_vs_ref=EQ
+s1_w4 replay r1 rc=0 ms=4013 sig_ms=296 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+s1_w4 replay r2 rc=0 ms=2662 sig_ms=190 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+s1_w4 replay r3 rc=0 ms=2948 sig_ms=198 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+W4_GATE_DONE
