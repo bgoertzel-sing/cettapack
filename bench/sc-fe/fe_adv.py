@@ -16,7 +16,11 @@ def rd(w): return open(X + w + '.metta').read()
 def sub1(t, a, b):
     assert t.count(a) >= 1, a; return t.replace(a, b, 1)
 IMP = '!(import! &self ../petta_chainer)'
-S, E, M = rd('smokes'), rd('existential_residual'), rd('machine_failure_inversion')
+S, E, M, R = rd('smokes'), rd('existential_residual'), rd('machine_failure_inversion'), rd('raveninduction')
+BASES = {'smokes': S, 'existential_residual': E, 'machine_failure_inversion': M, 'raveninduction': R}
+FAB = '!(compileadd smokesKb (: friendAnnaBob'
+VARR = '\n!(compileadd smokesKb (: fxaVarRule (Implication ($r $x) (Inheritance $x (IntSet cancerous))) (STV 0.5 0.5)))\n'
+DUPR = '!(compileadd smokesKb (: fxaRule (Implication (Inheritance $x (IntSet smokes)) (Inheritance $x (IntSet cancerous))) (STV 0.5771 0.4388)))\n'
 LIBS = {'sci_fxa_speclib': '!(set-specializing-predicate Symmetric)\n',
         'sci_fxa_specdef': '(= (fxa-helper $p) (set-specializing-predicate $p))\n',
         'sci_fxa_plainlib': '(= (fxa-plain) 1)\n'}
@@ -29,7 +33,12 @@ CASES = [  # name, base text, edited text, expected verdict
  ('changed_base_rate', M, None, 'not_covered'),
  ('inversion_only_functor_tv', M, None, 'covered'),
  ('exists_rule_ctv', E, sub1(E, '(CTV (STV 0.95 0.9) (STV 0.0 1.0))', '(CTV (STV 0.85 0.9) (STV 0.0 1.0))'), 'covered'),
- ('exists_body_atom', E, sub1(E, '(Chases $dog $cat))))', '(Chases $dog $cat) (Cat $cat))))'), 'covered'),
+ ('exists_body_atom', E, sub1(E, '(Chases $dog $cat))))', '(Chases $dog $cat) (Cat $cat))))'), 'not_covered'),   # r2: body change = new derivation
+ # review-1 r2 fixtures
+ ('drop_bang_fact', S, sub1(S, FAB, FAB[1:]), 'not_covered'),                       # F4: form no longer executed
+ ('var_head_base_tv', S + VARR, sub1(S + VARR, '(Product Anna Bob) friend) (STV 1.0 0.9)', '(Product Anna Bob) friend) (STV 0.9 0.9)'), 'not_covered'),   # F5 reason path
+ ('parallel_rule_add', S, sub1(S, FAB, DUPR + FAB), 'not_covered'),                 # F1: second derivation of a concluded atom
+ ('tv_at_merge', R, None, 'not_covered'),                                           # F1: raveninduction e1 (base has merge/revision)
  ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'covered'),
 ]
 def fill(c):
@@ -39,6 +48,8 @@ def fill(c):
         m = re.search(r'!\(set-base-rate machineInverseKb[^!]*?(\d\.\d+)', b); e = b[:m.start(1)] + '0.33' + b[m.end(1):]
     if n == 'inversion_only_functor_tv':
         m = re.search(r'\(: observedPressStopped[^!]*?\(STV ([0-9.]+)', b); e = b[:m.start(1)] + '0.85' + b[m.end(1):]
+    if n == 'tv_at_merge':
+        m = re.search(r'\(: rv1RavenObserved[^!]*?\(STV [0-9.]+ ([0-9.]+)', b); e = b[:m.start(1)] + '0.781' + b[m.end(1):]
     return n, b, e, x
 def main():
     wd, out = sys.argv[1], sys.argv[2]; gate = '--no-gate' not in sys.argv; os.makedirs(wd, exist_ok=True)
@@ -46,7 +57,9 @@ def main():
     for c in CASES:
         n, b, e, x = fill(c); bp, ep, pref = X + 'sci_fxa_%s_base.metta' % n, X + 'sci_fxa_%s.src.metta' % n, X + 'sci_fxa_%s' % n
         assert b != e, n; open(bp, 'w').write(b); open(ep, 'w').write(e); rec = os.path.join(wd, 'rec', n); os.makedirs(rec, exist_ok=True)
-        subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), bp, rec, '--img', IMG, '--routed', '1', '--fe-check', FC], check=True, stdout=subprocess.DEVNULL)
+        w = next((k for k, v in BASES.items() if v == b), None)   # unchanged workload base: its 1a capture gives the merge flag
+        cap = ['--capture', os.path.join(os.environ['BASECAP_DIR'], w + '.capture.out')] if w and os.environ.get('BASECAP_DIR') else []
+        subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), bp, rec, '--img', IMG, '--routed', '1', '--fe-check', FC] + cap, check=True, stdout=subprocess.DEVNULL)
         r = subprocess.run([FC, 'check', rec, ep], capture_output=True, text=True, errors='replace').stdout.split(); kv = dict(z.split('=', 1) for z in r[2:] if '=' in z)
         R = dict(case=n, expect=x, verdict=r[1], reason=kv.get('reason'), check_ms=float(kv.get('ms', 'nan')), flags=open(os.path.join(rec, 'flags.txt')).read().strip()[:120])
         R['pass_verdict'] = R['verdict'] == x
