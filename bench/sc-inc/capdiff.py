@@ -12,7 +12,11 @@ from forms import X
 IMG = os.environ.get('IMG', '/hive/protomega2/work/tmp/scp1/img2')
 T = os.environ.get('SCINC_TMP', '/hive/protomega2/work/tmp/scinc/cd')
 TMO = int(os.environ.get('TMO', '2400'))
+def wait_load(limit=float(os.environ.get('SCINC_LOAD', '8'))):
+    # task stop-line: no chainer run starts while load1 > 8 (vm2 is shared)
+    while float(open('/proc/loadavg').read().split()[0]) > limit: time.sleep(30)
 def run(src, pre, noq):
+    wait_load()
     cm = os.path.join(X, 'sci_' + os.path.basename(pre) + '.cap.metta')   # imports (../petta_chainer) are relative to examples/
     subprocess.run([sys.executable, os.path.join(H, 'mkcap.py'), src, cm] + (['--noq'] if noq else []), check=True, stdout=subprocess.DEVNULL)
     env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
@@ -42,10 +46,12 @@ if __name__ == '__main__':
     cpos = [i for i, f in enumerate(fs) if f[0] == 'compileadd']          # form index of static compileadd J
     jof = {p: j for j, p in enumerate(cpos)}
     ed = json.load(open(os.path.join(H, 'edits', w + '.json')))['edits']
-    out = open(os.path.join(H, 'out', 'capdiff_%s%s.jsonl' % (w, sfx)), 'a')
+    op = os.path.join(H, 'out', 'capdiff_%s%s.jsonl' % (w, sfx))
+    done = {json.loads(l)['id'] for l in open(op)} if os.path.exists(op) else set()   # resume: skip edits already measured
+    out = open(op, 'a')
     for i in ids or range(len(ed)):
         e = ed[i]
-        if e['op'] == 'none': continue
+        if e['op'] == 'none' or i in done: continue
         src = os.path.join(T, '%s.e%d.metta' % (w, i)); apply(w, i, src); pre = os.path.join(T, '%s.e%d%s' % (w, i, sfx))
         rc, ms = run(src, pre, noq)
         rec = dict(workload=w, id=i, cls=e['class'], op=e['op'], rc=rc, ms=round(ms), base_ms=round(bms), n_cap=len(bC))

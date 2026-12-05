@@ -8,6 +8,7 @@ from edits import spans, H
 from forms import X
 from capdiff import IMG, T, caps
 def runprog(lines, tag):
+    from capdiff import wait_load; wait_load()
     cm = os.path.join(X, 'sci_fx_%s.cap.metta' % tag); open(cm, 'w').write('\n'.join(lines) + '\n')
     env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
     o = os.path.join(T, 'fx_%s.out' % tag)

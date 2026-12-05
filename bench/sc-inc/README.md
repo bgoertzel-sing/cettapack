@@ -1,6 +1,6 @@
 # bench/sc-inc: incremental update of the Phase 1a cache (design study)
 
-Report: docs/PLN_SC_INC.md. Nothing here changes the kernel, the exporters or the router. The only exporter
+Report: PLN_SC_INC.md (this directory). Nothing here changes the kernel, the exporters or the router. The only exporter
 copy is the instrumented one written by mkseg_exporter.py (one extra stderr line per query); depmap.py
 checks that its dag and map match the original's byte for byte on every base.
 
@@ -19,15 +19,20 @@ Scratch: /hive/protomega2/work/tmp/scinc (SCINC_TMP). Load rule: chainer runs on
 | fx.py P | each form compiled alone vs in context (stale-line canary); fixtures/fx_spec.metta must mismatch | out/fx.jsonl |
 | cappart.py W | partial work per edit: compile only the new/changed form; sha vs in-context line | out/cappart_W.jsonl |
 | proto.py W ID BASECAP | prototype: memo-patched replay file vs 1a cold path, byte compare | out/proto.jsonl |
+| memochk.py W BASECAP N [SEED] | N seeded unedited forms compiled alone vs the base's 1a in-context capture (w4 check without a 30-min edited capture) | out/memochk_W.jsonl |
+| summ.py ACC_LOG W4_LOG | tables 0-2 of the report (1a cold ledger, dependency map, cost per edit) | out/tables.md |
+| mkseg_exporter.py OUT | writes the instrumented export_kb3 copy (SEGSTART lines) used by depmap.py | |
 
 Reproduce (in order; the w4 lines are heavy):
 ```
 for w in smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen s1_w4; do python3 edits.py gen $w; done
 for w in smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen s1_w4; do python3 depmap.py $w; done
 python3 relevance.py smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen s1_w4
-python3 relevance.py --naive smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen
+python3 relevance.py --naive smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen s1_w4
 for w in toothbrush machine_failure_inversion deductionrevision smokes s0_w3_benchgen; do python3 capdiff.py $w --noq; python3 cappart.py $w; done
 for w in toothbrush machine_failure_inversion deductionrevision smokes s0_w3_benchgen; do python3 iso.py $w --shuffle 1; python3 iso.py $w --half 2; done
 for f in fixtures/*.metta; do python3 fx.py $f; done
 for i in 5 6 7 8 0 1; do python3 proto.py s0_w3_benchgen $i $ACC/o/s0_w3_benchgen.capture.out; done   # ACC = 1a v3.2 acceptance dir
+python3 cappart.py s1_w4; python3 memochk.py s1_w4 $W4/o/s1_w4.capture.out 40   # W4 = 1a w4 gate dir (capture.out of the unedited w4)
+python3 summ.py $ACC/log.txt $W4/log.txt > out/tables.md
 ```

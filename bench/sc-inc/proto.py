@@ -36,6 +36,7 @@ subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), src, pref
 R['common_ms'] = ms(t0)
 # full (1a cold capture)
 env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
+from capdiff import wait_load; wait_load()
 t0 = time.time()
 r = subprocess.run(['timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.capture.metta'], cwd=IMG, stdout=open(pref + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
 R['full_capture_ms'] = ms(t0); R['full_rc'] = r.returncode

@@ -24,6 +24,7 @@ else: ca = sorted(rng.sample(ca, max(1, len(ca) // 2)))
 prog = ['(= (pln-cap $j $rs) (cap $j $rs))'] + pre + ['!(pln-cap %d (collapse %s))' % (j, f[1:]) for j, f in ca]
 cm = os.path.join(X, 'sci_iso_%s.cap.metta' % w); open(cm, 'w').write('\n'.join(prog) + '\n')
 env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
+from capdiff import wait_load; wait_load()
 o = os.path.join(T, '%s.iso%s%d.out' % (w, mode[2:], seed)); t0 = time.time()
 r = subprocess.run(['timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', cm],
                    cwd=IMG, stdout=open(o, 'w'), stderr=subprocess.DEVNULL, env=env)

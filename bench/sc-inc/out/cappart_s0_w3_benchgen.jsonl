@@ -1,0 +1,21 @@
+{"workload": "s0_w3_benchgen", "id": 0, "cls": "tv", "op": "replace", "rc": 0, "ms": 116, "line_sha": "23abd91e6f90bbc9", "ref_sha": "23abd91e6f90bbc9", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 1, "cls": "tv", "op": "replace", "rc": 0, "ms": 105, "line_sha": "214585749dbd319f", "ref_sha": "214585749dbd319f", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 2, "cls": "tv", "op": "replace", "rc": 0, "ms": 114, "line_sha": "23f4f62e51f11846", "ref_sha": "23f4f62e51f11846", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 3, "cls": "tv", "op": "replace", "rc": 0, "ms": 94, "line_sha": "cc4caf247c93e148", "ref_sha": "cc4caf247c93e148", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 4, "cls": "tv", "op": "replace", "rc": 0, "ms": 84, "line_sha": "6b0cbbdfcd01200f", "ref_sha": "6b0cbbdfcd01200f", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 5, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 84, "line_sha": "3e7f230dd06bce43", "ref_sha": "3e7f230dd06bce43", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 6, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 81, "line_sha": "a8eae54ac895e441", "ref_sha": "a8eae54ac895e441", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 7, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 114, "line_sha": "2886437b60b1265e", "ref_sha": "2886437b60b1265e", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 8, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 113, "line_sha": "2fd6ecc2a1d18034", "ref_sha": "2fd6ecc2a1d18034", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 9, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 10, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 11, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 12, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 13, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 128, "line_sha": "453da7cbd0c11f75", "ref_sha": "453da7cbd0c11f75", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 14, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 124, "line_sha": "bb16bd4d58831299", "ref_sha": "bb16bd4d58831299", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 15, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 100, "line_sha": "d7668e69cc705983", "ref_sha": "d7668e69cc705983", "byte_equal": true}
+{"workload": "s0_w3_benchgen", "id": 16, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 17, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 18, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 19, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s0_w3_benchgen", "id": 20, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}

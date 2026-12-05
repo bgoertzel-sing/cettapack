@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sc-inc: tables for docs/PLN_SC_INC.md from out/*.jsonl and the 1a cold ledger (COLD lines).
+"""sc-inc: tables for bench/sc-inc/PLN_SC_INC.md from out/*.jsonl and the 1a cold ledger (COLD lines).
 usage: summ.py ACC_LOG W4_LOG > out/tables.md"""
 import sys, os, json, re, statistics as st
 from edits import H
@@ -7,13 +7,30 @@ O = os.path.join(H, 'out')
 WL = ['smokes', 'deductionrevision', 'toothbrush', 'machine_failure_inversion', 's0_w3_benchgen', 's1_w4']
 SH = {'smokes': 'smokes', 'deductionrevision': 'deductionrevision', 'toothbrush': 'toothbrush', 'machine_failure_inversion': 'mfi', 's0_w3_benchgen': 'w3', 's1_w4': 'w4'}
 CL = ['tv', 'fact_add', 'fact_rm', 'rule_add', 'rule_rm', 'query_add']
-def J(p): return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+def J(p):
+    # one row per edit id (a resumed run can repeat an id: the first row is kept)
+    if not os.path.exists(p): return []
+    seen = set(); out = []
+    for l in open(p):
+        r = json.loads(l); k = r.get('id', len(out))
+        if k in seen: continue
+        seen.add(k); out.append(r)
+    return out
 cold = {}
 for lg in sys.argv[1:3]:
     for l in open(lg):
         m = re.match(r'^COLD (\S+) (.*)', l)
         if m: cold[m.group(1)] = {k: float(v) for k, v in re.findall(r'(\w+)=([0-9.]+)', m.group(2))}
 P = print
+P('### Table 0. 1a cold ledger of the unedited files (ms; 1a v3.2 acceptance log, w4 from the v3.1 w4 gate log)\n')
+P('| workload | export (python, in sigcache) | proofs | gen | capture (chainer, whole file) | mk_replay | capture share |')
+P('|---|---|---|---|---|---|---|')
+for w in WL:
+    c = cold.get(w)
+    if not c: continue
+    ex = c.get('export_py_ms', c.get('sig_py_ms', 0)); tot = ex + c.get('proofs_ms', 0) + c.get('gen_ms', 0) + c.get('capture_ms', 0) + c.get('mkreplay_ms', 0)
+    P('| %s | %.0f | %.0f | %.0f | %.0f | %.0f | %.1f%% |' % (SH[w], ex, c.get('proofs_ms', 0), c.get('gen_ms', 0), c.get('capture_ms', 0), c.get('mkreplay_ms', 0), 100 * c.get('capture_ms', 0) / tot))
+P('')
 P('### Table 1. Dependency map: what one edit changes (measured, byte-compared)\n')
 P('dag: changed query segments / segments, after relocation (depmap.py; full re-export per edit). cap: capture lines '
   'changed besides the edited form\'s own line, out of the lines before and after it (capdiff.py --noq).\n')
@@ -52,7 +69,7 @@ for w in WL:
     pc = [r['ms'] for r in Cp]
     pmed = st.median(pc) if pc else None; pmax = max(pc) if pc else None
     beq = [r for r in Cp if 'byte_equal' in r]
-    full = ex + pg + cap; part = ex + pg + (pmed or 0)
-    P('| %s | %.0f | %.0f | %.0f | %s | %s | %.0f | %.0f | %.1fx | %s |' % (SH[w], ex, pg, cap, '%.0f' % noq if noq else 'not run',
-      '%.0f / %.0f' % (pmed, pmax) if pc else 'not run', full, part, full / part if part else 0,
+    full = ex + pg + cap; part = ex + pg + pmed if pc else None   # no partial number without a measured partial cap
+    P('| %s | %.0f | %.0f | %.0f | %s | %s | %.0f | %s | %s | %s |' % (SH[w], ex, pg, cap, '%.0f' % noq if noq else 'not run',
+      '%.0f / %.0f' % (pmed, pmax) if pc else 'not run', full, '%.0f' % part if pc else 'not run', '%.1fx' % (full / part) if pc else 'n/a',
       '%d/%d' % (sum(r['byte_equal'] for r in beq), len(beq)) if beq else 'not run'))
