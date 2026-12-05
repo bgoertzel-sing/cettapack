@@ -2,7 +2,8 @@
 """sc-fe Do 3: background whole-file chainer gate for a fast-rebuilt edit. Never on the query path.
 Runs PREF.capture.metta through the chainer at nice 19, one gate at a time (flock on MEMO/.gate.lock),
 builds the full replay and compares it byte for byte with the fast replay (PREF.replay.metta).
-  agree    -> ledger line 'agree'
+  agree    -> ledger line 'agree'. If the capture aborts (rc != 0, no cap lines) the gate compares the plain
+              program's chainer output with the fast replay's output instead (mode answer_lines).
   mismatch -> REVOKE at once: the memo entries of every differing cap line are deleted and the program
               sha is written to MEMO/revoked (the router then takes the full path for it), a loud
               'FE-GATE MISMATCH' line goes to stderr, and the ledger mismatch counter goes up.
@@ -30,11 +31,26 @@ def main():
     r = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.capture.metta'],
                        cwd=IMG, stdout=open(p + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
     R['gate_ms'] = round((time.time() - t0) * 1000); R['gate_rc'] = r.returncode
-    subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, check=True)
-    full = open(p + '.replay.metta', 'rb').read(); fcntl.flock(lk, fcntl.LOCK_UN)
-    R['agree'] = (r.returncode == 0 and full == fast)
+    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if r.returncode == 0 and mk.returncode == 0:
+        R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
+    else:
+        # the whole-file capture aborted (rc != 0: e.g. the program's own !(test ...) fails after a TV edit, and the
+        # chainer then prints no cap lines), so there is no full replay to compare. Fall back to the router rule:
+        # the plain edited program, run by the chainer, must print exactly what the fast replay prints.
+        R['mode'] = 'answer_lines'; t1 = time.time()
+        pl = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', a.prog],
+                            cwd=IMG, capture_output=True, env=env)
+        os.replace(p + '.fast.replay.metta', p + '.replay.metta')
+        fa = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.replay.metta'],
+                            cwd=IMG, capture_output=True, env=env)
+        os.replace(p + '.replay.metta', p + '.fast.replay.metta')
+        R['plain_ms'] = round((time.time() - t1) * 1000); R['plain_rc'] = pl.returncode; R['fast_rc'] = fa.returncode
+        R['agree'] = pl.returncode == fa.returncode and pl.stdout == fa.stdout and len(pl.stdout) > 0
+    fcntl.flock(lk, fcntl.LOCK_UN)
     if not R['agree']:
-        fc, gc = caps(p + '.partcap'), caps(p + '.capout'); diff = sorted(j for j in set(fc) | set(gc) if fc.get(j) != gc.get(j))
+        fc, gc = caps(p + '.partcap'), caps(p + '.capout')
+        diff = sorted(j for j in set(fc) | set(gc) if fc.get(j) != gc.get(j)) if gc else sorted(fc)   # no gate caps: revoke every entry used
         pre, ca = rb.split(rb.forms(a.prog)); iid = rb.imgid(); gone = 0
         for j in diff:
             if j < len(ca):

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""sc-fe Do 5: adversarial fixtures for the fast coverage check. Writes base/edited pairs into the image's examples
+dir (imports resolve there), runs fe_check record + fe_base on the base and fe_check check on the edit; for a
+COVERED edit also fe_rebuild + fe_verify (the background gate must agree). -> OUT.jsonl
+usage: fe_adv.py WORKDIR OUT.jsonl [--no-gate]
+Cases (expect): imported specializing predicate (not_covered), imported file that only mentions one in a
+definition (not_covered), added spec directive (not_covered), added import (not_covered), changed set-base-rate
+(not_covered), inversion-only functor fact TV (covered, gate agree), Exists-body rule CTV (covered, gate agree),
+Exists-body atom change (covered, gate agree), fact on an Exists-body functor (covered, gate agree)."""
+import sys, os, json, subprocess, re, time
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sc-inc'))
+from forms import X
+from capdiff import IMG
+FC = '/hive/protomega2/work/tmp/fe/fe_check'
+def rd(w): return open(X + w + '.metta').read()
+def sub1(t, a, b):
+    assert t.count(a) >= 1, a; return t.replace(a, b, 1)
+IMP = '!(import! &self ../petta_chainer)'
+S, E, M = rd('smokes'), rd('existential_residual'), rd('machine_failure_inversion')
+LIBS = {'sci_fxa_speclib': '!(set-specializing-predicate Symmetric)\n',
+        'sci_fxa_specdef': '(= (fxa-helper $p) (set-specializing-predicate $p))\n',
+        'sci_fxa_plainlib': '(= (fxa-plain) 1)\n'}
+def tv(t, name, old, new): return sub1(t, re.search(r'\(: %s\b[^!]*?%s' % (name, re.escape(old)), t).group(0), re.search(r'\(: %s\b[^!]*?%s' % (name, re.escape(old)), t).group(0).replace(old, new))
+CASES = [  # name, base text, edited text, expected verdict
+ ('imported_spec', sub1(S, IMP, IMP + '\n!(import! &self sci_fxa_speclib)'), None, 'not_covered'),
+ ('imported_spec_definition_only', sub1(S, IMP, IMP + '\n!(import! &self sci_fxa_specdef)'), None, 'not_covered'),
+ ('added_spec_directive', S, sub1(S, IMP, IMP + '\n!(set-specializing-predicate Symmetric)'), 'not_covered'),
+ ('added_import', S, sub1(S, IMP, IMP + '\n!(import! &self sci_fxa_plainlib)'), 'not_covered'),
+ ('changed_base_rate', M, None, 'not_covered'),
+ ('inversion_only_functor_tv', M, None, 'covered'),
+ ('exists_rule_ctv', E, sub1(E, '(CTV (STV 0.95 0.9) (STV 0.0 1.0))', '(CTV (STV 0.85 0.9) (STV 0.0 1.0))'), 'covered'),
+ ('exists_body_atom', E, sub1(E, '(Chases $dog $cat))))', '(Chases $dog $cat) (Cat $cat))))'), 'covered'),
+ ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'covered'),
+]
+def fill(c):
+    n, b, e, x = c
+    if n.startswith('imported_spec'): e = sub1(b, '(STV 0.4 0.9)', '(STV 0.45 0.9)')
+    if n == 'changed_base_rate':
+        m = re.search(r'!\(set-base-rate machineInverseKb[^!]*?(\d\.\d+)', b); e = b[:m.start(1)] + '0.33' + b[m.end(1):]
+    if n == 'inversion_only_functor_tv':
+        m = re.search(r'\(: observedPressStopped[^!]*?\(STV ([0-9.]+)', b); e = b[:m.start(1)] + '0.85' + b[m.end(1):]
+    return n, b, e, x
+def main():
+    wd, out = sys.argv[1], sys.argv[2]; gate = '--no-gate' not in sys.argv; os.makedirs(wd, exist_ok=True)
+    for k, v in LIBS.items(): open(X + k + '.metta', 'w').write(v)
+    for c in CASES:
+        n, b, e, x = fill(c); bp, ep, pref = X + 'sci_fxa_%s_base.metta' % n, X + 'sci_fxa_%s.src.metta' % n, X + 'sci_fxa_%s' % n
+        assert b != e, n; open(bp, 'w').write(b); open(ep, 'w').write(e); rec = os.path.join(wd, 'rec', n); os.makedirs(rec, exist_ok=True)
+        subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), bp, rec, '--img', IMG, '--routed', '1', '--fe-check', FC], check=True, stdout=subprocess.DEVNULL)
+        r = subprocess.run([FC, 'check', rec, ep], capture_output=True, text=True).stdout.split(); kv = dict(z.split('=', 1) for z in r[2:] if '=' in z)
+        R = dict(case=n, expect=x, verdict=r[1], reason=kv.get('reason'), check_ms=float(kv.get('ms', 'nan')), flags=open(os.path.join(rec, 'flags.txt')).read().strip()[:120])
+        R['pass_verdict'] = R['verdict'] == x
+        if gate and R['verdict'] == 'covered':
+            j = json.loads(subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), ep, pref, '--memo', os.path.join(wd, 'memo')], capture_output=True, text=True).stdout.strip().split('\n')[-1])
+            R.update(rebuild_ok=j.get('ok'), memo_miss=j.get('memo_miss'))
+            if j.get('ok'):
+                v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), ep, pref, '--memo', os.path.join(wd, 'memo'), '--ledger', os.path.join(wd, 'ledger.tsv')], capture_output=True, text=True)
+                try: vj = json.loads(v.stdout.strip().split('\n')[-1]); R.update(agree=vj['agree'], mode=vj.get('mode'), gate_ms=vj['gate_ms'])
+                except ValueError: R['verify_err'] = v.stderr[-300:]
+        open(out, 'a').write(json.dumps(R) + '\n'); print(json.dumps(R), flush=True)
+if __name__ == '__main__': main()

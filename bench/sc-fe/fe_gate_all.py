@@ -23,15 +23,19 @@ for r in rows:
     R['verdict'] = c[1]; R['check_ms'] = float(dict(x.split('=', 1) for x in c[2:] if '=' in x)['ms'])
     rb = [sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo]
     if w not in seeded: rb += ['--seed', edits.X + w + '.metta', os.path.join(BASECAP_DIR, w + '.capture.out')]; seeded.add(w)
-    wait_load(); t0 = time.time(); j = json.loads(subprocess.run(rb, capture_output=True, text=True).stdout.strip().split('\n')[-1])
+    wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True)
+    try: j = json.loads(q.stdout.strip().split('\n')[-1])
+    except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
     R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'b1_ms', 'memo_miss', 'forms', 'ok') if k in j})
     if j.get('ok'):
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)
         R['answer_ms'] = round((time.time() - t0) * 1000); R['answer_rc'] = a.returncode
         wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True)
-        vj = json.loads(v.stdout.strip().split('\n')[-1]); R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
-        if not vj['agree']: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
+        try: vj = json.loads(v.stdout.strip().split('\n')[-1])
+        except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
+        R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
+        if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
     for f in os.listdir(edits.X):
         if f.startswith('sci_fe_%s_e%d.' % (w, i)): os.remove(os.path.join(edits.X, f))
