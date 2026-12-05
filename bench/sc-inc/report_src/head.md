@@ -44,3 +44,5 @@ Prototype (Do 4, w3, fact_add and tv edits): {PROTOSHORT}
 
 Open: the routing decision above is for cos/Ben. Some w4 numbers are estimated from the 1a ledger. Section 7
 lists what else is uncertain.
+The task branch hive/t-2026-12-05-cettapack-sc-incremental-cache-design exists only locally on the protomega2
+host (work/scinc-wt). Pushing was refused because the cettapack deploy key is read-only, the same as for sc-p1.
