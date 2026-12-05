@@ -9,17 +9,17 @@
                               on any difference. The query path never waits for it.
 usage: fe_route.py PROG PREF --rec BASE_RECORD --memo DIR --ledger FILE"""
 import sys, os, subprocess, argparse, time, json
-H = os.path.dirname(os.path.abspath(__file__)); FC = os.environ.get('FE_CHECK', '/hive/protomega2/work/tmp/fe/fe_check')
+H = os.path.dirname(os.path.abspath(__file__)); FC = os.environ.get('FE_CHECK', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fe_check'))
 def main():
     if os.environ.get('CETTAPACK_FAST_EDIT') != '1': print('FE off'); sys.exit(3)
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('pref'); ap.add_argument('--rec', required=True)
     ap.add_argument('--memo', required=True); ap.add_argument('--ledger', required=True); a = ap.parse_args()
     import hashlib; psha = hashlib.sha256(open(a.prog, 'rb').read()).hexdigest(); rv = os.path.join(a.memo, 'revoked')
     if os.path.exists(rv) and psha in open(rv).read().split(): print('FE full revoked'); return
-    c = subprocess.run([FC, 'check', a.rec, a.prog], capture_output=True, text=True).stdout.split()
+    c = subprocess.run([FC, 'check', a.rec, a.prog], capture_output=True, text=True, errors='replace').stdout.split()
     kv = dict(x.split('=', 1) for x in c[2:] if '=' in x)
     if len(c) < 2 or c[1] != 'covered': print('FE full', kv.get('reason', 'check-failed')); return
-    t0 = time.time(); r = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), a.prog, a.pref, '--memo', a.memo], capture_output=True, text=True)
+    t0 = time.time(); r = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), a.prog, a.pref, '--memo', a.memo], capture_output=True, text=True, errors='replace')
     try: j = json.loads(r.stdout.strip().split('\n')[-1])
     except ValueError: j = {}
     if not j.get('ok'): print('FE full rebuild'); return

@@ -11,7 +11,7 @@ import sys, os, json, subprocess, re, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sc-inc'))
 from forms import X
 from capdiff import IMG
-FC = '/hive/protomega2/work/tmp/fe/fe_check'
+FC = os.environ.get('FE_CHECK', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fe_check'))
 def rd(w): return open(X + w + '.metta').read()
 def sub1(t, a, b):
     assert t.count(a) >= 1, a; return t.replace(a, b, 1)
@@ -47,16 +47,16 @@ def main():
         n, b, e, x = fill(c); bp, ep, pref = X + 'sci_fxa_%s_base.metta' % n, X + 'sci_fxa_%s.src.metta' % n, X + 'sci_fxa_%s' % n
         assert b != e, n; open(bp, 'w').write(b); open(ep, 'w').write(e); rec = os.path.join(wd, 'rec', n); os.makedirs(rec, exist_ok=True)
         subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), bp, rec, '--img', IMG, '--routed', '1', '--fe-check', FC], check=True, stdout=subprocess.DEVNULL)
-        r = subprocess.run([FC, 'check', rec, ep], capture_output=True, text=True).stdout.split(); kv = dict(z.split('=', 1) for z in r[2:] if '=' in z)
+        r = subprocess.run([FC, 'check', rec, ep], capture_output=True, text=True, errors='replace').stdout.split(); kv = dict(z.split('=', 1) for z in r[2:] if '=' in z)
         R = dict(case=n, expect=x, verdict=r[1], reason=kv.get('reason'), check_ms=float(kv.get('ms', 'nan')), flags=open(os.path.join(rec, 'flags.txt')).read().strip()[:120])
         R['pass_verdict'] = R['verdict'] == x
         if gate and R['verdict'] == 'covered':
-            q = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), ep, pref, '--memo', os.path.join(wd, 'memo')], capture_output=True, text=True)
+            q = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), ep, pref, '--memo', os.path.join(wd, 'memo')], capture_output=True, text=True, errors='replace')
             try: j = json.loads(q.stdout.strip().split('\n')[-1])
             except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-200:]   # fast rebuild failed -> full path
             R.update(rebuild_ok=j.get('ok'), memo_miss=j.get('memo_miss'))
             if j.get('ok'):
-                v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), ep, pref, '--memo', os.path.join(wd, 'memo'), '--ledger', os.path.join(wd, 'ledger.tsv')], capture_output=True, text=True)
+                v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), ep, pref, '--memo', os.path.join(wd, 'memo'), '--ledger', os.path.join(wd, 'ledger.tsv')], capture_output=True, text=True, errors='replace')
                 try: vj = json.loads(v.stdout.strip().split('\n')[-1]); R.update(agree=vj['agree'], mode=vj.get('mode'), gate_ms=vj['gate_ms'])
                 except ValueError: R['verify_err'] = v.stderr[-300:]
         open(out, 'a').write(json.dumps(R) + '\n'); print(json.dumps(R), flush=True)

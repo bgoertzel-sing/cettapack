@@ -26,7 +26,7 @@ def main():
         R['injected'] = a.inject
     fast = open(p + '.replay.metta', 'rb').read(); os.replace(p + '.replay.metta', p + '.fast.replay.metta')
     lk = open(os.path.join(a.memo, '.gate.lock'), 'w'); t0 = time.time(); fcntl.flock(lk, fcntl.LOCK_EX); R['lock_wait_ms'] = round((time.time() - t0) * 1000)
-    env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
+    env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH=os.environ.get('FE_LD_LIBRARY_PATH', os.environ.get('LD_LIBRARY_PATH', '')))
     t0 = time.time()
     r = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.capture.metta'],
                        cwd=IMG, stdout=open(p + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
@@ -56,10 +56,13 @@ def main():
             if j < len(ca):
                 kp = os.path.join(a.memo, rb.key(iid, pre, ca[j]))
                 if os.path.exists(kp): os.remove(kp); gone += 1
+        for x in (p + '.serve.replay.metta', p + '.replay.metta'):   # review-1 F6: the served copy goes too
+            if os.path.exists(x): os.remove(x)
         open(os.path.join(a.memo, 'revoked'), 'a').write(psha + '\n'); R.update(diff_caps=diff[:20], n_diff=len(diff), revoked_memo=gone)
         print('FE-GATE MISMATCH %s sha=%s diff_caps=%s -> revoked, full path next' % (R['prog'], psha[:16], diff[:5]), file=sys.stderr, flush=True)
     led = open(a.ledger, 'a'); fcntl.flock(led, fcntl.LOCK_EX)
-    n = sum(1 for l in open(a.ledger) if '\tmismatch\t' in l) + (0 if R['agree'] else 1)
-    led.write('%s\t%s\t%s\t%d\tfe_gate_mismatch_total=%d\n' % (time.strftime('%FT%TZ', time.gmtime()), R['prog'], 'agree' if R['agree'] else 'mismatch', R['gate_ms'], n)); led.close()
+    # review-1 F6: one line in the 1a cost ledger format (accept.sh OUT/log.txt: 'TAG name key=value ...')
+    n = sum(1 for l in open(a.ledger) if l.startswith('FE-GATE ') and ' MISMATCH ' in l) + (0 if R['agree'] else 1)
+    led.write('FE-GATE %s %s gate_ms=%d at=%s fe_mismatch_total=%d\n' % (os.path.basename(R['prog']), 'agree' if R['agree'] else 'MISMATCH', R['gate_ms'], time.strftime('%FT%TZ', time.gmtime()), n)); led.close()
     print(json.dumps(R), flush=True)
 if __name__ == '__main__': main()

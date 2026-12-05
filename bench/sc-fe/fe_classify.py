@@ -18,12 +18,12 @@ for a, b in edits.spans(t):
     out.append(t[last:a] + f); last = b
 pref = os.path.join(edits.X, 'sci_fc_%s_e%d' % (w, i)); src = pref + '.src.metta'; open(src, 'w').write(''.join(out) + t[last:])
 memo = os.path.join(wd, 'memo_%s_%d' % (w, i)); shutil.rmtree(memo, ignore_errors=True)
-rb = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo], capture_output=True, text=True)
+rb = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo], capture_output=True, text=True, errors='replace')
 R = dict(workload=w, id=i, rebuild_ok='"ok": true' in rb.stdout)
 if R['rebuild_ok']:
-    v = json.loads(subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', os.path.join(wd, 'ledger_c.tsv')], capture_output=True, text=True).stdout.strip().split('\n')[-1])
+    v = json.loads(subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', os.path.join(wd, 'ledger_c.tsv')], capture_output=True, text=True, errors='replace').stdout.strip().split('\n')[-1])
     R['memo_ok'] = v['agree'] if v.get('mode') == 'replay_bytes' else None; R['mode'] = v.get('mode')
-    env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
+    env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH=os.environ.get('FE_LD_LIBRARY_PATH', os.environ.get('LD_LIBRARY_PATH', '')))
     run = lambda p: subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p], cwd=IMG, capture_output=True, env=env).stdout
     R['route_ok'] = run(pref + '.replay.metta') == run(src)
 print(json.dumps(R)); open(os.path.join(wd, 'classify.jsonl'), 'a').write(json.dumps(R) + '\n')

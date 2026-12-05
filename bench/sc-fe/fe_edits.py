@@ -14,12 +14,12 @@ def main():
     for w in ws:
         rec = os.path.join(wd, 'rec', w); os.makedirs(rec, exist_ok=True); prog = edits.X + w + '.metta'
         subprocess.run([fc, 'record', prog, rec], check=True, stdout=subprocess.DEVNULL)
-        subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), prog, rec, '--img', img, '--routed', '1' if w in ROUTED else '0'], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, os.path.join(H, 'fe_base.py'), prog, rec, '--img', img, '--routed', '1' if w in ROUTED else '0', '--fe-check', fc] + (['--capture', os.path.join(os.environ['BASECAP_DIR'], w + '.capture.out')] if os.environ.get('BASECAP_DIR') else []), check=True, stdout=subprocess.DEVNULL)
         ed = json.load(open(os.path.join(H, '..', 'sc-inc', 'edits', w + '.json')))['edits']
         for e in ed:
             if e['op'] == 'none': out.write('%s\t%d\t%s\tnone\t-\t%s\t-\t-\t-\t-\n' % (w, e['id'], e['class'], e.get('why', '').replace(' ', '_'))); continue
             ep = os.path.join(wd, 'e.metta'); edits.apply(w, e['id'], ep)
-            r = subprocess.run([fc, 'check', rec, ep], capture_output=True, text=True).stdout.split()
+            r = subprocess.run([fc, 'check', rec, ep], capture_output=True, text=True, errors='replace').stdout.split()
             kv = dict(x.split('=', 1) for x in r[2:] if '=' in x)
             out.write('\t'.join([w, str(e['id']), e['class'], e['op'], r[1], kv['reason'], kv['ms'], kv['base'], kv['new'], kv['kbs']]) + '\n')
         out.flush(); print(w, 'done', flush=True)

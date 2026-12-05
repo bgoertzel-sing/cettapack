@@ -101,7 +101,12 @@ def main():
     open(os.path.join(a.out, 'fesig.txt'), 'w').write('\n'.join(L) + '\n')
     # files read by fe_check: flags.txt ('ok 1' = may be covered, else 'ok <reason>') and deps.txt (sha256 size mtime_ns path)
     fl = 'ok 1' if (a.routed == '1' and not why) else 'ok 0 ' + ('not_routed' if a.routed != '1' else 'spec:' + why[0].replace(' ', '_')[:200])
-    open(os.path.join(a.out, 'flags.txt'), 'w').write(fl + '\n')
+    # review-1 F1: 'merge 0' only if the base 1a capture is known and has no merge/revision (confidence-ordered merge
+    # in PeTTaChainer); fe_check then lets a TV-only edit stay covered. Unknown capture = 'merge ?' = treated as merge.
+    mg = '?'
+    if a.capture and os.path.exists(a.capture):
+        mg = '1' if b'merge/revision' in open(a.capture, 'rb').read() else '0'
+    open(os.path.join(a.out, 'flags.txt'), 'w').write(fl + '\nmerge ' + mg + '\n')
     open(os.path.join(a.out, 'deps.txt'), 'w').write(''.join('%s %d %d %s\n' % (sha(open(p, 'rb').read()), os.stat(p).st_size, os.stat(p).st_mtime_ns, p) for p in dict.fromkeys(deps)))
     import subprocess; subprocess.run([a.fe_check, 'record', prog, a.out], check=True, stdout=subprocess.DEVNULL)
     n = 0

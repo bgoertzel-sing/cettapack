@@ -52,6 +52,9 @@ typedef struct N { int list; char *sym; struct N **kid; int nk; } N;
 static N *mk(int list){ N *n=calloc(1,sizeof *n); n->list=list; return n; }
 static void addk(N *p, N *c){ p->kid=realloc(p->kid,(p->nk+1)*sizeof *p->kid); p->kid[p->nk++]=c; }
 static void nfree(N *n){ if(!n) return; for(int i=0;i<n->nk;i++) nfree(n->kid[i]); free(n->kid); free(n->sym); free(n); }
+static int neq(N *a, N *b){ /* structural equality */
+  if(!a||!b) return a==b; if(a->list!=b->list||a->nk!=b->nk) return 0; if(!a->list) return !strcmp(a->sym?a->sym:"",b->sym?b->sym:"");
+  for(int i=0;i<a->nk;i++) if(!neq(a->kid[i],b->kid[i])) return 0; return 1; }
 static N *readf(const char *t, size_t a, size_t b){ /* first datum in t[a,b) */
   N *root=mk(1), *st[4096]; int sp=0; st[sp++]=root; size_t i=a;
   while(i<b){ char c=t[i];
@@ -107,6 +110,7 @@ static int record(const char *prog, const char *rec){
   snprintf(p,sizeof p,"%s/spans.bin",rec); f=fopen(p,"wb"); fwrite(sp,sizeof *sp,k,f); fclose(f);
   SS m={0}; long nk[3]={0};
   for(long i=0;i<k;i++){ N *x=readf(t,sp[i].a,sp[i].b); const char *kb; HS s; int kd=form_heads(x,&kb,&s);
+    if(kd>0&&t[sp[i].a]!='!') kd=0; /* not executed: maps nothing (review-1 F4) */
     if(kd>0){ nk[kd]++; for(int j=0;j<s.n;j++) ssadd(&m,kb,s.v[j]); if(s.var) ssadd(&m,"!var",kb); }
     else if(kd<0) ssadd(&m,"!opaque",kb?kb:"*");
     nfree(x); }
@@ -117,10 +121,10 @@ static int record(const char *prog, const char *rec){
 static int file_sha(const char *p, char out[65]){ size_t n; char *b=slurp(p,&n); if(!b) return -1; sha_str(b,n,out); free(b); return 0; }
 #define MAXFORMS 64   /* larger edits take the full rebuild: compiling many forms alone is no longer fast */
 static int check(const char *rec, const char *prog){
-  double t0=now_ms(); char p[4200], why[600]="ok", line[8400]; int cov=1; long i0=0,i1=0,nnew=0; size_t S=0,Eb=0,Ee=0; char kbs[512]="";
+  double t0=now_ms(); char p[4200], why[600]="ok", line[8400]; int cov=1, nomerge=0, ntv=0; long i0=0,i1=0,nnew=0; size_t S=0,Eb=0,Ee=0; char kbs[512]="";
 #define NO(...) do{ if(cov){ cov=0; snprintf(why,sizeof why,__VA_ARGS__); } goto out; }while(0)
   snprintf(p,sizeof p,"%s/flags.txt",rec); FILE *f=fopen(p,"r"); if(!f) NO("no_flags");
-  while(fgets(line,sizeof line,f)){ line[strcspn(line,"\n")]=0; if(strncmp(line,"ok ",3)||strcmp(line,"ok 1")){ if(!strncmp(line,"ok ",3)){ fclose(f); NO("base:%s",line+3); } } }
+  while(fgets(line,sizeof line,f)){ line[strcspn(line,"\n")]=0; if(!strcmp(line,"merge 0")) nomerge=1; if(strncmp(line,"ok ",3)||strcmp(line,"ok 1")){ if(!strncmp(line,"ok ",3)){ fclose(f); NO("base:%s",line+3); } } }
   fclose(f);
   snprintf(p,sizeof p,"%s/deps.txt",rec); f=fopen(p,"r"); if(!f) NO("no_deps");
   /* deps.txt: sha256 size mtime_ns path. Same stat tuple (size, mtime_ns) -> trusted without rehash (the cpx_cache
@@ -144,15 +148,29 @@ static int check(const char *rec, const char *prog){
   snprintf(p,sizeof p,"%s/mapped.txt",rec); size_t nm; char *M=slurp(p,&nm); if(!M) NO("no_map");
   SS ms={0}; for(char *q=M;*q;){ char *e=strchr(q,'\n'); if(!e) break; *e=0; if(ms.n==ms.cap){ ms.cap=ms.cap?2*ms.cap:4096; ms.v=realloc(ms.v,ms.cap*sizeof *ms.v); } ms.v[ms.n++]=q; q=e+1; }
   if(sshas(&ms,"!opaque","*")) NO("base_opaque");
+  /* review-1 F1: covered edits may change a TV or remove forms, but may not add a derivation path. An added or
+     re-bodied compileadd gives the chainer a new proof to merge or fold, and its merge/revision order depends on
+     confidence and search arrival (PeTTaChainer proof rules), which the prior 1a proof does not fix. A TV change is
+     covered only if the base proof has no merge/revision (flags 'merge 0', from the base capture). */
+  for(long j=0;j<nnew;j++){ Span s=es[j]; if(E[s.a]!='!') continue; N *x=readf(E,s.a,s.b);
+    if(!is(x,"compileadd")||x->nk<3||!is(x->kid[2],":")||x->kid[2]->nk<3){ nfree(x); continue; } N *g=x->kid[2]; int found=0;
+    for(long k=i0;k<i1&&!found;k++){ if(B[bs[k].a]!='!') continue; N *y=readf(B,bs[k].a,bs[k].b);
+      if(is(y,"compileadd")&&y->nk>=3&&is(y->kid[2],":")&&y->kid[2]->nk>=3&&neq(y->kid[1],x->kid[1])&&neq(y->kid[2]->kid[1],g->kid[1])){
+        N *h=y->kid[2]; found=1; if(!neq(h->kid[2],g->kid[2])) found=2; else if(!neq(h,g)) ntv++; }
+      nfree(y); }
+    if(found!=1){ snprintf(why,sizeof why,"%s:%s",found?"changes_derivation":"adds_derivation",!g->kid[1]->list&&g->kid[1]->sym?g->kid[1]->sym:"-"); cov=0; nfree(x); goto out; }
+    nfree(x); }
   for(long j=0;j<(i1-i0)+nnew;j++){ int ed=j>=i1-i0; const char *T=ed?E:B; Span s=ed?es[j-(i1-i0)]:bs[i0+j];
     if(mentions_spec(T,s.a,s.b)) NO("spec_in_edit");
     N *x=readf(T,s.a,s.b); const char *kb; HS h; int kd=form_heads(x,&kb,&h);
     if(kd==0){ nfree(x); NO("directive_change"); }
     if(kd<0){ nfree(x); NO("form_not_understood"); }
-    if(sshas(&ms,"!opaque",kb)||sshas(&ms,"!var",kb)||h.var){ nfree(x); NO("var_or_opaque_kb:%s",kb); }
+    if(T[s.a]!='!'){ nfree(x); NO("not_executed_form"); } /* (compileadd ..)/(query ..) without ! is data, not run (review-1 F4) */
+    if(sshas(&ms,"!opaque",kb)||sshas(&ms,"!var",kb)||h.var){ snprintf(why,sizeof why,"var_or_opaque_kb:%s",kb?kb:"-"); cov=0; nfree(x); goto out; } /* format before nfree: kb points into x (review-1 F5) */
     for(int u=0;u<h.n;u++) if(!sshas(&ms,kb,h.v[u])){ snprintf(why,sizeof why,"unmapped_functor:%s:%s",kb,h.v[u]); cov=0; nfree(x); goto out; }
     if(!strstr(kbs,kb)&&strlen(kbs)+strlen(kb)+2<sizeof kbs){ if(*kbs) strcat(kbs,","); strcat(kbs,kb); }
     nfree(x); }
+  if(ntv&&!nomerge) NO("tv_at_merge");
   if(i1==i0&&nnew==0) snprintf(why,sizeof why,"comment_only");
 out:
   printf("FE %s reason=%s ms=%.3f base=[%ld,%ld) new=%ld S=%zu Eb=%zu Ee=%zu kbs=%s\n",cov?"covered":"not_covered",why,now_ms()-t0,i0,i1,nnew,S,Eb,Ee,*kbs?kbs:"-");

@@ -8,12 +8,12 @@ import sys, os, json, time, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sc-inc'))
 import edits
 from capdiff import IMG, wait_load
-FC = '/hive/protomega2/work/tmp/fe/fe_check'; BASECAP_DIR = os.environ.get('BASECAP_DIR', '/hive/protomega2/work/tmp/scp1/acc_r3/o')
+FC = os.environ.get('FE_CHECK', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fe_check')); BASECAP_DIR = os.environ.get('BASECAP_DIR', '')  # dir of 1a base captures (bench/sc1 accept output 'o'); required
 vd, rec, memo, led, out = sys.argv[1:6]; only = set(sys.argv[6:])
 rows = [l.rstrip('\n').split('\t') for l in open(vd)]
 done = set()
 if os.path.exists(out): done = {(j['workload'], j['id']) for j in map(json.loads, open(out))}
-env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH='/hive/protomega2/work/toolchain/env/lib')
+env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH=os.environ.get('FE_LD_LIBRARY_PATH', os.environ.get('LD_LIBRARY_PATH', '')))
 seeded = set()
 for r in rows:
     w, i, verdict = r[0], int(r[1]), r[4]
@@ -21,11 +21,11 @@ for r in rows:
     if os.environ.get('FE_IDS') and str(i) not in os.environ['FE_IDS'].split(','): continue   # subset of edit ids (w4 estimate)
     pref = os.path.join(edits.X, 'sci_fe_%s_e%d' % (w, i)); src = pref + '.src.metta'; edits.apply(w, i, src)
     R = dict(workload=w, id=i, cls=r[2], op=r[3])
-    c = subprocess.run([FC, 'check', os.path.join(rec, w), src], capture_output=True, text=True).stdout.split()
+    c = subprocess.run([FC, 'check', os.path.join(rec, w), src], capture_output=True, text=True, errors='replace').stdout.split()
     R['verdict'] = c[1]; R['check_ms'] = float(dict(x.split('=', 1) for x in c[2:] if '=' in x)['ms'])
     rb = [sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo]
     if w not in seeded: rb += ['--seed', edits.X + w + '.metta', os.path.join(BASECAP_DIR, w + '.capture.out')]; seeded.add(w)
-    wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True)
+    wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True, errors='replace')
     try: j = json.loads(q.stdout.strip().split('\n')[-1])
     except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
     R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'b1_ms', 'memo_miss', 'forms', 'ok') if k in j})
@@ -35,7 +35,7 @@ for r in rows:
         R['answer_ms'] = round((time.time() - t0) * 1000); R['answer_rc'] = a.returncode
         if os.environ.get('FE_NOGATE') == '1': R['agree'] = 'not_run'
         else:
-         wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True)
+         wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True, errors='replace')
          try: vj = json.loads(v.stdout.strip().split('\n')[-1])
          except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
          R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
