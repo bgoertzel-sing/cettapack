@@ -24,6 +24,7 @@ acceptance was re-run with that check (section 0 maps each finding to its fix).
 Exit tests, measured on protomega2 (shared, load1 about 8-12; cos allowed this host):
 - Met:
   - w3 216.6x (target >= 10x), break-even K = 1.01
+  - w4 391x routed, gate 3/3 (target >= 100x; 276x against the S1 chainer median), K = 1.01
   - routed files byte-identical to the chainer (gate, 3 rounds)
   - w2 C export 114 ms (<= 3 s)
   - invalidation 53/53, and the C key canary 10/10
@@ -36,7 +37,6 @@ Exit tests, measured on protomega2 (shared, load1 about 8-12; cos allowed this h
   - floor: stationops 0.94x (< 0.95x). The full-key check costs about 1 ms of work, but as a separate process on
     this loaded host it took about 50 ms against an 0.8 s file.
   - native TV equality: 11/13 exact, 2 set-equal with a duplicate proof (machine_failure_inversion).
-- w4: @@W4SUM@@
 - Not done here: let/let* coverage, linking the C check into cetta (it is a separate process, about 1 ms of work, 2-60 ms wall per run
   under this load), and separating the query hash from the export (a changed query is a cache miss today).
 
@@ -209,15 +209,19 @@ cos allowed one capture of up to 40 min (block answer 00:36). A plain w4 round t
 reference is the S1 chainer stdout sha256 (3/3 S1 chainer rounds identical, same w4 file 45a0711a, same
 PeTTaChainer), not fresh plain rounds. Gate per round: the full-key check HITs with a valid replay sha, and the
 replayed routed file's stdout sha equals the reference with rc 0. The expanded capture must also equal the reference.
-@@W4BODY@@
+- Capture: rc 0, 1832029 ms (30.5 min), 39941 lines; expanded capture vs S1 chainer stdout: EQ.
+- Replay rounds (full-key check + routed file with replayed compileadd lines): r1 rc=0 4731 ms + check 463 ms, stdout EQ vs chainer; r2 rc=0 3872 ms + check 498 ms, stdout EQ vs chainer; r3 rc=0 4303 ms + check 378 ms, stdout EQ vs chainer.
+- Gate: PASS PASS PASS.
+- The extra 20-answer IEEE check (accept/w4cmp2.py) does not apply here and printed route=27440 ref=20 bit_exact=0. It was written for a kernel-routed w4 that prints only the 20 answers. The replay prints the full chainer stdout, so it matched every proof line and compared the wrong pairs. The real check is the byte-equal stdout above: it equals the S1 chainer stdout, whose 20 answers S1 showed bit-exact against the kernel.
+- B = this capture (1832029 ms; the S1 vm2 chainer median was 1292.5 s), E = median replay + check 4681 ms -> 391x. Cs = 9809 ms (C check cold + proofs + gen + replay build), Vs = 1832029 ms, K = 1.01.
 
 ### Acceptance items (v3.1)
 | # | item | result |
 |---|---|---|
-| 1 | correctness | Routed files are byte-identical to the chainer, as checked by the gate (w3, existential_residual, toothbrush, all 3 rounds). Native answers, proofs ignored: 11/13 tests exactly TV-equal, and the 2 machine_failure_inversion duplicates are set-equal only (section 3). That is **not fully met**. flyingraven and stationops answers come from the chainer and are not counted. w2 equals production b100 (chainer-only, gate PASS). w4: 20/20 answers bit-exact in all 3 rounds vs the S1 kernel ref (w4_recheck.log). @@W4GATE1@@ |
+| 1 | correctness | Routed files are byte-identical to the chainer, as checked by the gate (w3, existential_residual, toothbrush, and w4 against the S1 chainer stdout; all 3 rounds). Native answers, proofs ignored: 11/13 tests exactly TV-equal, and the 2 machine_failure_inversion duplicates are set-equal only (section 3). That is **not fully met**. flyingraven and stationops answers come from the chainer and are not counted. w2 equals production b100 (chainer-only, gate PASS). w4: 20/20 answers bit-exact in all 3 rounds vs the S1 kernel ref (w4_recheck.log). w4 whole-file gate PASS 3/3 vs the S1 chainer stdout sha (v3.1/w4/log.txt). |
 | 2 | warm sum of medians >= 3.0x | **not met: 2.15x** (164.8 s -> 76.8 s, full-key check; v3 had 2.08x with the weaker check). Above the 2.0x stop line. The gap is the 6 gate-failing files (proof-term order, section 5), not kernel speed |
-| 3 | w3 >= 10x, w4 >= 100x, none < 0.95x | w3 216.6x (85.1 s -> 0.39 s). w4: @@W4X@@. **Floor missed: stationops 0.94x**, from the separate-process check under load (section 2). Every other file is at 0.97x or above |
-| 4 | cold: ledger, w2 in-process export <= 3 s, K <= 2 for w3/w4 | ledger above; w2 C export 114 ms (0014 in-process export run minus empty run), t_cc cold MISS 130 ms; w3 K = 1.01; existential_residual K = 1.02, toothbrush K = 2.33; w4 @@W4K@@ |
+| 3 | w3 >= 10x, w4 >= 100x, none < 0.95x | w3 216.6x (85.1 s -> 0.39 s). w4: 391x, routed, gate PASS 3/3 (1832 s -> 4.68 s; B = this host's capture run; 276x against the S1 chainer median 1292.5 s). **Floor missed: stationops 0.94x**, from the separate-process check under load (section 2). Every other file is at 0.97x or above |
+| 4 | cold: ledger, w2 in-process export <= 3 s, K <= 2 for w3/w4 | ledger above; w2 C export 114 ms (0014 in-process export run minus empty run), t_cc cold MISS 130 ms; w3 K = 1.01; existential_residual K = 1.02, toothbrush K = 2.33; w4 K = 1.01 |
 | 5 | invalidation | 53/53 with sigcache.py --chainer (v3/invalidation_chainer.json: 50 single-atom KB edits, 1 rule edit, 1 kernel rebuild, 1 chainer source edit; 0 stale HITs, control keeps the key). The router's C check: canary_key.log 10/10 (cetta binary, chainer lib, chainer root, TV lib, deny, KB edits each give a new key; a changed replay file gives NOREPLAY) |
 | 6 | partial-stream rule | standalone fixture only: 4/4 arms answer-equal to plain, mismatch refused (bench/sc1/stream/RESULTS.md). Not wired into pln-qi, which is all-or-nothing per query today |
 | 7 | whole-file gate | per file in section 2. Forced-fallback fixture PASS on 3 workloads (w3, deductionrevision, smokes) only. Capture expanded == plain byte for byte in every round of every workload with a capture |

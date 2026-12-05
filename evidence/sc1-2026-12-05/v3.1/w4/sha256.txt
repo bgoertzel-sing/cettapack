@@ -1,0 +1,6 @@
+# sha256 of the w4 outputs (15-16 MB each, not committed; kept in tmp/scp1/r1/w4g/o). S1 chainer stdout ref = 08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2
+08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2  s1_w4.capexp.out
+9e6eb9c6053995656b63519ce508edbb9e77a6a742c984cfeb3199305ee7bdd8  s1_w4.capture.out
+08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2  s1_w4.replay.r1.out
+08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2  s1_w4.replay.r2.out
+08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2  s1_w4.replay.r3.out
