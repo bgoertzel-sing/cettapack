@@ -23,6 +23,9 @@ def main():
         pc = open(p + '.partcap').read().split('\n'); pc[a.inject] = pc[a.inject][:-1] + ' (injected))'; open(p + '.partcap', 'w').write('\n'.join(pc))
         pre, ca = rb.split(rb.forms(a.prog)); rb.put(a.memo, rb.key(rb.imgid(), pre, ca[a.inject]), pc[a.inject][len('(cap %d ' % a.inject):-1])
         subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True)
+        # r2: the fast replay prints one extra atom too, so the forced mismatch shows in both gate modes (whole-replay
+        # compare, and answer-lines compare when the edited program's own test aborts the capture)
+        open(p + '.replay.metta', 'a').write('\n!(quote fe-injected-mismatch)\n')
         R['injected'] = a.inject
     fast = open(p + '.replay.metta', 'rb').read(); os.replace(p + '.replay.metta', p + '.fast.replay.metta')
     lk = open(os.path.join(a.memo, '.gate.lock'), 'w'); t0 = time.time(); fcntl.flock(lk, fcntl.LOCK_EX); R['lock_wait_ms'] = round((time.time() - t0) * 1000)
