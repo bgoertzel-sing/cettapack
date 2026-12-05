@@ -1,0 +1,7 @@
+# flyingraven fallback check (review 1 finding 3), 2026-12-05T00:54:56Z: acc_flyingraven.tveq.metta + 3 debug directives:
+#  dbg-proofs = all (pln-proof ...) atoms; dbg-native = pln-native-any for the Sam query; dbg-fb = pln-fell-back markers
+(tvroutes ())
+(dbg-proofs ())
+(dbg-native done ())
+(dbg-fb ())
+DBG_END
