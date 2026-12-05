@@ -10,7 +10,11 @@ H=$(cd $(dirname $0) && pwd); SC1=$(cd $H/.. && pwd); ROOT=$(cd $SC1/../.. && pw
 OUT=${1:?outdir}; shift; mkdir -p $OUT/o; RUNS=${RUNS:-3}; TMO=${TMO:-1200}
 IMG=${IMG:-/hive/protomega2/work/tmp/scp1/img2}; X=$IMG/examples
 export LD_LIBRARY_PATH=/hive/protomega2/work/toolchain/env/lib:${LD_LIBRARY_PATH:-}
-EXP=$ROOT/bench/s1/kernel/export_kb3.py; KERN=$IMG/cetta; CACHE=$OUT/cache
+EXP=$ROOT/bench/s1/kernel/export_kb3.py; KERN=$IMG/cetta; CACHE=$OUT/cache; CCACHE=$OUT/ccache; TV=$IMG/tv_formulas.metta
+# review 1: full replay key = static forms + queries + exporter + cetta binary (kernel) + PeTTaChainer image
+# (.metta in IMG + lib/, includes tv_formulas.metta) + TV lib + deny list. The router check is the C t_cc (TCC),
+# which also checks the sha256 of the captured replay file stored in its cache entry (t_cc put).
+TCC=${TCC:-/hive/protomega2/work/tmp/scp1/r1/b/t_cc}; KEYOPT="--kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt"
 cat $ROOT/bench/s2/inproc/search_dep.txt $ROOT/bench/s2/inproc/search_dep_s2.txt > $OUT/deny.txt
 now() { date +%s%N; }
 ms() { echo $(( ($(now)-$1)/1000000 )); }
@@ -22,9 +26,10 @@ echo "# accept.sh $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut 
 for n in "$@"; do
   co=0; for c in $CO; do [ $c = $n ] && co=1; done
   # ---- cold ledger (once): signature MISS (python exporter), HIT, in-process C export, proofs, gen, capture
-  s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --deny $OUT/deny.txt); t_miss=$(ms $s)
+  s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); t_miss=$(ms $s)
   set -- $r; [ "$1" = MISS ] || echo "WARN $n first lookup was $1"; DAG=$3; MAP=$4; exp_ms=$5
-  s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --deny $OUT/deny.txt); t_hit=$(ms $s); set -- $r; hit_in=$5
+  s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); t_hit=$(ms $s); set -- $r; hit_in=$5
+  s=$(now); r=$($TCC cc $X/$n.metta $CCACHE $KEYOPT); t_cmiss=$(ms $s); set -- $r; [ "$1" = MISS ] || echo "WARN $n first C lookup was $1"
   printf '!(callPredicate (Predicate (cettapack_pln_export_load "%s")))\n' $X/$n.metta > $OUT/o/$n.cexp.metta; echo '!(+ 1 1)' > $OUT/o/empty.metta
   set -- $(crun $n.cexp $OUT/o/$n.cexp.metta); cexp_rc=$1; cexp=$2; set -- $(crun empty $OUT/o/empty.metta); empty=$2
   s=$(now); python3 $ROOT/bench/s2/inproc/proof_proto2.py $DAG $MAP > $OUT/o/$n.proto2.out 2> $OUT/o/$n.proto2.err; t_proofs=$(ms $s)
@@ -35,15 +40,16 @@ for n in "$@"; do
     s=$(now); python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.capture.out $OUT/o/$n.capexp.out > /dev/null; t_mk=$(ms $s)
     python3 $H/mk_skel.py $X/acc_$n.replay.metta $X/acc_$n.skel.metta $X/acc_$n.load.metta > /dev/null
   fi
-  echo "COLD $n chainer_only=$co sig_miss_ms=$t_miss export_py_ms=$exp_ms sig_hit_ms=$t_hit sig_hit_inner_ms=$hit_in cexport_run_ms=$cexp cexport_rc=$cexp_rc empty_run_ms=$empty proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk" | tee -a $OUT/log.txt
+  $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta >> $OUT/log.txt
+  echo "COLD $n chainer_only=$co sig_miss_ms=$t_miss export_py_ms=$exp_ms sig_hit_ms=$t_hit sig_hit_inner_ms=$hit_in csig_miss_ms=$t_cmiss cexport_run_ms=$cexp cexport_rc=$cexp_rc empty_run_ms=$empty proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk" | tee -a $OUT/log.txt
   # ---- warm rounds
   r=1; while [ $r -le $RUNS ]; do
     if [ $co = 1 ]; then ARMS="plain replay"; else ARMS="plain replay route skel load"; fi
     [ $((r % 2)) = 0 ] && ARMS=$(echo $ARMS | tr ' ' '\n' | tac | tr '\n' ' ')
     for a in $ARMS; do
       f=$X/acc_$n.$a.metta; [ $a = plain ] && f=$X/$n.metta
-      if [ $a = replay ]; then s=$(now); python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --deny $OUT/deny.txt > $OUT/o/$n.r$r.sig; vs=$(ms $s); else vs=0; fi
-      set -- $(crun $n.$a.r$r $f); echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out)" | tee -a $OUT/log.txt
+      sst=-; if [ $a = replay ]; then s=$(now); cr=$($TCC cc $X/$n.metta $CCACHE $KEYOPT --replay $f); vs=$(ms $s); sst=${cr%% *}; echo "$cr" > $OUT/o/$n.r$r.sig; [ "$sst" = HIT ] || f=$X/$n.metta; else vs=0; fi
+      set -- $(crun $n.$a.r$r $f); echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out) sigst=$sst" | tee -a $OUT/log.txt
     done
     g=FAIL; cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.replay.r$r.out && [ "$(grep "^$n plain r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" = "$(grep "^$n replay r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" ] && g=PASS
     c=-; [ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.capexp.out && c=EQ || c=DIFF; }

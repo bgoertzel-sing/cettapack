@@ -1,3 +1,4 @@
+# SUPERSEDED (review 1): t_cc sig now prints sigcache.py-style JSON with the full key; use cmp_key.sh and canary_key.sh.
 cd /hive/protomega2/work/tmp/scp1/cx; export PATH=/hive/protomega2/work/toolchain/env/bin:$PATH
 gcc -O2 -ffp-contract=off -Wall -o t_cc t_cc.c cpx_cache.c cpx_exp.c cpx_term.c cpx_util.c -lm 2>&1 | grep -E "error" | head
 SC=/hive/protomega2/work/cettapack/bench/sc1/sigcache.py; EXP=/hive/protomega2/work/cettapack/bench/s1/kernel/export_kb3.py

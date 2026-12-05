@@ -92,7 +92,7 @@ for df in ('search_dep.txt','search_dep_s2.txt'):
 def denied(line):
     return any(line.startswith('(pln-proof "%s"'%d) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(d),line) for d in DEN)
 nPF=len(PF); PF=[l for l in PF if not denied(l)]
-print('denied',len(DEN),'proof facts dropped',nPF-len(PF),file=sys.stderr)
+print('denied',len(DEN),'proof facts dropped',nPF-len(PF),'kept',len(PF),file=sys.stderr)
 W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().strip()
 LZ=open(os.path.join(HERE,'pln_lazy.metta')).read().strip()
 pre=['\n'.join(PF),W,LZ,'!(callPredicate (Predicate (cettapack_pln_load "%s" "%s")))'%(os.path.abspath(dag),os.path.abspath(mp))]

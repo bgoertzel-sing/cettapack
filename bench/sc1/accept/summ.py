@@ -19,7 +19,7 @@ if len(sys.argv) > 2:
     for l in open(sys.argv[2]):
         m = re.match(r'^CSIG (\S+) warm\d=HIT wall_ms=(\d+)', l)
         if m: CS.setdefault(m.group(1), []).append(int(m.group(2)))
-cold = {}; runs = {}; gate = {}; order = []
+cold = {}; runs = {}; gate = {}; order = []; sst = {}
 for l in L:
     if l.startswith('COLD '):
         t = l.split(); n = t[1]; cold[n] = dict(x.split('=', 1) for x in t[2:])
@@ -31,8 +31,14 @@ for l in L:
     else:
         m = re.match(r'^(\S+) (\w+) r(\d+) rc=(\d+) ms=(\d+) sig_ms=(\d+)', l)
         if m: runs.setdefault((m.group(1), m.group(2)), []).append((int(m.group(4)), int(m.group(5)), int(m.group(6))))
+        m2 = re.match(r'^(\S+) replay r\d+ .* sigst=(\S+)', l)
+        if m2: sst.setdefault(m2.group(1), []).append(m2.group(2))
 def med(n, a, add_sig=False):
     v = runs.get((n, a), []); return st.median([ms + (sg if add_sig else 0) for rc, ms, sg in v]) if v else None
+def kept(n):
+    # review 1: proof facts left after the deny list (gen_lazy 'kept N'); 0 = every query falls back to the chainer
+    try: return int(re.search(r'kept (\d+)', open(os.path.join(D, 'o', n + '.gen.log')).read()).group(1))
+    except Exception: return -1
 def nq(n):
     try: return int(re.search(r'queries (\d+)', open(os.path.join(D, 'o', n + '.gen.log')).read()).group(1))
     except Exception: return 0
@@ -49,14 +55,19 @@ for n in order:
     r1 = runs.get((n, 'replay'), [])
     vs = int(cold.get(n, {}).get('capture_ms', 0) or 0)
     cost_ok = bool(r1) and vs > 0 and r1[0][1] + sig < vs
-    gate_ok = ok; ok = gate_ok and cost_ok
+    # review 1: the full-key C check (t_cc, sigst) must HIT with a valid replay sha in every round, and the file must
+    # have a native answer at all (queries > 0 and proof facts kept > 0); else the routed run is the chainer's own.
+    key_ok = (n not in sst) or all(x == 'HIT' for x in sst[n])
+    native = nq(n) > 0 and kept(n) != 0
+    gate_ok = ok and key_ok; ok = gate_ok and cost_ok and native
+    why = 'yes' if ok else ('no (no native answer)' if gate_ok and cost_ok else ('no (cost)' if gate_ok else ('no (key)' if not key_ok else 'no')))
     R = E if ok else B + sig
     SB += B; SK += E; SR += R
     rcs = '%s/%s' % (','.join(str(x[0]) for x in runs.get((n, 'plain'), [])), ','.join(str(x[0]) for x in runs.get((n, 'replay'), [])))
     kx = '%.2f' % (B / E) if all(x[0] == 0 for x in runs.get((n, 'replay'), [])) else 'n/a (replay rc!=0)'
-    print('| %s | %.0f | %.0f | %s | %s | %s | %.0f | %.2f | %s |' % (n, B, E, kx, ' '.join(a for a, c in g), 'yes' if ok else ('no (cost)' if gate_ok else 'no'), R, B / R, rcs))
+    print('| %s | %.0f | %.0f | %s | %s | %s | %.0f | %.2f | %s |' % (n, B, E, kx, ' '.join(a for a, c in g), why, R, B / R, rcs))
     rows.append((n, B, E, ok))
-print('\nSignature check in the router column: %s' % ('C t_cc HIT wall median (csig.sh)' if CS else 'python sigcache.py HIT wall'))
+print('\nSignature check in the router column: %s' % ('C t_cc HIT wall median (csig.sh)' if CS else 'per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)'))
 print('Sum of medians: chainer %.0f ms, router %.0f ms -> %.2fx' % (SB, SR, SB / SR))
 print('\n| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |')
 print('|---|---|---|---|---|---|---|---|---|')
