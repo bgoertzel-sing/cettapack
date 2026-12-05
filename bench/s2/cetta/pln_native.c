@@ -21,7 +21,7 @@ int pln_native_load(FILE*f){ pln_native_free(); char t[4]; int N;
     if(t[0]=='L'){ if(fscanf(f,"%lf %lf",&n->tv.s,&n->tv.c)!=2) return fail(-3); n->done=1; }
     else if(t[0]=='C'||t[0]=='W'||t[0]=='V'){ int np=t[0]=='V'?8:6; n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d",n->ch)!=1) return fail(-3); for(int j=0;j<np;j++) if(fscanf(f,"%lf",&n->p[j])!=1) return fail(-3); }
     else if(t[0]=='P'){ n->k=2; n->ch=malloc(2*sizeof(int)); if(fscanf(f,"%d %d",&n->ch[0],&n->ch[1])!=2) return fail(-3); }
-    else if(t[0]=='M'){ n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d %lf %lf %lf %lf",n->ch,&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=5) return fail(-3); }
+    else if(t[0]=='M'||t[0]=='N'){ n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d %lf %lf %lf %lf",n->ch,&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=5) return fail(-3); }
     else { if(fscanf(f,"%d",&n->k)!=1||n->k<0) return fail(-3); n->ch=malloc((n->k?n->k:1)*sizeof(int)); for(int j=0;j<n->k;j++) if(fscanf(f,"%d",&n->ch[j])!=1) return fail(-3); } }
   return nq; }
 static QEnt *findq(int qi){ for(int i=0;i<nq;i++) if(qs[i].id==qi) return &qs[i]; return NULL; }
