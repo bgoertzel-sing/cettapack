@@ -1,0 +1,15 @@
+deductionrevision native_main_vs_branch=SAME rc=0/0 lines=3 flag_on_native_vs_off=SAME
+flyingraven native_main_vs_branch=SAME rc=0/0 lines=3 flag_on_native_vs_off=SAME
+raveninduction native_main_vs_branch=SAME rc=0/0 lines=1 flag_on_native_vs_off=SAME
+base_rate_acceptance_game_pettachainer native_main_vs_branch=SAME rc=0/0 lines=0 flag_on_native_vs_off=SAME
+direct native_main_vs_branch=SAME rc=0/0 lines=3 flag_on_native_vs_off=SAME
+existential_residual native_main_vs_branch=SAME rc=0/0 lines=5 flag_on_native_vs_off=SAME
+machine_failure_inversion native_main_vs_branch=SAME rc=0/0 lines=4 flag_on_native_vs_off=SAME
+raveninduction_implication_pettachainer native_main_vs_branch=SAME rc=0/0 lines=2 flag_on_native_vs_off=SAME
+smokes native_main_vs_branch=SAME rc=0/0 lines=1 flag_on_native_vs_off=SAME
+stationops_fold_inverse native_main_vs_branch=SAME rc=0/0 lines=0 flag_on_native_vs_off=SAME
+toothbrush native_main_vs_branch=SAME rc=0/0 lines=1 flag_on_native_vs_off=SAME
+s0_w3_benchgen native_main_vs_branch=SAME rc=0/0 lines=3 flag_on_native_vs_off=SAME
+s0_w2_wmtm native_main_vs_branch=SAME rc=0/0 lines=14 flag_on_native_vs_off=SAME
+s1_w4 native_main_vs_branch=SAME rc=0/0 lines=20 flag_on_native_vs_off=SAME
+NATIVE_DONE
