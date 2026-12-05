@@ -1,0 +1,11 @@
+# export_kb3.py 5e1ce27 (reviewed) vs f63e265 (review-1 fixes), PYTHONHASHSEED=0: DAG byte-compare per 1a workload + w4
+s0_w2_wmtm SAME 32769
+s0_w3_benchgen SAME 3092
+smokes SAME 216
+toothbrush SAME 327
+(base_rate_acceptance_game_pettachainer machine_failure_inversion stationops_fold_inverse direct deductionrevision existential_residual flyingraven raveninduction raveninduction_implication_pettachainer: SAME)
+old rc=0
+new rc=0
+w4 DAG SAME 70949
+w4 MAP SAME
+=> the fixes change no routed export in the 13 or w4; the w4 whole-file gate (ii) result carries over.
