@@ -46,7 +46,7 @@ def scan(path, img, seen, why, rundir=None):
         ft = t[a:b]; ex = ft.startswith('!')
         if 'specializing-predicate' in ft:
             f = sc.parse(sc.tok(ft.lstrip('!')))[0]
-            if ex or (isinstance(f, list) and f[:1] == ['specializing-predicate']):
+            if not os.path.abspath(path).startswith(os.path.abspath(img) + os.sep) or ex or (isinstance(f, list) and f[:1] == ['specializing-predicate']):
                 why.append('%s: %s' % (os.path.basename(path), ft[:60].replace('\n', ' ')))
         if ex and re.search(r'add-atom\s+&logic_config', ft): why.append('%s: logic_config mutation' % os.path.basename(path))
         if ex and ('import!' in ft or 'import_prolog' in ft):
@@ -62,7 +62,7 @@ def scan(path, img, seen, why, rundir=None):
             else: why.append('%s: import form not understood: %s' % (os.path.basename(path), ft[:60].replace('\n', ' ')))
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('out'); ap.add_argument('--img', required=True)
-    ap.add_argument('--capture'); ap.add_argument('--entry', default=''); ap.add_argument('--memo', default=None); ap.add_argument('--routed', default='1'); ap.add_argument('--rundir', default=None)
+    ap.add_argument('--capture'); ap.add_argument('--entry', default=''); ap.add_argument('--memo', default=None); ap.add_argument('--routed', default='1'); ap.add_argument('--rundir', default=None); ap.add_argument('--fe-check', default=os.path.join(H, '..', '..', '..', 'tmp', 'fe', 'fe_check'))
     a = ap.parse_args(); prog = os.path.abspath(a.prog); os.makedirs(a.out, exist_ok=True)
     t = open(prog).read(); sp = spans(t); ft = [t[x:y] for x, y in sp]
     fs = [sc.parse(sc.tok(f.lstrip('!')))[0] for f in ft]
@@ -76,7 +76,7 @@ def main():
             if n.endswith('.pl') and 'specializing' in open(os.path.join(r, n), errors='replace').read(): why.append('image prolog %s mentions specializing' % n)
     pre = [f for f, k in zip(ft, kinds) if k == 'd']; preid = sha('\n'.join(pre).encode())
     deps = sorted(seen - {prog}) + sorted(os.path.join(r, f) for r, _, ns in os.walk(a.img) for f in ns
-            if f.endswith('.metta') and (r == a.img or os.path.relpath(r, a.img).split(os.sep)[0] == 'lib')) + [os.path.join(a.img, 'cetta')]
+            if f.endswith('.metta') and (r == a.img or os.path.relpath(r, a.img).split(os.sep)[0] == 'lib'))
     L = ['FESIG1', 'img %s' % imgid, 'routed %s' % a.routed, 'spec %d %s' % (1 if why else 0, (why[0] if why else '-').replace('\n', ' ')),
          'pre %s' % preid, 'entry %s' % (a.entry or '-'), 'prog %s' % prog]
     L += ['D ' + stat(p) for p in dict.fromkeys(deps)]
@@ -96,9 +96,10 @@ def main():
     L += ['KB %s' % k for k in kbs]
     open(os.path.join(a.out, 'fesig.txt'), 'w').write('\n'.join(L) + '\n')
     # files read by fe_check: flags.txt ('ok 1' = may be covered, else 'ok <reason>') and deps.txt (sha256 size mtime_ns path)
-    fl = 'ok 1' if (a.routed == '1' and not why) else 'ok ' + ('not_routed' if a.routed != '1' else 'spec:' + why[0].replace(' ', '_')[:200])
+    fl = 'ok 1' if (a.routed == '1' and not why) else 'ok 0 ' + ('not_routed' if a.routed != '1' else 'spec:' + why[0].replace(' ', '_')[:200])
     open(os.path.join(a.out, 'flags.txt'), 'w').write(fl + '\n')
     open(os.path.join(a.out, 'deps.txt'), 'w').write(''.join('%s %d %d %s\n' % (sha(open(p, 'rb').read()), os.stat(p).st_size, os.stat(p).st_mtime_ns, p) for p in dict.fromkeys(deps)))
+    import subprocess; subprocess.run([a.fe_check, 'record', prog, a.out], check=True, stdout=subprocess.DEVNULL)
     n = 0
     if a.capture and a.memo:   # b1 memo: key = sha256(img id | preamble id | form text) -> the form's cap line
         ca = [f for f, k in zip(ft, kinds) if k == 'c']
