@@ -51,10 +51,12 @@ for n in "$@"; do
       sst=-; if [ $a = replay ] && [ -f $KEEP/$n ]; then
         # v3.2 fix (a): pre-check for files the router keeps on the chainer. Shell builtins only, no process. Running the
         # original file is correct whatever the key, so a stale marker can only cost speed, never output. Edited file -> full check.
-        s=$(now); if [ -f $KEEP/$n ] && [ ! $X/$n.metta -nt $KEEP/$n ]; then sst=KEEP; f=$X/$n.metta; fi; vs=$(ms $s); echo "${sst} keep-marker" > $OUT/o/$n.r$r.sig
+        # cost: 1000 pre-checks inside one timer pair (two `date` spawns cost 20-40 ms here, far more than the check)
+        s=$(now); i=0; while [ $i -lt 1000 ]; do [ -f $KEEP/$n ] && [ ! $X/$n.metta -nt $KEEP/$n ]; i=$((i+1)); done; kus=$(ms $s)
+        if [ -f $KEEP/$n ] && [ ! $X/$n.metta -nt $KEEP/$n ]; then sst=KEEP; f=$X/$n.metta; fi; vs=0; echo "${sst} keep-marker us_per_check=$kus" > $OUT/o/$n.r$r.sig
       fi
       if [ $a = replay ] && [ "$sst" != KEEP ]; then s=$(now); cr=$($TCC cc $X/$n.metta $CCACHE $KEYOPT --replay $f); vs=$(ms $s); sst=${cr%% *}; echo "$cr" > $OUT/o/$n.r$r.sig; [ "$sst" = HIT ] || f=$X/$n.metta; elif [ $a != replay ]; then vs=0; fi
-      set -- $(crun $n.$a.r$r $f); [ $a = replay ] && { rp1=$2; vs1=$vs; sst1=$sst; }; echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out) sigst=$sst" | tee -a $OUT/log.txt
+      set -- $(crun $n.$a.r$r $f); [ $a = replay ] && { rp1=$2; vs1=$vs; sst1=$sst; }; echo "$n $a r$r rc=$1 ms=$2 sig_ms=$vs lines=$(wc -l < $OUT/o/$n.$a.r$r.out) sigst=$sst$([ "$sst" = KEEP ] && echo " keep_us=$kus")" | tee -a $OUT/log.txt
     done
     g=FAIL; cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.replay.r$r.out && [ "$(grep "^$n plain r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" = "$(grep "^$n replay r$r " $OUT/log.txt | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/')" ] && g=PASS
     c=-; [ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.plain.r$r.out $OUT/o/$n.capexp.out && c=EQ || c=DIFF; }

@@ -19,7 +19,7 @@ if len(sys.argv) > 2:
     for l in open(sys.argv[2]):
         m = re.match(r'^CSIG (\S+) warm\d=HIT wall_ms=(\d+)', l)
         if m: CS.setdefault(m.group(1), []).append(int(m.group(2)))
-cold = {}; runs = {}; gate = {}; order = []; sst = {}
+cold = {}; runs = {}; gate = {}; order = []; sst = {}; KU = {}
 for l in L:
     if l.startswith('COLD '):
         t = l.split(); n = t[1]; cold[n] = dict(x.split('=', 1) for x in t[2:])
@@ -32,6 +32,8 @@ for l in L:
         m = re.match(r'^(\S+) (\w+) r(\d+) rc=(\d+) ms=(\d+) sig_ms=(\d+)', l)
         if m: runs.setdefault((m.group(1), m.group(2)), []).append((int(m.group(4)), int(m.group(5)), int(m.group(6))))
         m2 = re.match(r'^(\S+) replay r\d+ .* sigst=(\S+)', l)
+        mk = re.match(r'^(\S+) replay r\d+ .* sigst=KEEP keep_us=(\d+)', l)
+        if mk: KU.setdefault(mk.group(1), []).append(int(mk.group(2)))
         if m2: sst.setdefault(m2.group(1), []).append(m2.group(2))
 def med(n, a, add_sig=False):
     v = runs.get((n, a), []); return st.median([ms + (sg if add_sig else 0) for rc, ms, sg in v]) if v else None
@@ -59,8 +61,10 @@ for n in order:
     # have a native answer at all (queries > 0 and proof facts kept > 0); else the routed run is the chainer's own.
     key_ok = (n not in sst) or all(x in ('HIT', 'KEEP') for x in sst[n])
     # v3.2 fix (a): rounds after a round-1 keep decision take the builtin keep-marker pre-check (sigst=KEEP), not t_cc.
-    kept_sig = [sg for (rc, ms, sg), x in zip(runs.get((n, 'replay'), []), sst.get(n, [])) if x == 'KEEP']
-    keep = bool(kept_sig)
+    # cost = keep_us (1000 builtin checks in one timer pair, per check in us), not sig_ms (timer spawn overhead)
+    kept_sig = [u / 1000.0 for u in KU.get(n, [])]
+    keep = bool(kept_sig) or any(x == 'KEEP' for x in sst.get(n, []))
+    if keep and not kept_sig: kept_sig = [sg for (rc, ms, sg), x in zip(runs.get((n, 'replay'), []), sst.get(n, [])) if x == 'KEEP']
     native = nq(n) > 0 and kept(n) != 0
     gate_ok = ok and key_ok; ok = gate_ok and cost_ok and native and not keep
     why = 'yes' if ok else ('no (no native answer)' if gate_ok and cost_ok else ('no (cost)' if gate_ok else ('no (key)' if not key_ok else 'no')))
