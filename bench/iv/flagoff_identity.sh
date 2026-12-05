@@ -19,7 +19,7 @@ for f in $(cat $LIST); do n=$(basename $f .metta)
   m1=$(sha256sum < $OUT/o/$n.main.map | cut -c1-16); m2=$(sha256sum < $OUT/o/$n.br.map | cut -c1-16)
   $OUT/k3_main $OUT/o/$n.main.dag > $OUT/o/$n.kmain.out 2>&1; c=$?; $OUT/k3_branch $OUT/o/$n.br.dag > $OUT/o/$n.kbr.out 2>&1; e=$?
   k1=$(sha256sum < $OUT/o/$n.kmain.out | cut -c1-16); k2=$(sha256sum < $OUT/o/$n.kbr.out | cut -c1-16)
-  ivops=$(grep -c '^[IJNK] ' $OUT/o/$n.br.dag)
+  ivops=$(tail -n +2 $OUT/o/$n.br.dag | grep -c '^[IJNK] ')
   v=SAME; [ $d1 = $d2 ] && [ $m1 = $m2 ] && [ $k1 = $k2 ] && [ $a$b$c$e = 0000 ] || v=DIFF
   echo "$n $v export_rc=$a/$b dag=$d1/$d2 map=$m1/$m2 kernel_rc=$c/$e kernel_out=$k1/$k2 interval_ops=$ivops"
 done
