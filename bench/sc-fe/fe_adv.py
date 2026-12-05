@@ -51,7 +51,9 @@ def main():
         R = dict(case=n, expect=x, verdict=r[1], reason=kv.get('reason'), check_ms=float(kv.get('ms', 'nan')), flags=open(os.path.join(rec, 'flags.txt')).read().strip()[:120])
         R['pass_verdict'] = R['verdict'] == x
         if gate and R['verdict'] == 'covered':
-            j = json.loads(subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), ep, pref, '--memo', os.path.join(wd, 'memo')], capture_output=True, text=True).stdout.strip().split('\n')[-1])
+            q = subprocess.run([sys.executable, os.path.join(H, 'fe_rebuild.py'), ep, pref, '--memo', os.path.join(wd, 'memo')], capture_output=True, text=True)
+            try: j = json.loads(q.stdout.strip().split('\n')[-1])
+            except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-200:]   # fast rebuild failed -> full path
             R.update(rebuild_ok=j.get('ok'), memo_miss=j.get('memo_miss'))
             if j.get('ok'):
                 v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), ep, pref, '--memo', os.path.join(wd, 'memo'), '--ledger', os.path.join(wd, 'ledger.tsv')], capture_output=True, text=True)
