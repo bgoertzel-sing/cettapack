@@ -10,10 +10,11 @@ for l in open(dag):
     elif op in 'CWV': D[i]=(op,[int(t[2])],[float(x) for x in t[3:]])
     elif op=='M': D[i]=(op,[int(t[2])],[float(x) for x in t[3:7]])
     elif op=='P': D[i]=(op,[int(t[2]),int(t[3])],[])
-    elif op in 'AROGBX': D[i]=(op,[int(x) for x in t[3:3+int(t[2])]],[])
+    elif op in 'AROGBXF': D[i]=(op,[int(x) for x in t[3:3+int(t[2])]],[])
+    elif op=='U': D[i]=(op,[int(t[2]),int(t[3]),int(t[4])],[float(x) for x in t[5:9]])
     if op in 'AROGB': N[i]=(op,[int(x) for x in t[3:3+int(t[2])]])
     elif op=='P': N[i]=(op,[int(t[2]),int(t[3])])
-    elif op in 'MCWV': N[i]=(op,[int(t[2])])
+    elif op in 'MCWVU': N[i]=(op,[int(t[2])])
     elif op=='L': N[i]=(op,[])
     else: N[i]=(op,None)
 T={};QS={}
@@ -38,7 +39,7 @@ def P(i,ctx):
         return '(?C %s)'%nm
     c=[P(x,ctx) for x in ch]
     if op=='G': return '(negated %s)'%c[0]
-    if op in 'WV' and nm.startswith('inverted '):
+    if op in 'WVU' and nm.startswith('inverted '):
         # v3.2: the exporter's label carries the base-rate proofs ('inverted NAME with PA PB'); older maps have none
         name,_,w=nm[9:].partition(' with ')
         if name.startswith('ii:'): name='(inheritance-implication %s)'%name[3:]
@@ -67,6 +68,7 @@ def P(i,ctx):
 k=0
 for qi,roots in Q:
     TIE[0]=False
+    if not roots: sys.stderr.write('NOANS %d: no kernel answer (refused or empty); no native proof\n'%qi); continue
     if len(roots)==2: pr='(total-implication %s %s)'%(P(roots[0],k),P(roots[1],k+1)); k+=2
     elif hasC(roots[0]):
         a=P(roots[0],k); NEG[0]=True; b=P(roots[0],k+1); NEG[0]=False

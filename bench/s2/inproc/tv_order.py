@@ -74,5 +74,13 @@ class Eval:
             c=((p[4],p[5]),(p[6],p[7])) if op=='V' else IMPLCTV((p[0],p[1]),(p[2],p[3]),(p[4],p[5]))
             iv=INV((p[0],p[1]),(p[2],p[3]),c); r=(0.0,0.0) if iv is None else MP(e(ch[0]),iv[0],iv[1])
         elif op=='G': a=e(ch[0]); r=(1.0-a[0],a[1])
+        elif op=='F':
+            # p2a P9 BaseRateAcc fold (pln_kernel3 'F')
+            w=0.0; cs=0.0
+            for x in ch: t=e(x); w=w+(t[0]*t[1]); cs=cs+t[1]
+            r=(w/cs, cs/(cs+800.0))
+        elif op=='U':
+            # p2a P9: V with node rates ch[1], ch[2]
+            iv=INV(e(ch[1]),e(ch[2]),((p[0],p[1]),(p[2],p[3]))); r=(0.0,0.0) if iv is None else MP(e(ch[0]),iv[0],iv[1])
         else: r=(0.0,0.0)
         s.m[i]=r; return r
