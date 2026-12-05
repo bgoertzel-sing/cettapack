@@ -15,11 +15,17 @@ CASES = [  # name, lines, env, expected: ('tv', s, c) or ('refused', reason pref
  ('b_fact_order', BASE+['!(compileadd invKb (: p%d (P b%d) (STV %s 1.0)))' % (i, i, s) for i, s in enumerate(('0.1', '0.2', '0.3'))], {}, ('refused', 'p9-b fact order')),
  ('b_tie', BASE+PB+['!(compileadd invKb (: pc (P carl) (STV 0.7 0.5)))'], {}, ('refused', 'p9-b tie')),
  ('c_size', BASE+PB, {'K3_P9_MAX': '1'}, ('refused', 'p9-c size')),
+ # review 1 finding 1: these 4 terms agree under the old 4 orders (KB, reverse, sorted, reverse-sorted) but two other
+ # permutations give different float sums; the proof-based order check must refuse.
+ ('b_permutation', BASE+['!(compileadd invKb (: p%d (P b%d) (STV %s 1.0)))' % (i, i, s) for i, s in enumerate(('0.1', '0.7', '0.7', '0.9'))], {}, ('refused', 'p9-b fact order')),
+ # review 1 finding 2: at budget 32 the chainer can stop inside the fold (partial TV); below the floor the side falls back.
+ ('c_budget', BASE+PB, {}, ('refused', 'p9-c budget'), Q.replace('query 200', 'query 32')),
  ('e_unmodelled', BASE+PB+['!(compileadd invKb (: bi (BiImplication (R alice) (P alice)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'], {}, ('refused', 'p9-e ')),
 ]
 bad = 0
-for nm, lines, env, exp in CASES:
-    f = os.path.join(WD, 'test_p9fb_%s.metta' % nm); open(f, 'w').write('\n'.join(['!(import! &self ../petta_chainer)']+lines+[Q])+'\n')
+for case in CASES:
+    nm, lines, env, exp = case[:4]; q = case[4] if len(case) > 4 else Q
+    f = os.path.join(WD, 'test_p9fb_%s.metta' % nm); open(f, 'w').write('\n'.join(['!(import! &self ../petta_chainer)']+lines+[q])+'\n')
     e = dict(os.environ, PYTHONHASHSEED='0', **env)
     d = subprocess.run(['python3', EXP, f, f[:-6]+'.map'], capture_output=True, text=True, env=e, timeout=60)
     k = ''

@@ -32,7 +32,7 @@ def match(p,g,b):
 def sub(x,b): return b.get(x,x) if isv(x) else (tuple(sub(y,b) for y in x) if isinstance(x,tuple) else x)
 def stv(t): return (float(t[1]),float(t[2]))
 top=[T(x) for x in parse(tok(open(sys.argv[1]).read())) if isinstance(x,list)]
-KB={}; tests=[]; unsup=set()
+KB={}; tests=[]; unsup=set(); BUD=[]  # BUD[i]: budget literal of tests[i] (str), for P9 (c)
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[],'gen':0,'scbr':[]})
 def snap(kb,new=True):
     # new=False (collapse/test forms): an unknown KB stays unknown (-> UNSUPPORTED query-kb), as before step 0
@@ -61,11 +61,11 @@ for f in top:
     elif f[0]=='clear-base-rate' and len(f)==3: k=K(f[1]); k['br']=[x for x in k['br'] if x[0]!=f[2]]; k['gen']+=1
     elif f[0]=='set-concept-prior-confidence': K(f[1])['pc']=float(f[2])
     elif f[0]=='query' and len(f)==4 and isinstance(f[3],tuple) and f[3][0]==':':
-        tests.append((snap(f[2]),f[3][2],['from-r1-stdout']))
+        tests.append((snap(f[2]),f[3][2],['from-r1-stdout'])); BUD.append(f[1])
     elif f[0]=='collapse' and len(f)==2 and isinstance(f[1],tuple) and f[1][0]=='query' and len(f[1])==4 and isinstance(f[1][3],tuple) and f[1][3][0]==':':
-        tests.append((snap(f[1][2],False),f[1][3][2],[]))
+        tests.append((snap(f[1][2],False),f[1][3][2],[])); BUD.append(f[1][1])
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
-        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((snap(q[2],False),q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
+        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((snap(q[2],False),q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2])))); BUD.append(q[1])
 def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
@@ -238,6 +238,39 @@ def fsum(seq):
     w=0.0; c=0.0
     for sv,cv in seq: w=w+(sv*cv); c=c+cv
     return (w,c)
+P9_BMIN=int(os.environ.get('K3_P9_BMIN','100')); P9_BPER=int(os.environ.get('K3_P9_BPER','4'))
+P9_DP=int(os.environ.get('K3_P9_DP','200000'))
+def order_free(ft):
+    # (b), review 1 finding 1: the fold's (wsum, csum) must not depend on the order the chainer meets its children.
+    # Proven one of two ways, else refused:
+    # (1) exact grain: every term (s*c and c, as the fold computes them) is a multiple of 2^-e and the sum of magnitudes
+    #     is < 2^(53-e): every partial sum in every order is exact, so all orders agree.
+    # (2) exhaustive: a left fold's state after a prefix depends only on the prefix's ORDER, but the set of states
+    #     reachable for a sub-multiset is closed under extension, so we enumerate, for every sub-multiset of the distinct
+    #     terms, the set of (wsum, csum) reachable by some order of it (DP over count vectors). All orders agree iff the
+    #     full multiset's set has one element. Refused if the DP exceeds K3_P9_DP set entries.
+    from fractions import Fraction
+    if len(ft)<=1: return True
+    ok=True
+    for col in ([sv*cv for sv,cv in ft],[cv for sv,cv in ft]):
+        fr=[Fraction(x) for x in col]; g=max(f.denominator for f in fr)
+        if sum(abs(f) for f in fr)*g>=2**53: ok=False
+    if ok: return True
+    from collections import Counter
+    from itertools import product
+    cnt=Counter(ft); vals=list(cnt); mx=[cnt[v] for v in vals]
+    reach={tuple(0 for _ in vals):{(0.0,0.0)}}; used=1
+    for tot in range(1,len(ft)+1):
+        nxt={}
+        for key,st in reach.items():
+            for i,(sv,cv) in enumerate(vals):
+                if key[i]==mx[i]: continue
+                k2=key[:i]+(key[i]+1,)+key[i+1:]; d=nxt.setdefault(k2,set())
+                for w,c in st: d.add((w+(sv*cv),c+cv))
+        used+=sum(len(v) for v in nxt.values())
+        if used>P9_DP: return False
+        reach=nxt
+    return len(reach[tuple(mx)])==1
 def p9_side(kb,pat,ga,stored,inst):
     # one base rate of a P9 inversion: (node, proof label) or None (REFUSE gets the reason, the query falls back)
     if stored is not None: return (new('L @ %r %r'%stored,set(),'cpu'),br_prov(kb,inst))
@@ -258,13 +291,23 @@ def p9_side(kb,pat,ga,stored,inst):
             P,N=r2['ctv']; dv.append((tv_order.MP(F[q][1:],P,N),fi[q],r2,q))
     dv.sort(key=lambda x:(-x[0][0],x[1]))
     # (b) order determinacy: fact partial sums equal in any order; each tie group of derived proofs has one TV
-    ft=[v[1:] for a,v in facts]
-    if len(set(fsum(o) for o in (ft,ft[::-1],sorted(ft),sorted(ft,reverse=True))))>1: REFUSE.append('p9-b fact order '+S(pat)); return None
+    # tie first: a tie group's order also fixes the proof text, which order_free (sums only) does not cover
     for i in range(1,len(dv)):
         if dv[i][0][0]==dv[i-1][0][0] and dv[i][0]!=dv[i-1][0]: REFUSE.append('p9-b tie '+S(pat)); return None
+    ft=[v[1:] for a,v in facts]+[tuple(d[0][:2]) for d in dv]
+    if not order_free(ft):
+        if os.environ.get('K3_P9_TRACE'): sys.stderr.write('P9B %d %r\n'%(len(ft),sorted(set(ft))[:6]))
+        REFUSE.append('p9-b fact order '+S(pat)); return None
     n=len(facts)+len(dv)
     if n==0: REFUSE.append('p9-empty '+S(pat)); return None
     if n>P9_MAX: REFUSE.append('p9-c size %d '%n+S(pat)); return None
+    # (c) budget, review 1 finding 2: below some budget the chainer stops inside the fold and answers a PARTIAL fold
+    # (bench/sc-cov/budget_sweep: budgets 1..128 on the 6 P9 files; partial/none up to 32, full from 64 for every P9
+    # query, n <= 26). Route only when the query's literal budget >= max(K3_P9_BMIN, K3_P9_BPER * n); else fall back.
+    b=BUD[tests_q[-1]] if tests_q and tests_q[-1]<len(BUD) else None
+    bi=int(b) if isinstance(b,str) and b.isdigit() else None
+    if bi is None or bi<max(P9_BMIN,P9_BPER*n): REFUSE.append('p9-c budget %s n=%d '%(b,n)+S(pat)); return None
+    if os.environ.get('K3_P9_TRACE'): sys.stderr.write('P9N %d %d %d %s\n'%(len(tests_q),len(facts),len(dv),S(pat)))
     ch=[new('L @ %r %r'%v[1:],{v[0]},v[0]) for a,v in facts]; nm=[v[0] for a,v in facts]
     for tv,_,r2,q in dv:
         l=new('L @ %r %r'%F[q][1:],{F[q][0]},F[q][0]); P,N=r2['ctv']
@@ -341,8 +384,9 @@ def node(kb,a):
         disj=all(not(ev[x]&ev[y]) for j,x in enumerate(src) for y in src[j+1:])
         i=new('%s @ %d %s'%('R' if disj else 'X',len(src),' '.join(map(str,src))),U(src),'rev')
     ids[key]=i; mp[i]+=' = '+S(a); return i
+tests_q=[]
 for qi,(kb,pat,exp) in enumerate(tests):
-    ids.clear(); REFUSE.clear()
+    ids.clear(); REFUSE.clear(); tests_q.append(qi)
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
         def VS(x): return {x} if isv(x) else (set().union(*[VS(y) for y in x]) if isinstance(x,tuple) and x else set())
