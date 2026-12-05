@@ -1,0 +1,172 @@
+{
+ "workload": "smokes",
+ "seed": 3271863196,
+ "n_forms": 12,
+ "sha256": "11806e2b43a398f598f17c23965c27b3ed6005fe8a5ea9a20dc4adcb9da4368b",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 8,
+   "new": "!(compileadd smokesKb (: notFriendGaryFrank (Inheritance (Product Gary Frank) friend) (STV 0.5556 0.3571)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 3,
+   "new": "!(compileadd smokesKb (: friendAnnaBob (Inheritance (Product Anna Bob) friend) (STV 0.5656 0.9039)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 6,
+   "new": "!(compileadd smokesKb (: friendEdwardFrank (Inheritance (Product Edward Frank) friend) (STV 0.4053 0.8327)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 9,
+   "new": "!(compileadd smokesKb (: smokesAnna (Inheritance Anna (IntSet smokes)) (STV 0.1414 0.609)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 7,
+   "new": "!(compileadd smokesKb (: friendGaryHelen (Inheritance (Product Gary Helen) friend) (STV 0.2248 0.3969)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "Anna",
+    "Gary"
+   ],
+   "new": "!(compileadd smokesKb (: inc_fact_5 (Inheritance (Product Gary Edward) friend) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "Anna",
+    "Gary"
+   ],
+   "new": "!(compileadd smokesKb (: inc_fact_6 (Inheritance (Product Gary Bob) friend) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "Frank",
+    "Helen"
+   ],
+   "new": "!(compileadd smokesKb (: inc_fact_7 (Inheritance (Product Anna Helen) friend) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "Gary",
+    "Edward"
+   ],
+   "new": "!(compileadd smokesKb (: inc_fact_8 (Inheritance (Product Edward Helen) friend) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 10
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 9
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 10,
+   "new": "!(compileadd smokesKb (: inc_rule_13 (Implication (Inheritance $x (IntSet smokes)) (Inheritance $x (IntSet cancerous))) (STV 0.5771 0.4388)))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 10,
+   "new": "!(compileadd smokesKb (: inc_rule_14 (Implication (And (Inheritance (Product $x $y) friend) (Inheritance $x (IntSet smokes))) (Inheritance $y (IntSet smokes))) (STV 0.4012 0.5334)))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 10,
+   "new": "!(compileadd smokesKb (: inc_rule_15 (Implication (And (Inheritance (Product $x $y) friend) (Inheritance $x (IntSet smokes))) (Inheritance $y (IntSet smokes))) (STV 0.6181 0.6756)))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 2
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 11,
+   "swapped": [
+    "Edward",
+    "Anna"
+   ],
+   "new": "!(collapse (query 500 smokesKb (: $prf (Inheritance Anna (IntSet cancerous)) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 11,
+   "swapped": [
+    "Edward",
+    "Anna"
+   ],
+   "new": "!(collapse (query 500 smokesKb (: $prf (Inheritance Anna (IntSet cancerous)) $tv)))"
+  }
+ ]
+}

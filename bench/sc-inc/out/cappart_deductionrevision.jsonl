@@ -1,0 +1,21 @@
+{"workload": "deductionrevision", "id": 0, "cls": "tv", "op": "replace", "rc": 0, "ms": 197, "line_sha": "24852e66de169cbc", "ref_sha": "24852e66de169cbc", "byte_equal": true}
+{"workload": "deductionrevision", "id": 1, "cls": "tv", "op": "replace", "rc": 0, "ms": 167, "line_sha": "15b9f24879302ab0", "ref_sha": "15b9f24879302ab0", "byte_equal": true}
+{"workload": "deductionrevision", "id": 2, "cls": "tv", "op": "replace", "rc": 0, "ms": 148, "line_sha": "9a26559bcbe54217", "ref_sha": "9a26559bcbe54217", "byte_equal": true}
+{"workload": "deductionrevision", "id": 3, "cls": "tv", "op": "replace", "rc": 0, "ms": 142, "line_sha": "b074d5c5411ce815", "ref_sha": "b074d5c5411ce815", "byte_equal": true}
+{"workload": "deductionrevision", "id": 4, "cls": "tv", "op": "replace", "rc": 0, "ms": 155, "line_sha": "784ef265de93a089", "ref_sha": "784ef265de93a089", "byte_equal": true}
+{"workload": "deductionrevision", "id": 5, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 138, "line_sha": "89c939cfb42b75e9", "ref_sha": "89c939cfb42b75e9", "byte_equal": true}
+{"workload": "deductionrevision", "id": 6, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 144, "line_sha": "1d288c61ddca9ce0", "ref_sha": "1d288c61ddca9ce0", "byte_equal": true}
+{"workload": "deductionrevision", "id": 7, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 158, "line_sha": "357fd78bcfb19b3e", "ref_sha": "357fd78bcfb19b3e", "byte_equal": true}
+{"workload": "deductionrevision", "id": 8, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 122, "line_sha": "65078370bfaa59ee", "ref_sha": "65078370bfaa59ee", "byte_equal": true}
+{"workload": "deductionrevision", "id": 9, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 10, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 11, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 12, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 13, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 105, "line_sha": "622079978983fe95", "ref_sha": "622079978983fe95", "byte_equal": true}
+{"workload": "deductionrevision", "id": 14, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 116, "line_sha": "c84c26a316af5210", "ref_sha": "c84c26a316af5210", "byte_equal": true}
+{"workload": "deductionrevision", "id": 15, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 128, "line_sha": "e571ab00bcbb4c6a", "ref_sha": "e571ab00bcbb4c6a", "byte_equal": true}
+{"workload": "deductionrevision", "id": 16, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 17, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 18, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 19, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "deductionrevision", "id": 20, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}

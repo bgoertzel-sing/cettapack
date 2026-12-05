@@ -1,0 +1,172 @@
+{
+ "workload": "deductionrevision",
+ "seed": 2505332028,
+ "n_forms": 11,
+ "sha256": "9dc014bb16f96d58dbe686634fa585deb857b12910c2f4e5ab5d69013b10bf37",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd deductionRevisionKb (: cInheritsD (Inheritance C D) (STV 0.6647 0.5645)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 1,
+   "new": "!(compileadd deductionRevisionKb (: aInheritsB (Inheritance A B) (STV 0.3097 0.4767)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 3,
+   "new": "!(compileadd deductionRevisionKb (: bInheritsD (Inheritance B D) (STV 0.0798 0.9397)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 1,
+   "new": "!(compileadd deductionRevisionKb (: aInheritsB (Inheritance A B) (STV 0.4454 0.5305)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd deductionRevisionKb (: cInheritsD (Inheritance C D) (STV 0.6532 0.5889)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 4,
+   "swapped": [
+    "D",
+    "B"
+   ],
+   "new": "!(compileadd deductionRevisionKb (: inc_fact_5 (Inheritance B B) (STV 0.5 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 4,
+   "swapped": [
+    "A",
+    "C"
+   ],
+   "new": "!(compileadd deductionRevisionKb (: inc_fact_6 (Inheritance C C) (STV 0.25 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 4,
+   "swapped": [
+    "A",
+    "B"
+   ],
+   "new": "!(compileadd deductionRevisionKb (: inc_fact_7 (Inheritance B C) (STV 0.25 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 4,
+   "swapped": [
+    "B",
+    "A"
+   ],
+   "new": "!(compileadd deductionRevisionKb (: inc_fact_8 (Inheritance A D) (STV 0.5 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 2
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 9,
+   "new": "!(compileadd deductionRevisionImplicationKb (: inc_rule_13 (Implication (C $x) (D $x)) (CTV (STV 0.5328 0.6902) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 9,
+   "new": "!(compileadd deductionRevisionImplicationKb (: inc_rule_14 (Implication (A $x) (B $x)) (CTV (STV 0.9152 0.3016) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 9,
+   "new": "!(compileadd deductionRevisionImplicationKb (: inc_rule_15 (Implication (A $x) (C $x)) (CTV (STV 0.6392 0.5295) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 8
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 7
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 7
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "A",
+    "B"
+   ],
+   "new": "!(collapse (query 60 deductionRevisionKb (: $prf (Inheritance B D) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 10,
+   "swapped": [
+    "A",
+    "C"
+   ],
+   "new": "!(collapse (query 60 deductionRevisionKb (: $prf (Inheritance C D) $tv)))"
+  }
+ ]
+}

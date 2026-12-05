@@ -1,0 +1,104 @@
+{"workload": "smokes", "id": 0, "cls": "tv", "actual": [], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 1, "cls": "tv", "actual": [], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 2, "cls": "tv", "actual": [], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 3, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 4, "cls": "tv", "actual": [], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 5, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 6, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 7, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 8, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 9, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 10, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 11, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 12, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 13, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 14, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 15, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 16, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 17, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 18, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "smokes", "id": 19, "cls": "query_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "smokes", "id": 20, "cls": "query_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 0, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 1, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 2, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 3, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 4, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 5, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 6, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 7, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 8, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 9, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 10, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 11, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 12, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "deductionrevision", "id": 13, "cls": "rule_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 14, "cls": "rule_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 15, "cls": "rule_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 16, "cls": "rule_rm", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 17, "cls": "rule_rm", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 18, "cls": "rule_rm", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "deductionrevision", "id": 19, "cls": "query_add", "actual": [2], "predicted": [2], "stale": []}
+{"workload": "deductionrevision", "id": 20, "cls": "query_add", "actual": [2], "predicted": [2], "stale": []}
+{"workload": "toothbrush", "id": 0, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 1, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 2, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 3, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 4, "cls": "tv", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 5, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 6, "cls": "fact_add", "actual": [], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 7, "cls": "fact_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 8, "cls": "fact_add", "actual": [], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 9, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 10, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 11, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 12, "cls": "fact_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 13, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 14, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 15, "cls": "rule_add", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 16, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 17, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 18, "cls": "rule_rm", "actual": [0], "predicted": [0], "stale": []}
+{"workload": "toothbrush", "id": 19, "cls": "query_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "toothbrush", "id": 20, "cls": "query_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "machine_failure_inversion", "id": 0, "cls": "tv", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 1, "cls": "tv", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 2, "cls": "tv", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 3, "cls": "tv", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 4, "cls": "tv", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 5, "cls": "fact_add", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 6, "cls": "fact_add", "actual": [], "predicted": [1], "stale": []}
+{"workload": "machine_failure_inversion", "id": 7, "cls": "fact_add", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 9, "cls": "fact_rm", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 10, "cls": "fact_rm", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 11, "cls": "fact_rm", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 12, "cls": "fact_rm", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 13, "cls": "rule_add", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 14, "cls": "rule_add", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 15, "cls": "rule_add", "actual": [1], "predicted": [1], "stale": []}
+{"workload": "machine_failure_inversion", "id": 16, "cls": "rule_rm", "actual": [0, 1], "predicted": [1], "stale": [0]}
+{"workload": "machine_failure_inversion", "id": 17, "cls": "rule_rm", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 18, "cls": "rule_rm", "actual": [2, 3], "predicted": [], "stale": [2, 3]}
+{"workload": "machine_failure_inversion", "id": 19, "cls": "query_add", "actual": [4], "predicted": [4], "stale": []}
+{"workload": "machine_failure_inversion", "id": 20, "cls": "query_add", "actual": [4], "predicted": [4], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 0, "cls": "tv", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 1, "cls": "tv", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 2, "cls": "tv", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 3, "cls": "tv", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 4, "cls": "tv", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 5, "cls": "fact_add", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 6, "cls": "fact_add", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 7, "cls": "fact_add", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 8, "cls": "fact_add", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 9, "cls": "fact_rm", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 10, "cls": "fact_rm", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 11, "cls": "fact_rm", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 12, "cls": "fact_rm", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 13, "cls": "rule_add", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 14, "cls": "rule_add", "actual": [], "predicted": [0, 1, 2], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 15, "cls": "rule_add", "actual": [], "predicted": [0, 1, 2], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 16, "cls": "rule_rm", "actual": [], "predicted": [], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 17, "cls": "rule_rm", "actual": [1], "predicted": [0, 1, 2], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 18, "cls": "rule_rm", "actual": [], "predicted": [0, 1, 2], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 19, "cls": "query_add", "actual": [3], "predicted": [3], "stale": []}
+{"workload": "s0_w3_benchgen", "id": 20, "cls": "query_add", "actual": [3], "predicted": [3], "stale": []}

@@ -1,0 +1,2 @@
+{"workload": "s0_w3_benchgen", "mode": "shuffle", "seed": 1, "rc": 0, "ms": 49304, "n": 3957, "got": 3957, "mismatched": 0, "first": [], "moved_directives": []}
+{"workload": "s0_w3_benchgen", "mode": "half", "seed": 2, "rc": 0, "ms": 22865, "n": 1978, "got": 1978, "mismatched": 0, "first": [], "moved_directives": []}

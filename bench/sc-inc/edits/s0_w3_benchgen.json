@@ -1,0 +1,172 @@
+{
+ "workload": "s0_w3_benchgen",
+ "seed": 621476266,
+ "n_forms": 3961,
+ "sha256": "8fca85cd00b7430e6e05f8bab23934e1f6a58bc0c8fb1bf9386796f21fbc94ef",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 3870,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s0Bench 886 1) (BenchNoiseForwardRule s0Bench 886 1) (STV 0.7468 0.8771)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2685,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s0Bench 688 2) (BenchNoiseForwardRule s0Bench 688 2) (STV 0.8948 0.6838)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2196,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s0Bench 607 1) (BenchNoiseForwardRule s0Bench 607 1) (STV 0.245 0.2328)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2676,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s0Bench 687 1) (BenchNoiseForwardRule s0Bench 687 1) (STV 0.2823 0.8394)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2666,
+   "new": "!(compileadd kb (: (bench-pln-atom s0Bench (noise-forward-rule 685 2)) (BenchPLNAtom s0Bench (: (bench-noise-forward-rule s0Bench 685 2) (Implication (NoiseForward s0Bench 685 1) (NoiseDeadEnd s0Bench 685)) (CTV (STV 1.0 0.7069) (STV 0.0 1.0)))) (STV 0.5213 0.2168)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "swapped": [
+    "1",
+    "3"
+   ],
+   "new": "!(compileadd kb (: inc_fact_5 (BenchMainConf s0Bench 3 3 3 0.7837) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "swapped": [
+    "3",
+    "1"
+   ],
+   "new": "!(compileadd kb (: inc_fact_6 (BenchMainConf s0Bench 2 2 1 0.7868) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "swapped": [
+    "6",
+    "5"
+   ],
+   "new": "!(compileadd kb (: inc_fact_7 (BenchMainConf s0Bench 2 1 5 0.698) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "swapped": [
+    "2",
+    "3"
+   ],
+   "new": "!(compileadd kb (: inc_fact_8 (BenchMainConf s0Bench 3 1 1 0.7104) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 3890
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 2141
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 2552
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 1635
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "new": "!(compileadd kb (: inc_rule_13 (Implication (NoiseForward s0Bench 713 1) (NoiseDeadEnd s0Bench 713)) (CTV (STV 0.7158 0.3147) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "new": "!(compileadd kb (: inc_rule_14 (Implication (NoiseBackStep s0Bench 191 1) (BenchTarget s0Bench 2)) (CTV (STV 0.6382 0.7183) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 3957,
+   "new": "!(compileadd kb (: inc_rule_15 (Implication (NoiseBackStep s0Bench 34 2) (NoiseBackStep s0Bench 34 1)) (CTV (STV 0.5364 0.3678) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 2761
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 177
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 1978
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 3960,
+   "swapped": [
+    "1",
+    "3"
+   ],
+   "new": "!(collapse (query 1000 kb (: $prf (BenchTarget s0Bench 3) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 3960,
+   "swapped": [
+    "2",
+    "1"
+   ],
+   "new": "!(collapse (query 1000 kb (: $prf (BenchTarget s0Bench 1) $tv)))"
+  }
+ ]
+}
