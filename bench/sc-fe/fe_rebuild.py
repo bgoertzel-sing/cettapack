@@ -39,7 +39,8 @@ def main():
     t0 = time.time(); iid = imgid(); R = dict(prog=os.path.basename(a.prog), imgid=iid[:12], imgid_ms=round((time.time() - t0) * 1000))
     if a.seed: R['seeded'] = seed(a.memo, iid, *a.seed)
     p = a.pref; t0 = time.time()
-    subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'), a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'), a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True,
+                   env=dict(os.environ, CETTAPACK_FE_SNAP='1'))   # every query (test/collapse too) gets its own KB snapshot
     subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s2/inproc/proof_proto2.py'), p + '.dag', p + '.map'], stdout=open(p + '.p2', 'w'), stderr=subprocess.DEVNULL, check=True)
     subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     R['common_ms'] = round((time.time() - t0) * 1000)
