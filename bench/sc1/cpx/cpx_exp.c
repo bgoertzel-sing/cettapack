@@ -100,12 +100,18 @@ static void stv_findall(const char *s, Buf *o){   /* repr(re.findall(r'STV ([0-9
   }
   buf_puts(o,"]");
 }
+/* Python repr() of a parsed term (str or nested tuple of str), for KB names that are tuples (context KBs). */
+static void py_repr_term(Buf *b, T t){
+  if(!cpx_is_tup(t)){ const char *s=cpx_name(t); char q=(strchr(s,'\'')&&!strchr(s,'"'))?'"':'\''; buf_put(b,&q,1);
+    for(;*s;s++){ if(*s=='\\'||*s==q) buf_put(b,"\\",1); buf_put(b,s,1); } buf_put(b,&q,1); return; }
+  int n=cpx_len(t); buf_puts(b,"("); for(int i=0;i<n;i++){ if(i) buf_puts(b,", "); py_repr_term(b,cpx_at(t,i)); } if(n==1) buf_puts(b,","); buf_puts(b,")"); }
+static const char *kbstr(T t, Buf *b){ if(!cpx_is_tup(t)) return cpx_name(t); b->n=0; py_repr_term(b,t); buf_put(b,"",1); return b->p; }
 /* p2a step 0: every query form (bare, collapse, test) sees the KB at its own position: a KB "<kb>@q<i>" with a copy
    of the facts, rules, base rates and prior confidence. mk=0 (collapse/test): an unknown KB stays unknown (-1 ->
    UNSUPPORTED query-kb), as before step 0. Mirrors export_kb3.py snap(). */
 static int snap(T kbname, int mk, T *keyp){
   if(!mk && imap_get(&kbix,kbname,-1)<0){ *keyp=kbname; return -1; }
-  int k0=kb_new(kbname); char key[512]; snprintf(key,sizeof key,"%s@q%d",cpx_name(kbname),ntests);
+  int k0=kb_new(kbname); char key[512]; Buf kb_={0}; snprintf(key,sizeof key,"%s@q%d",kbstr(kbname,&kb_),ntests); buf_free(&kb_);
   int ks=kb_new(SY(key)); KBs *d=&KB[ks], *s=&KB[k0];
   kb_copy_facts(d,s); for(int i=0;i<s->nr;i++) rule_push(d,s->r[i]); for(int i=0;i<s->nbr;i++) br_push(d,s->br[i].pat,s->br[i].s,s->br[i].c);
   d->pc=s->has_pc?s->pc:1e-06; d->has_pc=1; *keyp=SY(key); return ks;
@@ -476,7 +482,7 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
       if(!got&&!cpx_hasv(pat)){ int x=node(kb,pat); if(x>=0) ivec_push(&ans,x); }
     }
     snprintf(t,sizeof t,"Q %d %d ",qi,ans.n); buf_puts(&qs,t); ids_join(&qs,ans.a,ans.n); buf_puts(&qs,"\n"); free(ans.a);
-    snprintf(t,sizeof t,"Q %d ",qi); buf_puts(&qm,t); buf_puts(&qm,cpx_name(kbn)); buf_puts(&qm," "); b.n=0; cpx_S(&b,pat); buf_puts(&qm,b.p); buf_puts(&qm," exp "); buf_puts(&qm,tests[qi].exp); buf_puts(&qm,"\n");
+    snprintf(t,sizeof t,"Q %d ",qi); buf_puts(&qm,t); { Buf kb_={0}; buf_puts(&qm,kbstr(kbn,&kb_)); buf_free(&kb_); } buf_puts(&qm," "); b.n=0; cpx_S(&b,pat); buf_puts(&qm,b.p); buf_puts(&qm," exp "); buf_puts(&qm,tests[qi].exp); buf_puts(&qm,"\n");
   }
   snprintf(t,sizeof t,"N %d\n",nout); buf_puts(dag,t); if(OUT.n) buf_put(dag,OUT.p,OUT.n); if(qs.n) buf_put(dag,qs.p,qs.n); if(!OUT.n&&!qs.n) buf_puts(dag,"\n");
   for(int i=0;i<nout;i++){ buf_puts(map,mpl[i]); buf_puts(map,"\n"); } if(qm.n) buf_put(map,qm.p,qm.n); if(!nout&&!qm.n) buf_puts(map,"\n");
