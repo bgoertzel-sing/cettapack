@@ -1,0 +1,2 @@
+0014 export.c up to date (502 lines, blob ebf86ec9)
+canary: CPX_EXP_SRC=bench/sc1/cx/cpx_exp.c on the pre-p2a patch -> 'up to date (477 lines, blob c799b443)' (regenerates the old hunk byte-exact)
