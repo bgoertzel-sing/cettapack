@@ -1,0 +1,42 @@
+== base_rate_acceptance_game_pettachainer rc=0
+TVEQ 0/0 set-eq-with-dups 0 fallbacks: ()
+== deductionrevision rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+TVEQ 2/2 set-eq-with-dups 0 fallbacks: ((deductionRevisionKb (Inheritance A D)) (deductionRevisionImplicationKb (Implication (A $V0) (D $V0))))
+== direct rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ kernel=1 expected=1
+TVEQ 3/3 set-eq-with-dups 0 fallbacks: ()
+== existential_residual rc=0
+TVEQ 0/0 set-eq-with-dups 0 fallbacks: ()
+== flyingraven rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ kernel=1 expected=1
+TVEQ 3/3 set-eq-with-dups 0 fallbacks: ((flyingRavenKb (Inheritance Sam (IntSet flies))) (flyingRavenKb (Inheritance Pingu (IntSet flies))) (flyingRavenKb (Inheritance Pingu (IntSet flies))))
+== machine_failure_inversion rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ kernel=1 expected=1
+tvcmp 3 TV-EQ kernel=1 expected=1
+TVEQ 4/4 set-eq-with-dups 0 fallbacks: ()
+== raveninduction rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== raveninduction_implication_pettachainer rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== smokes rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== stationops_fold_inverse rc=0
+tvcmp 0 RAW-EQ kernel=1 expected=1
+tvcmp 1 RAW-EQ kernel=1 expected=1
+tvcmp 2 RAW-EQ kernel=1 expected=1
+TVEQ 3/3 set-eq-with-dups 0 fallbacks: ((stationOpsKb (FaultPosterior $V0)) (stationOpsKb (FaultProbability pump $V1)) (stationOpsKb (FaultProbability motor $V2)))
+== toothbrush rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+TVEQ_DONE

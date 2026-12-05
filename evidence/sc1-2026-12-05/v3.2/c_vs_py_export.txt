@@ -1,0 +1,3 @@
+# v3.2 C exporter (t_exp, cpx_exp.c at 465ea00) vs export_kb3.py: dag/map/err byte-equal; corpus = img2/examples (13 workloads + PeTTaChainer examples) + invalidation corpus
+EQ=221 DIFF=0
+CMP_DONE

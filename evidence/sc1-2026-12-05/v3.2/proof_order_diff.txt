@@ -1,0 +1,16 @@
+# old (v3.1) vs new (v3.2) proof_proto2.py on the v3.1 cache dags: proof lines changed per file (TIE = equal-confidence merge, no native proof)
+base_rate_acceptance_game_pettachainer no-load
+deductionrevision old=2 new=0 difflines=2 ties=2
+direct old=3 new=3 difflines=6 ties=0
+existential_residual old=5 new=5 difflines=0 ties=0
+flyingraven old=3 new=3 difflines=0 ties=0
+machine_failure_inversion old=4 new=4 difflines=0 ties=0
+raveninduction old=1 new=1 difflines=0 ties=0
+raveninduction_implication_pettachainer old=1 new=1 difflines=0 ties=0
+s0_w2_wmtm no-load
+s0_w3_benchgen old=3 new=3 difflines=0 ties=0
+s1_w4 old=20 new=20 difflines=0 ties=0
+smokes old=1 new=1 difflines=2 ties=0
+stationops_fold_inverse old=0 new=0 difflines=0 ties=0
+toothbrush old=1 new=1 difflines=0 ties=0
+RD_DONE
