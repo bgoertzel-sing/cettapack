@@ -93,6 +93,9 @@ static int form_heads(N *f, const char **kb, HS *s){
   *kb=x->kid[2]->sym; N *pat=x->kid[3]->kid[2];
   if(is(pat,"Implication")&&pat->nk>2){ prem_heads(pat->kid[1],s); prem_heads(pat->kid[2],s); } else prem_heads(pat,s);
   return s->bad?-1:2; }
+static const char *qbudget(N *f){ /* budget literal of the query inside f, NULL if not a plain symbol */
+  N *x=f; int guard=0; while(x&&!is(x,"query")){ if(!x->list||x->nk<2||++guard>4) return NULL; x=x->kid[1]; }
+  return x&&x->nk>1&&!x->kid[1]->list?x->kid[1]->sym:NULL; }
 static int mentions_spec(const char *t, size_t a, size_t b){ /* any specializing-predicate token except the reader specializing-predicate? */
   const char *k="specializing-predicate"; size_t L=strlen(k);
   for(size_t i=a;i+L<=b;i++) if(t[i]=='s'&&!memcmp(t+i,k,L)&&!(i+L<b&&t[i+L]=='?')) return 1; return 0; }
@@ -112,6 +115,7 @@ static int record(const char *prog, const char *rec){
   for(long i=0;i<k;i++){ N *x=readf(t,sp[i].a,sp[i].b); const char *kb; HS s; int kd=form_heads(x,&kb,&s);
     if(kd>0&&t[sp[i].a]!='!') kd=0; /* not executed: maps nothing (review-1 F4) */
     if(kd>0){ nk[kd]++; for(int j=0;j<s.n;j++) ssadd(&m,kb,s.v[j]); if(s.var) ssadd(&m,"!var",kb); }
+    if(kd==2){ char kbb[600]; const char *bu=qbudget(x); snprintf(kbb,sizeof kbb,"%s %s",kb,bu?bu:"?"); ssadd(&m,"!budget",kbb); }
     else if(kd<0) ssadd(&m,"!opaque",kb?kb:"*");
     nfree(x); }
   qsort(m.v,m.n,sizeof *m.v,scmp);
@@ -167,6 +171,8 @@ static int check(const char *rec, const char *prog){
     if(kd<0){ nfree(x); NO("form_not_understood"); }
     if(T[s.a]!='!'){ nfree(x); NO("not_executed_form"); } /* (compileadd ..)/(query ..) without ! is data, not run (review-1 F4) */
     if(sshas(&ms,"!opaque",kb)||sshas(&ms,"!var",kb)||h.var){ snprintf(why,sizeof why,"var_or_opaque_kb:%s",kb?kb:"-"); cov=0; nfree(x); goto out; } /* format before nfree: kb points into x (review-1 F5) */
+    if(ed&&kd==2){ char kbb[600]; const char *bu=qbudget(x); snprintf(kbb,sizeof kbb,"%s %s",kb,bu?bu:"?");   /* review-1 F9: a new  */
+      if(!bu||!sshas(&ms,"!budget",kbb)){ snprintf(why,sizeof why,"query_budget:%s",kbb); cov=0; nfree(x); goto out; } }  /* budget changes the search */
     for(int u=0;u<h.n;u++) if(!sshas(&ms,kb,h.v[u])){ snprintf(why,sizeof why,"unmapped_functor:%s:%s",kb,h.v[u]); cov=0; nfree(x); goto out; }
     if(!strstr(kbs,kb)&&strlen(kbs)+strlen(kb)+2<sizeof kbs){ if(*kbs) strcat(kbs,","); strcat(kbs,kb); }
     nfree(x); }
