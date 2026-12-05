@@ -139,6 +139,9 @@ open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
 # Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
 # still needs; see RESULTS.md).
 route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
+NOPEN=[0]
+# GEN_LAZY_OPEN=native turns the open-query rule off (sp_fixture.sh tests the partial-stream rule on an open query)
+OPENRULE=os.environ.get('GEN_LAZY_OPEN','chainer')!='native'
 # A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
 # rewritten and needs the chainer KB whenever it runs. Then the routed file keeps every compileadd in place
 # (no deferral, no replay); only the directive queries are answered in place.
@@ -162,6 +165,9 @@ for f in tops(src):
             pat=f[m.start():e]; pat=pat[pat.index('(:'):pat.rindex(')')].strip()
             nk='%s@q%d'%(kb,rq); nk=nk if nk in MK else kb; rq+=1
             ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
+            # p2a (iii), p1a review 3 finding 4: an open query (a variable in the statement) stays on the chainer.
+            # The kernel can return an incomplete stream for it (SP_RESULTS hnone: 2 of 4 answers).
+            if '$' in st and OPENRULE: out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
             out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
         out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
@@ -171,6 +177,7 @@ for f in tops(src):
             rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
         else: route.append(f); tmpl.append(f); cap.append(f)
 rflush()
+print('open queries kept on the chainer: %d'%NOPEN[0],file=sys.stderr)
 # capture file (cold, also the gate reference): the chainer-only program, except that each static compileadd
 # prints its results as one tagged line (cap J (r1 r2 ...)). Expanding every tagged line into its elements
 # must give the plain program's stdout byte for byte (checked per workload by run_gate.sh).
