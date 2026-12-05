@@ -18,6 +18,7 @@ seeded = set()
 for r in rows:
     w, i, verdict = r[0], int(r[1]), r[4]
     if verdict != 'covered' or (only and w not in only) or (w, i) in done: continue
+    if os.environ.get('FE_IDS') and str(i) not in os.environ['FE_IDS'].split(','): continue   # subset of edit ids (w4 estimate)
     pref = os.path.join(edits.X, 'sci_fe_%s_e%d' % (w, i)); src = pref + '.src.metta'; edits.apply(w, i, src)
     R = dict(workload=w, id=i, cls=r[2], op=r[3])
     c = subprocess.run([FC, 'check', os.path.join(rec, w), src], capture_output=True, text=True).stdout.split()
