@@ -51,7 +51,7 @@ smokes e1, `fe_verify.py --inject 2` (cap line 2 of the fast replay and its memo
 
 covered share: 163/264 = 61.7%
 
-The check is deterministic: run2 and run3 gave identical verdicts on all 294 rows. Refusals are all `base`: these 5 workloads carry a specializing predicate or directive in their program or import closure (C1), so every edit takes the full rebuild. Max check times over 1 ms are the first run after a base record (cold stat of deps); medians are 0.3 ms (w3 1.4 ms, w4 11.7 ms).
+The check is deterministic: run2 and run3 gave identical verdicts on all 294 rows. Refusals are all `base`: these 5 workloads carry a specializing predicate or directive in their program or import closure (C1), so every edit takes the full rebuild. Check times over 2 ms are scheduling jitter at load 6-9: they land on different edits in run2 and run3 (e.g. mfi e2 35 ms in run3, normal in run2). Medians are 0.3 ms (w3 1.4 ms, w4 11.7 ms).
 
 ## Adversarial fixtures (fe_adv.py, base and edit written into the image examples dir)
 
@@ -68,3 +68,37 @@ The check is deterministic: run2 and run3 gave identical verdicts on all 294 row
 | exists_body_functor_fact | covered | covered | ok | 0.521 | ok | agree (replay_bytes) |
 
 All 9 verdicts as expected. The only adversarial edit whose fast rebuild failed (an atom added inside an Exists body) is refused by the exporter and goes to the full path; it is never answered fast.
+
+### Adversarial fixtures (fe_adv.py, adv2.jsonl after 87136c1): 9/9 verdicts as expected
+
+| case | expected | verdict (reason) | check ms | fast rebuild | bg gate |
+|---|---|---|---|---|---|
+| imported_spec (specializing pred defined in an imported file) | refuse | not_covered (base) | 0.04 | - | - |
+| imported_spec_definition_only | refuse | not_covered (base) | 0.04 | - | - |
+| added_spec_directive | refuse | not_covered (spec_in_edit) | 0.26 | - | - |
+| added_import | refuse | not_covered (directive_change) | 0.27 | - | - |
+| changed_base_rate | refuse | not_covered (directive_change) | 0.26 | - | - |
+| inversion_only_functor_tv | covered | covered | 0.28 | ok | agree |
+| exists_rule_ctv | covered | covered | 0.32 | ok | agree |
+| exists_body_atom | covered | covered | 0.29 | failed (proof_proto2 rc 1) -> full path | - |
+| exists_body_functor_fact | covered | covered | 0.52 | ok | agree |
+
+exists_body_atom: the check says covered, but the 1a proof_proto2 step exits 1 on that program. fe_route treats a failed rebuild as "use the full path", so nothing wrong is served. This is a 1a kernel limit, not a fast-check error.
+
+### Forced mismatch (inj.sh, fe_verify --inject 2 on smokes e1)
+
+The fast rebuild served the replay. The gate (20 s at nice 19) found cap line 2 differing and printed `FE-GATE MISMATCH sci_fe_smokes_e1.src.metta sha=5711b65d... diff_caps=[2] -> revoked, full path next`. The ledger counter went up, the sha was written to memo/revoked and the bad memo entry was removed (revoked_memo 1). A clean rebuild with no injection then gave agree=true. Revocation is immediate and the query path never waited.
+
+### Gate mismatches: 9, all from the 1a kernel route, none from the fast path
+
+fe_classify.py turns each `!(test ..)` into a bare query, so the capture cannot abort. It then rebuilds with a fresh memo and compares two things. memo_ok means the fast replay bytes equal the full 1a rebuild's replay bytes. route_ok means the 1a replay's output equals the plain chainer's output.
+
+| edit | op | memo_ok | route_ok |
+|---|---|---|---|
+| direct e8 | fact_add | yes | no |
+| direct e13, e15 | rule_add | yes | no |
+| machine_failure_inversion e13, e14 | rule_add | yes | no |
+| raveninduction e1, e2, e4 | tv replace | yes | no |
+| raveninduction_implication_pettachainer e13 | rule_add | yes | no |
+
+All 9 have memo_ok and not route_ok. In every case the fast path produced exactly what a full 1a rebuild produces, and that 1a output already differs from the plain chainer on the edited program. So the fast check made **0 wrong covered calls** against its reference, the full 1a rebuild. Even so, the background gate compares with the plain chainer, so it caught all 9, revoked them, and sent them to the full path. These are 1a kernel-route gaps on edited programs (direct e8 is a self-join: inc_fact_8 is counted twice). They are not something sc-fe can fix, and they are listed as an open item for the kernel lane.
