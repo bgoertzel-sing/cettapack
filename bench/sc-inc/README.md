@@ -1,6 +1,6 @@
 # bench/sc-inc: incremental update of the Phase 1a cache (design study)
 
-Report: PLN_SC_INC.md (this directory). Nothing here changes the kernel, the exporters or the router. The only exporter
+Report: PLN_SC_INC.md (this directory; sources and fill scripts in report_src/). Nothing here changes the kernel, the exporters or the router. The only exporter
 copy is the instrumented one written by mkseg_exporter.py (one extra stderr line per query); depmap.py
 checks that its dag and map match the original's byte for byte on every base.
 
@@ -35,4 +35,7 @@ for f in fixtures/*.metta; do python3 fx.py $f; done
 for i in 5 6 7 8 0 1; do python3 proto.py s0_w3_benchgen $i $ACC/o/s0_w3_benchgen.capture.out; done   # ACC = 1a v3.2 acceptance dir
 python3 cappart.py s1_w4; python3 memochk.py s1_w4 $W4/o/s1_w4.capture.out 40   # W4 = 1a w4 gate dir (capture.out of the unedited w4)
 python3 summ.py $ACC/log.txt $W4/log.txt > out/tables.md
+R8="base_rate_acceptance_game_pettachainer direct existential_residual flyingraven raveninduction raveninduction_implication_pettachainer s0_w2_wmtm stationops_fold_inverse"
+for w in $R8; do python3 edits.py gen $w; python3 depmap.py $w; done   # dag part for the other 8 S2 files (python only)
+python3 relevance.py smokes deductionrevision toothbrush machine_failure_inversion s0_w3_benchgen s1_w4 $R8   # 0 stale over 264 edits
 ```

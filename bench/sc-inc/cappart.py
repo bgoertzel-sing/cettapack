@@ -25,8 +25,9 @@ for i in ids or range(len(ed)):
     rec = dict(workload=w, id=i, cls=e['class'], op=e['op'])
     if e['op'] in ('replace', 'insert_after') and e['new'].startswith('!(compileadd'):
         J = cd.get(i, {}).get('edit_J', 0)
+        import capdiff; w0 = capdiff.WAITED_MS[0]
         t0 = time.time(); rc, o = runprog(hd + ['!(pln-cap %d (collapse %s))' % (J, e['new'][1:])], '%s_part%d' % (w, i))
-        ms = (time.time() - t0) * 1000; C, _ = caps(o)
+        ms = (time.time() - t0) * 1000 - (capdiff.WAITED_MS[0] - w0); C, _ = caps(o)
         ref = cd.get(i, {}).get('new_line_sha')
         rec.update(rc=rc, ms=round(ms), line_sha=C.get(J), ref_sha=ref, byte_equal=(ref is not None and C.get(J) == ref))
     else: rec.update(rc=0, ms=0, note='no chainer run: delete drops the memo line, query add leaves cap lines alone')

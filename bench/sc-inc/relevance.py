@@ -18,7 +18,7 @@ from forms import sc, kind
 def head(x): return x[0] if isinstance(x, list) and x and not isinstance(x[0], list) else (x if isinstance(x, str) else None)
 def prem_heads(a):
     if isinstance(a, list) and a and a[0] in ('And', 'Or', 'Not'): return set().union(*[prem_heads(y) for y in a[1:]]) if len(a) > 1 else set()
-    if isinstance(a, list) and a and a[0] in ('Exists', 'KnownExistential', 'ExistentialResidual'): return prem_heads(a[2])
+    if isinstance(a, list) and a and a[0] in ('Exists', 'KnownExistential', 'ExistentialResidual', 'ExistentialClaim'): return prem_heads(a[-1])   # binders: the body's heads
     return {head(a)}
 def rules_of(fs, kb): return [f[2] for f in fs if f[0] == 'compileadd' and f[1] == kb and kind(f) == 'rule']
 def closure(start, rules):
@@ -27,7 +27,7 @@ def closure(start, rules):
         ch = False
         for r in rules:
             imp = r[2]; con = imp[2]; con = con[2] if isinstance(con, list) and con[0] == 'Exists' else con
-            hs = prem_heads(imp[1]) | {head(con)}
+            hs = prem_heads(imp[1]) | (prem_heads(con) if not NAIVE else {head(con)})   # an Exists conclusion's body is flattened too
             if (hs & R) if not NAIVE else (head(con) in R):    # both directions: inversion (V/W nodes) runs a rule from its conclusion back to a premise
                 n = hs - R
                 if n: R |= n; ch = True
@@ -60,7 +60,7 @@ def predict(w, e, fs, efs):
         br = any(x[0] in ('set-base-rate', 'set-concept-prior-confidence') and x[1] == kb for x in fs) or 'Inheritance' in R
         if kind(g) == 'rule':
             imp = g[2][2]; con = imp[2]; con = con[2] if isinstance(con, list) and con[0] == 'Exists' else con
-            if ((prem_heads(imp[1]) | {head(con)}) & R) if not NAIVE else (head(con) in R): pred.append(qi)
+            if ((prem_heads(imp[1]) | prem_heads(con)) & R) if not NAIVE else (head(con) in R): pred.append(qi)
         else:
             h = head(g[2][2])
             if h in R or (h == 'Inheritance' and br): pred.append(qi)

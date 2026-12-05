@@ -1,0 +1,172 @@
+{
+ "workload": "flyingraven",
+ "seed": 2386478492,
+ "n_forms": 10,
+ "sha256": "9ff994d2f28658add2575bd5eeddbbb07fdf06a5ae2dbd93b007dfb8e3d9d129",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2,
+   "new": "!(compileadd flyingRavenKb (: pinguPenguin (Inheritance Pingu Penguin) (STV 0.8679 0.4865)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 6,
+   "new": "!(compileadd flyingRavenKb (: birdFlies (Inheritance Bird (IntSet flies)) (STV 0.8477 0.5613)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2,
+   "new": "!(compileadd flyingRavenKb (: pinguPenguin (Inheritance Pingu Penguin) (STV 0.3409 0.9393)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 6,
+   "new": "!(compileadd flyingRavenKb (: birdFlies (Inheritance Bird (IntSet flies)) (STV 0.9401 0.898)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 1,
+   "new": "!(compileadd flyingRavenKb (: samRaven (Inheritance Sam Raven) (STV 0.2073 0.6729)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "Penguin",
+    "Raven"
+   ],
+   "new": "!(compileadd flyingRavenKb (: inc_fact_5 (Inheritance Pingu Raven) (STV 0.99 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "Bird",
+    "Raven"
+   ],
+   "new": "!(compileadd flyingRavenKb (: inc_fact_6 (Inheritance Raven (IntSet flies)) (STV 0.99 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "Penguin",
+    "Bird"
+   ],
+   "new": "!(compileadd flyingRavenKb (: inc_fact_7 (Inheritance Pingu Bird) (STV 0.99 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "Raven",
+    "Penguin"
+   ],
+   "new": "!(compileadd flyingRavenKb (: inc_fact_8 (Inheritance Sam Penguin) (STV 0.99 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 6,
+   "new": "!(compileadd flyingRavenKb (: inc_rule_13 (Implication (Inheritance $x Penguin) (Not (Inheritance $x (IntSet flies)))) (CTV (STV 0.4731 0.6106) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 6,
+   "new": "!(compileadd flyingRavenKb (: inc_rule_14 (Implication (Inheritance $x Penguin) (Not (Inheritance $x (IntSet flies)))) (CTV (STV 0.7862 0.4388) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 6,
+   "new": "!(compileadd flyingRavenKb (: inc_rule_15 (Implication (Inheritance $x Penguin) (Not (Inheritance $x (IntSet flies)))) (CTV (STV 0.7968 0.4025) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 9,
+   "swapped": [
+    "Pingu",
+    "Raven"
+   ],
+   "new": "!(collapse (query 200 flyingRavenKb (: $prf (Inheritance Raven (IntSet flies)) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 9,
+   "swapped": [
+    "Pingu",
+    "Penguin"
+   ],
+   "new": "!(collapse (query 200 flyingRavenKb (: $prf (Inheritance Penguin (IntSet flies)) $tv)))"
+  }
+ ]
+}

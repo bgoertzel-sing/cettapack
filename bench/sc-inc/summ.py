@@ -4,8 +4,13 @@ usage: summ.py ACC_LOG W4_LOG > out/tables.md"""
 import sys, os, json, re, statistics as st
 from edits import H
 O = os.path.join(H, 'out')
-WL = ['smokes', 'deductionrevision', 'toothbrush', 'machine_failure_inversion', 's0_w3_benchgen', 's1_w4']
-SH = {'smokes': 'smokes', 'deductionrevision': 'deductionrevision', 'toothbrush': 'toothbrush', 'machine_failure_inversion': 'mfi', 's0_w3_benchgen': 'w3', 's1_w4': 'w4'}
+WL = ['smokes', 'deductionrevision', 'toothbrush', 'machine_failure_inversion', 's0_w3_benchgen', 's1_w4',
+      'base_rate_acceptance_game_pettachainer', 'direct', 'existential_residual', 'flyingraven', 'raveninduction',
+      'raveninduction_implication_pettachainer', 's0_w2_wmtm', 'stationops_fold_inverse']
+SH = {'smokes': 'smokes', 'deductionrevision': 'deductionrevision', 'toothbrush': 'toothbrush', 'machine_failure_inversion': 'mfi', 's0_w3_benchgen': 'w3', 's1_w4': 'w4',
+      'base_rate_acceptance_game_pettachainer': 'brag', 'direct': 'direct', 'existential_residual': 'existential_residual',
+      'flyingraven': 'flyingraven', 'raveninduction': 'raveninduction', 'raveninduction_implication_pettachainer': 'ravenind_impl',
+      's0_w2_wmtm': 'w2', 'stationops_fold_inverse': 'stationops'}
 CL = ['tv', 'fact_add', 'fact_rm', 'rule_add', 'rule_rm', 'query_add']
 def J(p):
     # one row per edit id (a resumed run can repeat an id: the first row is kept)
@@ -57,7 +62,7 @@ P('All times in ms; m = measured, e = estimated. Common to both: export (m, per 
   'new or changed form alone (m, cappart.py; deletes and query adds need no chainer run).\n')
 P('| workload | export (m, median) | proofs+gen+mk_replay (e) | capture full (e) | capture compile-only (m, base) | partial cap (m, median / max) | full rebuild | partial | ratio | partial cap byte-equal to in-context |')
 P('|---|---|---|---|---|---|---|---|---|---|')
-for w in WL:
+for w in WL[:6]:   # cost table: the 6 workloads with chainer measurements
     D = J(os.path.join(O, 'depmap_%s.jsonl' % w)); Cp = J(os.path.join(O, 'cappart_%s.jsonl' % w))
     c = cold.get(w, {})
     if not D or not c: continue
@@ -66,10 +71,11 @@ for w in WL:
     cap = c.get('capture_ms', 0)
     nb = os.path.join('/hive/protomega2/work/tmp/scinc/cd', w + '.base_noq.json')
     noq = json.load(open(nb))['ms'] if os.path.exists(nb) else None
+    MC = J(os.path.join(O, 'memochk_%s.jsonl' % w))
     pc = [r['ms'] for r in Cp]
     pmed = st.median(pc) if pc else None; pmax = max(pc) if pc else None
-    beq = [r for r in Cp if 'byte_equal' in r]
+    beq = [r for r in Cp if 'byte_equal' in r and r.get('ref_sha')]   # w4: no in-context reference per edit (memochk instead)
     full = ex + pg + cap; part = ex + pg + pmed if pc else None   # no partial number without a measured partial cap
     P('| %s | %.0f | %.0f | %.0f | %s | %s | %.0f | %s | %s | %s |' % (SH[w], ex, pg, cap, '%.0f' % noq if noq else 'not run',
       '%.0f / %.0f' % (pmed, pmax) if pc else 'not run', full, '%.0f' % part if pc else 'not run', '%.1fx' % (full / part) if pc else 'n/a',
-      '%d/%d' % (sum(r['byte_equal'] for r in beq), len(beq)) if beq else 'not run'))
+      '%d/%d' % (sum(r['byte_equal'] for r in beq), len(beq)) if beq else ('no per-edit ref; memochk %d/%d' % (sum(r['byte_equal'] for r in MC), len(MC)) if MC else 'not run')))

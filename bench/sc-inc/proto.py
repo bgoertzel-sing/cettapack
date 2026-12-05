@@ -42,7 +42,8 @@ r = subprocess.run(['timeout', '2400', './cetta', '--lang', 'petta', '--profile'
 R['full_capture_ms'] = ms(t0); R['full_rc'] = r.returncode
 subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), pref, pref + '.capout'], stdout=subprocess.DEVNULL, check=True)
 shutil.move(pref + '.replay.metta', pref + '.full.replay.metta')
-# partial
+# partial (time waiting for load1 <= 8 is excluded)
+import capdiff; w0 = capdiff.WAITED_MS[0]
 t0 = time.time(); fs = forms(src)
 guard = [f[:50] for f in fs if 'set-specializing-predicate' in f]
 pre = ['(= (pln-cap $j $rs) (cap $j $rs))'] + [f for f in fs if not f.startswith('!(compileadd ') and '(query ' not in f]
@@ -55,7 +56,7 @@ for j, f in enumerate(ca):
         if rc != 0 or len(got) != 1: guard.append('form %d not compilable alone' % j); break
         memo[h] = got[0].rstrip('\n')[len('(cap %d ' % j):-1]
     lines.append('(cap %d %s)' % (j, memo[h]))
-R['partial_ms'] = ms(t0); R['memo_miss'] = miss; R['guard'] = guard
+R['partial_ms'] = ms(t0) - round(capdiff.WAITED_MS[0] - w0); R['load_wait_ms'] = round(capdiff.WAITED_MS[0] - w0); R['memo_miss'] = miss; R['guard'] = guard
 if guard: R['byte_equal'] = None; R['partial'] = 'REFUSED -> full rebuild'
 else:
     open(pref + '.partcap', 'w').write('\n'.join(lines) + '\n')

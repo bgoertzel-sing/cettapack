@@ -1,0 +1,162 @@
+{
+ "workload": "direct",
+ "seed": 3512111344,
+ "n_forms": 11,
+ "sha256": "b8cd2f0854cbc4558a6434f1fb6e2312ea49934c544b165b3fcf6f2218ecf7c1",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 6,
+   "new": "!(compileadd directKb (: fatherAY (Father a y) (STV 0.448 0.125)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd directKb (: fatherAB (Father a b) (STV 0.2112 0.7638)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 7,
+   "new": "!(compileadd directKb (: motherYC (Mother y c) (STV 0.5942 0.5295)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 6,
+   "new": "!(compileadd directKb (: fatherAY (Father a y) (STV 0.879 0.5002)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd directKb (: fatherAB (Father a b) (STV 0.7984 0.8503)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 7,
+   "swapped": [
+    "y",
+    "c"
+   ],
+   "new": "!(compileadd directKb (: inc_fact_5 (Father a c) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 7,
+   "swapped": [
+    "a",
+    "b"
+   ],
+   "new": "!(compileadd directKb (: inc_fact_6 (Father b y) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 7,
+   "swapped": [
+    "c",
+    "b"
+   ],
+   "new": "!(compileadd directKb (: inc_fact_7 (Father b b) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 7,
+   "swapped": [
+    "b",
+    "a"
+   ],
+   "new": "!(compileadd directKb (: inc_fact_8 (Father a a) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 7,
+   "new": "!(compileadd directKb (: inc_rule_13 (Implication (And (Father $a $b) (Mother $b $c)) (Grandfather $a $c)) (CTV (STV 0.3532 0.6917) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 7,
+   "new": "!(compileadd directKb (: inc_rule_14 (Implication (Exists ($x) (Grandfather $a $x)) (Old $a)) (CTV (STV 0.5252 0.6193) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 7,
+   "new": "!(compileadd directKb (: inc_rule_15 (Implication (And (Father $a $b) (Mother $b $c)) (Grandfather $a $c)) (CTV (STV 0.4969 0.6075) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 1
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  }
+ ]
+}

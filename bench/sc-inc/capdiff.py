@@ -12,9 +12,12 @@ from forms import X
 IMG = os.environ.get('IMG', '/hive/protomega2/work/tmp/scp1/img2')
 T = os.environ.get('SCINC_TMP', '/hive/protomega2/work/tmp/scinc/cd')
 TMO = int(os.environ.get('TMO', '2400'))
+WAITED_MS = [0.0]   # time spent in wait_load, so timed sections can exclude it
 def wait_load(limit=float(os.environ.get('SCINC_LOAD', '8'))):
     # task stop-line: no chainer run starts while load1 > 8 (vm2 is shared)
+    t0 = time.time()
     while float(open('/proc/loadavg').read().split()[0]) > limit: time.sleep(30)
+    WAITED_MS[0] += (time.time() - t0) * 1000
 def run(src, pre, noq):
     wait_load()
     cm = os.path.join(X, 'sci_' + os.path.basename(pre) + '.cap.metta')   # imports (../petta_chainer) are relative to examples/

@@ -1,0 +1,162 @@
+{
+ "workload": "existential_residual",
+ "seed": 3626370701,
+ "n_forms": 19,
+ "sha256": "593b3d39cc2d7102febfec19d9fbe4af7e84b008e6f72c35f41dcb3359125efc",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 15,
+   "new": "!(compileadd existentialExampleKb (: fidoOftenChasesFelix (Chases fido felix) (STV 0.3501 0.2869)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 5,
+   "new": "!(compileadd existentialExampleKb (: lunaCat (Cat luna) (STV 0.6204 0.9096)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 1,
+   "new": "!(compileadd existentialExampleKb (: fidoDog (Dog fido) (STV 0.929 0.6182)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 15,
+   "new": "!(compileadd existentialExampleKb (: fidoOftenChasesFelix (Chases fido felix) (STV 0.475 0.8196)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd existentialExampleKb (: fidoRarelyChasesMilo (Chases fido milo) (STV 0.4985 0.5074)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 15,
+   "swapped": [
+    "fido",
+    "milo"
+   ],
+   "new": "!(compileadd existentialExampleKb (: inc_fact_5 (Dog milo) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 15,
+   "swapped": [
+    "milo",
+    "fido"
+   ],
+   "new": "!(compileadd existentialExampleKb (: inc_fact_6 (Cat fido) (STV 1.0 0.99)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 15,
+   "swapped": [
+    "fido",
+    "milo"
+   ],
+   "new": "!(compileadd existentialExampleKb (: inc_fact_7 (Chases milo felix) (STV 0.6 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 15,
+   "swapped": [
+    "luna",
+    "fido"
+   ],
+   "new": "!(compileadd existentialExampleKb (: inc_fact_8 (Chases fido fido) (STV 0.03 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 15,
+   "new": "!(compileadd existentialExampleKb (: inc_rule_13 (Implication (ExistentialResidual ($cat) (And (Cat $cat) (Chases fido $cat))) (OtherWitnessEstimate fido)) (CTV (STV 0.9338 0.7567) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 15,
+   "new": "!(compileadd existentialExampleKb (: inc_rule_14 (Implication (KnownExistential ($cat) (And (Cat $cat) (Chases fido $cat))) (KnownWitnessDisjunction fido)) (CTV (STV 0.3151 0.5904) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 15,
+   "new": "!(compileadd existentialExampleKb (: inc_rule_15 (Implication (KnownExistential ($cat) (And (Cat $cat) (Chases fido $cat))) (KnownWitnessDisjunction fido)) (CTV (STV 0.4553 0.866) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 2
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 7
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 8
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  }
+ ]
+}

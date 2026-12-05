@@ -1,0 +1,15 @@
+{
+ "CAPN": "104",
+ "PARTEQ": "59/59 edited forms (smokes, deductionrevision, toothbrush, mfi, w3) plus 40/40 unedited w4 forms",
+ "ISO": "iso.py: 10 runs on 5 workloads (shuffle + half), 5993 forms, 0 mismatches",
+ "DUP": "; fx_dup 4/4 equal, fx_dup2 17/17 equal",
+ "NOQEQ": "",
+ "W3SAME": "18",
+ "W4NOTE": "On w4 the partial cap of an edited form is timed only (cappart.py), because an in-context reference would need a 30-min capture per edit. Instead memochk.py compiles 40 seeded unedited w4 forms alone, and each matches the 1a in-context capture byte for byte (40/40, median 0.19 s per form).",
+ "PROTO": "proto.py, on w3 (3957 static forms), with the committed fact_add and tv edits 5, 6, 7, 8, 0, 1. The memo is built from the unedited file's 1a capture: form sha256 -> cap line. For each edit, the common part (export, proofs, gen_lazy) runs once. The full path then runs the 1a cold capture of the edited file and mk_replay. The partial path looks up every static compileadd in the memo, compiles each miss alone after the preamble (one short chainer run), and runs mk_replay on the result. The two replay files are compared byte for byte. The guard (set-specializing-predicate anywhere, or a miss that cannot be compiled alone) would refuse and fall back to the full path; it did not fire.\n\n| edit | class | memo misses | common (export+proofs+gen) ms | full capture ms | partial cap ms | replay bytes | byte-equal |\n|---|---|---|---|---|---|---|---|\n| 5 | fact_add | 1 | 1026 | 74893 | 277 | 1689237 | True |\n| 6 | fact_add | 1 | 436 | 72690 | 400 | 1689237 | True |\n| 7 | fact_add | 1 | 888 | 72105 | 141 | 1689236 | True |\n| 8 | fact_add | 1 | 693 | 80381 | 167 | 1689237 | True |\n| 0 | tv | 1 | 464 | 74224 | 155 | 1689127 | True |\n| 1 | tv | 1 | 867 | 91928 | 288 | 1689127 | True |\n\nResult: 6/6 replay files byte-equal. Capture step: median 74.6 s full vs 0.22 s partial; common part 0.8 s in both. The prototype is a script in bench/sc-inc, not wired into the router, and its memo key is the form text alone (one chainer image). The build plan adds the image id, preamble id and KB to the key.",
+ "PROTOSHORT": "6/6 memo-built replay files byte-equal to the 1a cold path; capture step 75 s -> 0.22 s (median).",
+ "W3X": "about 56 s to 1.0 s (56.3x)",
+ "W4X": "about 31 min to 14 s (128.4x)",
+ "W3FULLM": "median 75 s (6 edits, load1 about 8)",
+ "OTHER8": "0 stale segments over 139 edits. brag and stationops export no query (empty dag), so for them only the cap side matters. The first run of the rule on these files found one more gap: when a rule's conclusion was an Exists, its body was not flattened, and 2 existential_residual edits (a tv and a rule_rm) left stale segments. With the fix the rule was re-checked on all 14 workloads"
+}

@@ -19,7 +19,8 @@ assert len(B) == len(ca), 'base capture has %d cap lines, file has %d compileadd
 out = open(os.path.join(H, 'out', 'memochk_%s.jsonl' % w), 'w')
 ok = 0
 for J in sorted(random.Random(seed).sample(range(len(ca)), n)):
+    import capdiff; w0 = capdiff.WAITED_MS[0]
     t0 = time.time(); rc, o = runprog(hd + ['!(pln-cap %d (collapse %s))' % (J, ca[J][1:])], '%s_mc%d' % (w, J))
     C, _ = caps(o); eq = C.get(J) == B[J]; ok += eq
-    out.write(json.dumps(dict(workload=w, J=J, rc=rc, ms=round((time.time() - t0) * 1000), alone=C.get(J), in_context=B[J], byte_equal=eq)) + '\n'); out.flush()
+    out.write(json.dumps(dict(workload=w, J=J, rc=rc, ms=round((time.time() - t0) * 1000 - (capdiff.WAITED_MS[0] - w0)), alone=C.get(J), in_context=B[J], byte_equal=eq)) + '\n'); out.flush()
 print(w, 'memochk', ok, '/', n, 'byte-equal, seed', seed)
