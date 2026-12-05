@@ -2,7 +2,11 @@
 Stdlib unittest: python3 -m unittest bench/iv/test_interval_ops.py. Builds the kernel with $CC (default cc/gcc)."""
 import os, random, shutil, subprocess, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); KDIR = os.path.join(HERE, '..', 's1', 'kernel')
-TMP = tempfile.mkdtemp(prefix='ivt'); BIN = os.environ.get('K3_BIN') or os.path.join(TMP, 'k3')
+TMP = tempfile.mkdtemp(prefix='.ivt', dir=HERE)  # not /tmp: it may be mounted noexec
+BIN = os.environ.get('K3_BIN') or os.path.join(TMP, 'k3')
+
+def tearDownModule():
+    shutil.rmtree(TMP, ignore_errors=True)
 
 def setUpModule():
     if not os.environ.get('K3_BIN'):
