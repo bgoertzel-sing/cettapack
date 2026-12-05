@@ -55,6 +55,10 @@ if sys.argv[1] == 'mk':
             out.append('!(tvcmp %d (collapse %s) (collapse %s))' % (k, S(t[1]), S(t[2]))); k += 1
         else: out.append(f)
     out.append('!(tvroutes (collapse (match &self (pln-fell-back $k $s) ($k $s))))')
+    # p1a review 3 item 5: pln-partial (native prefix confirmed, rest from the chainer) and pln-stream-refused
+    # (native prefix disagreed, chainer stream used) are fallbacks too
+    out.append('!(tvpartial (collapse (match &self (pln-partial $k $s $n $m) ($k $s $n $m))))')
+    out.append('!(tvrefused (collapse (match &self (pln-stream-refused $k $s $n $m) ($k $s $n $m))))')
     open(sys.argv[3], 'w').write('\n'.join(out) + '\n'); print('tvcmp', k)
 else:
     ok = n = dup = 0
@@ -67,4 +71,8 @@ else:
         print('tvcmp %s %s kernel=%d expected=%d' % (t[1], ('RAW-EQ' if raw else 'TV-EQ') if eq else 'TV-EQ-SET(dup)' if seteq else 'DIFF', len(a), len(b)))
         if not eq: print('  kernel  ', a[:4]); print('  expected', b[:4])
     fb = [l.strip() for l in open(sys.argv[2]) if l.startswith('(tvroutes ')]
-    print('TVEQ %d/%d' % (ok, n), 'set-eq-with-dups %d' % dup, 'fallbacks:', fb[0][len('(tvroutes '):-1] if fb else '?')
+    def lst(tag):
+        x = [l.strip() for l in open(sys.argv[2]) if l.startswith('(%s ' % tag)]
+        return x[0][len(tag) + 2:-1] if x else '?'
+    print('TVEQ %d/%d' % (ok, n), 'set-eq-with-dups %d' % dup, 'fallbacks:', fb[0][len('(tvroutes '):-1] if fb else '?',
+          'partial:', lst('tvpartial'), 'stream-refused:', lst('tvrefused'))

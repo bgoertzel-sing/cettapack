@@ -26,7 +26,7 @@ for k,c in enumerate(s):
     if d==0: print(s[:k+1]); break" "$rest"; done)
 echo "$ST" > $O/stmts.txt
 arm() { tag=$1; shift; printf '%s\n' "$@" > $O/deny_$tag.txt
-  GEN_LAZY_DENY=$O/deny_$tag.txt python3 $H/gen_lazy.py $X/$n.metta $DAG $MAP $O/p2o.out $X/${n}_$tag > $O/$tag.gen.log 2>&1
+  GEN_LAZY_OPEN=native GEN_LAZY_DENY=$O/deny_$tag.txt python3 $H/gen_lazy.py $X/$n.metta $DAG $MAP $O/p2o.out $X/${n}_$tag > $O/$tag.gen.log 2>&1
   run $X/${n}_$tag.route.metta $tag; }
 arm none ""
 i=0; while read s; do i=$((i+1)); arm d$i "$s"; done < $O/stmts.txt
@@ -42,7 +42,7 @@ for r in roots:
 PY
 cat $O/p2o_hand.out
 harm() { tag=$1; shift; printf '%s\n' "$@" > $O/deny_$tag.txt
-  GEN_LAZY_DENY=$O/deny_$tag.txt python3 $H/gen_lazy.py $X/$n.metta $DAG $MAP $O/p2o_hand.out $X/${n}_$tag > $O/$tag.gen.log 2>&1
+  GEN_LAZY_OPEN=native GEN_LAZY_DENY=$O/deny_$tag.txt python3 $H/gen_lazy.py $X/$n.metta $DAG $MAP $O/p2o_hand.out $X/${n}_$tag > $O/$tag.gen.log 2>&1
   run $X/${n}_$tag.route.metta $tag; }
 harm hnone ""
 i=0; cut -d' ' -f3- $O/p2o_hand.out | while read s; do i=$((i+1)); st=$(echo "$s" | python3 -c "

@@ -76,3 +76,7 @@
                      (let $a (superpose $n) (unify $a $pat $pat (empty))))))))))
 ;; capture (cold): run a static compileadd and tag its results; replay (warm) prints the same results.
 (= (pln-cap $j $rs) (cap $j $rs))
+;; p2a (iii): open query router rule. gen_lazy.py emits pln-qo for a query whose statement has a variable:
+;; no native answer is tried; the deferred compileadds are ingested and the chainer answers, marked (pln-open KB STMT).
+(= (pln-qo $steps $kb $pat $stmt $ps)
+   (let $_2 (pln-ingest-upto 0 $ps) (let $_3 (add-atom &self (pln-open $kb $stmt)) (query $steps $kb $pat))))

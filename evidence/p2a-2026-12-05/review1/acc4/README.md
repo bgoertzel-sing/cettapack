@@ -1,0 +1,1 @@
+1a acceptance RUNS=3 on f63e265: 13/13 workloads, gates 39/39 PASS, warm sum of medians 2.91x (chainer 133345 ms, router 45800 ms), router floor 1.00x, fb 11 PASS + 2 NA, TV-EQ 14/14, proof check unchanged vs acc3.

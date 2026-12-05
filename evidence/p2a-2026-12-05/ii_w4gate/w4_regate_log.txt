@@ -1,0 +1,8 @@
+# w4_regate 2026-12-05T10:17:57Z load=5.78 6.28 6.48 old=/hive/protomega2/work/tmp/p2a/w4g gen_lazy=518459e0 pln_lazy=4c60ed8e
+capture program old vs new: SAME
+PUT 7a315615bd744f4b7034383f45d84fdd-1697058aaf86ea18
+capture_expanded_vs_ref=EQ
+s1_w4 replay r1 rc=0 ms=2465 sig_ms=175 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+s1_w4 replay r2 rc=0 ms=3055 sig_ms=260 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+s1_w4 replay r3 rc=0 ms=3832 sig_ms=173 lines=52441 sigst=HIT stdout_vs_ref=EQ W4CMP route=27440 ref=20 bit_exact=0 GATE=PASS
+W4_REGATE_DONE
