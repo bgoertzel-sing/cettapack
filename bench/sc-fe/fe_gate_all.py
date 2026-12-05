@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """sc-fe Do 5: for every COVERED edit in VERDICTS (fe_edits.py output): fast route (fe_check ms + fe_rebuild ms),
 first answer (the chainer kernel runs the fast replay file), then the background gate fe_verify.py (one at a time).
+FE_NOGATE=1: fast route + first answer only (w4: one gate is a ~1300 s chainer run).
 usage: fe_gate_all.py VERDICTS RECDIR MEMO LEDGER OUT.jsonl [WORKLOAD ...]
 Base memo seed per workload: BASECAP_DIR/<w>.capture.out (1a whole-file capture of the unedited base)."""
 import sys, os, json, time, subprocess
@@ -31,11 +32,13 @@ for r in rows:
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)
         R['answer_ms'] = round((time.time() - t0) * 1000); R['answer_rc'] = a.returncode
-        wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True)
-        try: vj = json.loads(v.stdout.strip().split('\n')[-1])
-        except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
-        R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
-        if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
+        if os.environ.get('FE_NOGATE') == '1': R['agree'] = 'not_run'
+        else:
+         wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True)
+         try: vj = json.loads(v.stdout.strip().split('\n')[-1])
+         except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
+         R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
+         if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
     for f in os.listdir(edits.X):
         if f.startswith('sci_fe_%s_e%d.' % (w, i)): os.remove(os.path.join(edits.X, f))

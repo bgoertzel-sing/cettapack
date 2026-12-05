@@ -29,6 +29,10 @@ def kind_txt(t):
     return 'q' if isinstance(f, list) and sc.is_query(f) else 'd'
 def stat(p):
     st = os.stat(p); return '%s %d %d' % (p, st.st_size, st.st_mtime_ns)
+def inimg(p, img):
+    """True for the chainer image's own files; the image's examples/, tests/, benchmarks/ are user programs, not image"""
+    r = os.path.relpath(os.path.abspath(p), os.path.abspath(img))
+    return not r.startswith('..') and r.split(os.sep)[0] not in ('examples', 'tests', 'benchmarks')
 def resolve(arg, base_dir, img):
     if isinstance(arg, list):
         if len(arg) == 2 and arg[0] == 'library':
@@ -46,17 +50,17 @@ def scan(path, img, seen, why, rundir=None):
         ft = t[a:b]; ex = ft.startswith('!')
         if 'specializing-predicate' in ft:
             f = sc.parse(sc.tok(ft.lstrip('!')))[0]
-            if not os.path.abspath(path).startswith(os.path.abspath(img) + os.sep) or ex or (isinstance(f, list) and f[:1] == ['specializing-predicate']):
+            if not inimg(path, img) or ex or (isinstance(f, list) and f[:1] == ['specializing-predicate']):
                 why.append('%s: %s' % (os.path.basename(path), ft[:60].replace('\n', ' ')))
         if ex and re.search(r'add-atom\s+&logic_config', ft): why.append('%s: logic_config mutation' % os.path.basename(path))
         if ex and ('import!' in ft or 'import_prolog' in ft):
             f = sc.parse(sc.tok(ft.lstrip('!')))[0]
             if isinstance(f, list) and f[:1] == ['import!'] and len(f) == 3:
                 p = resolve(f[2], rundir or os.path.dirname(path), img)
-                if p is None and path.startswith(os.path.abspath(img) + os.sep): continue   # image-internal non-metta module (python/prolog): fixed by image id + cetta binary
+                if p is None and inimg(path, img): continue   # image-internal non-metta module (python/prolog): fixed by image id + cetta binary
                 if p is None: why.append('%s: unresolved import %s' % (os.path.basename(path), sc.S(f[2]))); continue
                 scan(p, img, seen, why)
-            elif path.startswith(os.path.abspath(img) + os.sep):
+            elif inimg(path, img):
                 pass   # the image's own loader forms (prolog helpers, computed paths): main() scans every image .metta and .pl
                 pass   # prolog helpers loaded by the image itself: every .pl of the image is scanned in main(); runtime ones are fixed by the cetta binary (a D entry)
             else: why.append('%s: import form not understood: %s' % (os.path.basename(path), ft[:60].replace('\n', ' ')))
