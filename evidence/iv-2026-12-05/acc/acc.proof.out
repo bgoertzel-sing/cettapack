@@ -1,0 +1,19 @@
+base_rate_acceptance_game_pettachainer match 0 miss 0
+deductionrevision match 0 miss 0
+direct match 3 miss 0
+existential_residual match 5 miss 0
+flyingraven match 0 miss 3
+    Q 0 (Inheritance Sam (IntSet flies)) (?X rev)
+    Q 1 (Inheritance Pingu (IntSet flies)) (?X rev)
+    Q 2 (Inheritance Pingu (IntSet flies)) (?X rev)
+machine_failure_inversion match 4 miss 0
+raveninduction match 1 miss 0
+raveninduction_implication_pettachainer match 1 miss 0
+s0_w2_wmtm match 0 miss 14
+    Q 0 (Inheritance e_nested c_tower) (?X rev)
+    Q 1 (Inheritance e_savings c_soil) (?X rev)
+    Q 2 (Inheritance e_item c_noisy) (?X rev)
+s0_w3_benchgen match 3 miss 0
+smokes match 1 miss 0
+stationops_fold_inverse match 0 miss 0
+toothbrush match 1 miss 0
