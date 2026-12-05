@@ -1,0 +1,21 @@
+{"workload": "toothbrush", "id": 0, "cls": "tv", "op": "replace", "rc": 0, "ms": 322, "line_sha": "791de05fa61bbe86", "ref_sha": "791de05fa61bbe86", "byte_equal": true}
+{"workload": "toothbrush", "id": 1, "cls": "tv", "op": "replace", "rc": 0, "ms": 324, "line_sha": "9ac36810ebe8ce6e", "ref_sha": "9ac36810ebe8ce6e", "byte_equal": true}
+{"workload": "toothbrush", "id": 2, "cls": "tv", "op": "replace", "rc": 0, "ms": 278, "line_sha": "e65be896e5a40da3", "ref_sha": "e65be896e5a40da3", "byte_equal": true}
+{"workload": "toothbrush", "id": 3, "cls": "tv", "op": "replace", "rc": 0, "ms": 259, "line_sha": "d99870439c66c464", "ref_sha": "d99870439c66c464", "byte_equal": true}
+{"workload": "toothbrush", "id": 4, "cls": "tv", "op": "replace", "rc": 0, "ms": 225, "line_sha": "69211318b28d94d4", "ref_sha": "69211318b28d94d4", "byte_equal": true}
+{"workload": "toothbrush", "id": 5, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 322, "line_sha": "bba1b10b8c7847ac", "ref_sha": "bba1b10b8c7847ac", "byte_equal": true}
+{"workload": "toothbrush", "id": 6, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 229, "line_sha": "79b98ea593ffc3de", "ref_sha": "79b98ea593ffc3de", "byte_equal": true}
+{"workload": "toothbrush", "id": 7, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 324, "line_sha": "aca5d1df9af182ee", "ref_sha": "aca5d1df9af182ee", "byte_equal": true}
+{"workload": "toothbrush", "id": 8, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 207, "line_sha": "1c89a1f1192119ca", "ref_sha": "1c89a1f1192119ca", "byte_equal": true}
+{"workload": "toothbrush", "id": 9, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 10, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 11, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 12, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 13, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 320, "line_sha": "4fc314992e41fb12", "ref_sha": "4fc314992e41fb12", "byte_equal": true}
+{"workload": "toothbrush", "id": 14, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 299, "line_sha": "eb578dcea9ae2b69", "ref_sha": "eb578dcea9ae2b69", "byte_equal": true}
+{"workload": "toothbrush", "id": 15, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 281, "line_sha": "785a453c1150d4f6", "ref_sha": "785a453c1150d4f6", "byte_equal": true}
+{"workload": "toothbrush", "id": 16, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 17, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 18, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 19, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "toothbrush", "id": 20, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}

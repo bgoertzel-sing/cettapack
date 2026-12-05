@@ -1,0 +1,11 @@
+base_rate_acceptance_game_pettachainer 6498 7195
+deductionrevision 2447 2063
+direct 699 208
+existential_residual 1258 1507
+flyingraven 7784 7967
+machine_failure_inversion 915 238
+raveninduction 2936 2874
+raveninduction_implication_pettachainer 792 168
+smokes 12552 12909
+stationops_fold_inverse 536 581
+toothbrush 1116 1217

@@ -1,0 +1,11 @@
+base_rate_acceptance_game_pettachainer proto_rc=0 conv_rc=0 ms=32 proofs=SAME_AS_K3
+deductionrevision proto_rc=0 conv_rc=0 ms=55 proofs=DIFF_K3
+direct proto_rc=0 conv_rc=0 ms=62 proofs=SAME_AS_K3
+existential_residual proto_rc=0 conv_rc=0 ms=58 proofs=DIFF_K3
+flyingraven proto_rc=0 conv_rc=0 ms=32 proofs=DIFF_K3
+machine_failure_inversion proto_rc=0 conv_rc=0 ms=131 proofs=DIFF_K3
+raveninduction proto_rc=0 conv_rc=0 ms=62 proofs=SAME_AS_K3
+raveninduction_implication_pettachainer proto_rc=0 conv_rc=0 ms=65 proofs=SAME_AS_K3
+smokes proto_rc=0 conv_rc=0 ms=69 proofs=SAME_AS_K3
+stationops_fold_inverse proto_rc=0 conv_rc=0 ms=32 proofs=SAME_AS_K3
+toothbrush proto_rc=0 conv_rc=0 ms=70 proofs=SAME_AS_K3

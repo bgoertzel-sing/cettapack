@@ -1,0 +1,4 @@
+flyingraven (Inheritance Sam (IntSet flies))
+flyingraven (Inheritance Pingu (IntSet flies))
+s0_w2_wmtm (Inheritance e_savings c_soil)
+s0_w2_wmtm (Inheritance e_resets c_tower)

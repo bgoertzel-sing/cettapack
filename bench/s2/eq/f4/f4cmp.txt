@@ -1,0 +1,6 @@
+5 5
+0 native chainer EQ 1 1
+1 native chainer EQ 1 1
+2 native chainer EQ 1 1
+3 native chainer EQ 1 1
+4 native chainer EQ 1 1

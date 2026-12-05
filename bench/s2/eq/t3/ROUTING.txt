@@ -1,0 +1,13 @@
+base_rate_acceptance_game_pettachainer native=6 chainer=0 (rev1 F2: s2t5_brag accept-tv wrapper, R1U dag; see bench/s2/eq/f2)
+deductionrevision native=2 chainer=0
+direct native=3 chainer=0
+existential_residual native=0 chainer=5
+flyingraven native=0 chainer=3
+machine_failure_inversion native=4 chainer=0
+raveninduction native=1 chainer=0
+raveninduction_implication_pettachainer native=1 chainer=0
+smokes native=1 chainer=0
+stationops_fold_inverse native=0 chainer=3
+toothbrush native=1 chainer=0
+s0_w2_wmtm native=12 chainer=2
+s0_w3_benchgen native=3 chainer=0

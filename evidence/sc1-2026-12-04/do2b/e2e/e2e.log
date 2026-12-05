@@ -1,0 +1,16 @@
+deductionrevision nq=2 rcA=0 rcB=0 msA=3343 msB=31 OUT_EQ answers=2
+flyingraven nq=3 rcA=0 rcB=0 msA=98 msB=93 OUT_EQ answers=3
+raveninduction nq=1 rcA=0 rcB=0 msA=75 msB=108 OUT_EQ answers=1
+base_rate_acceptance_game_pettachainer nq=0 rcA=0 rcB=0 msA=127 msB=63 OUT_EQ answers=0
+direct nq=3 rcA=0 rcB=0 msA=72 msB=124 OUT_EQ answers=3
+existential_residual nq=5 rcA=0 rcB=0 msA=35 msB=64 OUT_EQ answers=5
+machine_failure_inversion nq=4 rcA=0 rcB=0 msA=37 msB=49 OUT_EQ answers=4
+raveninduction_implication_pettachainer nq=1 rcA=0 rcB=0 msA=44 msB=47 OUT_EQ answers=1
+smokes nq=1 rcA=0 rcB=0 msA=34 msB=54 OUT_EQ answers=1
+stationops_fold_inverse nq=0 rcA=0 rcB=0 msA=33 msB=71 OUT_EQ answers=0
+toothbrush nq=1 rcA=0 rcB=0 msA=32 msB=84 OUT_EQ answers=1
+s0_w3_benchgen nq=3 rcA=0 rcB=0 msA=36 msB=65 OUT_EQ answers=3
+s0_w2_wmtm nq=14 rcA=0 rcB=0 msA=131 msB=237 OUT_EQ answers=14
+test_explicit_exists nq=0 rcA=0 rcB=0 msA=34 msB=137 OUT_EQ answers=0
+test_forward_backward_compose nq=0 rcA=0 rcB=0 msA=34 msB=58 OUT_EQ answers=0
+E2E_DONE

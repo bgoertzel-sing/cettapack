@@ -1,0 +1,3 @@
+# Examples routed entirely to the PeTTa chainer (no native lookup). rev1 F6, cos decision (a) 2026-12-03:
+# w2 reference is search-budget-dependent and unconverged; native w2 is a stage-3 item.
+s0_w2_wmtm

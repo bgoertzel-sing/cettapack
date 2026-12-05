@@ -1,0 +1,56 @@
+CSIG base_rate_acceptance_game_pettachainer cold=MISS wall_ms=34 sig_ms=32.23 export_ms=0.17
+CSIG base_rate_acceptance_game_pettachainer warm1=HIT wall_ms=2 sig_ms=0.24
+CSIG base_rate_acceptance_game_pettachainer warm2=HIT wall_ms=2 sig_ms=0.21
+CSIG base_rate_acceptance_game_pettachainer warm3=HIT wall_ms=2 sig_ms=0.21
+CSIG deductionrevision cold=MISS wall_ms=2 sig_ms=0.16 export_ms=0.15
+CSIG deductionrevision warm1=HIT wall_ms=2 sig_ms=0.12
+CSIG deductionrevision warm2=HIT wall_ms=2 sig_ms=0.12
+CSIG deductionrevision warm3=HIT wall_ms=2 sig_ms=0.12
+CSIG direct cold=MISS wall_ms=2 sig_ms=0.13 export_ms=0.09
+CSIG direct warm1=HIT wall_ms=1 sig_ms=0.13
+CSIG direct warm2=HIT wall_ms=1 sig_ms=0.11
+CSIG direct warm3=HIT wall_ms=1 sig_ms=0.12
+CSIG existential_residual cold=MISS wall_ms=2 sig_ms=0.19 export_ms=0.19
+CSIG existential_residual warm1=HIT wall_ms=2 sig_ms=0.12
+CSIG existential_residual warm2=HIT wall_ms=2 sig_ms=0.11
+CSIG existential_residual warm3=HIT wall_ms=1 sig_ms=0.11
+CSIG flyingraven cold=MISS wall_ms=69 sig_ms=0.17 export_ms=0.41
+CSIG flyingraven warm1=HIT wall_ms=2 sig_ms=0.17
+CSIG flyingraven warm2=HIT wall_ms=2 sig_ms=0.14
+CSIG flyingraven warm3=HIT wall_ms=2 sig_ms=0.13
+CSIG machine_failure_inversion cold=MISS wall_ms=2 sig_ms=0.12 export_ms=0.12
+CSIG machine_failure_inversion warm1=HIT wall_ms=2 sig_ms=0.13
+CSIG machine_failure_inversion warm2=HIT wall_ms=2 sig_ms=0.13
+CSIG machine_failure_inversion warm3=HIT wall_ms=1 sig_ms=0.11
+CSIG raveninduction cold=MISS wall_ms=2 sig_ms=0.12 export_ms=0.11
+CSIG raveninduction warm1=HIT wall_ms=2 sig_ms=0.12
+CSIG raveninduction warm2=HIT wall_ms=2 sig_ms=0.11
+CSIG raveninduction warm3=HIT wall_ms=2 sig_ms=0.11
+CSIG raveninduction_implication_pettachainer cold=MISS wall_ms=2 sig_ms=0.12 export_ms=0.09
+CSIG raveninduction_implication_pettachainer warm1=HIT wall_ms=1 sig_ms=0.10
+CSIG raveninduction_implication_pettachainer warm2=HIT wall_ms=2 sig_ms=0.13
+CSIG raveninduction_implication_pettachainer warm3=HIT wall_ms=2 sig_ms=0.12
+CSIG s0_w2_wmtm cold=MISS wall_ms=120 sig_ms=0.19 export_ms=79.91
+CSIG s0_w2_wmtm warm1=HIT wall_ms=2 sig_ms=0.20
+CSIG s0_w2_wmtm warm2=HIT wall_ms=2 sig_ms=0.25
+CSIG s0_w2_wmtm warm3=HIT wall_ms=1 sig_ms=0.19
+CSIG s0_w3_benchgen cold=MISS wall_ms=26 sig_ms=8.38 export_ms=15.51
+CSIG s0_w3_benchgen warm1=HIT wall_ms=10 sig_ms=8.43
+CSIG s0_w3_benchgen warm2=HIT wall_ms=10 sig_ms=8.13
+CSIG s0_w3_benchgen warm3=HIT wall_ms=10 sig_ms=8.22
+CSIG smokes cold=MISS wall_ms=2 sig_ms=0.18 export_ms=0.23
+CSIG smokes warm1=HIT wall_ms=2 sig_ms=0.13
+CSIG smokes warm2=HIT wall_ms=2 sig_ms=0.12
+CSIG smokes warm3=HIT wall_ms=1 sig_ms=0.11
+CSIG stationops_fold_inverse cold=MISS wall_ms=2 sig_ms=0.11 export_ms=0.03
+CSIG stationops_fold_inverse warm1=HIT wall_ms=1 sig_ms=0.14
+CSIG stationops_fold_inverse warm2=HIT wall_ms=2 sig_ms=0.12
+CSIG stationops_fold_inverse warm3=HIT wall_ms=2 sig_ms=0.13
+CSIG toothbrush cold=MISS wall_ms=2 sig_ms=0.16 export_ms=0.16
+CSIG toothbrush warm1=HIT wall_ms=2 sig_ms=0.14
+CSIG toothbrush warm2=HIT wall_ms=2 sig_ms=0.16
+CSIG toothbrush warm3=HIT wall_ms=2 sig_ms=0.16
+CSIG s1_w4 cold=MISS wall_ms=1205 sig_ms=296.54 export_ms=901.47
+CSIG s1_w4 warm1=HIT wall_ms=93 sig_ms=89.07
+CSIG s1_w4 warm2=HIT wall_ms=89 sig_ms=85.45
+CSIG s1_w4 warm3=HIT wall_ms=88 sig_ms=84.67

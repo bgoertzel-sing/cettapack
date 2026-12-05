@@ -1,0 +1,15 @@
+workload                                     chainer      kern     build       x   x+bld rcs
+base_rate_acceptance_game_pettachainer          8483      7106       252    1.19    1.15 0,0,0/0,0,0 n=3
+deductionrevision                               2412       330       169    7.31    4.83 0,0,0/0,0,0 n=3
+direct                                          1029       219        97    4.70    3.26 0,0,0/0,0,0 n=3
+existential_residual                            1286      1516       168    0.85    0.76 0,0,0/0,0,0 n=3
+flyingraven                                     8034      7979        85    1.01    1.00 0,0,0/0,0,0 n=3
+machine_failure_inversion                       1067       332       153    3.21    2.20 0,0,0/0,0,0 n=3
+raveninduction                                  3273       235        82   13.93   10.32 0,0,0/0,0,0 n=3
+raveninduction_implication_pettachainer          874       223       267    3.92    1.78 0,0,0/0,0,0 n=3
+s0_w2_wmtm                                     20752      4640     28956    4.47    0.62 0,0,0/0,0,0 n=3
+s0_w3_benchgen                                 62019     41596       911    1.49    1.46 0,0,0/0,0,0 n=3
+smokes                                         13428       455       195   29.51   20.66 0,0,0/0,0,0 n=3
+stationops_fold_inverse                          794       677       219    1.17    0.89 0,0,0/0,0,0 n=3
+toothbrush                                      1440       329       250    4.38    2.49 0,0,0/0,0,0 n=3
+SUM medians ms: chainer 124891 kern 65637 build 31804 -> 1.90x, 1.28x incl build

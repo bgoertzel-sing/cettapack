@@ -1,0 +1,23 @@
+# accept.sh 2026-12-05T03:17:32Z host=ec8713155fbf nproc=4 load=6.21 6.36 6.67 RUNS=1 cetta=06693ec07f3a35ac
+COLD smokes chainer_only=0 sig_miss_ms=402 export_py_ms=159.1 sig_hit_ms=76 sig_hit_inner_ms=42.1 csig_miss_ms=168 cexport_run_ms=30 cexport_rc=0 empty_run_ms=6 proofs_ms=17 gen_ms=18 capture_ms=12104 capture_rc=0 mkreplay_ms=20
+smokes plain r1 rc=0 ms=12483 sig_ms=0 lines=39 sigst=-
+smokes replay r1 rc=0 ms=82 sig_ms=3 lines=39 sigst=HIT
+smokes route r1 rc=0 ms=82 sig_ms=0 lines=3 sigst=-
+smokes skel r1 rc=0 ms=86 sig_ms=0 lines=37 sigst=-
+smokes load r1 rc=0 ms=86 sig_ms=0 lines=38 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+COLD direct chainer_only=0 sig_miss_ms=102 export_py_ms=65.6 sig_hit_ms=72 sig_hit_inner_ms=42.0 csig_miss_ms=3 cexport_run_ms=31 cexport_rc=0 empty_run_ms=5 proofs_ms=17 gen_ms=65 capture_ms=774 capture_rc=0 mkreplay_ms=36
+direct plain r1 rc=0 ms=604 sig_ms=0 lines=18 sigst=-
+direct replay r1 rc=0 ms=84 sig_ms=10 lines=18 sigst=HIT
+direct route r1 rc=0 ms=87 sig_ms=0 lines=7 sigst=-
+direct skel r1 rc=0 ms=90 sig_ms=0 lines=12 sigst=-
+direct load r1 rc=0 ms=89 sig_ms=0 lines=13 sigst=-
+GATE direct r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+COLD toothbrush chainer_only=0 sig_miss_ms=97 export_py_ms=63.7 sig_hit_ms=74 sig_hit_inner_ms=42.4 csig_miss_ms=3 cexport_run_ms=35 cexport_rc=0 empty_run_ms=6 proofs_ms=17 gen_ms=19 capture_ms=1115 capture_rc=0 mkreplay_ms=18
+toothbrush plain r1 rc=0 ms=1072 sig_ms=0 lines=38 sigst=-
+toothbrush replay r1 rc=0 ms=87 sig_ms=3 lines=38 sigst=HIT
+toothbrush route r1 rc=0 ms=84 sig_ms=0 lines=18 sigst=-
+toothbrush skel r1 rc=0 ms=89 sig_ms=0 lines=36 sigst=-
+toothbrush load r1 rc=0 ms=98 sig_ms=0 lines=37 sigst=-
+GATE toothbrush r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+ACCEPT_DONE

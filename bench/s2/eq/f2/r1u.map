@@ -1,0 +1,24 @@
+0 signal_Reliable = (ReliableProbePaysOff contractReliable)
+1 inverted signalRule_Reliable = (ReliableGood contractReliable)
+2 by acceptRule_Reliable = (AcceptContract contractReliable)
+3 signal_Cheap = (CheapProbePaysOff contractCheap)
+4 inverted signalRule_Cheap = (CheapGood contractCheap)
+5 by acceptRule_Cheap = (AcceptContract contractCheap)
+6 signal_HighVolume = (HighVolumeProbePaysOff contractHighVolume)
+7 inverted signalRule_HighVolume = (HighVolumeGood contractHighVolume)
+8 by acceptRule_HighVolume = (AcceptContract contractHighVolume)
+9 signal_Fast = (FastProbePaysOff contractFast)
+10 inverted signalRule_Fast = (FastGood contractFast)
+11 by acceptRule_Fast = (AcceptContract contractFast)
+12 signal_Local = (LocalProbePaysOff contractLocal)
+13 inverted signalRule_Local = (LocalGood contractLocal)
+14 by acceptRule_Local = (AcceptContract contractLocal)
+15 signal_Fragile = (FragileProbePaysOff contractFragile)
+16 inverted signalRule_Fragile = (FragileGood contractFragile)
+17 by acceptRule_Fragile = (AcceptContract contractFragile)
+Q 0 baseRateAcceptanceKb@q0 (AcceptContract contractReliable) exp ['from-r1-stdout']
+Q 1 baseRateAcceptanceKb@q1 (AcceptContract contractCheap) exp ['from-r1-stdout']
+Q 2 baseRateAcceptanceKb@q2 (AcceptContract contractHighVolume) exp ['from-r1-stdout']
+Q 3 baseRateAcceptanceKb@q3 (AcceptContract contractFast) exp ['from-r1-stdout']
+Q 4 baseRateAcceptanceKb@q4 (AcceptContract contractLocal) exp ['from-r1-stdout']
+Q 5 baseRateAcceptanceKb@q5 (AcceptContract contractFragile) exp ['from-r1-stdout']

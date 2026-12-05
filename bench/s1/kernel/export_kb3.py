@@ -14,7 +14,7 @@ def parse(ts):
     return out
 def T(x): return tuple(T(y) for y in x) if isinstance(x,list) else x
 def S(x): return '('+' '.join(S(y) for y in x)+')' if isinstance(x,tuple) else x
-def isv(x): return isinstance(x,str) and x.startswith('$')
+def isv(x): return type(x) is str and x[:1]=='$'
 def hasv(x): return isv(x) or (isinstance(x,tuple) and any(hasv(y) for y in x))
 def match(p,g,b):
     if isv(p):
@@ -34,7 +34,8 @@ KB={}; tests=[]; unsup=set()
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[]})
 for f in top:
     if f[0]=='compileadd' and len(f)==3 and isinstance(f[2],tuple) and f[2][0]==':':
-        k=K(f[1]); _,nm,body,tv=f[2]
+        k=K(f[1]); _,nm,body,tv=f[2]; nm=S(nm) if isinstance(nm,tuple) else nm
+        nm=S(nm) if isinstance(nm,tuple) else nm
         if isinstance(body,tuple) and body[0]=='Implication':
             ant=body[1]; ctv=(stv(tv[1]),stv(tv[2])) if tv[0]=='CTV' else None; sv=stv(tv) if tv[0]=='STV' else None
             kind={'And':'and','Or':'or','Exists':'ex','KnownExistential':'kex','ExistentialResidual':'eres'}.get(ant[0],'one')
@@ -50,13 +51,21 @@ for f in top:
     elif f[0]=='set-concept-prior-confidence': K(f[1])['pc']=float(f[2])
     elif f[0]=='query' and len(f)==4 and isinstance(f[3],tuple) and f[3][0]==':':
         kb0=K(f[2]); key='%s@q%d'%(f[2],len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; tests.append((key,f[3][2],['from-r1-stdout']))
+    elif f[0]=='collapse' and len(f)==2 and isinstance(f[1],tuple) and f[1][0]=='query' and len(f[1])==4 and isinstance(f[1][3],tuple) and f[1][3][0]==':':
+        tests.append((f[1][2],f[1][3][2],[]))
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
         q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((q[2],q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
 def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
     return (((a[0]*n1)+(b[0]*n2))/c, c/(c+800))
+_FB={}
 def fold_br(bk,t):
+    # memo: KB facts are fixed once parsing is done (sc-p1 Do 2a)
+    kx=(bk,t)
+    if kx not in _FB: _FB[kx]=_fold_br(bk,t)
+    return _FB[kx]
+def _fold_br(bk,t):
     if not (isinstance(t,tuple) and len(t)==3 and t[0]=='Inheritance'): return None
     F=KB[bk]['facts']; inh=[(a,v) for a,v in F.items() if isinstance(a,tuple) and a[0]=='Inheritance' and len(a)==3]
     subj=set(a[1] for a,v in inh); con=set()
@@ -74,17 +83,54 @@ def br(kb,t):
     for p,tv in KB[kb]['br']:
         if match(p,t,{}) is not None: return tv
     return fold_br(KB[kb].get('base',kb),t)
-def joins(body,b,pool):
+def br_prov(kb,t):
+    # v3.2 (cos answer 3 Q2): the base-rate proof PeTTaChainer prints in (inverted R with PA PB): cpu for a
+    # set-base-rate or prior-only base rate, (foldall-proof n1 n2 ..) for one folded over member facts (KB order).
+    for p,tv in KB[kb]['br']:
+        if match(p,t,{}) is not None: return 'cpu'
+    bk=KB[kb].get('base',kb)
+    if not (isinstance(t,tuple) and len(t)==3 and t[0]=='Inheritance'): return 'cpu'
+    F=KB[bk]['facts']; ns=[v[0] for a,v in F.items() if isinstance(a,tuple) and a[0]=='Inheritance' and len(a)==3 and a[2]==t[2]]
+    return '(foldall-proof %s)'%' '.join(ns) if ns else 'cpu'
+_IX=[None,None]
+def cands(p,pool):
+    # index by (arity, head) and (arity, head, position, constant); lists keep pool order (sc-p1 Do 2a)
+    if _IX[0] is not pool:
+        d={}; d2={}
+        for a in pool:
+            if isinstance(a,tuple) and a and not isv(a[0]):
+                d.setdefault((len(a),a[0]),[]).append(a)
+                for i in range(1,len(a)):
+                    if type(a[i]) is str: d2.setdefault((len(a),a[0],i,a[i]),[]).append(a)
+        _IX[0]=pool; _IX[1]=d; _IX.append(None) if len(_IX)<3 else None; _IX[2]=d2
+    if isinstance(p,tuple) and p and not isv(p[0]):
+        best=_IX[1].get((len(p),p[0]),[])
+        for i in range(1,len(p)):
+            if type(p[i]) is str and p[i][:1]!='$':
+                l=_IX[2].get((len(p),p[0],i,p[i]),[])
+                if len(l)<len(best): best=l
+                if not best: break
+        return best
+    return pool
+def joins(body,b,pool,delta=None,hn=True):
+    # semi-naive (sc-p1 Do 2a): with delta, only joins using >=1 atom new since the last round; same order as naive
     if not body: yield b; return
-    for a in pool:
+    last=len(body)==1
+    for a in cands(sub(body[0],b),pool):
+        nw=hn or a in delta
+        if last and not nw: continue
         nb=match(body[0],a,b)
-        if nb is not None: yield from joins(body[1:],nb,pool)
+        if nb is not None: yield from joins(body[1:],nb,pool,delta,nw)
 der={}; AT={}; LIFT={}; NOFOLD=(0.5,1e-06)
+class OSet(dict):
+    # insertion-ordered set: pool=list(atoms) must not depend on PYTHONHASHSEED (sc-p1 acceptance 8)
+    def add(self,x): self[x]=None
 def ground(kb,k,D0=None):
-    atoms=set(k['facts']); D=D0 or {}; seen=set()
+    atoms=OSet.fromkeys(k['facts']); D=D0 or {}; seen=set()
     for h in list(D): atoms.add(h)
+    prev=set()
     for it in range(30):
-        ch=False; pool=list(atoms)
+        ch=False; pool=list(atoms); delta=set(pool)-prev; prev=set(pool)
         for r in k['rules']:
             if r['kind'] in ('kex','eres'):
                 idx={x:i for i,x in enumerate(k['facts'])}; cj=[]
@@ -100,7 +146,8 @@ def ground(kb,k,D0=None):
                 elif old[0][2]!=gb: D[h]=[d for d in D[h] if not mine(d)]+[(r['kind'],r,gb,None)]; ch=True
                 continue
             if r['kind']=='ex':
-                for a in pool:
+                for a in cands(r['parts'][0],pool):
+                    if a not in delta: continue
                     b=match(r['parts'][0],a,{})
                     if b is None: continue
                     h=sub(r['head'],b)
@@ -109,12 +156,13 @@ def ground(kb,k,D0=None):
                     if not e: D.setdefault(h,[]).append(('ex',r,[a],None)); atoms.add(h); ch=True
                     elif a not in e[0][2]: e[0][2].append(a); ch=True
                 continue
-            for b in joins(r['parts'],{},pool):
+            for b in joins(r['parts'],{},pool,delta,False):
                 gb=tuple(sub(x,b) for x in r['parts']); h=sub(r['head'],b)
                 if hasv(h) or hasv(gb) or ('mp',r['nm'],gb) in seen: continue
                 seen.add(('mp',r['nm'],gb)); D.setdefault(h,[]).append(('mp',r,list(gb),sub(r['ant'],b))); atoms.add(h); ch=True
             if r['kind'] in ('one','or'):
-                for a in pool:
+                for a in cands(r['head'],pool):
+                    if a not in delta: continue
                     b=match(r['head'],a,{})
                     if b is None: continue
                     ga=sub(r['ant'],b)
@@ -166,6 +214,10 @@ def node(kb,a):
         ch=[node(kb,g) for g in gb]
         if None in ch: continue
         e=U(ch)
+        if kind!='proj':
+            try: rn=r['nm'] if isinstance(r,dict) else (r[0] if isinstance(r,(tuple,list)) else r)
+            except Exception: rn=repr(r)
+            e=e|{'rule:'+str(rn)}
         if kind=='mii':
             bb=br(kb,a)
             if bb is None: unsup.add('mii-no-base '+S(a)); continue
@@ -188,14 +240,19 @@ def node(kb,a):
         else: x=new('%s @ %d %s'%('A' if r['kind']=='and' else 'B',len(ch),' '.join(map(str,ch))),e,r['kind'])
         if kind=='inv':
             ba,bb=br(kb,ga),br(kb,gb[0])
-            if r['ctv']: P,N=r['ctv']; src.append(new('V @ %d %r %r %r %r %r %r %r %r'%((x,)+ba+bb+P+N),e,'inverted '+r['nm']))
-            else: src.append(new('W @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,'inverted '+r['nm']))
+            wl='inverted %s with %s %s'%(r['nm'],br_prov(kb,ga),br_prov(kb,gb[0]))
+            if r['ctv']: P,N=r['ctv']; src.append(new('V @ %d %r %r %r %r %r %r %r %r'%((x,)+ba+bb+P+N),e,wl))
+            else: src.append(new('W @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,wl))
         elif r['ctv']: P,N=r['ctv']; src.append(new('M @ %d %r %r %r %r'%((x,)+P+N),e,'by '+r['nm']))
         else:
             ba,bb=br(kb,ga),br(kb,a)
             if bb is None: bb=(0.0,0.0)
             if ba is None: unsup.add('stv-impl-without-base-rate '+r['nm']); continue
             src.append(new('C @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,'by '+r['nm']))
+    na=('Not',a)
+    if not (isinstance(a,tuple) and a and a[0]=='Not') and na in der[kb]:
+        x=node(kb,na)
+        if x is not None: src.append(new('G @ 1 %d'%x,ev[x],'negated'))
     busy.discard(key)
     if not src: return None
     if len(src)==1: i=src[0]
@@ -204,6 +261,7 @@ def node(kb,a):
         i=new('%s @ %d %s'%('R' if disj else 'X',len(src),' '.join(map(str,src))),U(src),'rev')
     ids[key]=i; mp[i]+=' = '+S(a); return i
 for qi,(kb,pat,exp) in enumerate(tests):
+    ids.clear()
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
         def VS(x): return {x} if isv(x) else (set().union(*[VS(y) for y in x]) if isinstance(x,tuple) and x else set())

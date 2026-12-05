@@ -1,0 +1,54 @@
+== base_rate_acceptance_game_pettachainer rc=0
+TVEQ 0/0 set-eq-with-dups 0 fallbacks: ()
+== deductionrevision rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+TVEQ 2/2 set-eq-with-dups 0 fallbacks: ()
+== direct rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ kernel=1 expected=1
+TVEQ 3/3 set-eq-with-dups 0 fallbacks: ()
+== existential_residual rc=0
+TVEQ 0/0 set-eq-with-dups 0 fallbacks: ()
+== flyingraven rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ kernel=1 expected=1
+TVEQ 3/3 set-eq-with-dups 0 fallbacks: ()
+== machine_failure_inversion rc=0
+tvcmp 0 TV-EQ-SET(dup) kernel=2 expected=1
+  kernel   [('(Or (Defective press) (UpstreamFailure press))', '(STV 0.8200000000000001 0.9318166197352297)'), ('(Or (Defective press) (UpstreamFailure press))', '(STV 0.8200000000000001 0.9318166197352297)')]
+  expected [('(Or (Defective press) (UpstreamFailure press))', '(STV 0.8200000000000001 0.9318166197352297)')]
+tvcmp 1 TV-EQ kernel=1 expected=1
+tvcmp 2 TV-EQ-SET(dup) kernel=2 expected=1
+  kernel   [('(Or (Defective press) (UpstreamFailure press))', '(STV 0.82 0.8970590810311)'), ('(Or (Defective press) (UpstreamFailure press))', '(STV 0.82 0.8970590810311)')]
+  expected [('(Or (Defective press) (UpstreamFailure press))', '(STV 0.82 0.8970590810311)')]
+tvcmp 3 TV-EQ kernel=1 expected=1
+TVEQ 2/4 set-eq-with-dups 2 fallbacks: ()
+== raveninduction rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== raveninduction_implication_pettachainer rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== s0_w3_benchgen rc=0
+TVEQ 0/0 set-eq-with-dups 0 fallbacks: ()
+== smokes rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+== stationops_fold_inverse rc=0
+tvcmp 0 DIFF kernel=0 expected=0
+  kernel   []
+  expected []
+tvcmp 1 DIFF kernel=0 expected=0
+  kernel   []
+  expected []
+tvcmp 2 DIFF kernel=0 expected=0
+  kernel   []
+  expected []
+TVEQ 0/3 set-eq-with-dups 0 fallbacks: ((stationOpsKb (FaultPosterior $V0)) (stationOpsKb (FaultProbability pump $V1)) (stationOpsKb (FaultProbability motor $V2)))
+== toothbrush rc=0
+tvcmp 0 TV-EQ kernel=1 expected=1
+TVEQ 1/1 set-eq-with-dups 0 fallbacks: ()
+TVEQ_DONE

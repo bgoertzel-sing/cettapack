@@ -1,0 +1,5 @@
+((: (by dogChasesCat fidoDog) (ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0)))) (STV 0.95 0.899999998460563))))
+((: (by exposeKnownWitnesses (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoRarelyChasesLuna))) (KnownWitnessDisjunction fido) (STV 0.0494 0.9010944415002473))))
+((: (by exposeOtherWitness (conjunction (by dogChasesCat fidoDog) (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoRarelyChasesLuna)))) (OtherWitnessEstimate fido) (STV 0.9474016410687987 0.8948358186906257))))
+((: (by exposeKnownWitnesses (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoRarelyChasesLuna) (conjunction felixCat fidoOftenChasesFelix))) (KnownWitnessDisjunction fido) (STV 0.61976 0.9043600864574071))))
+((: (by exposeOtherWitness (conjunction (by dogChasesCat fidoDog) (disjunction (conjunction miloCat fidoRarelyChasesMilo) (conjunction lunaCat fidoRarelyChasesLuna) (conjunction felixCat fidoOftenChasesFelix)))) (OtherWitnessEstimate fido) (STV 0.8685041026719965 0.7430346472921185))))

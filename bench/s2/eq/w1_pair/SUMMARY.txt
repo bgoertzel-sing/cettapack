@@ -1,0 +1,13 @@
+example chainer_med_ms kern_med_ms build_ms kern+build_ms speedup_run speedup_incl_build
+base_rate_acceptance_game_pettachainer 6498 7195 169 7364 0.90 0.88
+deductionrevision 2447 2063 116 2179 1.19 1.12
+direct 699 208 88 296 3.36 2.36
+existential_residual 1258 1507 182 1689 0.83 0.74
+flyingraven 7784 7967 76 8043 0.98 0.97
+machine_failure_inversion 915 238 187 425 3.84 2.15
+raveninduction 2936 2874 287 3161 1.02 0.93
+raveninduction_implication_pettachainer 792 168 375 543 4.71 1.46
+smokes 12552 12909 114 13023 0.97 0.96
+stationops_fold_inverse 536 581 128 709 0.92 0.76
+toothbrush 1116 1217 142 1359 0.92 0.82
+TOTAL 37533 36927 1864 38791 1.02 0.97

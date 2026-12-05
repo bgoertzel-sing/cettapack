@@ -1,0 +1,2 @@
+TIE 0 (Inheritance A D): merge/revision operands with equal confidence, order is search-dependent; no native proof
+TIE 1 (Implication (A $x) (D $x)): merge/revision operands with equal confidence, order is search-dependent; no native proof

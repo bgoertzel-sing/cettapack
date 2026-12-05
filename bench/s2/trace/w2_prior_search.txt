@@ -1,0 +1,22 @@
+Q1 e_savings->c_soil ref=(0.9999705729689781, 0.001584014126279703) NA=64 1/NA=0.015625
+  path mem_savings > inh_much > inh_telescope nodes ['e_savings', 'c_much', 'c_telescope', 'c_soil']
+    prior e_savings {'concept': (0.015625, 1e-06), 'all': (0.015625, 1e-06), 'default': (0.015625, 1e-06)}
+    prior c_much {'concept': (0.015625, 1e-06), 'all': (0.6659396310841245, 0.05901727889282302), 'default': (0.015625, 1e-06)}
+    prior c_telescope {'concept': (0.9999342699485768, 0.01475506907015676), 'all': (0.9999342699485768, 0.01475506907015676), 'default': (0.015625, 1e-06)}
+    prior c_soil {'concept': (0.9999676260323698, 0.029509138575679505), 'all': (0.9999676260323698, 0.029509138575679505), 'default': (0.015625, 1e-06)}
+    d=0 {'e_savings': 'all', 'c_much': 'concept', 'c_telescope': 'all', 'c_soil': 'default'} (0.9999705729689781, 0.001584014126279703) EXACT
+    d=0 {'e_savings': 'all', 'c_much': 'concept', 'c_telescope': 'concept', 'c_soil': 'default'} (0.9999705729689781, 0.001584014126279703) EXACT
+    d=0 {'e_savings': 'all', 'c_much': 'default', 'c_telescope': 'all', 'c_soil': 'default'} (0.9999705729689781, 0.001584014126279703) EXACT
+    d=0 {'e_savings': 'all', 'c_much': 'default', 'c_telescope': 'concept', 'c_soil': 'default'} (0.9999705729689781, 0.001584014126279703) EXACT
+    d=0 {'e_savings': 'concept', 'c_much': 'concept', 'c_telescope': 'all', 'c_soil': 'default'} (0.9999705729689781, 0.001584014126279703) EXACT
+Q4 e_resets->c_tower ref=(0.9999856707680543, 0.0016164172995856547) NA=64 1/NA=0.015625
+  path mem_resets > inh_timing > inh_promoted nodes ['e_resets', 'c_timing', 'c_promoted', 'c_tower']
+    prior e_resets {'concept': (0.015625, 1e-06), 'all': (0.015625, 1e-06), 'default': (0.015625, 1e-06)}
+    prior c_timing {'concept': (0.015625, 1e-06), 'all': (0.6442864255563848, 0.044263208516568245), 'default': (0.015625, 1e-06)}
+    prior c_promoted {'concept': (0.9999676260323698, 0.029509138575679505), 'all': (0.9999676260323698, 0.029509138575679505), 'default': (0.015625, 1e-06)}
+    prior c_tower {'concept': (0.9999676260323698, 0.029509138575679505), 'all': (0.9999676260323698, 0.029509138575679505), 'default': (0.015625, 1e-06)}
+    d=0 {'e_resets': 'all', 'c_timing': 'concept', 'c_promoted': 'default', 'c_tower': 'all'} (0.9999856707680543, 0.0016164172995856547) EXACT
+    d=0 {'e_resets': 'all', 'c_timing': 'concept', 'c_promoted': 'default', 'c_tower': 'concept'} (0.9999856707680543, 0.0016164172995856547) EXACT
+    d=0 {'e_resets': 'all', 'c_timing': 'default', 'c_promoted': 'default', 'c_tower': 'all'} (0.9999856707680543, 0.0016164172995856547) EXACT
+    d=0 {'e_resets': 'all', 'c_timing': 'default', 'c_promoted': 'default', 'c_tower': 'concept'} (0.9999856707680543, 0.0016164172995856547) EXACT
+    d=0 {'e_resets': 'concept', 'c_timing': 'concept', 'c_promoted': 'default', 'c_tower': 'all'} (0.9999856707680543, 0.0016164172995856547) EXACT

@@ -1,0 +1,27 @@
+base_rate_acceptance_game_pettachainer chainer  8483 10647 7461
+base_rate_acceptance_game_pettachainer kern  7106 8449 6699
+deductionrevision chainer  2199 2412 2600
+deductionrevision kern  330 261 428
+direct chainer  1029 718 1631
+direct kern  219 169 317
+existential_residual chainer  1286 1211 2459
+existential_residual kern  1409 1516 1748
+flyingraven chainer  9294 7769 8034
+flyingraven kern  8679 7535 7979
+machine_failure_inversion chainer  1191 943 1067
+machine_failure_inversion kern  332 199 663
+nonzero_rc 0
+raveninduction chainer  3273 2621 3778
+raveninduction kern  313 207 235
+raveninduction_implication_pettachainer chainer  1261 759 874
+raveninduction_implication_pettachainer kern  223 159 315
+s0_w2_wmtm chainer  19545 25739 20752
+s0_w2_wmtm kern  4370 5201 4640
+s0_w3_benchgen chainer  60886 65178 62019
+s0_w3_benchgen kern  54260 41596 34385
+smokes chainer  17763 12707 13428
+smokes kern  725 455 385
+stationops_fold_inverse chainer  1144 794 606
+stationops_fold_inverse kern  677 1342 535
+toothbrush chainer  1440 1499 1300
+toothbrush kern  312 340 329

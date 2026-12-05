@@ -1,0 +1,3 @@
+# t_cc full-key warm check, stationops, 15 wall ms (process incl.), 2026-12-05T00:49:34Z, load 9.72 9.94 10.29 (w4 capture running)
+17 30 19 60 22 32 10 26 21 29 30 23 32 21 16
+# in-process sig_ms (t_cc's own timer, 8 runs): 1.10 1.10 1.12 1.00 1.00 1.12 1.07 1.17

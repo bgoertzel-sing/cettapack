@@ -1,0 +1,8 @@
+deductionrevision match 0 miss 0
+direct match 3 miss 0
+machine_failure_inversion match 4 miss 0
+raveninduction match 1 miss 0
+raveninduction_implication_pettachainer match 1 miss 0
+smokes match 1 miss 0
+existential_residual match 5 miss 0
+toothbrush match 1 miss 0

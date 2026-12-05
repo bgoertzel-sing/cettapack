@@ -1,0 +1,26 @@
+== base_rate_acceptance_game_pettachainer rc=0
+deductionrevision RAW TV-EQ (Inheritance A D)
+deductionrevision MSET TV-EQ (Implication (A $V0) (D $V0))
+== deductionrevision rc=0
+direct MSET TV-EQ (Grandfather a c)
+direct MSET TV-EQ (Grandfather a c)
+direct MSET TV-EQ (Old a)
+== direct rc=0
+== existential_residual rc=0
+== flyingraven rc=0
+machine_failure_inversion RAW TV-EQ (Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion WITH TV-EQ (Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion RAW TV-EQ (NoOutput press)
+machine_failure_inversion RAW TV-EQ (Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion WITH TV-EQ (Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion WITH TV-EQ (Defective press)
+== machine_failure_inversion rc=0
+raveninduction WITH TV-EQ (Inheritance raven (IntSet black))
+== raveninduction rc=0
+raveninduction_implication_pettachainer WITH TV-EQ (Implication (Raven $V0) (Black $V0))
+== raveninduction_implication_pettachainer rc=0
+smokes MSET TV-EQ (Inheritance Edward (IntSet cancerous))
+== smokes rc=0
+== stationops_fold_inverse rc=0
+toothbrush RAW TV-EQ (Inheritance X removed)
+== toothbrush rc=0

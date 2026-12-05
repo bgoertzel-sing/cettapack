@@ -1,0 +1,21 @@
+{"workload": "s1_w4", "id": 0, "cls": "tv", "op": "replace", "rc": 0, "ms": 167, "line_sha": "fb31d6b4af9c4826", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 1, "cls": "tv", "op": "replace", "rc": 0, "ms": 233, "line_sha": "9ed614e168801703", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 2, "cls": "tv", "op": "replace", "rc": 0, "ms": 108, "line_sha": "3c255bc67d9e88f9", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 3, "cls": "tv", "op": "replace", "rc": 0, "ms": 111, "line_sha": "c39ae16c8dfe951e", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 4, "cls": "tv", "op": "replace", "rc": 0, "ms": 89, "line_sha": "9697fc8bb98bc136", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 5, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 100, "line_sha": "ba83fc2423570117", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 6, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 88, "line_sha": "2138c626bdc9f932", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 7, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 84, "line_sha": "4011c4a30b110bae", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 8, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 133, "line_sha": "09e0ad3a0c5d8bdc", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 9, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 10, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 11, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 12, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 13, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 100, "line_sha": "7cef30f03299a3be", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 14, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 100, "line_sha": "aa9bab120855f3c8", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 15, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 130, "line_sha": "a60a7bf655cbf3d4", "ref_sha": null, "byte_equal": false}
+{"workload": "s1_w4", "id": 16, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 17, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 18, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 19, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "s1_w4", "id": 20, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}

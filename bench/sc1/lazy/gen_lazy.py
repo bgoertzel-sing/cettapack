@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""sc-p1 Do 3: lazy KB ingest wrapper.
+usage: gen_lazy.py EXAMPLE DAG MAP PROTO2_OUT OUT_PREFIX
+writes OUT_PREFIX.eager.metta (S2 ordfix in-place wrapper: every compileadd runs where it stands)
+and    OUT_PREFIX.lazy.metta  (compileadds deferred into sidecar groups OUT_PREFIX.g<i>.metta, one group
+       per run of compileadds between two queries; a query first asks the kernel and, only if the kernel
+       has no answer, imports the groups that precede it and are not yet imported, then runs the chainer).
+Native answers come from the per-query snapshot map (<kb>@q<N>), so the kernel never depends on chainer
+ingest; the chainer sees exactly the compileadds that precede the query, as in the plain program."""
+import sys, os, re
+HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE,'..','..','s2','eq','timing'))
+ex,dag,mp,p2o,outp=sys.argv[1:6]
+src=open(ex).read()
+# top-level form splitter and query extractor, same as S2 gen_t3b_wrap.py / ordfix gen_t3_wrap_ord.py
+def tops(s):
+    out=[];i=0;n=len(s)
+    while i<n:
+        if s[i]==';':
+            j=s.find('\n',i); j=n if j<0 else j; i=j; continue
+        if s[i]=='!' or s[i]=='(':
+            st=i; k=i+1 if s[i]=='!' else i; d=0
+            while k<n:
+                c=s[k]
+                if c=='"':
+                    k+=1
+                    while k<n and s[k]!='"': k+= 2 if s[k]=='\\' else 1
+                elif c=='(': d+=1
+                elif c==')':
+                    d-=1
+                    if d==0: break
+                k+=1
+            out.append(s[st:k+1]); i=k+1; continue
+        i+=1
+    return out
+def queries(f):
+    qs=[]
+    for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f):
+        st=m.end(); depth=0; k=st
+        while True:
+            c=f[k]
+            if c=='(': depth+=1
+            elif c==')':
+                if depth==0: break
+                depth-=1
+            elif c.isspace() and depth==0: break
+            k+=1
+        qs.append((m.group(1),m.group(2),f[st:k]))
+    return qs
+# proofs (p2m_t3b.py logic, no deny list)
+def term_end(s,i):
+    if s[i]=='(':
+        d=0
+        for k in range(i,len(s)):
+            if s[k]=='(': d+=1
+            elif s[k]==')':
+                d-=1
+                if d==0: return k+1
+        return len(s)
+    k=i
+    while k<len(s) and s[k] not in ' ()': k+=1
+    return k
+def cv(s):
+    ids={}
+    def f(m):
+        v=m.group(0); ids.setdefault(v,len(ids)); return '$V%d'%ids[v]
+    return re.sub(r'\$[A-Za-z0-9_]+',f,s)
+PA=[]; PQ=[]
+for l in open(p2o):
+    l=l.rstrip('\n')
+    if not l.startswith('Q '): continue
+    r=l.split(' ',2)[2]; e=term_end(r,0); PA.append((r[:e],r[e:].strip())); PQ.append(int(l.split()[1]))
+QI={int(l.split()[1]):l.split()[2] for l in open(mp) if l.startswith('Q ') and len(l.split())>2}
+MK=set(QI.values())
+snap=any('@q' in v for v in QI.values())
+if snap:
+    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[qi],cv(b),b,p) for qi,(b,p) in zip(PQ,PA)]
+else:
+    # v3.2 (review 2): proof facts are keyed by KB even without snapshots. Keyed by statement only, a
+    # file with two KBs proving the same statement got both KBs' proofs (machine_failure_inversion).
+    seen=set(); PF=[]
+    for qi,(b,p) in zip(PQ,PA):
+        k=QI.get(qi)
+        if k is None or (k,b,p) in seen: continue
+        seen.add((k,b,p)); PF.append('(pln-proof-k %s "%s" %s %s)'%(k,cv(b),b,p))
+# deny list (S2 bench/s2/inproc/search_dep*.txt, lines '<example> <statement>'): statements with
+# search-dependent base rates are never answered natively; their proof facts are dropped, so the native join
+# returns nothing and the query falls back (as in S2 ordfix gen_t3_wrap_ord.py).
+NAME=os.path.basename(ex)[:-len('.metta')] if ex.endswith('.metta') else os.path.basename(ex)
+DEN=set()
+for df in ('search_dep.txt','search_dep_s2.txt'):
+    fp=os.path.join(HERE,'..','..','s2','inproc',df)
+    if os.path.exists(fp):
+        DEN|=set(l.split(' ',1)[1].strip() for l in open(fp) if l.startswith(NAME+' '))
+# fixture hook (v3.2 Do 4 test): extra denied statements, one per line, from $GEN_LAZY_DENY
+if os.environ.get('GEN_LAZY_DENY'):
+    DEN|=set(l.strip() for l in open(os.environ['GEN_LAZY_DENY']) if l.strip())
+def denied(line):
+    return any(line.startswith('(pln-proof "%s"'%d) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(d),line) for d in DEN)
+nPF=len(PF); PF=[l for l in PF if not denied(l)]
+print('denied',len(DEN),'proof facts dropped',nPF-len(PF),'kept',len(PF),file=sys.stderr)
+W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().strip()
+LZ=open(os.path.join(HERE,'pln_lazy.metta')).read().strip()
+pre=['\n'.join(PF),W,LZ,'!(callPredicate (Predicate (cettapack_pln_load "%s" "%s")))'%(os.path.abspath(dag),os.path.abspath(mp))]
+def is_cadd(f): return f.startswith('!(compileadd ')
+eager=[];lazy=[];loaded=False;nq=0;g=0;cur=[];groups=[]
+def flush():
+    global cur
+    if cur:
+        # v3 fix: a nested import! of top-level !(compileadd ...) directives leaves the chainer KB empty
+        # (forced fallback returned ()), while compileadd called from a function body works. So each deferred
+        # compileadd becomes a definition (= (pln-deferred G J) (compileadd ...)), run in order on ingest.
+        G=len(groups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
+        open(p,'w').write(''.join('(= (pln-deferred %d %d) %s)\n'%(G,j,c[1:]) for j,c in enumerate(cur)))
+        groups.append((p,len(cur))); cur=[]
+for f in tops(src):
+    if f.startswith('!') and '(query ' in f:
+        if not loaded: eager.extend(pre); lazy.extend(pre); loaded=True
+        flush()
+        for N,kb,st in queries(f):
+            nk='%s@q%d'%(kb,nq)
+            if nk not in MK: nk=kb
+            eager.append('!(pln-query-k %s %s %s %s)'%(N,nk,kb,st))
+            ps=' '.join('("%s" %d)'%(p,n) for p,n in groups)
+            lazy.append('!(pln-query-lazy-k %s %s %s %s (%s))'%(N,nk,kb,st,ps))
+            nq+=1
+    else:
+        eager.append(f)
+        if is_cadd(f): cur.append(f)
+        else: lazy.append(f)
+flush()
+open(outp+'.eager.metta','w').write('\n'.join(eager)+'\n')
+open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
+
+# sc-p1 v3: print-faithful routed file (PREFIX.route.metta) for the whole-file gate. Every directive stays as
+# written; only each (query N KB PAT) subterm is replaced in place by (pln-qi N KB NK PAT STMT GROUPS), which
+# returns the native answers (unified with PAT) or, on fallback, ingests the preceding groups and runs the
+# original (query N KB PAT). The kernel is loaded lazily on the first query, so no extra printed line.
+# Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
+# still needs; see RESULTS.md).
+route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
+# A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
+# rewritten and needs the chainer KB whenever it runs. Then the routed file keeps every compileadd in place
+# (no deferral, no replay); only the directive queries are answered in place.
+DEFQ=any((not f.startswith('!')) and '(query ' in f for f in tops(src))
+print('query in a definition: %s (compileadds kept in place)'%DEFQ if DEFQ else 'query in a definition: no',file=sys.stderr)
+def rflush():
+    global rcur
+    if rcur:
+        G=len(rgroups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
+        rgroups.append((p,len(rcur))); rcur=[]
+for f in tops(src):
+    if f.startswith('!') and '(query ' in f:
+        if not rloaded:
+            hd=[pre[0],W,LZ,'(= (pln-load-args) ("%s" "%s"))'%(os.path.abspath(dag),os.path.abspath(mp))]
+            route.extend(hd); tmpl.extend(hd); rloaded=True
+        rflush()
+        out=[];outc=[];last=0
+        for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f):
+            e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
+            st=queries(f[m.start():e])[0][2]
+            pat=f[m.start():e]; pat=pat[pat.index('(:'):pat.rindex(')')].strip()
+            nk='%s@q%d'%(kb,rq); nk=nk if nk in MK else kb; rq+=1
+            ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
+            out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
+            outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
+        out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
+        cap.append(f)   # capture = the chainer-only program: queries stay as written
+    else:
+        if is_cadd(f) and not DEFQ:
+            rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
+        else: route.append(f); tmpl.append(f); cap.append(f)
+rflush()
+# capture file (cold, also the gate reference): the chainer-only program, except that each static compileadd
+# prints its results as one tagged line (cap J (r1 r2 ...)). Expanding every tagged line into its elements
+# must give the plain program's stdout byte for byte (checked per workload by run_gate.sh).
+cap.insert(0,'(= (pln-cap $j $rs) (cap $j $rs))')
+tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
+open(outp+'.replay.tmpl','w').write('\n'.join(tmpl)+'\n')
+open(outp+'.capture.metta','w').write('\n'.join(cap)+'\n')
+assert rq==nq, (rq,nq)
+open(outp+'.route.metta','w').write('\n'.join(route)+'\n')
+# forced-fallback variants (fixture for the chainer path): no kernel load, so every native lookup is empty
+LD=pre[-1]
+open(outp+'.eagerfb.metta','w').write('\n'.join(x for x in eager if x!=LD)+'\n')
+open(outp+'.lazyfb.metta','w').write('\n'.join(x for x in lazy if x!=LD)+'\n')
+print('queries',nq,'groups',len(groups),'deferred',sum(1 for f in tops(src) if is_cadd(f)),'snapshot',snap)

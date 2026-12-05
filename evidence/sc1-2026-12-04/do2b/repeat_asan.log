@@ -1,0 +1,6 @@
+REPEAT_EQ ../img/examples/smokes.metta
+REPEAT_EQ ../img/examples/existential_residual.metta
+REPEAT_EQ ../img/examples/direct.metta
+REPEAT_EQ ../s0/s0_w3_benchgen.metta
+REPEAT_EQ ../suite/test_explicit_exists.metta
+REP_DONE

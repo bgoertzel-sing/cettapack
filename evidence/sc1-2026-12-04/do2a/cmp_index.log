@@ -1,0 +1,40 @@
+deductionrevision old rc=0 ms=23
+deductionrevision new rc=0 ms=22
+deductionrevision BYTE_EQ
+flyingraven old rc=0 ms=25
+flyingraven new rc=0 ms=25
+flyingraven BYTE_EQ
+raveninduction old rc=0 ms=21
+raveninduction new rc=0 ms=23
+raveninduction BYTE_EQ
+base_rate_acceptance_game_pettachainer old rc=0 ms=26
+base_rate_acceptance_game_pettachainer new rc=0 ms=30
+base_rate_acceptance_game_pettachainer BYTE_EQ
+direct old rc=0 ms=21
+direct new rc=0 ms=34
+direct BYTE_EQ
+existential_residual old rc=0 ms=23
+existential_residual new rc=0 ms=21
+existential_residual BYTE_EQ
+machine_failure_inversion old rc=0 ms=59
+machine_failure_inversion new rc=0 ms=80
+machine_failure_inversion BYTE_EQ
+raveninduction_implication_pettachainer old rc=0 ms=32
+raveninduction_implication_pettachainer new rc=0 ms=35
+raveninduction_implication_pettachainer BYTE_EQ
+smokes old rc=0 ms=42
+smokes new rc=0 ms=23
+smokes BYTE_EQ
+stationops_fold_inverse old rc=0 ms=115
+stationops_fold_inverse new rc=0 ms=150
+stationops_fold_inverse BYTE_EQ
+toothbrush old rc=0 ms=81
+toothbrush new rc=0 ms=192
+toothbrush BYTE_EQ
+s0_w3_benchgen old rc=0 ms=934
+s0_w3_benchgen new rc=0 ms=309
+s0_w3_benchgen BYTE_EQ
+s0_w2_wmtm old rc=0 ms=27671
+s0_w2_wmtm new rc=0 ms=1494
+s0_w2_wmtm BYTE_EQ
+SN_DONE

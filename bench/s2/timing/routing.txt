@@ -1,0 +1,13 @@
+base_rate_acceptance_game_pettachainer native=0 chainer=0 other=0 denied=0
+deductionrevision native=2 chainer=0 other=0 denied=0
+direct native=3 chainer=0 other=0 denied=0
+existential_residual native=0 chainer=5 other=0 denied=0
+flyingraven native=0 chainer=3 other=0 denied=2
+machine_failure_inversion native=4 chainer=0 other=0 denied=0
+raveninduction native=1 chainer=0 other=0 denied=0
+raveninduction_implication_pettachainer native=1 chainer=0 other=0 denied=0
+s0_w2_wmtm native=12 chainer=2 other=0 denied=2  [t3 run; after rev1 F6 (a) shipped routing = chainer_only: native=0 chainer=14]
+s0_w3_benchgen native=3 chainer=0 other=0 denied=0
+smokes native=1 chainer=0 other=0 denied=0
+stationops_fold_inverse native=0 chainer=3 other=0 denied=0
+toothbrush native=1 chainer=0 other=0 denied=0

@@ -1,0 +1,13 @@
+base_rate_acceptance_game_pettachainer queries 0
+deductionrevision queries 2 nonquery_after_first_query 4 
+direct queries 3 nonquery_after_first_query 0 
+existential_residual queries 5 nonquery_after_first_query 4 
+flyingraven queries 3 nonquery_after_first_query 0 
+machine_failure_inversion queries 4 nonquery_after_first_query 7 
+raveninduction queries 1 nonquery_after_first_query 0 
+raveninduction_implication_pettachainer queries 1 nonquery_after_first_query 0 
+smokes queries 1 nonquery_after_first_query 0 
+stationops_fold_inverse queries 3 nonquery_after_first_query 0 
+toothbrush queries 1 nonquery_after_first_query 0 
+s0_w2_wmtm queries 14 nonquery_after_first_query 0 
+s0_w3_benchgen queries 3 nonquery_after_first_query 0 

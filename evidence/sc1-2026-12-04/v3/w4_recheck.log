@@ -1,0 +1,7 @@
+# w4 recheck (review 1, 2026-12-05T00:33:11Z): committed w4cmp2.py (a8da035) on the stdout of all 3 w4_route rounds (21:48 run).
+# w4_route.log shows bit_exact=0: that run's compare was an earlier draft of w4cmp2.py, before the IEEE double compare; the stdout files are the same run's.
+r1 sha256=1df20284e2bf6652 W4CMP route=20 ref=20 bit_exact=20
+r2 sha256=1df20284e2bf6652 W4CMP route=20 ref=20 bit_exact=20
+r3 sha256=1df20284e2bf6652 W4CMP route=20 ref=20 bit_exact=20
+r1==r2 byte-identical
+r1==r3 byte-identical

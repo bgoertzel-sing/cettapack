@@ -1,0 +1,6 @@
+# source /hive/protomega/work/pln-s1/out/s1tr5/w3-benchgen/s0_w3_benchgen.r1.stdout
+# folds 286 no-evidence 200 distinct values 87
+# distinct folds consumed per (formula, input slot): {('CTVInversionFormula', 1): 3, ('ImplicationCTVFormula', 1): 56, ('ImplicationCTVFormula', 0): 6}
+# cpu-fire inputs attributed per slot: {('ImplicationCTVFormula', 1): 252, ('CTVInversionFormula', 1): 199, ('ImplicationCTVFormula', 0): 53}
+# folds with a value: 86 consumed: 62 never consumed: 24
+# never-consumed values: [('(STV 1.0 0.0006123747673612995)', 1), ('(STV 1.0 0.0007550544619721723)', 1), ('(STV 1.0 0.0008521482240833848)', 1), ('(STV 1.0 0.0009523421798170893)', 1), ('(STV 1.0 0.0009630715989785846)', 1), ('(STV 1.0 0.0010067354623378292)', 1), ('(STV 1.0 0.001107147864985147)', 1), ('(STV 1.0 0.0008635770504636312)', 1)]

@@ -1,0 +1,21 @@
+# accept.sh 2026-12-04T21:26:02Z host=ec8713155fbf nproc=4 load=8.07 7.55 7.18 RUNS=3 cetta=06693ec07f3a35ac
+COLD base_rate_acceptance_game_pettachainer chainer_only=0 sig_miss_ms=130 export_py_ms=96.0 sig_hit_ms=75 sig_hit_inner_ms=40.9 cexport_run_ms=29 cexport_rc=0 empty_run_ms=7 proofs_ms=39 gen_ms=20 capture_ms=6481 capture_rc=0 mkreplay_ms=28
+base_rate_acceptance_game_pettachainer plain r1 rc=0 ms=6324 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer replay r1 rc=0 ms=6212 sig_ms=104 lines=103
+base_rate_acceptance_game_pettachainer route r1 rc=0 ms=6308 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer skel r1 rc=0 ms=8714 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer load r1 rc=0 ms=7696 sig_ms=0 lines=104
+GATE base_rate_acceptance_game_pettachainer r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+base_rate_acceptance_game_pettachainer load r2 rc=0 ms=6676 sig_ms=0 lines=104
+base_rate_acceptance_game_pettachainer skel r2 rc=0 ms=6274 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer route r2 rc=0 ms=5996 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer replay r2 rc=0 ms=8212 sig_ms=116 lines=103
+base_rate_acceptance_game_pettachainer plain r2 rc=0 ms=6850 sig_ms=0 lines=103
+GATE base_rate_acceptance_game_pettachainer r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+base_rate_acceptance_game_pettachainer plain r3 rc=0 ms=7521 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer replay r3 rc=0 ms=6591 sig_ms=107 lines=103
+base_rate_acceptance_game_pettachainer route r3 rc=0 ms=12402 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer skel r3 rc=0 ms=7032 sig_ms=0 lines=103
+base_rate_acceptance_game_pettachainer load r3 rc=0 ms=8429 sig_ms=0 lines=104
+GATE base_rate_acceptance_game_pettachainer r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+ACCEPT_DONE

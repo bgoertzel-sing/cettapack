@@ -1,0 +1,172 @@
+{
+ "workload": "s0_w2_wmtm",
+ "seed": 515508468,
+ "n_forms": 86,
+ "sha256": "ec4a904c2cbbfc0b3ee67c2c27b0b15cf57e2792157a307f1683508460db8f9d",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 14,
+   "new": "!(compileadd wmtmKb (: inh_five (Inheritance c_five c_arcminutes) (STV 0.2227 0.831)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 7,
+   "new": "!(compileadd wmtmKb (: inh_came (Inheritance c_came c_method) (STV 0.0908 0.6098)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 13,
+   "new": "!(compileadd wmtmKb (: inh_panel (Inheritance c_panel c_fermentation) (STV 0.7197 0.5075)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 30,
+   "new": "!(compileadd wmtmKb (: mem_savings (Inheritance e_savings c_much) (STV 0.5025 0.8227)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 47,
+   "new": "!(compileadd wmtmKb (: mem_watchdog (Inheritance e_watchdog c_worm) (STV 0.1658 0.4598)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 71,
+   "swapped": [
+    "c_carbon",
+    "c_controller"
+   ],
+   "new": "!(compileadd wmtmKb (: inc_fact_5 (Inheritance e_kestrels c_controller) (STV 0.91 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 71,
+   "swapped": [
+    "e_equatorial",
+    "c_under"
+   ],
+   "new": "!(compileadd wmtmKb (: inc_fact_6 (Inheritance c_under c_came) (STV 0.7838 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 71,
+   "swapped": [
+    "e_mount",
+    "e_compost"
+   ],
+   "new": "!(compileadd wmtmKb (: inc_fact_7 (Inheritance e_compost c_pair) (STV 0.8706 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 71,
+   "swapped": [
+    "c_fermentation",
+    "c_worm"
+   ],
+   "new": "!(compileadd wmtmKb (: inc_fact_8 (Inheritance c_soil c_worm) (STV 1.0 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 44
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 56
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 56
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 9
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 71,
+   "new": "!(compileadd wmtmKb (: inc_rule_13 (Implication (Inheritance $x c_panel) (Inheritance $x c_telescope)) (CTV (STV 0.7029 0.4096) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 71,
+   "new": "!(compileadd wmtmKb (: inc_rule_14 (Implication (Inheritance $x c_telescope) (Inheritance $x c_method)) (CTV (STV 0.3509 0.5829) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 71,
+   "new": "!(compileadd wmtmKb (: inc_rule_15 (Implication (Inheritance $x c_telescope) (Inheritance $x c_method)) (CTV (STV 0.4269 0.8327) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 63
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 62
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 67
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 85,
+   "swapped": [
+    "e_equatorial",
+    "c_panel"
+   ],
+   "new": "!(collapse (query 100 wmtmKb (: $prf (Inheritance c_panel c_noisy) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 85,
+   "swapped": [
+    "e_item",
+    "e_nested"
+   ],
+   "new": "!(collapse (query 100 wmtmKb (: $prf (Inheritance e_nested c_five) $tv)))"
+  }
+ ]
+}

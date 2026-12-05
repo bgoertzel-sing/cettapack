@@ -1,0 +1,169 @@
+{
+ "workload": "raveninduction",
+ "seed": 536385958,
+ "n_forms": 7,
+ "sha256": "50afae5338ed46694d93124318c7b779b747cec97c04681e5087ed473d124e6e",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd ravenDerivedKb (: rv1BlackObserved (Inheritance rv1 (IntSet black)) (STV 0.9176 0.3708)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 2,
+   "new": "!(compileadd ravenDerivedKb (: rv1RavenObserved (Inheritance rv1 raven) (STV 0.3693 0.781)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 3,
+   "new": "!(compileadd ravenDerivedKb (: rv2RavenObserved (Inheritance rv2 raven) (STV 0.4041 0.1131)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 4,
+   "new": "!(compileadd ravenDerivedKb (: rv1BlackObserved (Inheritance rv1 (IntSet black)) (STV 0.0857 0.276)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 3,
+   "new": "!(compileadd ravenDerivedKb (: rv2RavenObserved (Inheritance rv2 raven) (STV 0.1391 0.8733)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 5,
+   "swapped": [
+    "rv1",
+    "black"
+   ],
+   "new": "!(compileadd ravenDerivedKb (: inc_fact_5 (Inheritance black raven) (STV 0.9 0.9)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 5,
+   "swapped": [
+    "raven",
+    "rv1"
+   ],
+   "new": "!(compileadd ravenDerivedKb (: inc_fact_6 (Inheritance rv1 rv1) (STV 0.9 0.9)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 5,
+   "swapped": [
+    "raven",
+    "black"
+   ],
+   "new": "!(compileadd ravenDerivedKb (: inc_fact_7 (Inheritance rv1 black) (STV 0.9 0.9)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 5,
+   "swapped": [
+    "black",
+    "raven"
+   ],
+   "new": "!(compileadd ravenDerivedKb (: inc_fact_8 (Inheritance rv1 (IntSet raven)) (STV 0.8 0.9)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 2
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 3
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 4
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "raven",
+    "rv2"
+   ],
+   "new": "!(collapse (query 300 ravenDerivedKb (: $prf (Inheritance rv2 (IntSet black)) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 6,
+   "swapped": [
+    "raven",
+    "rv2"
+   ],
+   "new": "!(collapse (query 300 ravenDerivedKb (: $prf (Inheritance rv2 (IntSet black)) $tv)))"
+  }
+ ]
+}

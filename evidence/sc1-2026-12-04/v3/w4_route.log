@@ -1,0 +1,5 @@
+# w4_route 2026-12-04T21:48:29Z load=6.63 7.72 7.75 ref=08d2acb40d281af07169b0e1a8d2c5190e9c4db95cf976a8a907917ebb2d3ab2 w4=45a0711a
+w4 route r1 rc=0 ms=2954 lines=21 STDOUT_DIFF W4CMP route=20 ref=20 bit_exact=0
+w4 route r2 rc=0 ms=196 lines=21 STDOUT_DIFF W4CMP route=20 ref=20 bit_exact=0
+w4 route r3 rc=0 ms=285 lines=21 STDOUT_DIFF W4CMP route=20 ref=20 bit_exact=0
+W4_DONE

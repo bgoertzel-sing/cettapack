@@ -1,0 +1,20 @@
+{"workload": "machine_failure_inversion", "id": 0, "cls": "tv", "op": "replace", "rc": 0, "ms": 258, "line_sha": "8f440ef3f62e969e", "ref_sha": "8f440ef3f62e969e", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 1, "cls": "tv", "op": "replace", "rc": 0, "ms": 249, "line_sha": "765b2d1033d7ab0b", "ref_sha": "765b2d1033d7ab0b", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 2, "cls": "tv", "op": "replace", "rc": 0, "ms": 270, "line_sha": "22d7339069debcb9", "ref_sha": "22d7339069debcb9", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 3, "cls": "tv", "op": "replace", "rc": 0, "ms": 134, "line_sha": "f3dd76551cc7b8ac", "ref_sha": "f3dd76551cc7b8ac", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 4, "cls": "tv", "op": "replace", "rc": 0, "ms": 125, "line_sha": "c8e79723c2d56dd0", "ref_sha": "c8e79723c2d56dd0", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 5, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 127, "line_sha": "79b65eb01055bcc4", "ref_sha": "79b65eb01055bcc4", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 6, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 216, "line_sha": "082ff70898109900", "ref_sha": "082ff70898109900", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 7, "cls": "fact_add", "op": "insert_after", "rc": 0, "ms": 269, "line_sha": "c2fd1d2528b70e50", "ref_sha": "c2fd1d2528b70e50", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 9, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 10, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 11, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 12, "cls": "fact_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 13, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 327, "line_sha": "200c91581f12b051", "ref_sha": "200c91581f12b051", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 14, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 300, "line_sha": "fa46e654bb304bf1", "ref_sha": "fa46e654bb304bf1", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 15, "cls": "rule_add", "op": "insert_after", "rc": 0, "ms": 155, "line_sha": "9ffa62a7325efa5f", "ref_sha": "9ffa62a7325efa5f", "byte_equal": true}
+{"workload": "machine_failure_inversion", "id": 16, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 17, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 18, "cls": "rule_rm", "op": "delete", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 19, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}
+{"workload": "machine_failure_inversion", "id": 20, "cls": "query_add", "op": "insert_after", "rc": 0, "ms": 0, "note": "no chainer run: delete drops the memo line, query add leaves cap lines alone"}

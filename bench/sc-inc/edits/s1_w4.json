@@ -1,0 +1,172 @@
+{
+ "workload": "s1_w4",
+ "seed": 3460848074,
+ "n_forms": 39941,
+ "sha256": "45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "replace",
+   "pos": 38465,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s1Bench 8833 1) (BenchNoiseForwardRule s1Bench 8833 1) (STV 0.619 0.2972)))"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "replace",
+   "pos": 30122,
+   "new": "!(compileadd kb (: (bench-noise-forward-meta s1Bench 7442 2) (BenchNoiseForwardRule s1Bench 7442 2) (STV 0.9049 0.8332)))"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "replace",
+   "pos": 9353,
+   "new": "!(compileadd kb (: (bench-noise-back-meta s1Bench 637 2) (BenchNoiseBackRule s1Bench 637 2) (STV 0.5548 0.2747)))"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "replace",
+   "pos": 1925,
+   "new": "!(compileadd kb (: (bench-base-fact s1Bench 6 58) (BenchFact s1Bench 6 58) (STV 0.7608 0.2624)))"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "replace",
+   "pos": 11174,
+   "new": "!(compileadd kb (: (bench-noise-back-meta s1Bench 840 0) (BenchNoiseBackRule s1Bench 840 0) (STV 0.4685 0.517)))"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "swapped": [
+    "2",
+    "4"
+   ],
+   "new": "!(compileadd kb (: inc_fact_5 (BenchMainRule s1Bench 1 4 2 3) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "swapped": [
+    "1",
+    "3"
+   ],
+   "new": "!(compileadd kb (: inc_fact_6 (BenchMainRule s1Bench 10 3 17 3) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "swapped": [
+    "4",
+    "23"
+   ],
+   "new": "!(compileadd kb (: inc_fact_7 (BenchMainRule s1Bench 9 2 23 3) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "swapped": [
+    "0.4506",
+    "0.8694"
+   ],
+   "new": "!(compileadd kb (: inc_fact_8 (BenchMainConf s1Bench 10 1 22 0.8694) (STV 1.0 1.0)))"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 26470
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 5695
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 34705
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "delete",
+   "pos": 25054
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "new": "!(compileadd kb (: inc_rule_13 (Implication (NoiseBlocker s1Bench 1170) (NoiseBackStep s1Bench 1170 2)) (CTV (STV 0.3888 0.3278) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "new": "!(compileadd kb (: inc_rule_14 (Implication (NoiseForward s1Bench 7881 1) (NoiseDeadEnd s1Bench 7881)) (CTV (STV 0.4877 0.8325) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 39920,
+   "new": "!(compileadd kb (: inc_rule_15 (Implication (NoiseBlocker s1Bench 864) (NoiseBackStep s1Bench 864 2)) (CTV (STV 0.6277 0.8412) (STV 0.0 1.0))))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 36639
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 32754
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 37143
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 39940,
+   "swapped": [
+    "5",
+    "3"
+   ],
+   "new": "!(collapse (query 1000 kb (: $prf (BenchTarget s1Bench 3) $tv)))"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "insert_after",
+   "pos": 39940,
+   "swapped": [
+    "7",
+    "6"
+   ],
+   "new": "!(collapse (query 1000 kb (: $prf (BenchTarget s1Bench 6) $tv)))"
+  }
+ ]
+}

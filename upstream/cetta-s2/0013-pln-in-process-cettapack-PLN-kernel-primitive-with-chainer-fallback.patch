@@ -1,0 +1,330 @@
+diff --git a/Makefile b/Makefile
+index 64f02848a..5de1b072e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -473,7 +473,7 @@ LIB_PROLOG_CONFIG_ID := $(strip $(shell { \
+ 	printf '%s\n' "$(LIB_PROLOG_CFLAGS)" "$(LIB_PROLOG_LDFLAGS)"; \
+ 	printf '%s\n' "$(LIB_PROLOG_LIBDIR)" "$(LIB_PROLOG_VERSION)"; \
+ 	} | sha256sum | cut -c1-16))
+-LIB_PROLOG_SRC := src/petta_libpl.c src/foreign_region.c
++LIB_PROLOG_SRC := src/petta_libpl.c src/foreign_region.c src/cettapack_pln.c
+ else
+ LIB_PROLOG_CFLAGS :=
+ LIB_PROLOG_LDFLAGS :=
+diff --git a/src/cettapack_pln.c b/src/cettapack_pln.c
+new file mode 100644
+index 000000000..bf6c54935
+--- /dev/null
++++ b/src/cettapack_pln.c
+@@ -0,0 +1,113 @@
++/* cettapack_pln.c: the pln_kernel3 evaluator (cettapack bench/s1/kernel/pln_kernel3.c) as an in-process library.
++   Loads an export_kb3 op DAG (.dag) and its map (.map: 'Q <qi> <kb> <stmt> exp ...') and answers (kb, stmt) lookups. */
++#define _POSIX_C_SOURCE 200809L
++#pragma GCC diagnostic ignored "-Wmisleading-indentation"
++#include "cettapack_pln.h"
++#include "cettapack_tvf3.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++typedef struct { char op; int k, *ch; double p[8]; TV tv; int done, empty, busy; } CplnNode;
++typedef struct { int qi, k, *roots; char *kb, *stmt; } CplnQ;
++static CplnNode *nd; static int nn; static CplnQ *qs; static int nq; static long fires[128]; static int bad;
++static TV ev(int i){ CplnNode*n=&nd[i]; if(n->done) return n->tv; TV r=n->tv;
++  if(n->busy){ bad=1; return r; } n->busy=1;
++  switch(n->op){
++  case 'L': break;
++  case 'A': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ r=AND(r,ev(n->ch[j])); fires['A']++; } break;
++  case 'O': r=OR_ID; for(int j=0;j<n->k;j++){ r=OR(r,ev(n->ch[j])); fires['O']++; } break;
++  case 'M': { TV P={n->p[0],n->p[1]}, N={n->p[2],n->p[3]}; r=MP(ev(n->ch[0]),P,N); fires['M']++; } break;
++  case 'R': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ TV b=ev(n->ch[j]); r= r.c>=b.c? MERGE(r,b):MERGE(b,r); fires['R']++; } break;
++  case 'B': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ r=OR(r,ev(n->ch[j])); fires['B']++; } break;
++  case 'P': r=ORPROJ(ev(n->ch[0]),ev(n->ch[1])); fires['P']++; break;
++  case 'C': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}, i={n->p[4],n->p[5]}; CTV c=IMPLCTV(a,b,i); r=MP(ev(n->ch[0]),c.pos,c.neg); fires['C']++; } break;
++  case 'V': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}; CTV c={{n->p[4],n->p[5]},{n->p[6],n->p[7]}}, iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['V']++; } break;
++  case 'W': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}, i={n->p[4],n->p[5]}; CTV c=IMPLCTV(a,b,i), iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['W']++; } break;
++  case 'G': { TV a=ev(n->ch[0]); if(nd[n->ch[0]].empty){ n->empty=1; break; } r.s=1.0-a.s; r.c=a.c; fires['G']++; } break;
++  case 'X': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ TV b=ev(n->ch[j]); if(b.c>r.c) r=b; fires['X']++; } break;
++  default: bad=1; }
++  n->busy=0; n->tv=r; n->done=1; return r; }
++static char **nst; /* s2: per-node bound stmt text from the map */
++void cpln_free(void){
++  for(int i=0;i<nn;i++) free(nd[i].ch);
++  for(int i=0;i<nq;i++){ free(qs[i].roots); free(qs[i].kb); free(qs[i].stmt); }
++  if(nst){ for(int i=0;i<nn;i++) free(nst[i]); free(nst); nst=NULL; } free(nd); free(qs); nd=NULL; qs=NULL; nn=nq=0; bad=0; memset(fires,0,sizeof fires); }
++static int load_dag(FILE*f){ char t[4]; int N;
++  if(fscanf(f,"%3s %d",t,&N)!=2||t[0]!='N'||N<0) return -3; nn=N; nd=calloc(N?N:1,sizeof(CplnNode)); if(!nd) return -5;
++  while(fscanf(f,"%3s",t)==1){ int id; if(fscanf(f,"%d",&id)!=1) return -3;
++    if(t[0]=='Q'){ int k; if(fscanf(f,"%d",&k)!=1||k<0) return -3; CplnQ*nqs=realloc(qs,(nq+1)*sizeof(CplnQ)); if(!nqs) return -5; qs=nqs;
++      CplnQ*q=&qs[nq++]; memset(q,0,sizeof *q); q->qi=id; q->k=k; q->roots=malloc((k?k:1)*sizeof(int));
++      for(int j=0;j<k;j++){ if(fscanf(f,"%d",&q->roots[j])!=1||q->roots[j]<0||q->roots[j]>=nn) return -4; } continue; }
++    if(id<0||id>=nn) return -4;
++    CplnNode*n=&nd[id]; n->op=t[0];
++    if(t[0]=='L'){ if(fscanf(f,"%lf %lf",&n->tv.s,&n->tv.c)!=2) return -3; n->done=1; }
++    else if(t[0]=='C'||t[0]=='W'||t[0]=='V'){ int np=t[0]=='V'?8:6; n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d",n->ch)!=1) return -3; for(int j=0;j<np;j++) if(fscanf(f,"%lf",&n->p[j])!=1) return -3; }
++    else if(t[0]=='P'){ n->k=2; n->ch=malloc(2*sizeof(int)); if(fscanf(f,"%d %d",&n->ch[0],&n->ch[1])!=2) return -3; }
++    else if(t[0]=='M'){ n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d",n->ch)!=1) return -3; if(t[0]=='M'&&fscanf(f,"%lf %lf %lf %lf",&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=4) return -3; }
++    else { if(fscanf(f,"%d",&n->k)!=1||n->k<1) return -3; n->ch=malloc(n->k*sizeof(int)); for(int j=0;j<n->k;j++) if(fscanf(f,"%d",&n->ch[j])!=1) return -3; }
++    for(int j=0;j<n->k;j++) if(n->ch[j]<0||n->ch[j]>=nn) return -4; }
++  return 0; }
++/* s2: canonical variable names ($x -> $V0,$V1.. by first appearance), matching CeTTa repr. */
++static char *canon(const char *s){ size_t L=strlen(s); char *o=malloc(L*2+16); char nm[64][64]; int nn=0; size_t j=0;
++  if(!o) return NULL;
++  for(size_t i=0;i<L;){ if(s[i]=='$'){ size_t k=i+1; while(k<L&&s[k]!=' '&&s[k]!=')'&&s[k]!='('&&s[k]!='\n'&&s[k]!='"') k++;
++      size_t w=k-i; int id=-1; for(int t=0;t<nn;t++) if(strlen(nm[t])==w&&!strncmp(nm[t],s+i,w)){id=t;break;}
++      if(id<0&&nn<64&&w<64){ memcpy(nm[nn],s+i,w); nm[nn][w]=0; id=nn++; }
++      if(id<0){ memcpy(o+j,s+i,w); j+=w; } else j+=(size_t)sprintf(o+j,"$V%d",id); i=k; }
++    else o[j++]=s[i++]; }
++  o[j]=0; return o; }
++static int load_map(FILE*f){ char *line=NULL; size_t cap=0; ssize_t len;
++  while((len=getline(&line,&cap,f))>0){ int qi, a=0, b=0; char kb[256];
++    if(strncmp(line,"Q ",2)){ int id; char *eq=strstr(line," = ");
++      if(eq&&sscanf(line,"%d",&id)==1&&id>=0&&id<nn){ if(!nst) nst=calloc(nn?nn:1,sizeof(char*)); if(nst&&!nst[id]){ char*v=eq+3; nst[id]=strndup(v,strcspn(v,"\n")); } }
++      continue; }
++    if(sscanf(line,"Q %d %255s %n",&qi,kb,&a)<2||!a) continue;
++    char *s=line+a, *e=strstr(s," exp "); if(!e) continue; b=(int)(e-s);
++    for(int i=0;i<nq;i++) if(qs[i].qi==qi&&!qs[i].kb){ qs[i].kb=strdup(kb); { char*t=strndup(s,b); qs[i].stmt=t?canon(t):NULL; free(t); } break; } }
++  free(line); return 0; }
++int cpln_load(const char *dag_path, const char *map_path){
++  cpln_free(); FILE*f=fopen(dag_path,"r"); if(!f) return -1; int r=load_dag(f); fclose(f);
++  if(r<0){ cpln_free(); return r; }
++  f=fopen(map_path,"r"); if(!f){ cpln_free(); return -2; } load_map(f); fclose(f);
++  return nq; }
++static size_t term_len(const char *s){ if(!s||!*s) return 0; if(*s!='('){ size_t k=0; while(s[k]&&s[k]!=' '&&s[k]!='('&&s[k]!=')'&&s[k]!='\n'&&s[k]!='\t') k++; return k; }
++  int d=0; size_t k=0; while(s[k]){ if(s[k]=='(') d++; else if(s[k]==')'){ d--; if(d==0) return k+1; } k++; } return 0; }
++static char hypbuf[64][2048];
++static const char *hyp_sub(const char *ns, const char *q, int slot){
++  if(!ns||!q||!strstr(ns,"HYP*")||slot<0||slot>=64) return ns;
++  char *o=hypbuf[slot]; size_t i=0,j=0,k=0,cap=sizeof hypbuf[0]-1;
++  while(ns[i]){
++    if(!strncmp(ns+i,"HYP*",4)){ size_t w=term_len(q+j); if(!w||k+w>cap) return ns; memcpy(o+k,q+j,w); k+=w; i+=4; j+=w; continue; }
++    if(q[j]=='$'&&ns[i]!='$'){ size_t w=term_len(ns+i), v=term_len(q+j); if(!w||!v||k+w>cap) return ns; memcpy(o+k,ns+i,w); k+=w; i+=w; j+=v; continue; }
++    if(ns[i]!=q[j]||k>=cap) return ns;
++    o[k++]=ns[i++]; j++; }
++  if(q[j]) return ns;
++  o[k]=0; return o; }
++static int lookup_raw(const char *kb, const char *stmt, int *qi, double *fs, double *cs, const char **as, int max){
++  for(int i=0;i<nq;i++){ CplnQ*q=&qs[i]; if(!q->kb||strcmp(q->kb,kb)||strcmp(q->stmt,stmt)) continue;
++    int n=0; if(qi) *qi=q->qi;
++    for(int j=0;j<q->k;j++){ int a=q->roots[j]; TV r=ev(a); if(bad) return -2; if(nd[a].empty) continue; if(n<max){ fs[n]=r.s; cs[n]=r.c; if(as) as[n]=hyp_sub(nst?nst[a]:NULL,stmt,n); } n++; }
++    return n; }
++  return -1; }
++int cpln_lookup(const char *kb, const char *stmt, int *qi, double *fs, double *cs, int max){
++  char *c=canon(stmt); if(!c) return -2; int r=lookup_raw(kb,c,qi,fs,cs,NULL,max); free(c); return r; }
++static char *hyp_buf[64];
++static size_t hyp_end(const char*s,size_t i){ if(s[i]=='('){ int d=0; for(;s[i];i++){ if(s[i]=='(') d++; else if(s[i]==')'){ if(--d==0) return i+1; } } return i; }
++  while(s[i]&&s[i]!=' '&&s[i]!='('&&s[i]!=')') i++; return i; }
++static const char *hyp_fill(const char *ns, const char *q, int slot){
++  if(!ns||!q||slot<0||slot>=64||!strstr(ns,"HYP*")) return ns;
++  size_t cap=strlen(ns)+strlen(q)+1, i=0, j=0, k=0; char *o=malloc(cap); if(!o) return ns;
++  while(ns[i]){
++    if(!strncmp(ns+i,"HYP*",4)){ size_t e=hyp_end(q,j); if(e==j) goto fail; memcpy(o+k,q+j,e-j); k+=e-j; j=e; i+=4; continue; }
++    if(ns[i]==q[j]){ o[k++]=ns[i++]; j++; continue; }
++    if(q[j]=='$'){ size_t e=hyp_end(q,j), e2=hyp_end(ns,i); if(e2==i) goto fail; if(k+(e2-i)>=cap) goto fail; memcpy(o+k,ns+i,e2-i); k+=e2-i; i=e2; j=e; continue; }
++    goto fail; }
++  if(q[j]) goto fail;
++  o[k]=0; free(hyp_buf[slot]); hyp_buf[slot]=o; return o;
++ fail: free(o); return ns; }
++int cpln_answers(const char *kb, const char *stmt, int *qi, double *fs, double *cs, const char **as, int max){
++  char *c=canon(stmt); if(!c) return -2; int r=lookup_raw(kb,c,qi,fs,cs,as,max); free(c);
++  if(as) for(int i=0;i<r&&i<max;i++) as[i]=hyp_fill(as[i],stmt,i);
++  return r; }
++void cpln_fires(char *buf, size_t n){
++  snprintf(buf,n,"A=%ld O=%ld B=%ld M=%ld C=%ld V=%ld W=%ld P=%ld R=%ld X=%ld G=%ld",fires['A'],fires['O'],fires['B'],fires['M'],fires['C'],fires['V'],fires['W'],fires['P'],fires['R'],fires['X'],fires['G']); }
+diff --git a/src/cettapack_pln.h b/src/cettapack_pln.h
+new file mode 100644
+index 000000000..be536d09c
+--- /dev/null
++++ b/src/cettapack_pln.h
+@@ -0,0 +1,14 @@
++/* cettapack_pln.h: in-process PLN kernel (cettapack stage 2). */
++#ifndef CETTAPACK_PLN_H
++#define CETTAPACK_PLN_H
++#include <stddef.h>
++/* Load an export_kb3 op DAG and its map. Returns number of Q entries, <0 on error. */
++int cpln_load(const char *dag_path, const char *map_path);
++/* Look up (kb, stmt text). Returns answers (non-empty roots), -1 = not in table, -2 = bad DAG.
++   *qi gets the query index; up to max answers go to fs/cs. */
++int cpln_lookup(const char *kb, const char *stmt, int *qi, double *fs, double *cs, int max);
++void cpln_free(void);
++void cpln_fires(char *buf, size_t n);
++/* s2: like cpln_lookup, plus the bound answer stmt text per root (as[i], may be NULL). */
++int cpln_answers(const char *kb, const char *stmt, int *qi, double *fs, double *cs, const char **as, int max);
++#endif
+diff --git a/src/cettapack_tvf3.h b/src/cettapack_tvf3.h
+new file mode 100644
+index 000000000..80bd12587
+--- /dev/null
++++ b/src/cettapack_tvf3.h
+@@ -0,0 +1,45 @@
++/* Bit-exact C port of PeTTaChainer b0e24f9b tv_formulas.metta (L18-100, 337-360). */
++#include <math.h>
++typedef struct { double s, c; } TV;
++static double mn(double a,double b){return a<b?a:b;} static double mx(double a,double b){return a>b?a:b;}
++static double iclip(double s){ return mx(0.000001, mn(0.999999, s)); }
++static double c2n(double c){ return (c*800)/(1-mn(c,0.9999)); }
++static double ivar(double s,double c){ double cs=iclip(s); return (cs*(1.0-cs))/(c2n(c)+1.0); }
++static double conf_from_var(double s,double V){ if(V<=0.0) return 0.9999;
++  double cs=iclip(s), maxvar=cs*(1.0-cs), v=mn(V,maxvar), nB=maxvar/v-1.0; return mx(0.000001, nB/(nB+800.0)); }
++static double mp_conf(double as,double ac,double bsa,double bca,double bsn,double bcn){
++  double Va=ivar(bsa,bca), Vna=ivar(bsn,bcn), Vz=ivar(as,ac);
++  double sB=(bsa*as)+(bsn*(1.0-as));
++  double VarsB=((as*as)*Va)+((((1.0-as)*(1.0-as))*Vna)+((((bsa-bsn)*(bsa-bsn))*Vz)+(Vz*(Va+Vna))));
++  return conf_from_var(sB,VarsB); }
++static TV MP(TV a, TV p, TV n){ TV r={ (p.s*a.s)+(n.s*(1-a.s)), mp_conf(a.s,a.c,p.s,p.c,n.s,n.c) }; return r; }
++static double prod_conf(double s1,double V1,double s2,double V2,double sB){
++  double VarsB=(V1*V2)+((V1*(s2*s2))+((s1*s1)*V2)); return conf_from_var(sB,VarsB); }
++static TV AND(TV i, TV a){ TV r={ i.s*a.s, (i.c<=0.0||a.c<=0.0)?0.0:prod_conf(i.s,ivar(i.s,i.c),a.s,ivar(a.s,a.c),i.s*a.s) }; return r; }
++static TV MERGE(TV a, TV b){ double n1=c2n(a.c), n2=c2n(b.c), c=n1+n2; TV r;
++  if(c<=0.0){ r.s=(a.s+b.s)/2; r.c=0.0; } else { r.s=((a.s*n1)+(b.s*n2))/c; r.c=c/(c+800); } return r; }
++/* or-stv-fields (tv_formulas.metta); Or-fold identity element = (STV 0.0 1.0), verified canary3c. */
++static TV OR(TV i, TV a){ TV r={ (i.s+a.s)-(i.s*a.s), (i.c<=0.0||a.c<=0.0)?0.0:prod_conf(1.0-i.s,ivar(i.s,i.c),1.0-a.s,ivar(a.s,a.c),(i.s+a.s)-(i.s*a.s)) }; return r; }
++static const TV OR_ID={0.0,1.0};
++/* CTV-producing formulas (tv_formulas.metta L157-170, 225-260, 285-330). */
++typedef struct { TV pos, neg; } CTV;
++static double neg_branch_s(double sa,double sb,double sba){ return sa>=1.0? sb : mx(0.0, mn(1.0, (sb-(sa*sba))/(1.0-sa))); }
++static TV HNEG(TV a, TV b, TV i){ TV r={ neg_branch_s(a.s,b.s,i.s), 0.25*mn(a.c, mn(b.c, i.c)) }; return r; }
++/* ImplicationCTVFormula, STV-implication case; no-evidence a/b must be passed as (0,0) (normalize-stv). */
++static CTV IMPLCTV(TV a, TV b, TV i){ CTV r={ i, HNEG(a,b,i) }; return r; }
++static int inv_consistent(double sa,double sb,double sab){ if(sa<=0.0||sb<=0.0) return 0;
++  return (mx(0.0, ((sa+sb)-1.0)/sa) <= sab) && (sab <= mn(1.0, sb/sa)); }
++static double ratio_var(double p,double Vp,double sa,double Vsa,double q,double Vq){
++  double d1=sa/q, d2=p/q, d3=(p*sa)/(q*q); return ((d1*d1)*Vp)+(((d2*d2)*Vsa)+((d3*d3)*Vq)); }
++/* CTVInversionFormula(a, b, CTV(b|a, b|~a)); returns 0 for (empty). Callers handle no-evidence -> empty. */
++static int INV(TV a, TV b, CTV i, CTV *out){
++  if(b.s<=0.0||b.s>=1.0){ CTV z={{0.0,0.0},{0.0,0.0}}; *out=z; return 1; }
++  if(a.s>0.0 && !inv_consistent(a.s,b.s,i.pos.s)) return 0;
++  double Va=ivar(i.pos.s,i.pos.c), Vsa=ivar(a.s,a.c), Vsb=ivar(b.s,b.c);
++  double sp=mn(1.0,(i.pos.s*a.s)/b.s), sn=mn(1.0,((1.0-i.pos.s)*a.s)/(1.0-b.s));
++  out->pos.s=sp; out->pos.c=conf_from_var(sp, ratio_var(i.pos.s,Va,a.s,Vsa,b.s,Vsb));
++  out->neg.s=sn; out->neg.c=conf_from_var(sn, ratio_var(1.0-i.pos.s,Va,a.s,Vsa,1.0-b.s,Vsb)); return 1; }
++/* OrProjection (tv_formulas.metta L130-146): residual of Or(e) given disjunct d. */
++static TV ORPROJ(TV e, TV d){ TV r={0.0,0.0}; if(d.s>=1.0) return r;
++  double den=1.0-d.s, su=mn(1.0, mx(0.0, (e.s-d.s)/den)), Ve=ivar(e.s,e.c), Vd=ivar(d.s,d.c), den2=den*den, sl=(1.0-e.s)/den2;
++  double Vu=(Ve/den2)+((sl*sl)*Vd); r.s=su; r.c=(e.c<=0.0||d.c<=0.0)?0.0:conf_from_var(su,Vu); return r; }
+diff --git a/src/petta_libpl.c b/src/petta_libpl.c
+index 99697fb12..b5446d0ff 100644
+--- a/src/petta_libpl.c
++++ b/src/petta_libpl.c
+@@ -983,6 +983,78 @@ _Static_assert(PETTA_LIBPL_STANDARD_BRIDGE_COUNT <=
+                        sizeof(uint64_t),
+                "each standard bridge has a currency slot");
+ 
++/* cettapack pln (s2): in-process PLN kernel entry points (cettapack_pln.c). */
++#include "cettapack_pln.h"
++static foreign_t cpln_load_pl(term_t dag, term_t map) {
++    char *d = NULL, *m = NULL;
++    if (!PL_get_chars(dag, &d, CVT_ATOM | CVT_STRING | BUF_STACK) ||
++        !PL_get_chars(map, &m, CVT_ATOM | CVT_STRING | BUF_STACK))
++        return false;
++    int n = cpln_load(d, m);
++    if (getenv("CETTA_PLN_TRACE"))
++        fprintf(stderr, "(pln-trace load %d)\n", n);
++    return n >= 0;
++}
++static foreign_t cpln_lookup_pl(term_t kb, term_t stmt, term_t out) {
++    char *k = NULL, *s = NULL;
++    double fs[64], cs[64];
++    int qi = -1;
++    if (!PL_get_chars(kb, &k, CVT_ATOM | CVT_STRING | BUF_STACK) ||
++        !PL_get_chars(stmt, &s, CVT_ATOM | CVT_STRING | BUF_STACK))
++        return false;
++    int n = cpln_lookup(k, s, &qi, fs, cs, 64);
++    if (getenv("CETTA_PLN_TRACE"))
++        fprintf(stderr, "(pln-trace lookup %s %s -> %d qi %d)\n", k, s, n, qi);
++    if (n < 0)
++        return false;
++    if (n > 64)
++        n = 64;
++    term_t l = PL_new_term_ref();
++    PL_put_nil(l);
++    functor_t f = PL_new_functor(PL_new_atom("stv"), 2);
++    for (int i = n - 1; i >= 0; i--) {
++        term_t h = PL_new_term_ref();
++        term_t a = PL_new_term_refs(2);
++        if (!PL_put_float(a, fs[i]) || !PL_put_float(a + 1, cs[i]) ||
++            !PL_cons_functor_v(h, f, a) || !PL_cons_list(l, h, l))
++            return false;
++    }
++    return PL_unify(out, l);
++}
++static foreign_t cpln_answers_pl(term_t kb, term_t stmt, term_t out) {
++    char *k = NULL, *s = NULL;
++    double fs[64], cs[64];
++    const char *as[64];
++    int qi = -1;
++    if (!PL_get_chars(kb, &k, CVT_ATOM | CVT_STRING | BUF_STACK) ||
++        !PL_get_chars(stmt, &s, CVT_ATOM | CVT_STRING | BUF_STACK))
++        return false;
++    int n = cpln_answers(k, s, &qi, fs, cs, as, 64);
++    if (getenv("CETTA_PLN_TRACE"))
++        fprintf(stderr, "(pln-trace answers %s %s -> %d qi %d)\n", k, s, n, qi);
++    if (n < 0)
++        return false;
++    if (n > 64)
++        n = 64;
++    term_t l = PL_new_term_ref();
++    PL_put_nil(l);
++    for (int i = n - 1; i >= 0; i--) {
++        term_t h = PL_new_term_ref(), t = PL_new_term_ref();
++        term_t x = PL_new_term_ref();
++        PL_put_nil(t);
++        if (!PL_put_float(x, cs[i]) || !PL_cons_list(t, x, t) ||
++            !PL_put_float(x, fs[i]) || !PL_cons_list(t, x, t) ||
++            !PL_put_atom_chars(x, "stv") || !PL_cons_list(t, x, t))
++            return false;
++        PL_put_nil(h);
++        if (!PL_cons_list(h, t, h) ||
++            !PL_put_string_chars(x, as[i] ? as[i] : "") || !PL_cons_list(h, x, h) ||
++            !PL_put_atom_chars(x, "ans") || !PL_cons_list(h, x, h) ||
++            !PL_cons_list(l, h, l))
++            return false;
++    }
++    return PL_unify(out, l);
++}
+ static foreign_t np_heaps_switch(term_t mode);
+ static bool petta_libpl_install_standard_bridges(
+     CettaLibPrologRuntime *runtime) {
+@@ -1008,6 +1080,19 @@ static bool petta_libpl_install_standard_bridges(
+             runtime->module_name, "cettapack_native_heaps", 1,
+             (pl_function_t)np_heaps_switch, 0))
+         return false;
++    /* cettapack pln (s2): native PLN kernel load/lookup. */
++    if (!PL_register_foreign_in_module(
++            runtime->module_name, "cettapack_pln_load", 2,
++            (pl_function_t)cpln_load_pl, 0))
++        return false;
++    if (!PL_register_foreign_in_module(
++            runtime->module_name, "cettapack_pln_lookup", 3,
++            (pl_function_t)cpln_lookup_pl, 0))
++        return false;
++    if (!PL_register_foreign_in_module(
++            runtime->module_name, "cettapack_pln_answers", 3,
++            (pl_function_t)cpln_answers_pl, 0))
++        return false;
+     return true;
+ }
+ 
+@@ -4722,6 +4807,23 @@ static bool petta_libpl_registered_call_impl(
+     if (!entry->reference_stdlib)
+         petta_libpl_advance_revision(runtime);
+ 
++    /* cettapack pln (0013 canary): does query reach registered_call? */
++    {
++        static int pln_trace = -1;
++        static unsigned long pln_query_hits = 0, pln_names = 0;
++        if (pln_trace < 0) {
++            const char *t = getenv("CETTA_PLN_TRACE");
++            pln_trace = t && *t ? atoi(t) : 0;
++        }
++        if (pln_trace >= 2 && (pln_trace >= 3 || pln_names < 200u) && entry->name) {
++            pln_names++;
++            fprintf(stderr, "(pln-trace entry %s)\n", entry->name);
++        }
++        if (pln_trace >= 1 && entry->name && strcmp(entry->name, "query") == 0)
++            fprintf(stderr, "(pln-trace query-hit %lu len %u)\n",
++                    ++pln_query_hits, (unsigned)expression->expr.len);
++    }
++
+     int np_op = g_np_heaps_mode != NP_HEAPS_OFF ? np_heaps_op(entry) : -1;
+     Atom *np_native = NULL;
+     bool np_native_failed = false;

@@ -1,0 +1,137 @@
+{
+ "workload": "raveninduction_implication_pettachainer",
+ "seed": 2726655399,
+ "n_forms": 10,
+ "sha256": "a9d5da9b5d489d46b332d75998c59469cd605aa4d5d3079ae90b41153c5946e6",
+ "edits": [
+  {
+   "id": 0,
+   "class": "tv",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 1,
+   "class": "tv",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 2,
+   "class": "tv",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 3,
+   "class": "tv",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 4,
+   "class": "tv",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 5,
+   "class": "fact_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 6,
+   "class": "fact_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 7,
+   "class": "fact_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 8,
+   "class": "fact_add",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 9,
+   "class": "fact_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 10,
+   "class": "fact_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 11,
+   "class": "fact_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 12,
+   "class": "fact_rm",
+   "op": "none",
+   "why": "no form of that kind"
+  },
+  {
+   "id": 13,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 8,
+   "new": "!(compileadd ravenInductionImplicationKb (: inc_rule_13 (Implication (Rv1 $x) (Raven $x)) (STV 0.801 0.8735)))"
+  },
+  {
+   "id": 14,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 8,
+   "new": "!(compileadd ravenInductionImplicationKb (: inc_rule_14 (Implication (Rv1 $x) (Raven $x)) (STV 0.4328 0.4504)))"
+  },
+  {
+   "id": 15,
+   "class": "rule_add",
+   "op": "insert_after",
+   "pos": 8,
+   "new": "!(compileadd ravenInductionImplicationKb (: inc_rule_15 (Implication (Rv1 $x) (Black $x)) (STV 0.3073 0.452)))"
+  },
+  {
+   "id": 16,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 7
+  },
+  {
+   "id": 17,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 6
+  },
+  {
+   "id": 18,
+   "class": "rule_rm",
+   "op": "delete",
+   "pos": 7
+  },
+  {
+   "id": 19,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  },
+  {
+   "id": 20,
+   "class": "query_add",
+   "op": "none",
+   "why": "no swappable query constant"
+  }
+ ]
+}
