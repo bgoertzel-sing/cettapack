@@ -140,6 +140,15 @@ open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
 # still needs; see RESULTS.md).
 route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
 NOPEN=[0]
+def is_open(st):
+    # open = a variable outside every (Implication ..)/(BiImplication ..) subterm. A rule statement's variables are
+    # bound by the rule (the query asks for the rule itself, as raveninduction_implication's (Implication (Raven $x)
+    # (Black $x))), so it stays closed; (Grandfather $who c) or (FaultProbability pump $p) are open.
+    r=st
+    while True:
+        m=re.search(r'\((?:Bi)?Implication[\s)]',r)
+        if not m: return '$' in r
+        r=r[:m.start()]+r[term_end(r,m.start()):]
 # GEN_LAZY_OPEN=native turns the open-query rule off (sp_fixture.sh tests the partial-stream rule on an open query)
 OPENRULE=os.environ.get('GEN_LAZY_OPEN','chainer')!='native'
 # A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
@@ -167,7 +176,7 @@ for f in tops(src):
             ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
             # p2a (iii), p1a review 3 finding 4: an open query (a variable in the statement) stays on the chainer.
             # The kernel can return an incomplete stream for it (SP_RESULTS hnone: 2 of 4 answers).
-            if '$' in st and OPENRULE: out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
+            if OPENRULE and is_open(st): out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
             out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
         out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
