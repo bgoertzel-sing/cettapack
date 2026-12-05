@@ -100,6 +100,16 @@ static void stv_findall(const char *s, Buf *o){   /* repr(re.findall(r'STV ([0-9
   }
   buf_puts(o,"]");
 }
+/* p2a step 0: every query form (bare, collapse, test) sees the KB at its own position: a KB "<kb>@q<i>" with a copy
+   of the facts, rules, base rates and prior confidence. mk=0 (collapse/test): an unknown KB stays unknown (-1 ->
+   UNSUPPORTED query-kb), as before step 0. Mirrors export_kb3.py snap(). */
+static int snap(T kbname, int mk, T *keyp){
+  if(!mk && imap_get(&kbix,kbname,-1)<0){ *keyp=kbname; return -1; }
+  int k0=kb_new(kbname); char key[512]; snprintf(key,sizeof key,"%s@q%d",cpx_name(kbname),ntests);
+  int ks=kb_new(SY(key)); KBs *d=&KB[ks], *s=&KB[k0];
+  kb_copy_facts(d,s); for(int i=0;i<s->nr;i++) rule_push(d,s->r[i]); for(int i=0;i<s->nbr;i++) br_push(d,s->br[i].pat,s->br[i].s,s->br[i].c);
+  d->pc=s->has_pc?s->pc:1e-06; d->has_pc=1; *keyp=SY(key); return ks;
+}
 static void load_program(T *top, int ntop){
   Buf b={0}, e={0};
   for(int fi=0;fi<ntop;fi++){
@@ -127,16 +137,12 @@ static void load_program(T *top, int ntop){
     } else if(f0==s_sbr){ int ki=kb_new(cpx_at(f,1)); double v[2]; stv2(cpx_at(f,3),v); br_push(&KB[ki],cpx_at(f,2),v[0],v[1]); }
     else if(f0==s_spc){ int ki=kb_new(cpx_at(f,1)); KB[ki].pc=fl(cpx_at(f,2)); KB[ki].has_pc=1; }
     else if(f0==s_query && n==4 && cpx_is_tup(cpx_at(f,3)) && head0(cpx_at(f,3))==s_colon){
-      int k0=kb_new(cpx_at(f,2)); char key[512]; snprintf(key,sizeof key,"%s@q%d",cpx_name(cpx_at(f,2)),ntests);
-      int ks=kb_new(SY(key)); KBs *d=&KB[ks], *s=&KB[k0];
-      kb_copy_facts(d,s); for(int i=0;i<s->nr;i++) rule_push(d,s->r[i]); for(int i=0;i<s->nbr;i++) br_push(d,s->br[i].pat,s->br[i].s,s->br[i].c);
-      d->pc=s->has_pc?s->pc:1e-06; d->has_pc=1;
-      test_push(ks,SY(key),cpx_at(cpx_at(f,3),2),"['from-r1-stdout']");
+      T key; int ks=snap(cpx_at(f,2),1,&key); test_push(ks,key,cpx_at(cpx_at(f,3),2),"['from-r1-stdout']");
     } else if(f0==s_collapse && n==2 && head0(cpx_at(f,1))==s_query && cpx_len(cpx_at(f,1))==4 && head0(cpx_at(cpx_at(f,1),3))==s_colon){
-      T q=cpx_at(f,1); test_push(imap_get(&kbix,cpx_at(q,2),-1),cpx_at(q,2),cpx_at(cpx_at(q,3),2),"[]");
+      T q=cpx_at(f,1), key; int ks=snap(cpx_at(q,2),0,&key); test_push(ks,key,cpx_at(cpx_at(q,3),2),"[]");
     } else if(f0==s_test && n>1 && cpx_is_tup(cpx_at(f,1)) && (head0(cpx_at(f,1))==s_query || (head0(cpx_at(f,1))==s_collapse && head0(cpx_at(cpx_at(f,1),1))==s_query))){
       T q=head0(cpx_at(f,1))==s_query?cpx_at(f,1):cpx_at(cpx_at(f,1),1); S2(&b,cpx_at(f,2)); e.n=0; stv_findall(b.p,&e);
-      test_push(imap_get(&kbix,cpx_at(q,2),-1),cpx_at(q,2),cpx_at(cpx_at(q,3),2),e.p);
+      T key; int ks=snap(cpx_at(q,2),0,&key); test_push(ks,key,cpx_at(cpx_at(q,3),2),e.p);
     }
   }
   buf_free(&b); buf_free(&e);

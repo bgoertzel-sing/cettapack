@@ -32,6 +32,12 @@ def stv(t): return (float(t[1]),float(t[2]))
 top=[T(x) for x in parse(tok(open(sys.argv[1]).read())) if isinstance(x,list)]
 KB={}; tests=[]; unsup=set()
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[]})
+def snap(kb,new=True):
+    # new=False (collapse/test forms): an unknown KB stays unknown (-> UNSUPPORTED query-kb), as before step 0
+    if not new and kb not in KB: return kb
+    # p2a step 0: every query form (bare, collapse, test) sees the KB state at its own position (copy of facts,
+    # rules, base rates, prior confidence), not the state after the whole file
+    kb0=K(kb); key='%s@q%d'%(kb,len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; return key
 for f in top:
     if f[0]=='compileadd' and len(f)==3 and isinstance(f[2],tuple) and f[2][0]==':':
         k=K(f[1]); _,nm,body,tv=f[2]; nm=S(nm) if isinstance(nm,tuple) else nm
@@ -50,11 +56,11 @@ for f in top:
     elif f[0]=='set-base-rate': K(f[1])['br'].append((f[2],stv(f[3])))
     elif f[0]=='set-concept-prior-confidence': K(f[1])['pc']=float(f[2])
     elif f[0]=='query' and len(f)==4 and isinstance(f[3],tuple) and f[3][0]==':':
-        kb0=K(f[2]); key='%s@q%d'%(f[2],len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; tests.append((key,f[3][2],['from-r1-stdout']))
+        tests.append((snap(f[2]),f[3][2],['from-r1-stdout']))
     elif f[0]=='collapse' and len(f)==2 and isinstance(f[1],tuple) and f[1][0]=='query' and len(f[1])==4 and isinstance(f[1][3],tuple) and f[1][3][0]==':':
-        tests.append((f[1][2],f[1][3][2],[]))
+        tests.append((snap(f[1][2],False),f[1][3][2],[]))
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
-        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((q[2],q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
+        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((snap(q[2],False),q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
 def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
