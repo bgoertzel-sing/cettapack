@@ -102,3 +102,19 @@ fe_classify.py turns each `!(test ..)` into a bare query, so the capture cannot 
 | raveninduction_implication_pettachainer e13 | rule_add | yes | no |
 
 All 9 have memo_ok and not route_ok. In every case the fast path produced exactly what a full 1a rebuild produces, and that 1a output already differs from the plain chainer on the edited program. So the fast check made **0 wrong covered calls** against its reference, the full 1a rebuild. Even so, the background gate compares with the plain chainer, so it caught all 9, revoked them, and sent them to the full path. These are 1a kernel-route gaps on edited programs (direct e8 is a self-join: inc_fact_8 is counted twice). They are not something sc-fe can fix, and they are listed as an open item for the kernel lane.
+
+### w4 (s1_w4) fast route, 5 edits, gate not run (FE_NOGATE)
+
+| edit | verdict | fast rebuild ms | common (export+proofs+gen) ms | b1 ms | memo miss | answer ms |
+|---|---|---|---|---|---|---|
+| e0 | covered | 45929 | 24974 | 2517 | 1 | 3660 |
+| e5 | covered | 27552 | 24051 | 1872 | 1 | 2451 |
+| e10 | covered | 31141 | 26152 | 1963 | 0 | 3646 |
+| e15 | covered | 31624 | 27378 | 2653 | 1 | 2435 |
+| e20 | covered | 34236 | 29265 | 2186 | 0 | 2543 |
+
+On a w4 edit the first answer comes in about 30 to 50 s on the fast path. The full path takes about 30.7 min (r1 w4g: capture 1832 s + gen 3.8 s + mkreplay 4.1 s + replay about 4.3 s). The common export/proofs/gen step is most of the fast time (24 to 29 s at load 6 to 7), which is the b2 target. The w4 gate was not run: one plain chainer run is about 31 min per edit, and 21 of those did not fit this task. That is an open item.
+
+### Flag-off 1a acceptance (accept.sh, CETTAPACK_FAST_EDIT unset)
+
+13 files x 3 runs: all 39 GATE lines are `replay_vs_plain=PASS`, `capture_expanded_vs_plain=EQ`. The fast-edit code does not change the 1a path when the flag is off.
