@@ -1,0 +1,9 @@
+pos                PASS  Q 0 7 0.73616224026328703 0.00036043071385364689 | 
+a_store_computed   PASS  Q 0 none | REFUSED 0 p9-a store-computed-base-rate (P $x)
+b_fact_order       PASS  Q 0 none | REFUSED 0 p9-b fact order (P $x)
+b_tie              PASS  Q 0 none | REFUSED 0 p9-b tie (Q $x)
+c_size             PASS  Q 0 none | REFUSED 0 p9-c size 2 (Q $x)
+b_permutation      PASS  Q 0 none | REFUSED 0 p9-b fact order (P $x)
+c_budget           PASS  Q 0 none | REFUSED 0 p9-c budget 32 n=1 (P $x)
+e_unmodelled       PASS  Q 0 none | REFUSED 0 p9-e unmodelled compileadd in kb (P $x)
+P9 forced fallback: 8/8 pass
