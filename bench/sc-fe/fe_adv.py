@@ -38,6 +38,7 @@ CASES = [  # name, base text, edited text, expected verdict
  ('drop_bang_fact', S, sub1(S, FAB, FAB[1:]), 'not_covered'),                       # F4: form no longer executed
  ('var_head_base_tv', S + VARR, sub1(S + VARR, '(Product Anna Bob) friend) (STV 1.0 0.9)', '(Product Anna Bob) friend) (STV 0.9 0.9)'), 'not_covered'),   # F5 reason path
  ('parallel_rule_add', S, sub1(S, FAB, DUPR + FAB), 'not_covered'),                 # F1: second derivation of a concluded atom
+ ('query_budget_change', S, sub1(S, '(query 500 smokesKb', '(query 5 smokesKb'), 'not_covered'),   # review-1 F9: budget changes the search
  ('tv_at_merge', R, None, 'not_covered'),                                           # F1: raveninduction e1 (base has merge/revision)
  ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'covered'),
 ]
