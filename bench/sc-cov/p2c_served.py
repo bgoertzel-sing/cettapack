@@ -123,7 +123,15 @@ for n in NAMES:
                 if k is not None: file_reason += ' (first differing output line %d: replay %r, plain %r)' % (k + 1, (b[k] if k < len(b) else '<end>')[:160], (a[k] if k < len(a) else '<end>')[:160])
             except OSError: pass
     elif not hit1: file_reason = 'file key not HIT'
-    elif keep: file_reason = 'file kept on chainer after r1 (cost or no native answer)'
+    elif keep:
+        # which accept.sh keep rule fired (same order of checks as accept.sh)
+        cold = next((l for l in log if l.startswith('COLD %s ' % n)), '')
+        cap = re.search(r'capture_ms=(\d+)', cold); rp = re.search(r' ms=(\d+) sig_ms=(\d+)', sig1[-1]) if sig1 else None
+        gl = open(os.path.join(OUT, 'o', n + '.gen.log')).read() if os.path.exists(os.path.join(OUT, 'o', n + '.gen.log')) else ''
+        if re.search(r'kept 0( |$)|queries 0( |$)', gl, re.M): file_reason = 'file kept on chainer after r1: no native answer possible (no proof facts or no queries)'
+        elif cap and rp and int(rp.group(1)) + int(rp.group(2)) >= int(cap.group(1)):
+            file_reason = 'file kept on chainer after r1: cost (replay+key %s ms >= capture %s ms)' % (int(rp.group(1)) + int(rp.group(2)), cap.group(1))
+        else: file_reason = 'file kept on chainer after r1'
     # router queries in the served replay file, in order
     rp = os.path.join(X, 'acc_%s.replay.metta' % n); rq = []
     if os.path.exists(rp):
