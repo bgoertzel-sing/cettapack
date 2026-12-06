@@ -134,3 +134,18 @@ def evaluate(model, fan=0, degcap=0):
         return p.run([v for _, v in model.get("evidence", [])])
     finally:
         p.close()
+
+
+def to_text(model, path):
+    """Write the model in the plain text format read by jsg_bench.c."""
+    with open(path, "w") as f:
+        f.write("card %d %s\n" % (len(model["card"]), " ".join(map(str, model["card"]))))
+        for fa in model["factors"]:
+            f.write("factor %d %s %s\n" % (len(fa["vars"]), " ".join(map(str, fa["vars"])),
+                                           " ".join(repr(_num(t)) for t in fa["table"])))
+        ev = model.get("evidence", [])
+        f.write("evidence %d %s\n" % (len(ev), " ".join("%d %d" % (v, x) for v, x in ev)))
+        q = model.get("queries", [])
+        f.write("queries %d %s\n" % (len(q), " ".join(map(str, q))))
+        pr = model.get("pairs", [])
+        f.write("pairs %d %s\n" % (len(pr), " ".join("%d %d %d %d" % tuple(p) for p in pr)))

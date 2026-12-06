@@ -49,21 +49,26 @@ void jsg_model_free(jsg_model *m) {
 }
 
 /* ---------------- plan structures ---------------- */
-typedef struct { long off, size; int ns; int *scope; } region_t;   /* arena slot; scope row-major */
+typedef struct {                 /* arena slot (scope row-major), or a view into a factor table */
+  long off, size; int ns; int *scope;
+  double *src; long base; long *str;  /* view: data = src + base, strides str[] per scope var */
+} region_t;
 typedef struct {                 /* evidence reduction of one factor (or clamp slot) */
   double *src; long srcsize;     /* plan-owned table (editable) */
   int nu; int *ucard; long *ustr; /* unobserved vars: card and source stride */
   int no; int *oidx; long *ostr;  /* observed vars: index into obs[] and source stride */
   int reg;                        /* output region, -1 for a constant */
   double cval;                    /* constant value when reg < 0 */
-  int dirty;
+  int dirty, zero;                /* zero: constant with value 0 */
 } reduce_t;
 typedef struct {
   int kind;                       /* 0 collect (normalise, log into logz), 1 normalise only */
   int n; int *card; long *ost;    /* op variables, output strides */
   int nin; int *inreg; long *ist; /* input regions and strides (nin * n) */
   int outreg; long iters;
-  double lognorm;
+  double lognorm;                /* log of the normaliser, used when uselog */
+  double norm; int uselog;        /* linear normaliser (collect ops) */
+  int failed;                     /* zero mass at the last run */
 } op_t;
 
 struct jsg_plan {
@@ -78,6 +83,12 @@ struct jsg_plan {
   int npairs; int *pairs; int *clampred; /* per pair: reduce entry of a's clamp slot */
   int *qindex;                    /* var -> query index or -1 */
   int ran;
+  int nfailed, nzero;             /* impossibility is a property of the state */
+  int *cons_off, *cons;           /* region -> consuming ops (CSR) */
+  int *obsred_off, *obsred;       /* observation -> reduce entries (CSR) */
+  int *dlist, ndl;
+  int *constred, nconst;           /* fully observed factors */                /* reduce entries marked dirty */
+  int *heap, nheap; char *opmark; /* pending dirty ops (min-heap by op index) */
   jsg_stats st;
 };
 
@@ -87,10 +98,12 @@ static int new_region(jsg_plan *p, int ns, const int *scope) {
   r->ns = ns; r->scope = xmalloc(sizeof(int) * (ns ? ns : 1)); memcpy(r->scope, scope, sizeof(int) * ns);
   long size = 1; for (int i = 0; i < ns; i++) size *= p->card[scope[i]];
   r->size = size; r->off = p->arena_n; p->arena_n += size;
+  r->src = NULL; r->base = 0; r->str = NULL;
   return p->nreg++;
 }
 static long region_stride(const jsg_plan *p, int reg, int var) {
   const region_t *r = &p->reg[reg]; long s = 1;
+  if (r->str) { for (int i = 0; i < r->ns; i++) if (r->scope[i] == var) return r->str[i]; return 0; }
   for (int i = r->ns - 1; i >= 0; i--) { if (r->scope[i] == var) return s; s *= p->card[r->scope[i]]; }
   return 0;
 }
@@ -110,7 +123,7 @@ static int new_op(jsg_plan *p, int kind, int nin, const int *inreg, int outns, c
   int out = new_region(p, outns, outscope);
   if (p->nops == p->capops) { p->capops = p->capops ? 2 * p->capops : 64; p->ops = xrealloc(p->ops, sizeof(op_t) * p->capops); }
   op_t *o = &p->ops[p->nops];
-  o->kind = kind; o->n = n; o->nin = nin; o->outreg = out; o->lognorm = 0.0;
+  o->kind = kind; o->n = n; o->nin = nin; o->outreg = out; o->lognorm = 0.0; o->norm = 1.0; o->uselog = 0; o->failed = 0;
   o->card = xmalloc(sizeof(int) * (n ? n : 1)); o->ost = xmalloc(sizeof(long) * (n ? n : 1));
   o->inreg = xmalloc(sizeof(int) * (nin ? nin : 1)); o->ist = xmalloc(sizeof(long) * (nin * n > 0 ? nin * n : 1));
   long iters = 1;
@@ -191,14 +204,21 @@ static int add_reduce(jsg_plan *p, int nv, const int *vars, const double *tab, c
   r->src = xmalloc(sizeof(double) * size); memcpy(r->src, tab, sizeof(double) * size); r->srcsize = size;
   r->ucard = xmalloc(sizeof(int) * (nv ? nv : 1)); r->ustr = xmalloc(sizeof(long) * (nv ? nv : 1));
   r->oidx = xmalloc(sizeof(int) * (nv ? nv : 1)); r->ostr = xmalloc(sizeof(long) * (nv ? nv : 1));
-  r->nu = r->no = 0; r->dirty = 1; r->cval = 1.0;
+  r->nu = r->no = 0; r->dirty = 1; r->zero = 0; r->cval = 1.0;
   int uscope[MAXCV]; long s = 1;
   long str[MAXCV]; for (int i = nv - 1; i >= 0; i--) { str[i] = s; s *= p->card[vars[i]]; }
   for (int i = 0; i < nv; i++) {
     if (obsidx[vars[i]] >= 0) { r->oidx[r->no] = obsidx[vars[i]]; r->ostr[r->no++] = str[i]; }
     else { uscope[r->nu] = vars[i]; r->ucard[r->nu] = p->card[vars[i]]; r->ustr[r->nu++] = str[i]; }
   }
-  r->reg = r->nu ? new_region(p, r->nu, uscope) : -1;
+  r->reg = -1;
+  if (r->nu) {
+    r->reg = new_region(p, r->nu, uscope);
+    region_t *g = &p->reg[r->reg];
+    p->arena_n -= g->size; g->off = -1;            /* no arena space: a view */
+    g->src = r->src; g->str = xmalloc(sizeof(long) * r->nu);
+    memcpy(g->str, r->ustr, sizeof(long) * r->nu);
+  }
   return p->nred++;
 }
 
@@ -381,6 +401,24 @@ fail3:
 done:
   p->arena = xcalloc(p->arena_n, sizeof(double));
   p->regdirty = xcalloc(p->nreg, sizeof(int));
+  p->cons_off = xcalloc(p->nreg + 1, sizeof(int));
+  for (int i = 0; i < p->nops; i++) for (int k = 0; k < p->ops[i].nin; k++) p->cons_off[p->ops[i].inreg[k] + 1]++;
+  for (int r = 0; r < p->nreg; r++) p->cons_off[r + 1] += p->cons_off[r];
+  p->cons = xmalloc(sizeof(int) * (p->cons_off[p->nreg] + 1));
+  { int *fill = xcalloc(p->nreg + 1, sizeof(int));
+    for (int i = 0; i < p->nops; i++) for (int k = 0; k < p->ops[i].nin; k++) { int r = p->ops[i].inreg[k]; p->cons[p->cons_off[r] + fill[r]++] = i; }
+    free(fill); }
+  p->obsred_off = xcalloc(p->nobs + 1, sizeof(int));
+  for (int r = 0; r < p->nred; r++) for (int i = 0; i < p->red[r].no; i++) p->obsred_off[p->red[r].oidx[i] + 1]++;
+  for (int i = 0; i < p->nobs; i++) p->obsred_off[i + 1] += p->obsred_off[i];
+  p->obsred = xmalloc(sizeof(int) * (p->obsred_off[p->nobs] + 1));
+  { int *fill = xcalloc(p->nobs + 1, sizeof(int));
+    for (int r = 0; r < p->nred; r++) for (int i = 0; i < p->red[r].no; i++) { int o = p->red[r].oidx[i]; p->obsred[p->obsred_off[o] + fill[o]++] = r; }
+    free(fill); }
+  p->dlist = xmalloc(sizeof(int) * (p->nred + 1)); p->ndl = 0;
+  p->constred = xmalloc(sizeof(int) * (p->nred + 1)); p->nconst = 0;
+  for (int r = 0; r < p->nred; r++) if (p->red[r].reg < 0) p->constred[p->nconst++] = r;
+  p->heap = xmalloc(sizeof(int) * (p->nops + 1)); p->nheap = 0; p->opmark = xcalloc(p->nops + 1, 1);
   p->st.nops = p->nops; p->st.nreduce = p->nred; p->st.arena_doubles = p->arena_n;
   for (int i = 0; i < h; i++) { free(nbr[i]); free(clq[i]); }
   free(nbr); free(nnbr); free(clq); free(nclq); free(order); free(posof); free(parent);
@@ -401,18 +439,7 @@ static void run_reduce(jsg_plan *p, reduce_t *r) {
   long base = 0;
   for (int i = 0; i < r->no; i++) base += (long)p->obsval[r->oidx[i]] * r->ostr[i];
   if (r->reg < 0) { r->cval = r->src[base]; return; }
-  double *out = p->arena + p->reg[r->reg].off;
-  long size = p->reg[r->reg].size;
-  int digit[MAXCV]; long idx = base;
-  for (int j = 0; j < r->nu; j++) digit[j] = 0;
-  for (long o = 0; o < size; o++) {
-    out[o] = r->src[idx];
-    int j = r->nu - 1;
-    for (; j >= 0; j--) {
-      if (++digit[j] < r->ucard[j]) { idx += r->ustr[j]; break; }
-      digit[j] = 0; idx -= (long)(r->ucard[j] - 1) * r->ustr[j];
-    }
-  }
+  p->reg[r->reg].base = base;
 }
 
 /* jt_run primitive for one op: odometer over the op's assignments, product of
@@ -421,7 +448,7 @@ static void run_reduce(jsg_plan *p, reduce_t *r) {
 static int run_op(jsg_plan *p, op_t *o) {
   int n = o->n, nin = o->nin;
   const double *in[nin ? nin : 1]; long idx[nin ? nin : 1];
-  for (int k = 0; k < nin; k++) { in[k] = p->arena + p->reg[o->inreg[k]].off; idx[k] = 0; }
+  for (int k = 0; k < nin; k++) { const region_t *g = &p->reg[o->inreg[k]]; in[k] = g->src ? g->src + g->base : p->arena + g->off; idx[k] = 0; }
   double *out = p->arena + p->reg[o->outreg].off; long osz = p->reg[o->outreg].size;
   memset(out, 0, sizeof(double) * osz);
   int digit[MAXCV]; long oidx = 0;
@@ -441,8 +468,9 @@ static int run_op(jsg_plan *p, op_t *o) {
   }
   double s = 0.0; for (long i = 0; i < osz; i++) s += out[i];
   if (s > 1e-280 && !isinf(s)) {
-    for (long i = 0; i < osz; i++) out[i] /= s;
-    o->lognorm = log(s);
+    double inv = 1.0 / s;
+    for (long i = 0; i < osz; i++) out[i] *= inv;
+    o->norm = s; o->uselog = 0;
     return 0;
   }
   /* log scale: out[i] = log sum exp over assignments of sum_k log in_k */
@@ -468,7 +496,8 @@ static int run_op(jsg_plan *p, op_t *o) {
     if (j < 0) break;
   }
   double mx = -INFINITY; for (long i = 0; i < osz; i++) if (out[i] > mx) mx = out[i];
-  if (mx == -INFINITY) { o->lognorm = -INFINITY; return 1; }
+  o->uselog = 1;
+  if (mx == -INFINITY) { o->lognorm = -INFINITY; memset(out, 0, sizeof(double) * osz); return 1; }
   s = 0.0; for (long i = 0; i < osz; i++) { out[i] = exp(out[i] - mx); s += out[i]; }
   for (long i = 0; i < osz; i++) out[i] /= s;
   o->lognorm = mx + log(s);
@@ -476,38 +505,71 @@ static int run_op(jsg_plan *p, op_t *o) {
 }
 
 static double total_logz(const jsg_plan *p) {
-  double lz = 0.0;
-  for (int r = 0; r < p->nred; r++) if (p->red[r].reg < 0) lz += log(p->red[r].cval);
-  for (int i = 0; i < p->nops; i++) if (p->ops[i].kind == 0) lz += p->ops[i].lognorm;
-  return lz;
+  double lz = 0.0, mant = 1.0; long ex = 0;
+  for (int j = 0; j < p->nconst; j++) lz += log(p->red[p->constred[j]].cval);
+  for (int i = 0; i < p->nops; i++) {
+    const op_t *o = &p->ops[i];
+    if (o->kind != 0) continue;
+    if (o->uselog) { lz += o->lognorm; continue; }
+    int e; mant = frexp(mant * o->norm, &e); ex += e;
+  }
+  return lz + log(mant) + (double)ex * 0.69314718055994530942;
+}
+
+static void mark_red(jsg_plan *p, int r) { if (!p->red[r].dirty) { p->red[r].dirty = 1; p->dlist[p->ndl++] = r; } }
+static void heap_push(jsg_plan *p, int op) {
+  if (p->opmark[op]) return;
+  p->opmark[op] = 1;
+  int i = p->nheap++; p->heap[i] = op;
+  while (i > 0) { int q = (i - 1) / 2; if (p->heap[q] <= p->heap[i]) break; int t = p->heap[q]; p->heap[q] = p->heap[i]; p->heap[i] = t; i = q; }
+}
+static int heap_pop(jsg_plan *p) {
+  int top = p->heap[0]; p->heap[0] = p->heap[--p->nheap];
+  int i = 0;
+  for (;;) { int l = 2 * i + 1, r = l + 1, m = i;
+    if (l < p->nheap && p->heap[l] < p->heap[m]) m = l;
+    if (r < p->nheap && p->heap[r] < p->heap[m]) m = r;
+    if (m == i) break;
+    int t = p->heap[m]; p->heap[m] = p->heap[i]; p->heap[i] = t; i = m; }
+  p->opmark[top] = 0;
+  return top;
 }
 
 /* re-run dirty reductions and the ops that read them; returns op index+1 on
  * impossible evidence, else 0 */
+static void exec_red(jsg_plan *p, reduce_t *e) {
+  run_reduce(p, e); e->dirty = 0;
+  if (e->reg < 0) { int z = !(e->cval > 0.0); if (z != e->zero) { p->nzero += z ? 1 : -1; e->zero = z; } }
+}
+static void exec_op(jsg_plan *p, int i) {
+  op_t *o = &p->ops[i]; int f = run_op(p, o);
+  if (f != o->failed) { p->nfailed += f ? 1 : -1; o->failed = f; }
+}
+
 static int run_dirty_internal(jsg_plan *p, int all, int *ndirty) {
-  int nd = 0, bad = 0;
-  if (all) for (int r = 0; r < p->nreg; r++) p->regdirty[r] = 1;
-  else memset(p->regdirty, 0, sizeof(int) * p->nreg);
-  for (int r = 0; r < p->nred; r++) {
-    reduce_t *e = &p->red[r];
-    if (!all && !e->dirty) continue;
-    run_reduce(p, e); e->dirty = 0;
-    if (e->reg >= 0) p->regdirty[e->reg] = 1;
-    else if (!(e->cval > 0.0)) bad = -1;
-  }
-  for (int i = 0; i < p->nops; i++) {
-    op_t *o = &p->ops[i]; int d = all;
-    for (int k = 0; k < o->nin && !d; k++) if (p->regdirty[o->inreg[k]]) d = 1;
-    if (!d) continue;
-    nd++;
-    if (run_op(p, o) && !bad) bad = i + 1;
-    p->regdirty[o->outreg] = 1;
+  int nd = 0;
+  if (all) {
+    for (int r = 0; r < p->nred; r++) exec_red(p, &p->red[r]);
+    p->ndl = 0;
+    for (int i = 0; i < p->nops; i++) { nd++; exec_op(p, i); }
+  } else {
+    /* dirty reductions -> consumers; ops pop in index order (program order is topological) */
+    for (int j = 0; j < p->ndl; j++) {
+      reduce_t *e = &p->red[p->dlist[j]];
+      exec_red(p, e);
+      if (e->reg >= 0) for (int c = p->cons_off[e->reg]; c < p->cons_off[e->reg + 1]; c++) heap_push(p, p->cons[c]);
+    }
+    p->ndl = 0;
+    while (p->nheap) {
+      int i = heap_pop(p);
+      nd++; exec_op(p, i);
+      for (int c = p->cons_off[p->ops[i].outreg]; c < p->cons_off[p->ops[i].outreg + 1]; c++) heap_push(p, p->cons[c]);
+    }
   }
   if (ndirty) *ndirty = nd;
-  if (bad < 0) {  /* a fully observed factor has zero value */
-    for (int r = 0; r < p->nred; r++) if (p->red[r].reg < 0 && !(p->red[r].cval > 0.0)) return 1;
-  }
-  return bad;
+  if (p->nzero) return 1;
+  if (p->nfailed) { for (int i = 0; i < p->nops; i++) if (p->ops[i].failed) return i + 1; }
+  return 0;
 }
 
 static int readout(jsg_plan *p, int rc, double *marg, double *pairp, double *logz) {
@@ -521,10 +583,10 @@ static int readout(jsg_plan *p, int rc, double *marg, double *pairp, double *log
     if (pa > 0.0) {
       reduce_t *c = &p->red[p->clampred[i]];
       for (int j = 0; j < p->card[a]; j++) c->src[j] = (j == va) ? 1.0 : 0.0;
-      c->dirty = 1;
+      mark_red(p, p->clampred[i]);
       if (run_dirty_internal(p, 0, NULL) == 0) res = pa * p->arena[p->reg[p->qreg[p->qindex[b]]].off + vb];
       for (int j = 0; j < p->card[a]; j++) c->src[j] = 1.0;
-      c->dirty = 1;
+      mark_red(p, p->clampred[i]);
       run_dirty_internal(p, 0, NULL);
     }
     if (pairp) pairp[i] = res;
@@ -547,7 +609,7 @@ int jsg_set_obs(jsg_plan *p, int obs_index, int value) {
   if (value < 0 || value >= p->card[p->obsvar[obs_index]]) return -1;
   if (p->obsval[obs_index] == value) return 0;
   p->obsval[obs_index] = value;
-  for (int r = 0; r < p->nred; r++) { reduce_t *e = &p->red[r]; for (int i = 0; i < e->no; i++) if (e->oidx[i] == obs_index) { e->dirty = 1; break; } }
+  for (int j = p->obsred_off[obs_index]; j < p->obsred_off[obs_index + 1]; j++) mark_red(p, p->obsred[j]);
   return 0;
 }
 
@@ -555,7 +617,7 @@ int jsg_set_factor(jsg_plan *p, int factor_id, const double *table) {
   if (factor_id < 0) return -1;
   reduce_t *e = &p->red[p->fid2red[factor_id]];
   for (long i = 0; i < e->srcsize; i++) if (!(table[i] >= 0.0) || isinf(table[i])) return -1;
-  memcpy(e->src, table, sizeof(double) * e->srcsize); e->dirty = 1;
+  memcpy(e->src, table, sizeof(double) * e->srcsize); mark_red(p, p->fid2red[factor_id]);
   return 0;
 }
 
@@ -571,8 +633,9 @@ void jsg_plan_free(jsg_plan *p) {
   if (!p) return;
   for (int r = 0; r < p->nred; r++) { reduce_t *e = &p->red[r]; free(e->src); free(e->ucard); free(e->ustr); free(e->oidx); free(e->ostr); }
   for (int i = 0; i < p->nops; i++) { op_t *o = &p->ops[i]; free(o->card); free(o->ost); free(o->inreg); free(o->ist); }
-  for (int i = 0; i < p->nreg; i++) free(p->reg[i].scope);
+  for (int i = 0; i < p->nreg; i++) { free(p->reg[i].scope); free(p->reg[i].str); }
   free(p->red); free(p->ops); free(p->reg); free(p->regdirty); free(p->arena);
   free(p->card); free(p->obsvar); free(p->obsval); free(p->fid2red); free(p->qvar); free(p->qreg);
-  free(p->pairs); free(p->clampred); free(p->qindex); free(p);
+  free(p->pairs); free(p->clampred); free(p->qindex);
+  free(p->cons_off); free(p->cons); free(p->obsred_off); free(p->obsred); free(p->dlist); free(p->constred); free(p->heap); free(p->opmark); free(p);
 }

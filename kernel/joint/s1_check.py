@@ -73,11 +73,64 @@ def check_device(ddir):
     return ok
 
 
+def check_incremental(nseq=3, nedit=6):
+    """Value edits: random observation flips and factor-table edits on the
+    random models; after each edit run_dirty must equal a fresh plan to <= 1e-12."""
+    import random
+    worst, nfail, nops_d, nops_t = 0.0, 0, 0, 0
+    for seed in randmodels.SEEDS:
+        m = randmodels.generate(seed)["model"]
+        rng = random.Random(seed * 7 + 1)
+        for _ in range(nseq):
+            p = jsg.Plan(m); ev = [x for _, x in m["evidence"]]; p.run(ev)
+            facs = [dict(f) for f in m["factors"]]
+            for _ in range(nedit):
+                if rng.random() < 0.6 and ev:
+                    i = rng.randrange(len(ev)); ev[i] = 1 - ev[i]; p.set_obs(i, ev[i])
+                else:
+                    fi = rng.randrange(len(facs)); t = [rng.randint(1, 19) / 20.0 for _ in facs[fi]["table"]]
+                    facs[fi] = dict(facs[fi], table=t); p.set_factor(fi, t)
+                r = p.run_dirty()
+                m2 = dict(m, factors=facs, evidence=[[v, x] for (v, _), x in zip(m["evidence"], ev)])
+                f = jsg.evaluate(m2)
+                nops_d += r.get("ndirty", 0); nops_t += p.stats()["nops"]
+                if r.get("impossible") or f.get("impossible"):
+                    if bool(r.get("impossible")) != bool(f.get("impossible")):
+                        nfail += 1; print("FAIL incremental seed %d: impossible mismatch" % seed)
+                    continue
+                d = max(abs(a - b) for a, b in zip(flat(r, m), flat(f, m)))
+                d = max(d, abs(r["logz"] - f["logz"]) / max(1.0, abs(f["logz"])))
+                worst = max(worst, d)
+                if d > 1e-12:
+                    nfail += 1; print("FAIL incremental seed %d d=%.3e" % (seed, d))
+            p.close()
+    print("INCREMENTAL edits=%d worst=%.3e dirty_ops=%d of %d plan ops re-run (%.1f%%) fails=%d -> %s" % (
+        len(randmodels.SEEDS) * nseq * nedit, worst, nops_d, nops_t, 100.0 * nops_d / max(1, nops_t), nfail, "PASS" if nfail == 0 else "FAIL"), flush=True)
+    return nfail == 0
+
+
+def check_logscale(ddir):
+    """Fan-in cap off (fan 4096): the device collect product then underflows in
+    linear scale and the op falls back to log scale; answers must not change."""
+    from oracles import cutset_exact
+    ok = True
+    for M in (100, 1000):
+        m = json.load(open(os.path.join(ddir, "device_M%d.json" % M)))
+        o = cutset_exact.solve(m)
+        r = jsg.evaluate(m, 4096, 0)
+        d = max(abs(float(a) - b) for a, b in zip(flat(o, m), flat(r, m))) if not r.get("impossible") else float("inf")
+        ok = ok and d <= 1e-12
+        print("LOGSCALE device M=%d fan=4096 max|JT-rational|=%.3e -> %s" % (M, d, "PASS" if d <= 1e-12 else "FAIL"), flush=True)
+    return ok
+
+
 if __name__ == "__main__":
     ok = check_random()
+    ok = check_incremental() and ok
     dd = os.environ.get("JSG_DEVICE_DIR")
     if dd:
         ok = check_device(dd) and ok
+        ok = check_logscale(dd) and ok
     else:
         print("DEVICE skipped (set JSG_DEVICE_DIR to the private device spec directory)")
     print("S1 CHECK -> %s" % ("PASS" if ok else "FAIL"))
