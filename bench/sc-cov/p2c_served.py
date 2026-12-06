@@ -111,7 +111,17 @@ for n in NAMES:
     hit1 = bool(sig1) and 'sigst=HIT' in sig1[-1]
     gate_ok = bool(gates) and all(g[3] == 'replay_vs_plain=PASS' and g[4] in ('capture_expanded_vs_plain=EQ', 'capture_expanded_vs_plain=-') for g in gates)
     file_reason = None
-    if not gate_ok: file_reason = 'file gate FAIL'
+    if not gate_ok:
+        file_reason = 'file gate FAIL'
+        # p2c: say why (first replay line that differs from the plain run, or the plain run's own exit status)
+        pl = [l for l in log if l.startswith('%s plain r1 ' % n)]
+        if pl and ' rc=0 ' not in pl[-1]: file_reason += ' (plain program itself exits non-zero: %s)' % re.search(r'rc=\S+', pl[-1]).group(0)
+        else:
+            try:
+                a = open(os.path.join(OUT, 'o', '%s.plain.r1.out' % n)).read().split('\n'); b = open(os.path.join(OUT, 'o', '%s.replay.r1.out' % n)).read().split('\n')
+                k = next((i for i in range(max(len(a), len(b))) if (a[i] if i < len(a) else None) != (b[i] if i < len(b) else None)), None)
+                if k is not None: file_reason += ' (first differing output line %d: replay %r, plain %r)' % (k + 1, (b[k] if k < len(b) else '<end>')[:160], (a[k] if k < len(a) else '<end>')[:160])
+            except OSError: pass
     elif not hit1: file_reason = 'file key not HIT'
     elif keep: file_reason = 'file kept on chainer after r1 (cost or no native answer)'
     # router queries in the served replay file, in order
