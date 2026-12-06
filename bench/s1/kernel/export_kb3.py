@@ -134,6 +134,10 @@ def cands(p,pool):
 # to p2a ff7f692). A query the design's conditions cannot serve exactly is REFUSED (falls back to the chainer).
 P5=os.environ.get('K3_P5','1')=='1'; P7_ON=[os.environ.get('K3_P7','1')=='1']
 P5_MAXC=int(os.environ.get('K3_P5_MAXC','4096')); P5_MAXM=int(os.environ.get('K3_P5_MAXM','7'))
+# budget floor (like p2a P9 (c), empirical): a query served through a marginal (J), a Compute or a FoldAll routes only
+# if its literal budget >= K3_P57_BMIN + K3_P57_BPER * w, w = goal statements of its derivation + the fold elements'
+# derivations (bench/sc-cov budget sweep, evidence/p2b-2026-12-06/budget_sweep.txt)
+P57_BMIN=int(os.environ.get('K3_P57_BMIN','6')); P57_BPER=int(os.environ.get('K3_P57_BPER','2'))
 class Refuse(Exception): pass
 NUMI=re.compile(r'-?[0-9]+$'); NUMF=re.compile(r'-?[0-9]+\.[0-9]+(?:e[-+]?[0-9]+)?$')
 def num(t):
@@ -251,7 +255,32 @@ def tve(i):
     else: raise Refuse('p5 unknown op '+op)
     TVC[i]=r; return r
 # -- P5 state --
-MARGS_C={}; DAND_C={}; SRCS={}; JSRC={}
+MARGS_C={}; DAND_C={}; SRCS={}; JSRC={}; USED57=[False]; FOLDW={}; N57=set()
+def kids(i):
+    p=out[i].split(); op=p[0]
+    if op=='L': return []
+    if op in 'MCVW': return [int(p[2])]
+    if op=='U': return [int(p[2]),int(p[3]),int(p[4])]
+    if op=='P': return [int(p[2]),int(p[3])]
+    return [int(x) for x in p[3:3+int(p[2])]]
+U57={}
+def uses57(i):
+    # does node i depend on a P5/P7 source (a marginal J or a cpu leaf)?
+    if i not in U57: U57[i]=i in N57 or any(uses57(c) for c in kids(i))
+    return U57[i]
+def needs_floor(x):
+    # an answer whose TV is the same without its P5/P7 sources (an X whose max-confidence child is P5/P7-free) does
+    # not depend on how far the chainer's search got into them: no floor (it is answered as p2a answers it)
+    if not uses57(x): return False
+    if out[x][0]=='X':
+        fr=[c for c in kids(x) if not uses57(c)]
+        if fr:
+            r=tve(fr[0])
+            for c in fr[1:]:
+                b=tve(c)
+                if b[1]>r[1]: r=b
+            return r!=tve(x)
+    return True
 def margs(kb):
     # conjunct -> [(stored And fact, index)], over the KB's STV And facts (each yields (marginal-proj i src), ev {src})
     if kb not in MARGS_C:
@@ -287,8 +316,8 @@ def p5_marginal(kb,a,S_,j):
         for o in others[1:]: e=t_and(e,F[o][1:])
         st=t_andproj((s,c),e); mg=t_marg((s,c))
         if st!=mg: REFUSE.append('p5-a strong projection %r != marginal %r for %s'%(st,mg,S(a))); return None
-    leaf=new('L @ %r %r'%(s,c),{nm},nm)
-    i=new('J @ 1 %d'%leaf,{nm},'marginal-proj %d %s'%(j,nm)); JSRC[i]=(S_,j,leaf); return i
+    leaf=new('L @ %r %r'%(s,c),{nm},nm); USED57[0]=True
+    i=new('J @ 1 %d'%leaf,{nm},'marginal-proj %d %s'%(j,nm)); JSRC[i]=(S_,j,leaf); N57.add(i); N57.add(leaf); return i
 def fact_ev(e): return frozenset(x for x in e if not (type(x) is str and x.startswith('rule:')))
 def rfold(tvs):
     r=tvs[0]
@@ -367,6 +396,7 @@ def p5_atoms(kb):
     A=AT[kb]; return list(A)+[x for x in margs(kb) if x not in A]+[x for x in dand(kb) if x not in A and x not in margs(kb)]
 def solve_and(kb,pat):
     parts=list(pat[1:]); comp=any(is_compute(x) for x in parts)
+    if comp: USED57[0]=True
     if comp and not P7_ON[0]: raise Refuse('p7 off: Compute in an And query')
     pool=p5_atoms(kb); gs=[]
     for b in joins(parts,{},pool):
@@ -457,6 +487,15 @@ def ground_fold(kb,k,D0):
     for h,r,gb,els in outs:
         for e2 in els:
             if r['nm'] in FD.get(e2,()): raise Refuse('p7-c fold-on-fold cycle through '+S(e2))
+    # work measure for the budget floor: a fold result costs the chainer the sub-search over its elements' derivations
+    for h,r,gb,els in outs:
+        seen=set(); st=list(els)
+        while st:
+            a=st.pop()
+            if a in seen: continue
+            seen.add(a)
+            for d in der[kb].get(a,[]): st+=[g2 for g2 in d[2] if isinstance(g2,tuple) and g2[:1]!=('foldall-cpu',)]
+        FOLDW[(kb,h)]=FOLDW.get((kb,h),0)+len(seen)
 def kbref_hits(kb,pat):
     # after a P7 refusal in a KB: queries that may use a Compute/FoldAll rule fall back
     rs=KB[kb]['rules']; T2=[r['head'] for r in rs if comp_rule(r)]; ch=True
@@ -692,7 +731,7 @@ def node(kb,a):
     busy.add(key); src=[]; F=KB[kb]['facts']
     if P7_ON[0] and (is_compute(a) or (isinstance(a,tuple) and a[:1]==('foldall-cpu',))):
         # p2b P7 (b), (c): a cpu premise (Compute, or a FoldAll evaluated at export) is an AND part with TV (1, 1)
-        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; mp[i]+=' = '+S(a); return i
+        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; mp[i]+=' = '+S(a); USED57[0]=True; N57.add(i); return i
     if a in F: nm,s,c=F[a]; src.append(new('L @ %r %r'%(s,c),set() if nm.startswith('hyp') else {nm},nm))
     if a not in F and isinstance(a,tuple) and a[0] in ('And','Or') and len(a)>2:
         ch=[node(kb,x) for x in a[1:]]
@@ -761,7 +800,7 @@ def node(kb,a):
     ids[key]=i; mp[i]+=' = '+S(a); return i
 tests_q=[]
 for qi,(kb,pat,exp) in enumerate(tests):
-    ids.clear(); REFUSE.clear(); tests_q.append(qi); SRCS.clear()
+    ids.clear(); REFUSE.clear(); tests_q.append(qi); SRCS.clear(); USED57[0]=False
     if kb in KBREF and kbref_hits(kb,pat): REFUSE.append(KBREF[kb])
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
@@ -780,6 +819,10 @@ for qi,(kb,pat,exp) in enumerate(tests):
         ans=[node(kb,a) for a in sorted(AT[kb] if not P5 else p5_atoms(kb),key=S) if match(pat,a,{}) is not None]
         if not ans and not hasv(pat): ans=[node(kb,pat)]
     ans=[x for x in ans if x is not None]
+    if USED57[0] and ans and not REFUSE and any(needs_floor(x) for x in ans):
+        w57=len(ids)+sum(FOLDW.get(k2,0) for k2 in ids); b57=BUD[qi] if qi<len(BUD) else None
+        if os.environ.get('K3_P57_TRACE'): sys.stderr.write('P57W %d w=%d budget=%s\n'%(qi,w57,b57))
+        if not (isinstance(b57,str) and b57.isdigit() and int(b57)>=P57_BMIN+P57_BPER*w57): REFUSE.append('p57-c budget %s < %d + %d*%d'%(b57,P57_BMIN,P57_BPER,w57))
     if REFUSE: sys.stderr.write('REFUSED %d %s\n'%(qi,REFUSE[0])); ans=[]
     qs.append('Q %d %d %s'%(qi,len(ans),' '.join(map(str,ans)))); qm.append('Q %d %s %s exp %s'%(qi,kb,S(pat),exp))
 print('N %d'%len(out)); print('\n'.join(out+qs)); open(sys.argv[2],'w').write('\n'.join(mp+qm)+'\n')
