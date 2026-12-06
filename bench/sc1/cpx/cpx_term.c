@@ -56,7 +56,8 @@ void *cpx_xrealloc(void *q, size_t n){
   h2->sz=n; xbytes+=n; xbytes-=o; xcheck(); return h2+1;
 }
 void cpx_xfree(void *q){
-  if(!q) return; if(!cpx_track){ free(q); return; }
+  if(!q) return;
+  if(!cpx_track){ free(q); return; }
   XH *h=(XH*)q-1; h->p->n=h->n; h->n->p=h->p; xbytes-=h->sz; free(h);
 }
 void cpx_xrelease(void){ XH *h=xroot.n; while(h!=&xroot){ XH *n=h->n; free(h); h=n; } xroot.n=xroot.p=&xroot; xbytes=0; }
