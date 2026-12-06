@@ -104,6 +104,11 @@ if os.environ.get('GEN_LAZY_DENY'):
 def denied(line):
     return any(line.startswith('(pln-proof "%s"'%qs_(d)) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(qs_(d)),line) for d in DEN)
 nPF=len(PF); PF=[l for l in PF if not denied(l)]
+if P2C:
+    # p2c: a proof fact is keyed by the exporter's KB name; a compound KB name (the exporter prints it as a Python tuple,
+    # "('contextualFactsKb', 'LOCAL', 'Nil')@q9") made the fact unreadable, and with it the whole replay file. Such a
+    # query has no native proof (it is routed to the chainer, pln-qraw).
+    PF=[l for l in PF if re.match(r'^\(pln-proof-k [^\s()"\',]+ "',l)]
 print('denied',len(DEN),'proof facts dropped',nPF-len(PF),'kept',len(PF),file=sys.stderr)
 W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().strip()
 LZ=open(os.path.join(HERE,'pln_lazy.metta')).read().strip()
@@ -155,6 +160,22 @@ def is_open(st):
         m=re.search(r'\((?:Bi)?Implication[\s)]',r)
         if not m: return '$' in r
         r=r[:m.start()]+r[term_end(r,m.start()):]
+class QM:
+    def __init__(s,st,g): s.st=st; s.g=g
+    def start(s): return s.st
+    def group(s,i): return s.g[i-1]
+def qscan(f):
+    # p2c: every (query N KB (: PROOF ..)) occurrence, KB and PROOF parsed as terms (a compound KB such as
+    # (contextualFactsKb LOCAL Nil), test_implication_premise, did not match the old regex and stayed an unrouted chainer
+    # query that never ingested the deferred compileadds)
+    for m in re.finditer(r'\(query\s+(\d+)\s+',f):
+        i=m.end(); e=term_end(f,i); kb=f[i:e]; j=e
+        while j<len(f) and f[j].isspace(): j+=1
+        if not f.startswith('(:',j): continue
+        k=j+2
+        while k<len(f) and f[k].isspace(): k+=1
+        if k>=len(f): continue
+        yield QM(m.start(),(m.group(1),kb,f[k:term_end(f,k)]))
 # GEN_LAZY_OPEN=native turns the open-query rule off (sp_fixture.sh tests the partial-stream rule on an open query)
 OPENRULE=os.environ.get('GEN_LAZY_OPEN','chainer')!='native'
 # A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
@@ -174,9 +195,9 @@ for f in tops(src):
             route.extend(hd); tmpl.extend(hd); rloaded=True
         rflush()
         out=[];outc=[];last=0;outx=[];capx=[];lastc=0
-        for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+' if not P2C else r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\S+)\s+',f):
+        for m in (re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f) if not P2C else qscan(f)):
             e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
-            if P2C and not m.group(3).startswith('$'):
+            if P2C and (not m.group(3).startswith('$') or kb.startswith('(')):
                 # p2c: a query whose proof term is a constant ((: prf (Count C $x) $tv), test.metta#37) is not answered here
                 # (queries() only takes a variable proof), but it needs the chainer KB: before p2c an earlier open query's
                 # fallback had ingested the deferred compileadds by then; now they may all be served natively. pln-qraw
