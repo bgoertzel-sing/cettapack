@@ -1,0 +1,2 @@
+deductionrevision#5	test	deductionRevisionKb	(Inheritance A D)
+deductionrevision#10	test	deductionRevisionImplicationKb	(Implication (A $x) (D $x))

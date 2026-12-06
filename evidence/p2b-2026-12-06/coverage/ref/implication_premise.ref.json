@@ -1,0 +1,139 @@
+{
+"implication_premise#3": [],
+"implication_premise#4": [
+[
+"(C)",
+[
+1.0,
+0.999700089898053
+]
+]
+],
+"implication_premise#5": [
+[
+"(Implication (Not (Dog)) (Dog))",
+[
+0.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+]
+],
+"implication_premise#6": [
+[
+"(Implication (Not (Dog)) (Not (Dog)))",
+[
+1.0,
+1.0
+],
+[
+0.0,
+1.0
+]
+]
+],
+"implication_premise#8": [
+[
+"(Implication (And (A) (B)) (C))",
+[
+1.0,
+0.999700089898053
+],
+[
+0.0,
+0.999800029971008
+]
+]
+],
+"implication_premise#9": [
+[
+"(Implication (And (Implication (A) (B)) (A)) (B))",
+[
+1.0,
+0.9999000099865026
+],
+[
+0.5000000000036097,
+0.9999000099865019
+]
+]
+],
+"implication_premise#13": [],
+"implication_premise#14": [
+[
+"(B)",
+[
+1.0,
+1.0
+]
+]
+],
+"implication_premise#16": [],
+"implication_premise#17": [
+[
+"(Implication (LocalFact) (LocalFact))",
+[
+1.0,
+1.0
+]
+]
+],
+"implication_premise#20": [
+[
+"(B)",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"implication_premise#23": [
+[
+"(A2)",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"implication_premise#24": [
+[
+"(BiImplication (A) (B))",
+[
+1.0,
+0.9996001597861455
+]
+]
+],
+"implication_premise#25": [],
+"implication_premise#28": [
+[
+"(B)",
+[
+0.0,
+0.9998000399670116
+]
+]
+],
+"implication_premise#29": [
+[
+"(Not (B))",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"implication_premise#36": [
+[
+"(OneWayA current)",
+[
+0.8,
+0.8999999997518513
+]
+]
+]
+}

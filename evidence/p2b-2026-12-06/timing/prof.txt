@@ -1,0 +1,6 @@
+tests/test.metta total 0.0537 s ground_fold=0.0197 ground_base=0.0094 eval_folds=0.0086 fold_joins=0.0078 compute_val=0.0007 node=0.0004 needs_floor=0.0002 p5_atoms=0.0001 tve=0.0001
+tests/test_frontier_pooling.metta total 0.0280 s solve_and=0.0023 p5_goal=0.0011 ground_base=0.0008 node=0.0006 p5_marginal=0.0003 p5_atoms=0.0001 needs_floor=0.0000
+tests/test_numeric_pattern_dist.metta total 0.0280 s ground_base=0.0043 node=0.0007 compute_val=0.0003 p5_atoms=0.0000 needs_floor=0.0000
+tests/test_query_compute_in_compound.metta total 0.0211 s solve_and=0.0007 p5_goal=0.0003 node=0.0001 compute_val=0.0001 ground_base=0.0000 p5_atoms=0.0000 needs_floor=0.0000
+pytests/py_conjunction_frontier.metta total 0.0184 s solve_and=0.0006 p5_goal=0.0004 node=0.0002 p5_marginal=0.0001 ground_base=0.0001 p5_atoms=0.0000 tve=0.0000 gmerge=0.0000
+tests/test_logic_config.metta total 0.0144 s node=0.0003 ground_base=0.0001 p5_atoms=0.0001 p5_marginal=0.0001 needs_floor=0.0000

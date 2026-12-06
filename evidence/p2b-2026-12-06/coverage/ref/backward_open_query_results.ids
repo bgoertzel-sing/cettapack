@@ -1,0 +1,3 @@
+backward_open_query_results#4	test	openQueryKb	(Animal $a)
+backward_open_query_results#8	test	openTimeKb	(AtTime $f $t)
+backward_open_query_results#27	test	openAndFairKb	(And (Own (i $a)) (Pet $a))

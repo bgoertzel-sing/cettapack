@@ -1,0 +1,3 @@
+or_inversion_conditioned_merge#10	test	orInversionConditionedMergeKb	(Or (LocalProblem current) (ProblemDependency current))
+or_inversion_conditioned_merge#11	test	orInversionConditionedMergeKb	(Problem current)
+or_inversion_conditioned_merge#12	test	orInversionConditionedMergeKb	(LocalProblem current)

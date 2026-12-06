@@ -1,0 +1,4 @@
+negated_facts#2	test	negatedFactKb	(P a)
+negated_facts#3	test	negatedFactKb	(Not (P a))
+negated_facts#5	test	negatedFactKb	(P a)
+negated_facts#6	test	negatedFactKb	(Not (P a))

@@ -1,0 +1,5 @@
+existential_residual#10	bare	existentialExampleKb	(ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))
+existential_residual#12	bare	existentialExampleKb	(KnownWitnessDisjunction fido)
+existential_residual#13	bare	existentialExampleKb	(OtherWitnessEstimate fido)
+existential_residual#17	bare	existentialExampleKb	(KnownWitnessDisjunction fido)
+existential_residual#18	bare	existentialExampleKb	(OtherWitnessEstimate fido)

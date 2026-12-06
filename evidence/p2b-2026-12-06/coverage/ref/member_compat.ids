@@ -1,0 +1,5 @@
+member_compat#3	test	memberCompatKb	(Member Tom Human)
+member_compat#4	test	memberCompatKb	(Member Tom Mortal)
+member_compat#8	test	memberClosedKb	(Inheritance Human Mortal)
+member_compat#13	test	memberDerivedKb	(Inheritance Human Mortal)
+member_compat#17	test	memberCycleKb	(Inheritance Human Mortal)

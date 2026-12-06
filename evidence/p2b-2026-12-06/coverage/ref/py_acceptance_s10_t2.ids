@@ -1,0 +1,6 @@
+py_acceptance_s10_t2#80	bare	kbpys10t2	(AcceptContract contractReliable)
+py_acceptance_s10_t2#81	bare	kbpys10t2	(AcceptContract contractFast)
+py_acceptance_s10_t2#82	bare	kbpys10t2	(AcceptContract contractCheap)
+py_acceptance_s10_t2#83	bare	kbpys10t2	(AcceptContract contractLocal)
+py_acceptance_s10_t2#84	bare	kbpys10t2	(AcceptContract contractHighVolume)
+py_acceptance_s10_t2#85	bare	kbpys10t2	(AcceptContract contractFragile)

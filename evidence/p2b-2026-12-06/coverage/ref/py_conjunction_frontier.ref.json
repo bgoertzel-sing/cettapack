@@ -1,0 +1,20 @@
+{
+"py_conjunction_frontier#7": [
+[
+"(And (Member event paint) (Agent event dario))",
+[
+0.33333052748398234,
+0.9933110088252738
+]
+]
+],
+"py_conjunction_frontier#8": [
+[
+"(And (Member event paint) (Agent event dario) (Name dario Dario) (Past event))",
+[
+1.0,
+0.96116363459764
+]
+]
+]
+}

@@ -1,0 +1,5 @@
+empty_member_inheritance_cache#7	test	boundedEmptyMemberKb	(Inheritance EmptyClass MissingClass)
+empty_member_inheritance_cache#10	test	cachedEmptyMemberKb	(Inheritance EmptyClass MissingClass)
+empty_member_inheritance_cache#17	test	cachedEmptyMemberKb	(Inheritance EmptyClass MissingClass)
+empty_member_inheritance_cache#19	test	cachedEmptyMemberKb	(Inheritance EmptyClass MissingClass)
+empty_member_inheritance_cache#26	test	cachedEmptyMemberKb	(Inheritance EmptyClass MissingClass)

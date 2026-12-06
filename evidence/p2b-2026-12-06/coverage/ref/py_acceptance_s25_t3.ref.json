@@ -1,0 +1,56 @@
+{
+"py_acceptance_s25_t3#170": [
+[
+"(AcceptContract contractReliable)",
+[
+0.9405582325496882,
+0.00292782242850561
+]
+]
+],
+"py_acceptance_s25_t3#171": [
+[
+"(AcceptContract contractFast)",
+[
+0.5536602067382229,
+0.0025575602544847626
+]
+]
+],
+"py_acceptance_s25_t3#172": [
+[
+"(AcceptContract contractCheap)",
+[
+0.8813969399546756,
+0.0032110252210351296
+]
+]
+],
+"py_acceptance_s25_t3#173": [
+[
+"(AcceptContract contractLocal)",
+[
+0.4172547601309828,
+0.0027839172876154583
+]
+]
+],
+"py_acceptance_s25_t3#174": [
+[
+"(AcceptContract contractHighVolume)",
+[
+0.9573697217799042,
+0.002366656414950044
+]
+]
+],
+"py_acceptance_s25_t3#175": [
+[
+"(AcceptContract contractFragile)",
+[
+0.18734619287183418,
+0.0035071787889869002
+]
+]
+]
+}

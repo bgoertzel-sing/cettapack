@@ -1,0 +1,39 @@
+{
+"member_compat#3": [
+[
+"(Member Tom Human)",
+[
+0.99,
+0.9
+]
+]
+],
+"member_compat#4": [
+[
+"(Member Tom Mortal)",
+[
+0.792,
+0.9008662163590345
+]
+]
+],
+"member_compat#8": [
+[
+"(Inheritance Human Mortal)",
+[
+0.8,
+1.0
+]
+]
+],
+"member_compat#13": [
+[
+"(Inheritance Human Mortal)",
+[
+0.8,
+0.9997000691603363
+]
+]
+],
+"member_compat#17": []
+}

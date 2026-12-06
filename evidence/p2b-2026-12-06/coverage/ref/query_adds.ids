@@ -1,0 +1,5 @@
+query_adds#3	test	queryAddsKb	(A)
+query_adds#4	test	queryAddsKb	(B)
+query_adds#5	test	queryAddsKb	(And (A) (B))
+query_adds#9	test	queryAddsKb2	(And (A) (B))
+query_adds#13	test	queryAddsKb3	(And (A) (B))

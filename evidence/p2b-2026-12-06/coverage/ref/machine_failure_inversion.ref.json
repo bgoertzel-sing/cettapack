@@ -1,0 +1,38 @@
+{
+"machine_failure_inversion#6": [
+[
+"(Or (Defective press) (UpstreamFailure press))",
+[
+0.8200000000000001,
+0.9318166197352297
+]
+]
+],
+"machine_failure_inversion#7": [
+[
+"(NoOutput press)",
+[
+0.8200000000000001,
+0.9318166193205277
+]
+]
+],
+"machine_failure_inversion#15": [
+[
+"(Or (Defective press) (UpstreamFailure press))",
+[
+0.82,
+0.8970590810311
+]
+]
+],
+"machine_failure_inversion#16": [
+[
+"(Defective press)",
+[
+0.7,
+0.7962833508893552
+]
+]
+]
+}

@@ -1,0 +1,2 @@
+query_compute_in_compound#5	test	queryComputeKb	(And (P $x) (Compute + ($x 1) $y) (P $y))
+query_compute_in_compound#8	test	queryNotCompoundKb	(And (Not (Tall alice)) (Female alice))

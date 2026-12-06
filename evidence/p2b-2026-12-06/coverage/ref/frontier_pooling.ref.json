@@ -1,0 +1,56 @@
+{
+"frontier_pooling#2": [
+[
+"(And (A e1 bob) (P e1 dinner) (M e1 cook))",
+[
+0.9,
+0.99
+]
+]
+],
+"frontier_pooling#3": [
+[
+"(And (A e1 bob) (M e1 cook))",
+[
+0.9,
+0.9889012208657048
+]
+]
+],
+"frontier_pooling#5": [
+[
+"(And (Permitted e2) (M e2 leave) (A e2 rex))",
+[
+0.0,
+0.99
+]
+]
+],
+"frontier_pooling#7": [
+[
+"(And (Name rex \"Rex\") (M e2 leave) (A e2 rex) (Permitted e2))",
+[
+0.0,
+0.989999999999875
+]
+]
+],
+"frontier_pooling#10": [
+[
+"(And (Past (sk fido)) (M (sk fido) bark) (A (sk fido) fido))",
+[
+1.0,
+0.8918896517282313
+]
+]
+],
+"frontier_pooling#13": [
+[
+"(And (P e4) (R e4))",
+[
+0.81,
+0.9894792210353621
+]
+]
+]
+}

@@ -1,0 +1,2 @@
+member_inheritance_premise#9	test	memberInheritancePremiseKb	(Member Goal Supported)
+member_inheritance_premise#14	test	memberInheritancePremiseCycleKb	(Member CyclicGoal Supported)

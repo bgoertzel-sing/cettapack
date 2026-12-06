@@ -1,0 +1,64 @@
+{
+"backward_open_query_results#4": [
+[
+"(Animal max)",
+[
+1.0,
+0.9998000399670116
+]
+],
+[
+"(Animal ann)",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"backward_open_query_results#8": [
+[
+"(AtTime (FeatureX 0) 1)",
+[
+1.0,
+0.9
+]
+],
+[
+"(AtTime (FeatureY 0) 1)",
+[
+1.0,
+0.9
+]
+],
+[
+"(AtTime (And (FeatureY 0) (FeatureX 0)) 1)",
+[
+1.0,
+0.8180941841825682
+]
+],
+[
+"(AtTime (And (FeatureX 0) (FeatureY 0)) 1)",
+[
+1.0,
+0.8180941841825682
+]
+]
+],
+"backward_open_query_results#27": [
+[
+"(And (Own (i max)) (Pet max))",
+[
+0.6800019996694093,
+0.9999093759280094
+]
+],
+[
+"(And (Own (i ann)) (Pet ann))",
+[
+0.5599999999999999,
+0.9999136351865401
+]
+]
+]
+}

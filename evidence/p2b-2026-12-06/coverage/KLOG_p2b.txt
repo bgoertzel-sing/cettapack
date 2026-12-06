@@ -1,0 +1,2 @@
+backward_open_query_results EXPORT_FAIL 
+KERN_DONE

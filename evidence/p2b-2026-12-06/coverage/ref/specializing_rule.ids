@@ -1,0 +1,6 @@
+specializing_rule#5	test	kb	(Friend alice bob)
+specializing_rule#6	test	kb	(Friend alice $x)
+specializing_rule#11	test	kb2	(Sibling alice bob)
+specializing_rule#16	test	kb3	(Related alice bob)
+specializing_rule#21	test	kb4	(Knows alice bob)
+specializing_rule#23	test	kb4	(Knows alice bob)
