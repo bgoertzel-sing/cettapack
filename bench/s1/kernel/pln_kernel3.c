@@ -1,5 +1,6 @@
 /* pln_kernel3.c: demand-driven evaluator over export_kb3.py op DAG (unboxed TV, memoized).
-   Ops: L leaf | A And left-fold | O Or-fold from (0,1) | M CTV modus ponens | R revision fold (higher-conf first) | X overlap: max conf | G Not (1-s, c) */
+   Ops: L leaf | A And left-fold | O Or-fold from (0,1) | M CTV modus ponens | R revision fold (higher-conf first) | X overlap: max conf | G Not (1-s, c)
+   p2a P9: F BaseRateAcc fold (wsum+=s*c, csum+=c; (wsum/csum, csum/(csum+800))) | U inversion with node rates (V, rates = children 1, 2) */
 #include <stdio.h>
 #include <stdlib.h>
 #include "tvf3.h"
@@ -19,6 +20,8 @@ static TV ev(int i){ Node*n=&nd[i]; if(n->done) return n->tv; TV r=n->tv;
   case 'C': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}, i={n->p[4],n->p[5]}; CTV c=IMPLCTV(a,b,i); r=MP(ev(n->ch[0]),c.pos,c.neg); fires['C']++; } break;
   case 'V': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}; CTV c={{n->p[4],n->p[5]},{n->p[6],n->p[7]}}, iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['V']++; } break;
   case 'W': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}, i={n->p[4],n->p[5]}; CTV c=IMPLCTV(a,b,i), iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['W']++; } break;
+  case 'F': { double w=0.0, cs=0.0; for(int j=0;j<n->k;j++){ TV a=ev(n->ch[j]); w=w+(a.s*a.c); cs=cs+a.c; fires['F']++; } r.s=w/cs; r.c=cs/(cs+800.0); } break;
+  case 'U': { TV a=ev(n->ch[1]), b=ev(n->ch[2]); CTV c={{n->p[0],n->p[1]},{n->p[2],n->p[3]}}, iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['U']++; } break;
   case 'G': { TV a=ev(n->ch[0]); if(n_empty(n->ch[0])){ n->empty=1; break; } r.s=1.0-a.s; r.c=a.c; fires['G']++; } break;
   case 'X': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ TV b=ev(n->ch[j]); if(b.c>r.c) r=b; fires['X']++; } break;
   default: if(!iv_eval(n,&r)) n->empty=1; break; }
@@ -33,6 +36,7 @@ int main(int argc,char**argv){ FILE*f=argc>1?fopen(argv[1],"r"):stdin; if(!f){pe
     if(t[0]=='L'){ if(fscanf(f,"%lf %lf",&n->tv.s,&n->tv.c)!=2) return 3; n->done=1; }
     else if(t[0]=='C'||t[0]=='W'||t[0]=='V'){ int np=t[0]=='V'?8:6; n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d",n->ch)!=1) return 3; for(int j=0;j<np;j++) if(fscanf(f,"%lf",&n->p[j])!=1) return 3; }
     else if(t[0]=='P'){ n->k=2; n->ch=malloc(2*sizeof(int)); if(fscanf(f,"%d %d",&n->ch[0],&n->ch[1])!=2) return 3; }
+    else if(t[0]=='U'){ n->k=3; n->ch=malloc(3*sizeof(int)); if(fscanf(f,"%d %d %d %lf %lf %lf %lf",&n->ch[0],&n->ch[1],&n->ch[2],&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=7) return 3; }
     else if(t[0]=='M'||t[0]=='N'){ n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d %lf %lf %lf %lf",n->ch,&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=5) return 3; }
     else { if(fscanf(f,"%d",&n->k)!=1) return 3; n->ch=malloc(n->k*sizeof(int)); for(int j=0;j<n->k;j++) if(fscanf(f,"%d",&n->ch[j])!=1) return 3; } }
   fprintf(stderr,"fires A=%ld O=%ld B=%ld M=%ld C=%ld V=%ld W=%ld P=%ld R=%ld X=%ld G=%ld\n",fires['A'],fires['O'],fires['B'],fires['M'],fires['C'],fires['V'],fires['W'],fires['P'],fires['R'],fires['X'],fires['G']); if(fires['I']+fires['J']+fires['N']+fires['K']) fprintf(stderr,"ifires I=%ld J=%ld N=%ld K=%ld\n",fires['I'],fires['J'],fires['N'],fires['K']); return 0; }

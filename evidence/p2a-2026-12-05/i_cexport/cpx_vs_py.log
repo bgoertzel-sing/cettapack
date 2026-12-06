@@ -1,0 +1,17 @@
+deductionrevision rc=0  BYTE_EQ
+flyingraven rc=0  BYTE_EQ
+raveninduction rc=0  BYTE_EQ
+base_rate_acceptance_game_pettachainer rc=0  BYTE_EQ
+direct rc=0  BYTE_EQ
+existential_residual rc=0  BYTE_EQ
+machine_failure_inversion rc=0  BYTE_EQ
+raveninduction_implication_pettachainer rc=0  BYTE_EQ
+smokes rc=0  BYTE_EQ
+stationops_fold_inverse rc=0  BYTE_EQ
+toothbrush rc=0  BYTE_EQ
+s0_w3_benchgen rc=0  BYTE_EQ
+s0_w2_wmtm rc=0  BYTE_EQ
+test_explicit_exists rc=0  BYTE_EQ
+test_forward_backward_compose rc=0  BYTE_EQ
+s1_w4 rc=0  BYTE_EQ
+CMP_DONE

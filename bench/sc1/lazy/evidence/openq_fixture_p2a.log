@@ -1,0 +1,10 @@
+open queries kept on the chainer: 1
+route: pln-qo=1 pln-qi=0
+plain rc=0
+route rc=0
+open-query answers: route=4, equal to plain's last 4 lines: yes  OPENQ_FIXTURE=PASS
+hchainer rc=0
+hand proofs, rule on: answers=4 chainer=4 equal=yes
+hnative rc=0
+hand proofs, rule off: answers=2 chainer=4 equal=no
+OPENQ_FIXTURE_ALL=PASS (rule on: open query == chainer, with production and hand proofs; rule off + hand proofs: incomplete native stream reproduced)
