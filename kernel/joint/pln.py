@@ -33,6 +33,8 @@ if _here not in sys.path:
     sys.path.insert(0, _here)
 import jsg  # noqa: E402
 import owners  # noqa: E402
+import bounds_route  # noqa: E402
+from fractions import Fraction  # noqa: E402
 
 K_DEFAULT = 800          # DECISIONS.md: the joint tier's k
 BUDGET_WORK = 10 ** 7    # S6: plan-time work cap W (sum over ops of |C| * (in(C) + 1))
@@ -135,13 +137,14 @@ def parse_fact(line):
 
 
 class Rule:
-    __slots__ = ("name", "ante", "concl", "m1", "pt1", "m0", "pt0", "idx", "law1", "law0")
+    __slots__ = ("name", "ante", "concl", "m1", "pt1", "m0", "pt0", "idx", "law1", "law0", "free")
 
     def __init__(self, name, ante, concl, b1, b0, k, idx):
         self.name, self.ante, self.concl, self.idx = name, ante, concl, idx
         self.m1, self.pt1 = branch_mean(b1[0], b1[1], k)
         self.m0, self.pt0 = branch_mean(b0[0], b0[1], k)
         self.law1, self.law0 = branch_law(b1[0], b1[1], k), branch_law(b0[0], b0[1], k)
+        self.free = frozenset()                    # branches a CTV states with confidence 0 (S4 route)
 
     def certain(self):
         """'alias', 'not', 'const1', 'const0' or None (a stochastic CPT)."""
@@ -189,7 +192,7 @@ class Kernel:
     of labelled cases as they arrive, ask(case facts, query atoms) per round."""
 
     def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None, relevance=True,
-                 budget=(BUDGET_WORK, BUDGET_TABLE), incremental=True):
+                 budget=(BUDGET_WORK, BUDGET_TABLE), incremental=True, bounds=True):
         self.k, self.fan, self.degcap, self.fanin_split = k, fan, degcap, fanin_split
         self.budget = budget                      # S6: (W, table max) for jsg.Plan, or None
         if stated_branch not in ("shared", "local"):
@@ -201,6 +204,7 @@ class Kernel:
         self.cidx = {}                            # S5: case -> _CaseIndex (insertion order = age)
         self.pver = {}                            # S5: atom pattern -> count version (rate slots)
         self.incremental = incremental            # S5: value edits re-run dirty ops only
+        self.bounds = bounds                      # S4 route for unknown dependence / branches (Bounded)
         self.rules, self.by_pred, self.by_key, self.version = [], defaultdict(list), defaultdict(list), 0
         self.reports = {}                         # fact id -> (atom, s, c), told facts (other cases)
         self.hard = defaultdict(dict)             # atom[:-1] -> {case: value, or None on conflicting labels}
@@ -227,6 +231,8 @@ class Kernel:
             if not isinstance(concl, tuple) or concl[0] in OPS:
                 raise ValueError("conclusion is not an atom: %r" % line[:100])
             r = Rule(t[1], t[2][1], concl, b1, b0, self.k, len(self.rules))
+            if tv[0] == "CTV":
+                r.free = frozenset(b for b, (_, c) in ((1, b1), (0, b0)) if c <= 0.0)
             self.rules.append(r); self.rule_by_name[r.name] = r
             # index by (predicate, first argument) when the template fixes it, else by predicate
             if len(concl) > 1 and isinstance(concl[1], str) and not is_var(concl[1]):
@@ -538,7 +544,7 @@ class Kernel:
         text = "\n".join(desc) + "\n#E " + " ".join(evkey) + "\n#Q " + " ".join(qkey)
         key = hashlib.sha1(text.encode()).hexdigest()[:16]
         # how each query atom and each evidence atom reaches the plan (by abstracted atom)
-        qmap = {}
+        qmap, rcomp = {}, {}
         for q, v in zip(queries, qv):
             aq = _abstract(q, case)
             r = find(v)
@@ -548,6 +554,14 @@ class Kernel:
                 qmap[aq] = ("decline",) + declined[r]
             else:
                 qmap[aq] = ("var", qpos[ren[v]])
+                if self.bounds:                                # S4 route: structure only, values at ask time
+                    ci = rcomp.get(r)
+                    if ci is None:
+                        cf = [f for f in factors if find(f[0][0]) == r]
+                        ci = rcomp[r] = ({"vars": [u for u in range(len(names)) if find(u) == r], "factors": cf}
+                                         if bounds_route.trigger(self, cf) else False)
+                    if ci:
+                        qmap[aq] = ("var", qpos[ren[v]], ci, v)
         emap = {}
         for a in ev_hard:
             v = var[a]
@@ -813,7 +827,7 @@ class Kernel:
 
         def ab(a):
             return a[:-1] + ("$t",) if a[-1] == case and all(isinstance(x, str) for x in a) else _abstract(a, case)
-        ev_hard, soft, ids, conflict = {}, [], set(), False
+        ev_hard, soft, ids, conflict, stated = {}, [], set(), False, {}
         for line in case_facts:
             fid, atom, s, c = parse_fact(line)
             if fid in ids:
@@ -824,6 +838,8 @@ class Kernel:
                     conflict = True
             else:
                 soft.append((fid, atom, branch_mean(s, c, self.k)[0]))
+                if c >= 1.0:
+                    stated[(fid, atom)] = s              # a stated marginal (S4 route reads it exactly)
         akey = (self.version, frozenset(ab(a) for a in ev_hard),
                 frozenset((ab(a), _abstract_id(f, case)) for f, a, _ in soft), frozenset(ab(q) for q in queries))
         t1 = time.perf_counter(); self.t["parse"] += t1 - t0
@@ -905,7 +921,7 @@ class Kernel:
                 sh["obs_last"] = obsvals
                 self.n["evals"] += 1
         t3 = time.perf_counter(); self.t["eval"] += t3 - t2
-        answers = {}
+        answers, softvals = {}, None
         for q in queries:
             mq = entry["qmap"][ab(q)]
             if mq[0] == "decline":
@@ -916,6 +932,15 @@ class Kernel:
                 answers[q] = ("point", float(byvar[mq[1]]))
             else:
                 answers[q] = ("point", out["marg"][sh["plan"].queries[mq[1]]][1])
+                if len(mq) > 2:                                  # S4 route (bounds_route.py)
+                    if softvals is None:
+                        softvals = {(show(ab(a)), _abstract_id(f, case)): (m, Fraction(repr(stated[(f, a)])) if (f, a) in stated else None)
+                                    for f, a, m in soft}
+                    b = bounds_route.answer(self, mq[2], mq[3], answers[q][1], byvar, softvals, case)
+                    if b is not None:
+                        answers[q] = b
+                        if b[0] == "decline":
+                            self.declines[b[1]] += 1
         self.n["queries"] += len(queries)
         self._last_conflict = conflict or (out is not None and bool(out.get("impossible")))
         self.t["answer"] += time.perf_counter() - t3

@@ -18,6 +18,14 @@ import time
 from pln import Kernel
 
 
+def _bounded(p, lo, hi):
+    try:
+        from supplynet.game import Bounded
+    except ImportError:                           # outside the suite: a plain triple
+        return (p, lo, hi)
+    return Bounded(p, lo, hi)
+
+
 class JointKernel:
     name = "joint-kernel"
 
@@ -25,6 +33,7 @@ class JointKernel:
         self.kernel = Kernel(k=k, fan=fan, degcap=degcap, fanin_split=fanin_split)
         self.statements = None          # the harness sets this (probes.statements or statements.nested)
         self.declined = []              # [case, key, tag, detail]
+        self.bounded = 0                # keys answered Bounded by the S4 route
         self.qtime, self.nkeys, self.rounds = 0.0, 0, 0
         self.round_ms = []
 
@@ -51,6 +60,9 @@ class JointKernel:
             a = ans[tuple(key)]
             if a[0] == "point":
                 out[key] = a[1]
+            elif a[0] == "bounded":                 # S4 route: point, sound interval (bounds_route.py)
+                out[key] = _bounded(a[1], a[2], a[3])
+                self.bounded += 1
             else:
                 self.declined.append([observation.period, "%s %s %s" % tuple(key)] + list(a))
         dt = time.perf_counter() - t0
@@ -64,7 +76,7 @@ class JointKernel:
 
     def summary(self):
         s = self.kernel.summary()
-        s.update({"keys": self.nkeys, "declined": len(self.declined), "declined_list": self.declined[:50],
+        s.update({"keys": self.nkeys, "declined": len(self.declined), "bounded": self.bounded, "declined_list": self.declined[:50],
                   "ms_per_query_adapter": round(1000 * self.qtime / max(1, self.nkeys), 4),
                   "ms_per_query_rounds": self.round_ms})
         return s

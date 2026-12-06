@@ -93,7 +93,7 @@ struct jsg_plan {
   int nvars; int *card;
   int nobs; int *obsvar; int *obsval;
   int nred; reduce_t *red;
-  int *fid2red;                   /* model factor id -> reduce entry */
+  int *fid2red, nf;               /* model factor id -> reduce entry; number of model factors */
   int nreg, capreg; region_t *reg; int *regdirty;
   int nops, capops; op_t *ops;
   double *arena; long arena_n;
@@ -328,7 +328,7 @@ jsg_plan *jsg_compile(const jsg_model *m, int nobs, const int *obsvars,
   }
   /* evidence reduction entries: model factors, then one clamp slot per pair */
   p->red = xcalloc(m->nf + npairs + 1, sizeof(reduce_t));
-  p->fid2red = xmalloc(sizeof(int) * (m->nf + 1));
+  p->fid2red = xmalloc(sizeof(int) * (m->nf + 1)); p->nf = m->nf;
   for (int f = 0; f < m->nf; f++) p->fid2red[f] = add_reduce(p, m->f[f].nv, m->f[f].vars, m->f[f].tab, obsidx);
   p->clampred = xmalloc(sizeof(int) * (npairs + 1));
   for (int i = 0; i < npairs; i++) {
@@ -685,7 +685,7 @@ int jsg_set_obs(jsg_plan *p, int obs_index, int value) {
 }
 
 int jsg_set_factor(jsg_plan *p, int factor_id, const double *table) {
-  if (factor_id < 0) return -1;
+  if (factor_id < 0 || factor_id >= p->nf) return -1;
   reduce_t *e = &p->red[p->fid2red[factor_id]];
   for (long i = 0; i < e->srcsize; i++) if (!(table[i] >= 0.0) || isinf(table[i])) return -1;
   memcpy(e->src, table, sizeof(double) * e->srcsize); mark_red(p, p->fid2red[factor_id]);
@@ -693,7 +693,7 @@ int jsg_set_factor(jsg_plan *p, int factor_id, const double *table) {
 }
 
 int jsg_factor_slot(const jsg_plan *p, int factor_id, long *off, long *size) {
-  if (!p || factor_id < 0 || !p->fid2red) return -1;
+  if (!p || factor_id < 0 || factor_id >= p->nf || !p->fid2red) return -1;
   int r = p->fid2red[factor_id]; if (r < 0 || r >= p->nred) return -1;
   const reduce_t *e = &p->red[r];
   if (e->reg < 0) { if (off) *off = -1; if (size) *size = 0; return 2; }
