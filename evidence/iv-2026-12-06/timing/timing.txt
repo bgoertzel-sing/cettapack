@@ -1,0 +1,24 @@
+# per-op cost: 200k-node synthetic chains made by syn_gen.py (run from the worktree root, writes .b/syn/), timed by syn_time.py: median of 9 cold process runs, main 041443c (k3_main) vs this branch 8863cd4 (k3)
+k3_main    chain_I.dag    median 87.0 ms min 82.4 ms
+k3         chain_I.dag    median 91.2 ms min 88.0 ms
+k3_main    chain_J.dag    median 80.3 ms min 74.5 ms
+k3         chain_J.dag    median 83.0 ms min 78.7 ms
+k3_main    chain_N.dag    median 126.9 ms min 118.5 ms
+k3         chain_N.dag    median 149.1 ms min 144.4 ms
+k3_main    chain_R.dag    median 80.0 ms min 72.0 ms
+k3         chain_R.dag    median 85.2 ms min 75.8 ms
+k3_main    mixed_IR.dag   median 76.2 ms min 73.4 ms
+k3         mixed_IR.dag   median 82.8 ms min 79.9 ms
+# flag-on / flag-off workloads (cold process, median of 9)
+k3_main    s1_w4.dag      median 1.9 ms min 1.8 ms flag-on
+k3         s1_w4.dag      median 1.8 ms min 1.7 ms flag-on
+k3_main    s1_w4.br.dag   median 1.8 ms min 1.7 ms flag-off
+k3         s1_w4.br.dag   median 1.9 ms min 1.7 ms flag-off
+k3_main    s0_w2_wmtm.dag median 1.0 ms min 0.7 ms flag-on
+k3         s0_w2_wmtm.dag median 1.0 ms min 0.8 ms flag-on
+k3_main    s0_w2_wmtm.br.dag median 0.7 ms min 0.7 ms flag-off
+k3         s0_w2_wmtm.br.dag median 0.7 ms min 0.7 ms flag-off
+k3_main    s0_w3_benchgen.dag median 0.4 ms min 0.4 ms flag-on
+k3         s0_w3_benchgen.dag median 0.4 ms min 0.4 ms flag-on
+k3_main    s0_w3_benchgen.br.dag median 0.4 ms min 0.4 ms flag-off
+k3         s0_w3_benchgen.br.dag median 0.5 ms min 0.4 ms flag-off

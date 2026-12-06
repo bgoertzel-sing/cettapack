@@ -1,0 +1,15 @@
+deductionrevision points_vs_flag_off=SAME q_lines=3 rc=0/0 interval_ops=8 interval_answers=2
+flyingraven points_vs_flag_off=SAME q_lines=3 rc=0/0 interval_ops=3 interval_answers=0
+raveninduction points_vs_flag_off=SAME q_lines=1 rc=0/0 interval_ops=0 interval_answers=0
+base_rate_acceptance_game_pettachainer points_vs_flag_off=SAME q_lines=0 rc=0/0 interval_ops=0 interval_answers=0
+direct points_vs_flag_off=SAME q_lines=3 rc=0/0 interval_ops=13 interval_answers=3
+existential_residual points_vs_flag_off=SAME q_lines=5 rc=0/0 interval_ops=13 interval_answers=5
+machine_failure_inversion points_vs_flag_off=SAME q_lines=4 rc=0/0 interval_ops=11 interval_answers=3
+raveninduction_implication_pettachainer points_vs_flag_off=SAME q_lines=2 rc=0/0 interval_ops=0 interval_answers=0
+smokes points_vs_flag_off=SAME q_lines=1 rc=0/0 interval_ops=0 interval_answers=0
+stationops_fold_inverse points_vs_flag_off=SAME q_lines=0 rc=0/0 interval_ops=0 interval_answers=0
+toothbrush points_vs_flag_off=SAME q_lines=1 rc=0/0 interval_ops=0 interval_answers=0
+s0_w3_benchgen points_vs_flag_off=SAME q_lines=3 rc=0/0 interval_ops=78 interval_answers=3
+s0_w2_wmtm points_vs_flag_off=SAME q_lines=14 rc=0/0 interval_ops=86 interval_answers=7
+s1_w4 points_vs_flag_off=SAME q_lines=20 rc=0/0 interval_ops=1600 interval_answers=20
+FLAGON_DONE

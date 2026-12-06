@@ -1,6 +1,7 @@
 """Unit tests for the opt-in interval ops of pln_kernel3.c (tvi3.h): I (And), J (Or), N (MP), K (conditional).
 Stdlib unittest: python3 -m unittest bench/iv/test_interval_ops.py. Builds the kernel with $CC (default cc/gcc)."""
-import os, random, shutil, subprocess, tempfile, unittest
+import json, os, random, shutil, subprocess, sys, tempfile, unittest
+from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); KDIR = os.path.join(HERE, '..', 's1', 'kernel')
 TMP = tempfile.mkdtemp(prefix='.ivt', dir=HERE)  # not /tmp: it may be mounted noexec
 BIN = os.environ.get('K3_BIN') or os.path.join(TMP, 'k3')
@@ -56,21 +57,75 @@ class Edges(unittest.TestCase):
         r = run(['L 0.75 1', 'L 0.5 0', 'K 2 0 1'], [2])[2]; self.assertEqual(r[2:], (0.0, 1.0)); self.assertEqual(r[1], 0.0)
 
 class Soundness(unittest.TestCase):
-    """Random joints over 4 atoms: marginals from the joint, the chained ops' interval must contain the joint's value."""
+    """Random joints over 4 atoms: marginals from the joint, the chained ops' interval must contain the joint's value.
+    The joint is dyadic (k / 2^20), so the marginals are exact doubles and the check is exact (no tolerance)."""
     def test_random_joints(self):
         rnd = random.Random(1)
         for t in range(150):
-            w = [rnd.random() ** 3 for _ in range(16)]; z = sum(w); w = [x / z for x in w]
+            k = [rnd.randint(0, 1000) ** 2 for _ in range(16)]; z = sum(k); k = [x * 2 ** 20 // z for x in k]; k[0] += 2 ** 20 - sum(k)
+            w = [F(x, 2 ** 20) for x in k]
             P = lambda f: sum(p for k, p in enumerate(w) if f([(k >> i) & 1 for i in range(4)]))
             m = [P(lambda v, i=i: v[i]) for i in range(4)]
-            nodes = ['L %r 1' % x for x in m] + ['J 2 0 1', 'I 2 4 2', 'J 2 5 3', 'I 2 0 4', 'K 2 1 4']
+            nodes = ['L %r 1' % float(x) for x in m] + ['J 2 0 1', 'I 2 4 2', 'J 2 5 3', 'I 2 0 4', 'K 2 1 4']
             r = run(nodes, [4, 5, 6, 7, 8])
             exact = {4: P(lambda v: v[0] or v[1]), 5: P(lambda v: (v[0] or v[1]) and v[2]),
                      6: P(lambda v: ((v[0] or v[1]) and v[2]) or v[3]), 7: P(lambda v: v[0] and (v[0] or v[1])),
                      8: P(lambda v: v[1] and (v[0] or v[1])) / P(lambda v: v[0] or v[1])}
-            for k, e in exact.items():
-                self.assertTrue(r[k][2] - 1e-12 <= e <= r[k][3] + 1e-12, (t, k, e, r[k]))
-                self.assertTrue(r[k][2] <= r[k][0] <= r[k][3])
+            for q, e in exact.items():
+                if q == 8 and P(lambda v: v[0] or v[1]) == 0: continue
+                self.assertTrue(F(r[q][2]) <= e <= F(r[q][3]), (t, q, e, r[q]))
+                self.assertTrue(r[q][2] <= r[q][0] <= r[q][3])
+
+class OutwardRounding(unittest.TestCase):
+    """Review finding 4: endpoints that are not doubles (1/3, 2/3) are enclosed exactly; exact ones stay exact."""
+    def test_thirds(self):  # P(x | e) with x = 1/4, e = 3/4: [0, 1/3]; x = 1/2, e = 3/4: [1/3, 2/3]
+        r = run(['L 0.25 1', 'L 0.75 1', 'K 2 0 1', 'L 0.5 1', 'K 2 3 1'], [2, 4])
+        self.assertTrue(F(r[2][3]) >= F(1, 3) and r[2][2] == 0.0, r[2])
+        self.assertTrue(F(r[4][2]) <= F(1, 3) and F(r[4][3]) >= F(2, 3), r[4])
+        self.assertEqual(r[4][3], 0.6666666666666667)  # one ulp above 2/3, not 0.6666666666666666
+    def test_exact_stays_exact(self):
+        r = run(['L 0.6 1', 'L 1.0 1', 'I 2 0 1', 'L 0.75 1', 'L 0.5 1', 'I 2 3 4'], [2, 5])
+        self.assertEqual(r[2][2:], (0.6, 0.6)); self.assertEqual(r[5][2:], (0.25, 0.5))
+
+class MixedDags(unittest.TestCase):
+    """Review finding 1: an interval op over R, O, P, X, G, C, V, W (and A, B, M) children. Checked against the exact
+    rational oracle (exact_oracle.py: LP over the enumerated joint worlds, independent of tvi3.h), no tolerance."""
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, HERE); import random_mixed; cls.rm = random_mixed
+    def test_reviewer_demo(self):  # And(a,b) through R, then And with a: true range [1/4, 1/2] (R = its child's event)
+        text, kr, recs, same = self.rm.demo(BIN)
+        self.assertEqual(same, (F(1, 4), F(1, 2)))
+        self.assertTrue(F(kr[4][2]) <= F(1, 4) and F(kr[4][3]) >= F(1, 2), kr[4])
+        self.assertTrue(all(x[7] for x in recs), recs)
+    def test_each_op_under_an_interval_op(self):
+        for op in ('R 1 2', 'O 1 2', 'X 1 2', 'G 1 2', 'P 2 0', 'C 2 0.6 1 0.5 1 0.9 1', 'V 2 0.6 1 0.5 1 0.7 1 0.2 1',
+                   'W 2 0.6 1 0.5 1 0.7 1', 'A 2 2 0', 'B 2 2 0', 'M 2 0.9 1 0.2 1'):
+            nodes = ['L 0.75 1', 'L 0.5 1', 'I 2 0 1', op.split()[0] + ' ' + ' '.join(op.split()[1:]), 'I 2 0 3', 'J 2 1 3', 'N 3 0.8 1 0.1 1']
+            text = 'N %d\n%s\nQ 0 %d %s\n' % (len(nodes), '\n'.join('%s %d %s' % (n.split()[0], i, ' '.join(n.split()[1:])) for i, n in enumerate(nodes)), len(nodes), ' '.join(map(str, range(len(nodes)))))
+            recs = self.rm.check(BIN, text)
+            self.assertTrue(recs and all(x[7] for x in recs), (op, [x for x in recs if not x[7]]))
+    def test_random_mixed(self):
+        bad = []; n = 0
+        for seed in range(300):
+            text = self.rm.gen(random.Random(10 ** 6 + seed)); recs = self.rm.check(BIN, text); n += len(recs)
+            bad += [(seed, x) for x in recs if not x[7]]
+        self.assertEqual(bad, []); self.assertGreater(n, 500)
+
+@unittest.skipUnless(os.environ.get('CGB_SRC'), 'set CGB_SRC to the ChainerGame-benchmarks src (fetch_suite.py)')
+class ChainerGameUnknownDependence(unittest.TestCase):
+    """The suite's unknown-dependence fixture (s, seed 1; the full s/m/l x 1-3 run is run_credal.py): every kernel
+    interval contains the suite's sharp interval from its checked certificates, compared exactly."""
+    def test_fixture_s1(self):
+        os.environ['K3_BIN'] = BIN; sys.path.insert(0, HERE)
+        import credal_kernel as ck
+        from probes import credal
+        cfg = credal.GameConfig(size='s', seed=1); b = ck.KernelCredal(True); credal.run_game(cfg, b)
+        pool = [p for p in credal.load() if p.size == 's']; chosen = random.Random(1).sample(pool, min(20, len(pool)))
+        self.assertEqual(len(b.log), 20)
+        for x in b.log:
+            p = chosen[int(x[0][1:]) - 1]; lo, hi = credal.sharp(p); t = x[2]
+            self.assertTrue(F(t[3]) <= lo and hi <= F(t[4]), (x, lo, hi))
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,22 @@
+# demo DAG: N 5 | L 0 0.75 1 | L 1 0.5 1 | I 2 2 0 1 | R 3 1 2 | I 4 2 0 3 | Q 0 5 0 1 2 3 4 | 
+# demo kernel node 4: lo 0.0 hi 0.5; true range (fresh-event reading) [0, 1/2] sound=True; R-as-child reading [1/4, 1/2] sound=True
+unsound by more than 1e-12: 0; by at most 1e-12 (rounding): 0
+dags 2000 errors 0 mixed_edges(interval op <- non-interval child) 1756 interval_outputs 6067 (exact 5801, inner 266) unsound 0 demo_unsound 0
+exact: mean kernel width 0.3208, mean sharp width 0.2299, kernel = sharp on 2625/5801
+inner (downstream of a consumed P): mean kernel width 0.2317, mean inner-range width 0.1581 (a lower bound on sharp)
+  op A outputs 201 unsound 0 mean_kernel_width_exact 0.3119 mean_sharp_width_exact 0.2004
+  op B outputs 230 unsound 0 mean_kernel_width_exact 0.3254 mean_sharp_width_exact 0.2080
+  op C outputs 97 unsound 0 mean_kernel_width_exact 0.3115 mean_sharp_width_exact 0.2694
+  op G outputs 121 unsound 0 mean_kernel_width_exact 0.2374 mean_sharp_width_exact 0.1718
+  op I outputs 1469 unsound 0 mean_kernel_width_exact 0.3099 mean_sharp_width_exact 0.2147
+  op J outputs 1425 unsound 0 mean_kernel_width_exact 0.3102 mean_sharp_width_exact 0.2127
+  op K outputs 502 unsound 0 mean_kernel_width_exact 0.6907 mean_sharp_width_exact 0.4782
+  op M outputs 94 unsound 0 mean_kernel_width_exact 0.1764 mean_sharp_width_exact 0.1479
+  op N outputs 1200 unsound 0 mean_kernel_width_exact 0.1737 mean_sharp_width_exact 0.1656
+  op O outputs 161 unsound 0 mean_kernel_width_exact 0.3163 mean_sharp_width_exact 0.2172
+  op P outputs 164 unsound 0 mean_kernel_width_exact 0.3600 mean_sharp_width_exact 0.1695
+  op R outputs 181 unsound 0 mean_kernel_width_exact 0.1769 mean_sharp_width_exact 0.1029
+  op V outputs 64 unsound 0 mean_kernel_width_exact 0.2438 mean_sharp_width_exact 0.2284
+  op W outputs 56 unsound 0 mean_kernel_width_exact 0.2463 mean_sharp_width_exact 0.2362
+  op X outputs 102 unsound 0 mean_kernel_width_exact 0.2362 mean_sharp_width_exact 0.1784
+RANDOM_DONE

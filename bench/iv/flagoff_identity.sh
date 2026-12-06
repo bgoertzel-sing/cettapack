@@ -7,8 +7,9 @@ OUT=${1:?out}; LIST=${2:?list}; BASE=${3:-c830219}; mkdir -p $OUT/o
 R=$(cd $(dirname $0)/../.. && pwd); K=$R/bench/s1/kernel
 export PATH=/hive/protomega2/work/toolchain/env/bin:$PATH PYTHONHASHSEED=0
 git -C $R show $BASE:bench/s1/kernel/export_kb3.py > $OUT/export_kb3_main.py
-git -C $R show $BASE:bench/s1/kernel/pln_kernel3.c > $K/.pln_kernel3_main.c
-gcc -O2 -o $OUT/k3_main $K/.pln_kernel3_main.c -lm && rm -f $K/.pln_kernel3_main.c
+# the base kernel is built from its own tree (its pln_kernel3.c includes its own tvi3.h, if any)
+rm -rf $OUT/main_k && mkdir -p $OUT/main_k && git -C $R archive $BASE bench/s1/kernel | tar x -C $OUT/main_k
+gcc -O2 -o $OUT/k3_main $OUT/main_k/bench/s1/kernel/pln_kernel3.c -lm || exit 1
 gcc -O2 -o $OUT/k3_branch $K/pln_kernel3.c -lm
 echo "# base $BASE exporter $(sha256sum $OUT/export_kb3_main.py | cut -c1-16) branch $(git -C $R rev-parse --short HEAD) exporter $(sha256sum $K/export_kb3.py | cut -c1-16)"
 for f in $(cat $LIST); do n=$(basename $f .metta)
