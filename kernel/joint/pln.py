@@ -561,6 +561,8 @@ class Kernel:
         shapes = [s for s in self.plans.values() if s["plan"] is not None]
         return {"plans": self.n["plans"], "plan_key_hits": self.n["plan_key_hits"], "front_miss": self.n["front_miss"],
                 "front_hit": self.n["front_hit"], "evals": self.n["evals"], "queries": self.n["queries"],
+                "guards": self.n["guards"], "guard_impossible": self.n["guard_impossible"],
+                "max_guard_vars": max([len(g["plan"].card) for g in self.guards.values()] or [0]),
                 "declines": dict(self.declines), "soft_labels_ignored": self.soft_told,
                 "max_clique_vars": max([s["stats"]["max_clique_vars"] for s in shapes] or [0]),
                 "max_hidden": max([s["stats"]["nhidden"] for s in shapes] or [0]),
