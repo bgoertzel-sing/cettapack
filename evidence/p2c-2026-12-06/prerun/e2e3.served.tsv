@@ -1,0 +1,172 @@
+base_rate_cache#4	P9	exact	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+base_rate_cache#6	P9	exact	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+base_rate_cache#9	base	kempty	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+base_rate_cache#13	base	exact	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+base_rate_cache#30	base	kempty	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+base_rate_cache#36	base	kempty	no	file gate FAIL (first differing output line 2: replay 'is no-cache-entry, should (STV 0.6999999999999998 0.0009990009990009992). ❌ ', plain 'is (STV 0.6999999999999998 0.0009990009990009992), should (STV 0.6999999999999998 0.0009990009990009992). ✅ ')
+best_first_runtime#8	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#9	base	cempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#10	base	cempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#11	base	exact	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#12	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#13	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#18	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#19	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#25	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#26	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#31	base	kempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#32	base	kempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#33	base	kempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#41	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#42	base	diff	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+best_first_runtime#43	base	cempty	no	file gate FAIL (first differing output line 12: replay 'is (: (by aToGoal (merge/revision (by weakToA weakEvidence) (by strongToA strongEvidence))) (ChainedPriorityGoal) (STV 0.40998567493086896 0.9999000047863282)),', plain 'is (: (by aToGoal (by strongToA strongEvidence)) (ChainedPriorityGoal) (STV 0.8 0.9998999995760428)), should (: (by aToGoal (by strongToA strongEvidence)) (Chai')
+deductionrevision#5	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+deductionrevision#10	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+direct#8	base	exact	yes	native
+direct#9	base	exact	yes	native
+direct#10	base	exact	yes	native
+direct_compound_fact#2	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+evidence_semantics#11	base	exact	no	misaligned (router stmt != map stmt)
+existential_residual#10	base	exact	no	kernel lookup not reached at run time
+existential_residual#12	base	exact	no	kernel lookup not reached at run time
+existential_residual#13	base	exact	no	kernel lookup not reached at run time
+existential_residual#17	base	exact	no	kernel lookup not reached at run time
+existential_residual#18	base	exact	no	kernel lookup not reached at run time
+experimental_toothbrush_member#27	base	exact	yes	native
+explicit_exists#4	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#10	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#11	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#14	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#15	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#20	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#23	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#28	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#29	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#42	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#43	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#44	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#47	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+explicit_exists#48	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+foldall_merged_outputs#4	base	exact	yes	native
+forward_backward_compose#6	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#7	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#8	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#12	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#14	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#16	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#22	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#23	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#24	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#25	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#29	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#42	base	cempty	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#47	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#54	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_backward_compose#55	base	exact	no	file gate FAIL (first differing output line 1: replay 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (). ❌ ', plain 'is (), should (). ✅ ')
+forward_incremental_base_rates#11	P9	exact	no	file gate FAIL (plain program itself exits non-zero: rc=1)
+forward_incremental_base_rates#55	P9	exact	no	file gate FAIL (plain program itself exits non-zero: rc=1)
+forward_incremental_base_rates#76	P9	exact	no	file gate FAIL (plain program itself exits non-zero: rc=1)
+forward_incremental_base_rates#84	base	exact	no	file gate FAIL (plain program itself exits non-zero: rc=1)
+frontier_pooling#2	P5	exact	yes	native
+frontier_pooling#3	P5	exact	yes	native
+frontier_pooling#5	P5	exact	yes	native
+frontier_pooling#7	P5	exact	yes	native
+frontier_pooling#10	P5	kempty	no	open query kept on chainer: no kernel answer
+frontier_pooling#13	P5	exact	yes	native
+idealized_confidence#15	base	exact	yes	native
+idealized_confidence#16	base	exact	yes	native
+implication_inversion#4	P9	exact	yes	native
+implication_premise#3	base	cempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#4	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#5	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#6	base	exact	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#8	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#9	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#13	base	cempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#14	base	exact	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#16	base	cempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#17	base	exact	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#20	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#23	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#24	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#25	base	cempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#28	base	exact	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#29	base	exact	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+implication_premise#36	base	kempty	no	file gate FAIL (first differing output line 16: replay 'is (: (by a_not_b a) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)). ❌ ', plain 'is (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.9998000399670116)), should (: (negated (negated (by a_not_b a))) (Not (B)) (STV 1.0 0.999800039967')
+inheritance_aggregate_cycle#4	base	exact	no	kernel lookup not reached at run time
+lifting_merge#4	base	diff	no	file kept on chainer after r1 (cost or no native answer)
+lifting_merge#8	base	diff	no	file kept on chainer after r1 (cost or no native answer)
+lifting_merge#14	base	diff	no	file kept on chainer after r1 (cost or no native answer)
+lifting_merge#19	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+lifting_merge#24	base	diff	no	file kept on chainer after r1 (cost or no native answer)
+lifting_merge#30	base	diff	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#6	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#8	P5	exact	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#10	P5	exact	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#14	P5	exact	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#17	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#20	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#26	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#31	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+logic_config#36	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+machine_failure_inversion#6	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+machine_failure_inversion#7	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+machine_failure_inversion#15	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+machine_failure_inversion#16	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+math#6	base	kempty	no	constant proof term: kept on chainer (pln-qraw)
+math#7	base	exact	no	constant proof term: kept on chainer (pln-qraw)
+math#8	base	exact	yes	native
+member_compat#3	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+member_compat#4	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+member_compat#8	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+member_compat#13	base	kempty	no	file kept on chainer after r1 (cost or no native answer)
+member_compat#17	base	cempty	no	file kept on chainer after r1 (cost or no native answer)
+merged_subgoal_rule_application#6	base	exact	yes	native
+merged_subgoal_rule_application#7	base	cempty	no	constant proof term: kept on chainer (pln-qraw)
+module_boundaries#6	base	exact	yes	native
+nary_conjuction#4	P5	exact	yes	native
+negated_evidence_merge#6	base	diff	no	file gate FAIL (first differing output line 3: replay 'is (: (by d_a d) (Animal) (STV 0.125 0.7001428882415546)), should (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073', plain 'is (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073171795134)), should (: (merge/revision (by nd_a (negated d)) (b')
+negated_evidence_merge#9	base	exact	no	file gate FAIL (first differing output line 3: replay 'is (: (by d_a d) (Animal) (STV 0.125 0.7001428882415546)), should (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073', plain 'is (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073171795134)), should (: (merge/revision (by nd_a (negated d)) (b')
+negated_evidence_merge#12	base	kempty	no	file gate FAIL (first differing output line 3: replay 'is (: (by d_a d) (Animal) (STV 0.125 0.7001428882415546)), should (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073', plain 'is (: (merge/revision (by nd_a (negated d)) (by d_a d)) (Animal) (STV 0.2954555464817422 0.880073171795134)), should (: (merge/revision (by nd_a (negated d)) (b')
+negated_facts#2	base	kempty	no	file gate FAIL (first differing output line 2: replay 'is (: not-p (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ❌ ', plain 'is (: (negated not-p) (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ✅ ')
+negated_facts#3	base	exact	no	file gate FAIL (first differing output line 2: replay 'is (: not-p (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ❌ ', plain 'is (: (negated not-p) (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ✅ ')
+negated_facts#5	base	cempty	no	file gate FAIL (first differing output line 2: replay 'is (: not-p (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ❌ ', plain 'is (: (negated not-p) (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ✅ ')
+negated_facts#6	base	cempty	no	file gate FAIL (first differing output line 2: replay 'is (: not-p (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ❌ ', plain 'is (: (negated not-p) (Not (P a)) (STV 0.8 0.9)), should (: (negated not-p) (Not (P a)) (STV 0.8 0.9)). ✅ ')
+numeric_pattern_dist#16	P7	exact	no	open query kept on chainer: same bound atoms, different order
+or_inversion_conditioned_merge#10	base	exact	no	kernel lookup not reached at run time
+or_inversion_conditioned_merge#11	base	kempty	no	kernel lookup not reached at run time
+or_inversion_conditioned_merge#12	base	diff	no	kernel lookup not reached at run time
+py_acceptance_s10_t2#80	base	kempty	no	kernel lookup returned 0; NOANS 0: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t2#81	base	kempty	no	kernel lookup returned 0; NOANS 1: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t2#82	base	kempty	no	kernel lookup returned 0; NOANS 2: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t2#83	base	kempty	no	kernel lookup returned 0; NOANS 3: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t2#84	base	kempty	no	kernel lookup returned 0; NOANS 4: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t2#85	P9	exact	yes	native
+py_acceptance_s10_t3#80	base	kempty	no	kernel lookup returned 0; NOANS 0: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t3#81	base	kempty	no	kernel lookup returned 0; NOANS 1: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t3#82	base	kempty	no	kernel lookup returned 0; NOANS 2: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t3#83	base	kempty	no	kernel lookup returned 0; NOANS 3: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t3#84	base	kempty	no	kernel lookup returned 0; NOANS 4: no kernel answer (refused or empty); no native proof
+py_acceptance_s10_t3#85	P9	exact	yes	native
+query_adds#3	base	exact	yes	native
+query_adds#4	base	exact	yes	native
+query_adds#5	P5	exact	yes	native
+query_adds#9	P5	exact	yes	native
+query_adds#13	P5	exact	yes	native
+query_compute_in_compound#5	P5+P7	exact	yes	native
+query_compute_in_compound#8	P5	kempty	no	kernel lookup returned 0; NOANS 1: no kernel answer (refused or empty); no native proof
+query_materialize#4	base	exact	no	file gate FAIL (first differing output line 4: replay 'is (), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ❌ ', plain 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ✅ ')
+query_materialize#10	base	exact	no	file gate FAIL (first differing output line 4: replay 'is (), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ❌ ', plain 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ✅ ')
+query_materialize#11	base	exact	no	file gate FAIL (first differing output line 4: replay 'is (), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ❌ ', plain 'is (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)), should (: (by r2 (by r1 a0)) (Goal) (STV 1.0 0.999700089898053)). ✅ ')
+raveninduction#6	base	exact	no	file kept on chainer after r1 (cost or no native answer)
+raveninduction_implication_pettachainer#9	base	exact	no	kernel lookup not reached at run time
+smokes#11	base	exact	yes	native
+test#23	P7	exact	yes	native
+test#25	P7	exact	yes	native
+test#33	P7	exact	yes	native
+test#35	P7	exact	yes	native
+test#37	P7	exact	no	constant proof term: kept on chainer (pln-qraw)
+toothbrush#27	base	exact	yes	native
+var_head#4	base	kempty	no	kernel lookup returned 0; NOANS 0: no kernel answer (refused or empty); no native proof
+var_head#5	base	kempty	no	open query kept on chainer: no kernel answer
+var_head#8	base	exact	yes	native

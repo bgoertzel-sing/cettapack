@@ -1,0 +1,3 @@
+CLOSEDQ 0 rq=0 negEvidenceMergeKb@q0 (Animal) FALLBACK TV differs
+CLOSEDQ 1 rq=1 totalMpFallbackKb@q1 (Animal) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 totalMpNegOnlyKb@q2 (Animal) FALLBACK kernel has no answer

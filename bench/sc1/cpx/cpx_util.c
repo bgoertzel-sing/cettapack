@@ -3,11 +3,13 @@
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
-static size_t hi(uint64_t x, size_t cap){ x*=0x9e3779b97f4a7c15ULL; return (size_t)(x>>17)&(cap-1); }
+/* p2c: full 64-bit mix (the old (x*K)>>17 ignored the high word of a PMap key (a<<32|b) for tables < 2^15 slots, so
+   every key with the same b probed one chain: pmap_get/put were 92% of a w4 export) */
+static size_t hi(uint64_t x, size_t cap){ x^=x>>31; x*=0x7fb5d329728ea185ULL; x^=x>>27; x*=0x81dadef4bc2dd44dULL; x^=x>>33; return (size_t)x&(cap-1); }
 static void imap_grow(IMap *m){
-  size_t nc=m->cap?m->cap*2:64; int *k=malloc(nc*sizeof(int)), *v=malloc(nc*sizeof(int)); memset(k,0xff,nc*sizeof(int));
+  size_t nc=m->cap?m->cap*2:64; int *k=cpx_xmalloc(nc*sizeof(int)), *v=cpx_xmalloc(nc*sizeof(int)); memset(k,0xff,nc*sizeof(int));
   for(size_t i=0;i<m->cap;i++) if(m->k[i]>=0){ size_t j=hi(m->k[i],nc); while(k[j]>=0) j=(j+1)&(nc-1); k[j]=m->k[i]; v[j]=m->v[i]; }
-  free(m->k); free(m->v); m->k=k; m->v=v; m->cap=nc;
+  cpx_xfree(m->k); cpx_xfree(m->v); m->k=k; m->v=v; m->cap=nc;
 }
 int imap_get(const IMap *m, int key, int d){ if(!m->cap) return d; size_t j=hi(key,m->cap); while(m->k[j]>=0){ if(m->k[j]==key) return m->v[j]; j=(j+1)&(m->cap-1); } return d; }
 void imap_put(IMap *m, int key, int val){
@@ -15,16 +17,16 @@ void imap_put(IMap *m, int key, int val){
   size_t j=hi(key,m->cap); while(m->k[j]>=0){ if(m->k[j]==key){ m->v[j]=val; return; } j=(j+1)&(m->cap-1); }
   m->k[j]=key; m->v[j]=val; m->n++;
 }
-void imap_free(IMap *m){ free(m->k); free(m->v); memset(m,0,sizeof *m); }
+void imap_free(IMap *m){ cpx_xfree(m->k); cpx_xfree(m->v); memset(m,0,sizeof *m); }
 int oset_has(const OSet *s, int x){ return imap_get(&s->ix,x,-1)>=0; }
-int oset_add(OSet *s, int x){ if(oset_has(s,x)) return 0; imap_put(&s->ix,x,s->n); if(s->n==s->cap){ s->cap=s->cap?s->cap*2:16; s->a=realloc(s->a,s->cap*sizeof(int)); } s->a[s->n++]=x; return 1; }
-void oset_free(OSet *s){ free(s->a); imap_free(&s->ix); memset(s,0,sizeof *s); }
-void ivec_push(IVec *v, int x){ if(v->n==v->cap){ v->cap=v->cap?v->cap*2:8; v->a=realloc(v->a,v->cap*sizeof(int)); } v->a[v->n++]=x; }
+int oset_add(OSet *s, int x){ if(oset_has(s,x)) return 0; imap_put(&s->ix,x,s->n); if(s->n==s->cap){ s->cap=s->cap?s->cap*2:16; s->a=cpx_xrealloc(s->a,s->cap*sizeof(int)); } s->a[s->n++]=x; return 1; }
+void oset_free(OSet *s){ cpx_xfree(s->a); imap_free(&s->ix); memset(s,0,sizeof *s); }
+void ivec_push(IVec *v, int x){ if(v->n==v->cap){ v->cap=v->cap?v->cap*2:8; v->a=cpx_xrealloc(v->a,v->cap*sizeof(int)); } v->a[v->n++]=x; }
 static uint64_t pk(int a, int b){ return ((uint64_t)(uint32_t)a<<32)|(uint32_t)b; }
 static void pmap_grow(PMap *m){
-  size_t nc=m->cap?m->cap*2:64; uint64_t *k=malloc(nc*8); int *v=malloc(nc*sizeof(int)); memset(k,0xff,nc*8);
+  size_t nc=m->cap?m->cap*2:64; uint64_t *k=cpx_xmalloc(nc*8); int *v=cpx_xmalloc(nc*sizeof(int)); memset(k,0xff,nc*8);
   for(size_t i=0;i<m->cap;i++) if(m->k[i]!=~0ULL){ size_t j=hi(m->k[i],nc); while(k[j]!=~0ULL) j=(j+1)&(nc-1); k[j]=m->k[i]; v[j]=m->v[i]; }
-  free(m->k); free(m->v); m->k=k; m->v=v; m->cap=nc;
+  cpx_xfree(m->k); cpx_xfree(m->v); m->k=k; m->v=v; m->cap=nc;
 }
 int pmap_get(const PMap *m, int a, int b, int d){ if(!m->cap) return d; uint64_t key=pk(a,b); size_t j=hi(key,m->cap); while(m->k[j]!=~0ULL){ if(m->k[j]==key) return m->v[j]; j=(j+1)&(m->cap-1); } return d; }
 void pmap_put(PMap *m, int a, int b, int val){
@@ -32,7 +34,7 @@ void pmap_put(PMap *m, int a, int b, int val){
   uint64_t key=pk(a,b); size_t j=hi(key,m->cap); while(m->k[j]!=~0ULL){ if(m->k[j]==key){ m->v[j]=val; return; } j=(j+1)&(m->cap-1); }
   m->k[j]=key; m->v[j]=val; m->n++;
 }
-void pmap_clear(PMap *m){ free(m->k); free(m->v); memset(m,0,sizeof *m); }
+void pmap_clear(PMap *m){ cpx_xfree(m->k); cpx_xfree(m->v); memset(m,0,sizeof *m); }
 /* repr(float): shortest round-trip digits; fixed notation if -4 <= exp10 < 16, else d.ddde[+-]XX */
 void py_repr_double(char *out, double x){
   if(isnan(x)){ strcpy(out,"nan"); return; } if(isinf(x)){ strcpy(out,x<0?"-inf":"inf"); return; }

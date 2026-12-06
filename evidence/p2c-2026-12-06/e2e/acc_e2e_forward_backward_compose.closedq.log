@@ -1,0 +1,17 @@
+CLOSEDQ 0 rq=0 bwdOnlyKb@q0 (Goal) FALLBACK answer count differs (native 1, chainer 0)
+CLOSEDQ 1 rq=1 bwdOnlyKb@q1 (Goal) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 bwdOnlyKb@q2 (Implication (A) (Goal)) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 3 rq=3 transitiveClosedKb@q3 (Provable (→ (PropP) (PropT))) FALLBACK kernel has no answer
+CLOSEDQ 4 rq=4 openImplicationKb@q4 (Implication (A) (B)) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 5 rq=5 openVariablePatternImplicationKb@q5 (Implication (Feature $x) (Target)) FALLBACK kernel has no answer
+CLOSEDQ 6 rq=6 openVariableConclusionImplicationKb@q6 (Implication (Tall $x) (Female $x)) FALLBACK kernel has no answer
+CLOSEDQ 7 rq=7 openVariableConclusionImplicationKb@q7 (Implication (Tall $x) (Female $x)) FALLBACK kernel has no answer
+CLOSEDQ 8 rq=8 openVariableConclusionImplicationKb@q8 (Implication ($p $x) ($p $x)) FALLBACK proof differs (statement and TV equal)
+CLOSEDQ 9 rq=9 openVariableConclusionImplicationKb@q9 (Implication (Female $x) (Tall $x)) FALLBACK kernel has no answer
+CLOSEDQ 10 rq=10 existentialDisjunctionKb@q10 (T) SERVE native answers equal the chainer answers
+CLOSEDQ 11 rq=11 composeKb (Goal) FALLBACK kernel has no answer
+CLOSEDQ 12 rq=12 composeKbShort (Goal) FALLBACK kernel has no answer
+CLOSEDQ 13 rq=13 noReuseKb (C) FALLBACK kernel has no answer
+CLOSEDQ 14 rq=14 independentKb (C) FALLBACK kernel has no answer
+CLOSEDQ 15 rq=15 derivedAndRuleKb (Expert kebede) FALLBACK kernel has no answer
+CLOSEDQ 16 rq=16 derivedAndRuleKb (SeniorExpert kebede) FALLBACK kernel has no answer

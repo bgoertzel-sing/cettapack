@@ -1,0 +1,2 @@
+CLOSEDQ 0 rq=0 deductionRevisionKb@q0 (Inheritance A D) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 1 rq=1 deductionRevisionImplicationKb@q1 (Implication (A $x) (D $x)) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 2)

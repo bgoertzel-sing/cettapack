@@ -1,0 +1,258 @@
+# accept.sh 2026-12-06T21:53:03Z host=pop-os nproc=8 load=3.31 3.07 3.03 RUNS=3 cetta=40a16c29db2c14b5
+PUT 957f26827774a140ad92de16cff66eb8-e3b0c44298fc1c14
+COLD base_rate_acceptance_game_pettachainer chainer_only=0 sig_miss_ms=86 export_py_ms=60.4 sig_hit_ms=61 sig_hit_inner_ms=34.3 csig_miss_ms=168 cexport_run_ms=23 cexport_rc=0 empty_run_ms=3 proofs_ms=14 gen_ms=19 capture_ms=5775 capture_rc=0 mkreplay_ms=14
+base_rate_acceptance_game_pettachainer plain r1 rc=0 ms=5724 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer replay r1 rc=0 ms=5765 sig_ms=1 lines=103 sigst=HIT
+base_rate_acceptance_game_pettachainer route r1 rc=0 ms=6242 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer skel r1 rc=0 ms=5801 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer load r1 rc=0 ms=5859 sig_ms=0 lines=104 sigst=-
+GATE base_rate_acceptance_game_pettachainer r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+KEEP base_rate_acceptance_game_pettachainer after r1 (chainer)
+base_rate_acceptance_game_pettachainer load r2 rc=0 ms=6259 sig_ms=0 lines=104 sigst=-
+base_rate_acceptance_game_pettachainer skel r2 rc=0 ms=6194 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer route r2 rc=0 ms=5961 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer replay r2 rc=0 ms=6078 sig_ms=0 lines=103 sigst=KEEP keep_us=6
+base_rate_acceptance_game_pettachainer plain r2 rc=0 ms=6150 sig_ms=0 lines=103 sigst=-
+GATE base_rate_acceptance_game_pettachainer r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+base_rate_acceptance_game_pettachainer plain r3 rc=0 ms=6103 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer replay r3 rc=0 ms=6089 sig_ms=0 lines=103 sigst=KEEP keep_us=11
+base_rate_acceptance_game_pettachainer route r3 rc=0 ms=5663 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer skel r3 rc=0 ms=6255 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer load r3 rc=0 ms=5736 sig_ms=0 lines=104 sigst=-
+GATE base_rate_acceptance_game_pettachainer r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT 1e5076ffec6b64b6c141143197ffdec2-7b2476d888d3c2f6
+COLD deductionrevision chainer_only=0 sig_miss_ms=92 export_py_ms=64.8 sig_hit_ms=62 sig_hit_inner_ms=34.9 csig_miss_ms=1 cexport_run_ms=24 cexport_rc=0 empty_run_ms=3 proofs_ms=16 gen_ms=19 capture_ms=2203 capture_rc=0 mkreplay_ms=17
+deductionrevision plain r1 rc=0 ms=2232 sig_ms=0 lines=29 sigst=-
+deductionrevision replay r1 rc=0 ms=2562 sig_ms=1 lines=29 sigst=HIT
+deductionrevision route r1 rc=0 ms=2203 sig_ms=0 lines=5 sigst=-
+deductionrevision skel r1 rc=0 ms=2246 sig_ms=0 lines=29 sigst=-
+deductionrevision load r1 rc=0 ms=2296 sig_ms=0 lines=30 sigst=-
+GATE deductionrevision r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+KEEP deductionrevision after r1 (chainer)
+deductionrevision load r2 rc=0 ms=2418 sig_ms=0 lines=30 sigst=-
+deductionrevision skel r2 rc=0 ms=2331 sig_ms=0 lines=29 sigst=-
+deductionrevision route r2 rc=0 ms=2304 sig_ms=0 lines=5 sigst=-
+deductionrevision replay r2 rc=0 ms=2252 sig_ms=0 lines=29 sigst=KEEP keep_us=10
+deductionrevision plain r2 rc=0 ms=2362 sig_ms=0 lines=29 sigst=-
+GATE deductionrevision r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+deductionrevision plain r3 rc=0 ms=2379 sig_ms=0 lines=29 sigst=-
+deductionrevision replay r3 rc=0 ms=2233 sig_ms=0 lines=29 sigst=KEEP keep_us=6
+deductionrevision route r3 rc=0 ms=2274 sig_ms=0 lines=5 sigst=-
+deductionrevision skel r3 rc=0 ms=2450 sig_ms=0 lines=29 sigst=-
+deductionrevision load r3 rc=0 ms=2290 sig_ms=0 lines=30 sigst=-
+GATE deductionrevision r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT 8093c2260c01ce2530d27efc795934e2-5a1177bc6806f782
+COLD direct chainer_only=0 sig_miss_ms=94 export_py_ms=65.6 sig_hit_ms=61 sig_hit_inner_ms=33.9 csig_miss_ms=2 cexport_run_ms=23 cexport_rc=0 empty_run_ms=3 proofs_ms=14 gen_ms=18 capture_ms=589 capture_rc=0 mkreplay_ms=16
+direct plain r1 rc=0 ms=598 sig_ms=0 lines=18 sigst=-
+direct replay r1 rc=0 ms=73 sig_ms=1 lines=18 sigst=HIT
+direct route r1 rc=0 ms=558 sig_ms=0 lines=7 sigst=-
+direct skel r1 rc=0 ms=75 sig_ms=0 lines=12 sigst=-
+direct load r1 rc=0 ms=89 sig_ms=0 lines=13 sigst=-
+GATE direct r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+direct load r2 rc=0 ms=78 sig_ms=0 lines=13 sigst=-
+direct skel r2 rc=0 ms=71 sig_ms=0 lines=12 sigst=-
+direct route r2 rc=0 ms=541 sig_ms=0 lines=7 sigst=-
+direct replay r2 rc=0 ms=73 sig_ms=1 lines=18 sigst=HIT
+direct plain r2 rc=0 ms=589 sig_ms=0 lines=18 sigst=-
+GATE direct r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+direct plain r3 rc=0 ms=597 sig_ms=0 lines=18 sigst=-
+direct replay r3 rc=0 ms=79 sig_ms=1 lines=18 sigst=HIT
+direct route r3 rc=0 ms=582 sig_ms=0 lines=7 sigst=-
+direct skel r3 rc=0 ms=74 sig_ms=0 lines=12 sigst=-
+direct load r3 rc=0 ms=77 sig_ms=0 lines=13 sigst=-
+GATE direct r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT e9c72dc478d6372e61964a6f3ef8d3b4-850042636b84b66c
+COLD existential_residual chainer_only=0 sig_miss_ms=94 export_py_ms=67.0 sig_hit_ms=63 sig_hit_inner_ms=36.3 csig_miss_ms=1 cexport_run_ms=25 cexport_rc=0 empty_run_ms=3 proofs_ms=16 gen_ms=20 capture_ms=1295 capture_rc=0 mkreplay_ms=15
+existential_residual plain r1 rc=0 ms=1212 sig_ms=0 lines=20 sigst=-
+existential_residual replay r1 rc=0 ms=73 sig_ms=1 lines=20 sigst=HIT
+existential_residual route r1 rc=0 ms=72 sig_ms=0 lines=9 sigst=-
+existential_residual skel r1 rc=0 ms=69 sig_ms=0 lines=15 sigst=-
+existential_residual load r1 rc=0 ms=70 sig_ms=0 lines=16 sigst=-
+GATE existential_residual r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+existential_residual load r2 rc=0 ms=70 sig_ms=0 lines=16 sigst=-
+existential_residual skel r2 rc=0 ms=71 sig_ms=0 lines=15 sigst=-
+existential_residual route r2 rc=0 ms=75 sig_ms=0 lines=9 sigst=-
+existential_residual replay r2 rc=0 ms=73 sig_ms=1 lines=20 sigst=HIT
+existential_residual plain r2 rc=0 ms=1197 sig_ms=0 lines=20 sigst=-
+GATE existential_residual r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+existential_residual plain r3 rc=0 ms=1238 sig_ms=0 lines=20 sigst=-
+existential_residual replay r3 rc=0 ms=80 sig_ms=1 lines=20 sigst=HIT
+existential_residual route r3 rc=0 ms=79 sig_ms=0 lines=9 sigst=-
+existential_residual skel r3 rc=0 ms=74 sig_ms=0 lines=15 sigst=-
+existential_residual load r3 rc=0 ms=75 sig_ms=0 lines=16 sigst=-
+GATE existential_residual r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT ee91ce061f068c77fa5565fe0974dcd3-1f98793c4a27b7ef
+COLD flyingraven chainer_only=0 sig_miss_ms=94 export_py_ms=66.6 sig_hit_ms=60 sig_hit_inner_ms=33.2 csig_miss_ms=2 cexport_run_ms=24 cexport_rc=0 empty_run_ms=3 proofs_ms=15 gen_ms=20 capture_ms=7348 capture_rc=0 mkreplay_ms=17
+flyingraven plain r1 rc=0 ms=7178 sig_ms=0 lines=29 sigst=-
+flyingraven replay r1 rc=0 ms=7645 sig_ms=1 lines=29 sigst=HIT
+flyingraven route r1 rc=0 ms=7926 sig_ms=0 lines=7 sigst=-
+flyingraven skel r1 rc=0 ms=8634 sig_ms=0 lines=29 sigst=-
+flyingraven load r1 rc=0 ms=8212 sig_ms=0 lines=30 sigst=-
+GATE flyingraven r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+KEEP flyingraven after r1 (chainer)
+flyingraven load r2 rc=0 ms=8030 sig_ms=0 lines=30 sigst=-
+flyingraven skel r2 rc=0 ms=7398 sig_ms=0 lines=29 sigst=-
+flyingraven route r2 rc=0 ms=7122 sig_ms=0 lines=7 sigst=-
+flyingraven replay r2 rc=0 ms=7112 sig_ms=0 lines=29 sigst=KEEP keep_us=12
+flyingraven plain r2 rc=0 ms=7361 sig_ms=0 lines=29 sigst=-
+GATE flyingraven r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+flyingraven plain r3 rc=0 ms=7456 sig_ms=0 lines=29 sigst=-
+flyingraven replay r3 rc=0 ms=7048 sig_ms=0 lines=29 sigst=KEEP keep_us=10
+flyingraven route r3 rc=0 ms=7256 sig_ms=0 lines=7 sigst=-
+flyingraven skel r3 rc=0 ms=7352 sig_ms=0 lines=29 sigst=-
+flyingraven load r3 rc=0 ms=7416 sig_ms=0 lines=30 sigst=-
+GATE flyingraven r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT dce3089f3ef2dbf41bf52b802db83f27-9b19f54ea9fdff06
+COLD machine_failure_inversion chainer_only=0 sig_miss_ms=94 export_py_ms=67.1 sig_hit_ms=64 sig_hit_inner_ms=36.7 csig_miss_ms=2 cexport_run_ms=25 cexport_rc=0 empty_run_ms=3 proofs_ms=16 gen_ms=21 capture_ms=947 capture_rc=0 mkreplay_ms=17
+machine_failure_inversion plain r1 rc=0 ms=926 sig_ms=0 lines=33 sigst=-
+machine_failure_inversion replay r1 rc=0 ms=87 sig_ms=1 lines=33 sigst=HIT
+machine_failure_inversion route r1 rc=0 ms=79 sig_ms=0 lines=11 sigst=-
+machine_failure_inversion skel r1 rc=0 ms=86 sig_ms=0 lines=25 sigst=-
+machine_failure_inversion load r1 rc=0 ms=95 sig_ms=0 lines=26 sigst=-
+GATE machine_failure_inversion r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+machine_failure_inversion load r2 rc=0 ms=81 sig_ms=0 lines=26 sigst=-
+machine_failure_inversion skel r2 rc=0 ms=78 sig_ms=0 lines=25 sigst=-
+machine_failure_inversion route r2 rc=0 ms=83 sig_ms=0 lines=11 sigst=-
+machine_failure_inversion replay r2 rc=0 ms=95 sig_ms=1 lines=33 sigst=HIT
+machine_failure_inversion plain r2 rc=0 ms=961 sig_ms=0 lines=33 sigst=-
+GATE machine_failure_inversion r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+machine_failure_inversion plain r3 rc=0 ms=870 sig_ms=0 lines=33 sigst=-
+machine_failure_inversion replay r3 rc=0 ms=71 sig_ms=2 lines=33 sigst=HIT
+machine_failure_inversion route r3 rc=0 ms=89 sig_ms=0 lines=11 sigst=-
+machine_failure_inversion skel r3 rc=0 ms=119 sig_ms=0 lines=25 sigst=-
+machine_failure_inversion load r3 rc=0 ms=112 sig_ms=0 lines=26 sigst=-
+GATE machine_failure_inversion r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT 3f88d3ae912c48ec1abb382291af3d47-ff1dac94b491b381
+COLD raveninduction chainer_only=0 sig_miss_ms=84 export_py_ms=58.8 sig_hit_ms=57 sig_hit_inner_ms=32.0 csig_miss_ms=1 cexport_run_ms=22 cexport_rc=0 empty_run_ms=3 proofs_ms=14 gen_ms=17 capture_ms=2736 capture_rc=0 mkreplay_ms=17
+raveninduction plain r1 rc=0 ms=2751 sig_ms=0 lines=20 sigst=-
+raveninduction replay r1 rc=0 ms=70 sig_ms=1 lines=20 sigst=HIT
+raveninduction route r1 rc=0 ms=68 sig_ms=0 lines=4 sigst=-
+raveninduction skel r1 rc=0 ms=68 sig_ms=0 lines=18 sigst=-
+raveninduction load r1 rc=0 ms=70 sig_ms=0 lines=19 sigst=-
+GATE raveninduction r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+raveninduction load r2 rc=0 ms=66 sig_ms=0 lines=19 sigst=-
+raveninduction skel r2 rc=0 ms=67 sig_ms=0 lines=18 sigst=-
+raveninduction route r2 rc=0 ms=68 sig_ms=0 lines=4 sigst=-
+raveninduction replay r2 rc=0 ms=68 sig_ms=2 lines=20 sigst=HIT
+raveninduction plain r2 rc=0 ms=2746 sig_ms=0 lines=20 sigst=-
+GATE raveninduction r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+raveninduction plain r3 rc=0 ms=2626 sig_ms=0 lines=20 sigst=-
+raveninduction replay r3 rc=0 ms=73 sig_ms=1 lines=20 sigst=HIT
+raveninduction route r3 rc=0 ms=67 sig_ms=0 lines=4 sigst=-
+raveninduction skel r3 rc=0 ms=66 sig_ms=0 lines=18 sigst=-
+raveninduction load r3 rc=0 ms=69 sig_ms=0 lines=19 sigst=-
+GATE raveninduction r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT ce6ac5db403a3dffa4f0f892825dc134-b489b4d5d9654c13
+COLD raveninduction_implication_pettachainer chainer_only=0 sig_miss_ms=83 export_py_ms=57.7 sig_hit_ms=59 sig_hit_inner_ms=34.0 csig_miss_ms=2 cexport_run_ms=22 cexport_rc=0 empty_run_ms=3 proofs_ms=14 gen_ms=17 capture_ms=753 capture_rc=0 mkreplay_ms=17
+raveninduction_implication_pettachainer plain r1 rc=0 ms=778 sig_ms=0 lines=15 sigst=-
+raveninduction_implication_pettachainer replay r1 rc=0 ms=80 sig_ms=1 lines=15 sigst=HIT
+raveninduction_implication_pettachainer route r1 rc=0 ms=79 sig_ms=0 lines=7 sigst=-
+raveninduction_implication_pettachainer skel r1 rc=0 ms=76 sig_ms=0 lines=13 sigst=-
+raveninduction_implication_pettachainer load r1 rc=0 ms=80 sig_ms=0 lines=14 sigst=-
+GATE raveninduction_implication_pettachainer r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+raveninduction_implication_pettachainer load r2 rc=0 ms=75 sig_ms=0 lines=14 sigst=-
+raveninduction_implication_pettachainer skel r2 rc=0 ms=74 sig_ms=0 lines=13 sigst=-
+raveninduction_implication_pettachainer route r2 rc=0 ms=78 sig_ms=0 lines=7 sigst=-
+raveninduction_implication_pettachainer replay r2 rc=0 ms=79 sig_ms=1 lines=15 sigst=HIT
+raveninduction_implication_pettachainer plain r2 rc=0 ms=888 sig_ms=0 lines=15 sigst=-
+GATE raveninduction_implication_pettachainer r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+raveninduction_implication_pettachainer plain r3 rc=0 ms=1081 sig_ms=0 lines=15 sigst=-
+raveninduction_implication_pettachainer replay r3 rc=0 ms=76 sig_ms=1 lines=15 sigst=HIT
+raveninduction_implication_pettachainer route r3 rc=0 ms=75 sig_ms=0 lines=7 sigst=-
+raveninduction_implication_pettachainer skel r3 rc=0 ms=75 sig_ms=0 lines=13 sigst=-
+raveninduction_implication_pettachainer load r3 rc=0 ms=77 sig_ms=0 lines=14 sigst=-
+GATE raveninduction_implication_pettachainer r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT d24fa4de862a8058225c8f197ec8255e-a15cc6f01a3ead31
+COLD s0_w2_wmtm chainer_only=1 sig_miss_ms=2971 export_py_ms=2945.3 sig_hit_ms=63 sig_hit_inner_ms=37.0 csig_miss_ms=287 cexport_run_ms=289 cexport_rc=0 empty_run_ms=3 proofs_ms=18 gen_ms=21 capture_ms=0 capture_rc=- mkreplay_ms=0
+s0_w2_wmtm plain r1 rc=0 ms=18724 sig_ms=0 lines=279 sigst=-
+s0_w2_wmtm replay r1 rc=0 ms=19143 sig_ms=1 lines=279 sigst=HIT
+GATE s0_w2_wmtm r1 replay_vs_plain=PASS capture_expanded_vs_plain=-
+KEEP s0_w2_wmtm after r1 (chainer)
+s0_w2_wmtm replay r2 rc=0 ms=18932 sig_ms=0 lines=279 sigst=KEEP keep_us=7
+s0_w2_wmtm plain r2 rc=0 ms=18671 sig_ms=0 lines=279 sigst=-
+GATE s0_w2_wmtm r2 replay_vs_plain=PASS capture_expanded_vs_plain=-
+s0_w2_wmtm plain r3 rc=0 ms=21420 sig_ms=0 lines=279 sigst=-
+s0_w2_wmtm replay r3 rc=0 ms=19965 sig_ms=0 lines=279 sigst=KEEP keep_us=11
+GATE s0_w2_wmtm r3 replay_vs_plain=PASS capture_expanded_vs_plain=-
+PUT 58dc8a5382c9277510404bd0beb6582c-0ae93684e091fdbb
+COLD s0_w3_benchgen chainer_only=0 sig_miss_ms=770 export_py_ms=742.5 sig_hit_ms=242 sig_hit_inner_ms=197.1 csig_miss_ms=54 cexport_run_ms=72 cexport_rc=0 empty_run_ms=3 proofs_ms=18 gen_ms=385 capture_ms=57835 capture_rc=0 mkreplay_ms=232
+s0_w3_benchgen plain r1 rc=0 ms=56180 sig_ms=0 lines=5200 sigst=-
+s0_w3_benchgen replay r1 rc=0 ms=312 sig_ms=19 lines=5200 sigst=HIT
+s0_w3_benchgen route r1 rc=0 ms=78 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen skel r1 rc=0 ms=304 sig_ms=0 lines=5197 sigst=-
+s0_w3_benchgen load r1 rc=0 ms=305 sig_ms=0 lines=5198 sigst=-
+GATE s0_w3_benchgen r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+s0_w3_benchgen load r2 rc=0 ms=273 sig_ms=0 lines=5198 sigst=-
+s0_w3_benchgen skel r2 rc=0 ms=264 sig_ms=0 lines=5197 sigst=-
+s0_w3_benchgen route r2 rc=0 ms=69 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen replay r2 rc=0 ms=280 sig_ms=18 lines=5200 sigst=HIT
+s0_w3_benchgen plain r2 rc=0 ms=55964 sig_ms=0 lines=5200 sigst=-
+GATE s0_w3_benchgen r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+s0_w3_benchgen plain r3 rc=0 ms=55889 sig_ms=0 lines=5200 sigst=-
+s0_w3_benchgen replay r3 rc=0 ms=279 sig_ms=18 lines=5200 sigst=HIT
+s0_w3_benchgen route r3 rc=0 ms=70 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen skel r3 rc=0 ms=268 sig_ms=0 lines=5197 sigst=-
+s0_w3_benchgen load r3 rc=0 ms=282 sig_ms=0 lines=5198 sigst=-
+GATE s0_w3_benchgen r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT e0b42e3c4220f38dd6f3b418c43a313a-ba8507cd2928fcb4
+COLD smokes chainer_only=0 sig_miss_ms=86 export_py_ms=62.1 sig_hit_ms=57 sig_hit_inner_ms=32.8 csig_miss_ms=1 cexport_run_ms=23 cexport_rc=0 empty_run_ms=3 proofs_ms=15 gen_ms=19 capture_ms=12710 capture_rc=0 mkreplay_ms=19
+smokes plain r1 rc=0 ms=12789 sig_ms=0 lines=39 sigst=-
+smokes replay r1 rc=0 ms=81 sig_ms=1 lines=39 sigst=HIT
+smokes route r1 rc=0 ms=76 sig_ms=0 lines=3 sigst=-
+smokes skel r1 rc=0 ms=75 sig_ms=0 lines=37 sigst=-
+smokes load r1 rc=0 ms=79 sig_ms=0 lines=38 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+smokes load r2 rc=0 ms=78 sig_ms=0 lines=38 sigst=-
+smokes skel r2 rc=0 ms=75 sig_ms=0 lines=37 sigst=-
+smokes route r2 rc=0 ms=77 sig_ms=0 lines=3 sigst=-
+smokes replay r2 rc=0 ms=74 sig_ms=1 lines=39 sigst=HIT
+smokes plain r2 rc=0 ms=12292 sig_ms=0 lines=39 sigst=-
+GATE smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+smokes plain r3 rc=0 ms=12189 sig_ms=0 lines=39 sigst=-
+smokes replay r3 rc=0 ms=70 sig_ms=1 lines=39 sigst=HIT
+smokes route r3 rc=0 ms=72 sig_ms=0 lines=3 sigst=-
+smokes skel r3 rc=0 ms=67 sig_ms=0 lines=37 sigst=-
+smokes load r3 rc=0 ms=69 sig_ms=0 lines=38 sigst=-
+GATE smokes r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT a4fa50ae64374024a19ff3429bd06ac8-e3b0c44298fc1c14
+COLD stationops_fold_inverse chainer_only=0 sig_miss_ms=92 export_py_ms=65.7 sig_hit_ms=64 sig_hit_inner_ms=36.8 csig_miss_ms=1 cexport_run_ms=26 cexport_rc=0 empty_run_ms=3 proofs_ms=16 gen_ms=21 capture_ms=542 capture_rc=0 mkreplay_ms=18
+stationops_fold_inverse plain r1 rc=0 ms=515 sig_ms=0 lines=16 sigst=-
+stationops_fold_inverse replay r1 rc=0 ms=503 sig_ms=1 lines=16 sigst=HIT
+stationops_fold_inverse route r1 rc=0 ms=487 sig_ms=0 lines=7 sigst=-
+stationops_fold_inverse skel r1 rc=0 ms=498 sig_ms=0 lines=16 sigst=-
+stationops_fold_inverse load r1 rc=0 ms=507 sig_ms=0 lines=17 sigst=-
+GATE stationops_fold_inverse r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+KEEP stationops_fold_inverse after r1 (chainer)
+stationops_fold_inverse load r2 rc=0 ms=523 sig_ms=0 lines=17 sigst=-
+stationops_fold_inverse skel r2 rc=0 ms=521 sig_ms=0 lines=16 sigst=-
+stationops_fold_inverse route r2 rc=0 ms=518 sig_ms=0 lines=7 sigst=-
+stationops_fold_inverse replay r2 rc=0 ms=487 sig_ms=0 lines=16 sigst=KEEP keep_us=6
+stationops_fold_inverse plain r2 rc=0 ms=449 sig_ms=0 lines=16 sigst=-
+GATE stationops_fold_inverse r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+stationops_fold_inverse plain r3 rc=0 ms=494 sig_ms=0 lines=16 sigst=-
+stationops_fold_inverse replay r3 rc=0 ms=511 sig_ms=0 lines=16 sigst=KEEP keep_us=6
+stationops_fold_inverse route r3 rc=0 ms=520 sig_ms=0 lines=7 sigst=-
+stationops_fold_inverse skel r3 rc=0 ms=547 sig_ms=0 lines=16 sigst=-
+stationops_fold_inverse load r3 rc=0 ms=548 sig_ms=0 lines=17 sigst=-
+GATE stationops_fold_inverse r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+PUT fd16efe6e5f5133b4e6a430744a2daf8-266f6db594d88900
+COLD toothbrush chainer_only=0 sig_miss_ms=92 export_py_ms=65.2 sig_hit_ms=60 sig_hit_inner_ms=34.2 csig_miss_ms=2 cexport_run_ms=23 cexport_rc=0 empty_run_ms=3 proofs_ms=16 gen_ms=19 capture_ms=1311 capture_rc=0 mkreplay_ms=19
+toothbrush plain r1 rc=0 ms=1164 sig_ms=0 lines=38 sigst=-
+toothbrush replay r1 rc=0 ms=75 sig_ms=1 lines=38 sigst=HIT
+toothbrush route r1 rc=0 ms=76 sig_ms=0 lines=18 sigst=-
+toothbrush skel r1 rc=0 ms=70 sig_ms=0 lines=36 sigst=-
+toothbrush load r1 rc=0 ms=71 sig_ms=0 lines=37 sigst=-
+GATE toothbrush r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+toothbrush load r2 rc=0 ms=70 sig_ms=0 lines=37 sigst=-
+toothbrush skel r2 rc=0 ms=70 sig_ms=0 lines=36 sigst=-
+toothbrush route r2 rc=0 ms=73 sig_ms=0 lines=18 sigst=-
+toothbrush replay r2 rc=0 ms=77 sig_ms=1 lines=38 sigst=HIT
+toothbrush plain r2 rc=0 ms=1203 sig_ms=0 lines=38 sigst=-
+GATE toothbrush r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+toothbrush plain r3 rc=0 ms=1202 sig_ms=0 lines=38 sigst=-
+toothbrush replay r3 rc=0 ms=78 sig_ms=1 lines=38 sigst=HIT
+toothbrush route r3 rc=0 ms=76 sig_ms=0 lines=18 sigst=-
+toothbrush skel r3 rc=0 ms=71 sig_ms=0 lines=36 sigst=-
+toothbrush load r3 rc=0 ms=72 sig_ms=0 lines=37 sigst=-
+GATE toothbrush r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+ACCEPT_DONE

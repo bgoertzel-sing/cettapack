@@ -1,0 +1,14 @@
+CLOSEDQ 0 rq=0 kb@q0 (SwitchGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 1 rq=2 kb@q2 (SwitchGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 2 rq=3 kb@q3 (SwitchGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 3 rq=4 kb@q4 (SwitchGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 4 rq=5 kb@q5 (SwitchGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 5 rq=6 priorityStrengthKb@q6 (StrengthPriorityGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 6 rq=7 priorityStrengthKb@q7 (StrengthPriorityGoal) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 7 rq=8 chainedPriorityKb@q8 (ChainedPriorityGoal) FALLBACK TV differs
+CLOSEDQ 8 rq=9 chainedPriorityKb@q9 (ChainedPriorityGoal) FALLBACK TV differs
+CLOSEDQ 9 rq=10 priorityNegKb@q10 (NegPriorityGoal) FALLBACK kernel has no answer
+CLOSEDQ 10 rq=11 priorityNegKb@q11 (NegPriorityGoal) FALLBACK kernel has no answer
+CLOSEDQ 11 rq=12 priorityNegKb@q12 (NegPriorityGoal) FALLBACK kernel has no answer
+CLOSEDQ 12 rq=13 incumbentPriorityKb@q13 (IncumbentGoal) FALLBACK TV differs
+CLOSEDQ 13 rq=14 incumbentPriorityKb@q14 (IncumbentGoal) FALLBACK TV differs

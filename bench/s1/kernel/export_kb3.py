@@ -139,6 +139,9 @@ P5_MAXC=int(os.environ.get('K3_P5_MAXC','4096')); P5_MAXM=int(os.environ.get('K3
 # derivations (bench/sc-cov budget sweep, evidence/p2b-2026-12-06/budget_sweep.txt)
 P57_BMIN=int(os.environ.get('K3_P57_BMIN','6')); P57_BPER=int(os.environ.get('K3_P57_BPER','2'))
 class Refuse(Exception): pass
+# p2c (t-2026-12-06-cettapack-sc-p2c-live): proof-form annotations for the live router (pool labels, FoldAll element
+# proofs). K3_P2C=0 turns them off (then the export is byte-identical to main 1217669).
+P2C=os.environ.get('K3_P2C','1')=='1'; FOLDG={}; CPUF=[]
 NUMI=re.compile(r'-?[0-9]+$'); NUMF=re.compile(r'-?[0-9]+\.[0-9]+(?:e[-+]?[0-9]+)?$')
 def num(t):
     # MeTTa number token -> int / float; None for a non-number. A float token must be in the printer's canonical form.
@@ -366,14 +369,21 @@ def p5_goal(kb,g,comp):
             if kind=='pool':
                 S_,j,leaf=JSRC[x]
                 if S_ in pools and (seen&fe)<=pools[S_]['fe']:
-                    pp=pools[S_]; pp['idx'].add(j); pp['fe']|=fe; seen|=fe; continue
+                    pp=pools[S_]; pp['idx'].add(j); pp['ord'].append(j); pp['fe']|=fe; seen|=fe; continue
                 if seen&fe: raise Refuse('p5-b evidence overlap outside a same-source pool in '+S(g))
-                pp={'S':S_,'idx':{j},'fe':set(fe),'first':x,'leaf':leaf}; pools[S_]=pp; parts.append(('pool',pp)); seen|=fe
+                pp={'S':S_,'idx':{j},'ord':[j],'fe':set(fe),'first':x,'leaf':leaf}; pools[S_]=pp; parts.append(('pool',pp)); seen|=fe
             else:
                 if seen&fe: raise Refuse('p5-b evidence overlap outside a same-source pool in '+S(g))
                 parts.append(('ind',x)); seen|=fe
         # a complete pool has the source TV, a partial pool the first marginal's TV; parts AND-folded left to right
         pn=[(p[1] if p[0]=='ind' else (p[1]['leaf'] if len(p[1]['idx'])==len(p[1]['S'])-1 else p[1]['first'])) for p in parts]
+        if P2C:
+            # p2c (proof form): a pool of >= 2 conjuncts from one And fact prints one (marginal-proj j SRC) per conjunct, in
+            # query order. The TV node is the source leaf (complete pool) or the first marginal (partial pool); an
+            # identity node X (one child) carries the label 'pool K j1 .. jK SRC' for the proof renderer. TV unchanged.
+            for k_,p in enumerate(parts):
+                if p[0]=='pool' and len(p[1]['ord'])>=2:
+                    pn[k_]=new('X @ 1 %d'%pn[k_],ev[pn[k_]],'pool %d %s %s'%(len(p[1]['ord']),' '.join(map(str,p[1]['ord'])),F[p[1]['S']][0]))
         e=U([x for _,x in combo])
         c=pn[0] if len(pn)==1 else new('A @ %d %s'%(len(pn),' '.join(map(str,pn))),e,'conjunction')
         if comp: c=new('M @ %d 1.0 1.0 0.0 1.0'%c,e,'by query-compound')   # P7 (b): query-compound MP, CTV((1,1),(0,1))
@@ -433,8 +443,9 @@ def fold_joins(body,b,pool,kb,gb,els):
         _,pat,var,init,fn,_,res=p; pat2=sub(pat,b); fk=fold_fn(fn)
         conj=list(pat2[1:]) if isinstance(pat2,tuple) and pat2[0]=='And' and len(pat2)>2 else [pat2]
         if P5 and any(unify_any(cj,x) for cj in conj for x in margs(kb)): raise Refuse('p7-c fold over marginal projections '+S(pat2))
-        vals=[]; used=[]
+        vals=[]; used=[]; sols=[]
         for sb in joins(conj,{},pool):
+            sols.append(sb)
             for a2 in [sub(cj,sb) for cj in conj]:
                 if hasv(a2): raise Refuse('p7-c unbound fold element '+S(a2))
                 ds=der[kb].get(a2,[]); npf=(1 if a2 in KB[kb]['facts'] else 0)+len(ds)
@@ -451,6 +462,7 @@ def fold_joins(body,b,pool,kb,gb,els):
             if type(init) is not str: raise Refuse('p7-c fold init '+S(init))
             tot=init
         nb=match(res,tot,b)
+        if P2C: FOLDG[(kb,S(pat2))]=[tuple(sub(cj,sb) for cj in conj) for sb in sols]
         if nb is not None: yield from fold_joins(body[1:],nb,pool,kb,gb+[('foldall-cpu',S(pat2))],els+used)
         return
     for a in cands(sub(p,b),pool):
@@ -464,16 +476,114 @@ def eval_folds(kb,FR):
             if hasv(h): raise Refuse('p7-c unbound fold result '+S(h))
             res.append((h,r,tuple(gb),tuple(els)))
     return res
+# p2c item 5 (stratified ground_fold). The legacy loop re-grounds the whole non-fold closure from scratch on every round
+# (ground_base(D0 + this round's fold results)), up to |fold rules| + 2 rounds. Here the closure is grounded once, and a
+# round's new fold results are first tried as a semi-naive delta against it (fold_feeds): if no non-fold rule, inversion
+# or projection can use them (the usual case: a fold result is a leaf, or a guard such as NotEqual blocks it), the closure
+# with them is exactly the old one plus the results, and fold_splice inserts them in the positions the legacy loop gives
+# them (D key order, derivation list order, atom insertion order), so the export stays byte-identical. Only when the
+# delta derives something (fold-on-fold through a rule) is the closure re-grounded, as before. The fold rules are then
+# re-evaluated only if a new result can match a fold rule's part (fold_reads). Refusals (no fixpoint, the cycle check
+# below) are unchanged. K3_FOLD_STRAT=0: the legacy loop.
+FOLD_STRAT=os.environ.get('K3_FOLD_STRAT','1')=='1'
+def unify_any(x,y):
+    # (p2c: defined before the module-level grounding loop, which fold_graph runs in)
+    # x, y patterns with variables (renamed apart): do they share an instance? (cheap: same head/arity, constants agree)
+    if isv(x) or isv(y): return True
+    if isinstance(x,tuple) and isinstance(y,tuple): return len(x)==len(y) and all(unify_any(a,b) for a,b in zip(x,y))
+    return x==y
+def fold_item(o): return (o[0],o[1]['nm'],tuple(o[2]))
+def fold_feeds(kb,k,BR,heads,An):
+    # can the non-fold closure An (grounded with rules BR) use any of these fold results?
+    new=[h for h in heads if h not in An]; old=[h for h in heads if h in An]
+    def cons(h):
+        for r in BR:
+            if any(unify_any(p,h) for p in r['parts']) or (r['kind'] in ('one','or') and unify_any(r['head'],h)): return True
+        return isinstance(h,tuple) and h[:1]==('Or',)
+    # an existing atom moved to a seed position changes the join order of any rule that reads it
+    if any(cons(h) for h in old): return True
+    if not new: return False
+    pool=list(An)+new; delta=set(new)
+    for h in new:
+        if isinstance(h,tuple) and h[:1]==('Or',): return True
+    for o in An:
+        if isinstance(o,tuple) and o[:1]==('Or',) and len(o)==3 and (o[1] in delta or o[2] in delta): return True
+    for r in BR:
+        if r['kind'] in ('kex','eres'):
+            if any(unify_any(p,h) for p in r['parts'] for h in new): return True
+            continue
+        if r['kind']=='ex':
+            if any(match(r['parts'][0],h,{}) is not None for h in new): return True
+            continue
+        for _ in joins(r['parts'],{},pool,delta,False): return True
+        if r['kind'] in ('one','or') and any(match(r['head'],h,{}) is not None for h in new): return True
+    return False
+def fold_reads(FR,heads):
+    # can a fold rule's body (its non-fold parts, its fold patterns' conjuncts) match one of these atoms?
+    for r in FR:
+        for p in r['parts']:
+            if is_compute(p): continue
+            if is_fold(p):
+                pat=p[1]; ps=list(pat[1:]) if isinstance(pat,tuple) and pat[0]=='And' and len(pat)>2 else [pat]
+            else: ps=[p]
+            if any(unify_any(q,h) for q in ps for h in heads): return True
+    return False
+def fold_splice(kb,k,D0,G,seed,Dg,Ag):
+    # der/AT as ground_base(D0 + seed) builds them, from the closure (Dg, Ag) grounded with D0 + G (G a subsequence of
+    # seed whose other items feed nothing): D keys = D0 keys, seed heads, then the iteration keys; each list = D0 entries,
+    # every seed derivation (seed order), then the iteration derivations; atoms = facts, P5 conjuncts, D0 keys + seed heads,
+    # then the closure's atoms in order
+    D0=D0 or {}; ng={}
+    for h,r,gb,_ in G: ng[h]=ng.get(h,0)+1
+    D={h:list(v) for h,v in D0.items()}
+    for h,r,gb,_ in seed: D.setdefault(h,[]).append(('mp',r,list(gb),None))
+    head=list(D)
+    for h,v in Dg.items(): D.setdefault(h,[]).extend(v[len(D0.get(h,()))+ng.get(h,0):])
+    atoms=OSet.fromkeys(k['facts'])
+    if P5:
+        for a in list(k['facts']):
+            if isinstance(a,tuple) and len(a)>2 and a[0]=='And' and not k['facts'][a][0].startswith('hyp'):
+                for x in a[1:]:
+                    if not hasv(x): atoms.add(x)
+    for h in head: atoms.add(h)
+    for a in Ag: atoms.add(a)
+    der[kb]=D; AT[kb]=atoms
+def subseq(G,seed):
+    it=iter(map(fold_item,seed)); return all(any(x==y for y in it) for x in map(fold_item,G))
+FSTAT={'full':0,'splice':0,'eval':0,'eval_skip':0}
 def ground_fold(kb,k,D0):
     FR=[r for r in k['rules'] if fold_rule(r)]; BR=[r for r in k['rules'] if not fold_rule(r)]; outs=[]
     key=lambda o: sorted((S(h),r['nm'],S(gb)) for h,r,gb,_ in o)
-    for rnd in range(len(FR)+2):
-        D={h:list(v) for h,v in (D0 or {}).items()}
-        for h,r,gb,_ in outs: D.setdefault(h,[]).append(('mp',r,list(gb),None))
-        ground_base(kb,k,D,BR); new_outs=eval_folds(kb,FR)
-        if key(new_outs)==key(outs): outs=new_outs; break
-        outs=new_outs
-    else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
+    if not FOLD_STRAT:
+        for rnd in range(len(FR)+2):
+            D={h:list(v) for h,v in (D0 or {}).items()}
+            for h,r,gb,_ in outs: D.setdefault(h,[]).append(('mp',r,list(gb),None))
+            ground_base(kb,k,D,BR); new_outs=eval_folds(kb,FR)
+            if key(new_outs)==key(outs): outs=new_outs; break
+            outs=new_outs
+        else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
+    else:
+        G=None; Dg=Ag=None; cur=None
+        for rnd in range(len(FR)+2):
+            seed=outs
+            if G is not None and subseq(G,seed):
+                gi=set(map(fold_item,G)); ex=[o for o in seed if fold_item(o) not in gi]
+                heads=[o[0] for o in ex]
+                if not fold_feeds(kb,k,BR,heads,Ag):
+                    fold_splice(kb,k,D0,G,seed,Dg,Ag); FSTAT['splice']+=1
+                    if fold_reads(FR,[o[0] for o in seed if cur is None or fold_item(o) not in cur]): new_outs=eval_folds(kb,FR); FSTAT['eval']+=1
+                    else: new_outs=outs; FSTAT['eval_skip']+=1   # no fold rule can see the new results: same evaluation
+                    cur=set(map(fold_item,seed))
+                    if key(new_outs)==key(outs): outs=new_outs; break
+                    outs=new_outs; continue
+            D={h:list(v) for h,v in (D0 or {}).items()}
+            for h,r,gb,_ in seed: D.setdefault(h,[]).append(('mp',r,list(gb),None))
+            ground_base(kb,k,D,BR); FSTAT['full']+=1; G=list(seed); Dg=der[kb]; Ag=AT[kb]; cur=set(map(fold_item,seed))
+            new_outs=eval_folds(kb,FR); FSTAT['eval']+=1
+            if key(new_outs)==key(outs): outs=new_outs; break
+            outs=new_outs
+        else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
+        if os.environ.get('K3_FOLD_TRACE'): sys.stderr.write('FOLDSTAT %s %r\n'%(kb,FSTAT))
     # (review 1 finding 1: at the fixpoint, outs is the last round's evaluation, so its element lists are the ones counted
     # against the final closure, including a fold's own result when it matches its pattern.)
     # cycle check: no fold may count an element whose derivation uses that fold's own result. A fold rule's derivation
@@ -726,11 +836,6 @@ def p9_side(kb,pat,ga,stored,inst):
         ch.append(new('M @ %d %r %r %r %r'%((l,)+P+N),{F[q][0],'rule:'+r2['nm']},'by '+r2['nm'])); nm.append('(by %s %s)'%(r2['nm'],F[q][0]))
     ck=(k.get('gen'),S(pat)); hit=ck in FCACHE; FCACHE.add(ck)
     return (new('F @ %d %s'%(len(ch),' '.join(map(str,ch))),U(ch),'fold'),'cpu' if hit else '(foldall-proof %s)'%' '.join(nm))
-def unify_any(x,y):
-    # x, y patterns with variables (renamed apart): do they share an instance? (cheap: same head/arity, constants agree)
-    if isv(x) or isv(y): return True
-    if isinstance(x,tuple) and isinstance(y,tuple): return len(x)==len(y) and all(unify_any(a,b) for a,b in zip(x,y))
-    return x==y
 def node(kb,a):
     key=(kb,a)
     if key in ids: return ids[key]
@@ -738,7 +843,9 @@ def node(kb,a):
     busy.add(key); src=[]; F=KB[kb]['facts']
     if P7_ON[0] and (is_compute(a) or (isinstance(a,tuple) and a[:1]==('foldall-cpu',))):
         # p2b P7 (b), (c): a cpu premise (Compute, or a FoldAll evaluated at export) is an AND part with TV (1, 1)
-        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; mp[i]+=' = '+S(a); USED57[0]=True; N57.add(i); return i
+        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; mp[i]+=' = '+S(a); USED57[0]=True; N57.add(i)
+        if P2C and a[:1]==('foldall-cpu',): CPUF.append((i,kb,a[1]))
+        return i
     if a in F: nm,s,c=F[a]; src.append(new('L @ %r %r'%(s,c),set() if nm.startswith('hyp') else {nm},nm))
     if a not in F and isinstance(a,tuple) and a[0] in ('And','Or') and len(a)>2:
         ch=[node(kb,x) for x in a[1:]]
@@ -807,7 +914,7 @@ def node(kb,a):
     ids[key]=i; mp[i]+=' = '+S(a); return i
 tests_q=[]
 for qi,(kb,pat,exp) in enumerate(tests):
-    ids.clear(); REFUSE.clear(); tests_q.append(qi); SRCS.clear(); USED57[0]=False
+    ids.clear(); REFUSE.clear(); tests_q.append(qi); SRCS.clear(); USED57[0]=False; CPUF.clear()
     if kb in KBREF and kbref_hits(kb,pat): REFUSE.append(KBREF[kb])
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
@@ -831,6 +938,23 @@ for qi,(kb,pat,exp) in enumerate(tests):
         if os.environ.get('K3_P57_TRACE'): sys.stderr.write('P57W %d w=%d budget=%s\n'%(qi,w57,b57))
         if not (isinstance(b57,str) and b57.isdigit() and int(b57)>=P57_BMIN+P57_BPER*w57): REFUSE.append('p57-c budget %s < %d + %d*%d'%(b57,P57_BMIN,P57_BPER,w57))
     if REFUSE: sys.stderr.write('REFUSED %d %s\n'%(qi,REFUSE[0])); ans=[]
+    if P2C and ans and CPUF:
+        # p2c (proof form): a FoldAll cpu premise prints (foldall-proof E1 .. En) over the proofs of the elements it counted
+        # (an element of an And pattern: (conjunction ..) of its conjuncts' proofs). The element nodes are added after the
+        # answer, the floor and the refusals are decided, so they change none of them; the kernel never evaluates them
+        # (no root depends on them). Label: 'cpu fold g1 .. gn', each group = comma-joined node ids, in counted order.
+        sv=list(REFUSE)
+        for i,kb2,ps in list(CPUF):
+            gs=FOLDG.get((kb2,ps))
+            if not gs: continue
+            enc=[]
+            for g in gs:
+                ns=[node(kb2,e) for e in g]
+                if None in ns: enc=None; break
+                enc.append(','.join(map(str,ns)))
+            lab='cpu fold '+' '.join(enc) if enc is not None else 'cpu fold?'
+            mp[i]='%d %s'%(i,lab)+mp[i][len('%d cpu'%i):]
+        REFUSE[:]=sv
     qs.append('Q %d %d %s'%(qi,len(ans),' '.join(map(str,ans)))); qm.append('Q %d %s %s exp %s'%(qi,kb,S(pat),exp))
 print('N %d'%len(out)); print('\n'.join(out+qs)); open(sys.argv[2],'w').write('\n'.join(mp+qm)+'\n')
 for u in sorted(unsup): sys.stderr.write('UNSUPPORTED '+u+'\n')

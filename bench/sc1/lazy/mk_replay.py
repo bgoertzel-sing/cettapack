@@ -36,13 +36,101 @@ def canon(e):
     return re.sub(r'\$V\d+', lambda v: m.setdefault(v.group(0), '$V%d' % len(m)), e)
 exp = []
 defs = {}
+# p2c (t-2026-12-06-cettapack-sc-p2c-live) open-query gate: (capq QX KERNEL-LIST CHAINER-ANSWERS) lines from the capture
+# (gen_lazy.py pln_capq.metta) are not program output; each decides whether open query QX is served natively.
+CAPQ = {}; CAPQC = {}
+P2C = os.environ.get('CETTAPACK_P2C', '1') != '0'
 for l in open(capout):
     l = l.rstrip('\n')
+    if P2C and l.startswith('(capq '): CAPQ.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
+    if P2C and l.startswith('(capqc '): CAPQC.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if not l.startswith('(cap '): exp.append(l); continue
     rest = l[len('(cap '):-1]
     j, lst = rest.split(' ', 1)
     defs[int(j)] = lst; exp.extend(canon(e) for e in elems(lst))
 t = open(pref + '.replay.tmpl').read()
+def unq(s):
+    assert s[0] == '"' and s[-1] == '"', s[:40]
+    o = []; i = 1
+    while i < len(s) - 1:
+        if s[i] == '\\': o.append(s[i + 1]); i += 2
+        else: o.append(s[i]); i += 1
+    return ''.join(o)
+def openq_decide(q, lines):
+    # serve iff every capture line for this query has a non-empty kernel list whose bound atoms equal the chainer's
+    # answer statements as a sequence (same atoms, same multiplicity, same order) and at most 64 answers
+    if not lines: return 'FALLBACK', 'query not evaluated on capture', 0, 0
+    v = None
+    for l in lines:
+        e = elems(l)
+        if len(e) != 4: return 'FALLBACK', 'malformed capq line', 0, 0
+        kl = elems(e[2]); kl = elems(kl[0]) if kl and kl[0].startswith('(') else []
+        ks = []
+        for a in kl:
+            ae = elems(a)
+            if len(ae) != 3 or ae[0] != 'ans' or not ae[1].startswith('"'): return 'FALLBACK', 'malformed kernel entry', 0, 0
+            ks.append(unq(ae[1]))
+        cs = []
+        for a in (elems(e[3]) if e[3].startswith('(') else []):
+            ae = elems(a) if a.startswith('(') else []
+            if len(ae) != 4 or ae[0] != ':': return 'FALLBACK', 'chainer answer not (: prf stmt tv)', len(ks), 0
+            cs.append(ae[2])
+        if v is not None and v != (ks, cs): return 'FALLBACK', 'capture lines differ', len(ks), len(cs)
+        v = (ks, cs)
+    ks, cs = v
+    if not ks: return 'FALLBACK', 'no kernel answer', 0, len(cs)
+    if len(ks) > 64: return 'FALLBACK', 'more than 64 kernel answers', len(ks), len(cs)
+    if ks == cs: return 'SERVE', 'bound atoms equal in order', len(ks), len(cs)
+    if sorted(ks) == sorted(cs): return 'FALLBACK', 'same bound atoms, different order', len(ks), len(cs)
+    return 'FALLBACK', 'bound atoms differ (kernel %d, chainer %d, common %d)' % (len(ks), len(cs), len(set(ks) & set(cs))), len(ks), len(cs)
+if P2C and os.path.exists(pref + '.openq.json'):
+    import json
+    OQ = json.load(open(pref + '.openq.json')); log = []
+    for q in OQ:
+        d, why, nk_, nc_ = openq_decide(q, CAPQ.get(q['qx'], []))
+        log.append('OPENQ %d rq=%d %s %s %s kernel=%d chainer=%d %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, nk_, nc_, why))
+        assert t.count('(pln-qx %d)' % q['qx']) == 1, q['qx']
+        t = t.replace('(pln-qx %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['qo'], 1)
+    open(pref + '.openq.log', 'w').write(''.join(x + '\n' for x in log))
+    assert '(pln-qx ' not in t
+def closedq_decide(q, lines):
+    # serve iff every capture line for this query prints a non-empty native answer list identical (same printed atoms,
+    # same order, same multiplicity) to the chainer's answer list
+    if not lines: return 'FALLBACK', 'query not evaluated on capture'
+    v = None
+    for l in lines:
+        e = elems(l)
+        if len(e) != 6: return 'FALLBACK', 'malformed capqc line'
+        if v is not None and v != tuple(e[2:6]): return 'FALLBACK', 'capture lines differ'
+        v = tuple(e[2:6])
+    N, K, nat, ch = v
+    if N == '0': return 'FALLBACK', 'kernel has no answer'
+    if K != N: return 'FALLBACK', 'kernel answer without a proof fact (proof form not rendered; guard prefix %s of %s)' % (K, N)
+    if nat == '()': return 'FALLBACK', 'native join or pattern unify gave no answer'
+    if nat == ch: return 'SERVE', 'native answers equal the chainer answers'
+    # the printer numbers variables across the whole capqc line; the program prints each answer atom on its own, numbered
+    # from $V0, so compare answers element by element with per-element numbering (canon), as the expanded capture does
+    ne = [canon(a) for a in elems(nat)]; ce = [canon(a) for a in elems(ch)] if ch.startswith('(') else []
+    if ne == ce: return 'SERVE', 'native answers equal the chainer answers (variables renumbered per answer)'
+    if sorted(ne) == sorted(ce): return 'FALLBACK', 'same answers, different order'
+    nst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
+    cst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
+    ntv = [elems(a)[3] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
+    ctv = [elems(a)[3] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
+    if len(ne) != len(ce): return 'FALLBACK', 'answer count differs (native %d, chainer %d)' % (len(ne), len(ce))
+    if nst == cst and ntv == ctv: return 'FALLBACK', 'proof differs (statement and TV equal)'
+    if nst == cst: return 'FALLBACK', 'TV differs'
+    return 'FALLBACK', 'answers differ'
+if P2C and os.path.exists(pref + '.closedq.json'):
+    import json
+    CQ = json.load(open(pref + '.closedq.json')); log = []
+    for q in CQ:
+        d, why = closedq_decide(q, CAPQC.get(q['qx'], []))
+        log.append('CLOSEDQ %d rq=%d %s %s %s %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, why))
+        assert t.count('(pln-qc %d)' % q['qx']) == 1, q['qx']
+        t = t.replace('(pln-qc %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['fb'], 1)
+    open(pref + '.closedq.log', 'w').write(''.join(x + '\n' for x in log))
+    assert '(pln-qc ' not in t
 need = t.count('!(pln-replay ')
 assert sorted(defs) == list(range(need)), ('capture lines', len(defs), 'directives', need)
 # replay data are plain atoms (pln-rep J (r1 r2 ...)), not one function definition per directive:

@@ -1,0 +1,5 @@
+CLOSEDQ 0 rq=0 queryAddsKb@q0 (A) SERVE native answers equal the chainer answers
+CLOSEDQ 1 rq=1 queryAddsKb@q1 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 queryAddsKb@q2 (And (A) (B)) SERVE native answers equal the chainer answers
+CLOSEDQ 3 rq=3 queryAddsKb2@q3 (And (A) (B)) SERVE native answers equal the chainer answers
+CLOSEDQ 4 rq=4 queryAddsKb3@q4 (And (A) (B)) SERVE native answers equal the chainer answers

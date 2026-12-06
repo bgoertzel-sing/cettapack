@@ -1,0 +1,1 @@
+OPENQ 0 rq=6 predicateLogicOpenOrKb (Or (P $x) (Q $x)) FALLBACK kernel=0 chainer=2 no kernel answer

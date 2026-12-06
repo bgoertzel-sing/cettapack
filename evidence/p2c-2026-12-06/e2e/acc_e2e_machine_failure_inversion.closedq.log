@@ -1,0 +1,8 @@
+CLOSEDQ 0 rq=0 machineForwardKb@q0 (Or
+            (Defective press)
+            (UpstreamFailure press)) SERVE native answers equal the chainer answers
+CLOSEDQ 1 rq=1 machineForwardKb@q1 (NoOutput press) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 machineInverseKb@q2 (Or
+            (Defective press)
+            (UpstreamFailure press)) SERVE native answers equal the chainer answers
+CLOSEDQ 3 rq=3 machineInverseKb@q3 (Defective press) SERVE native answers equal the chainer answers

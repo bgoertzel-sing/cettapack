@@ -1,0 +1,8 @@
+CLOSEDQ 0 rq=0 existentialExampleKb@q0 (ExistentialClaim
+         (And
+            (Cat (exists-slot 0))
+            (Chases fido (exists-slot 0)))) SERVE native answers equal the chainer answers
+CLOSEDQ 1 rq=1 existentialExampleKb@q1 (KnownWitnessDisjunction fido) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 existentialExampleKb@q2 (OtherWitnessEstimate fido) SERVE native answers equal the chainer answers
+CLOSEDQ 3 rq=3 existentialExampleKb@q3 (KnownWitnessDisjunction fido) SERVE native answers equal the chainer answers
+CLOSEDQ 4 rq=4 existentialExampleKb@q4 (OtherWitnessEstimate fido) SERVE native answers equal the chainer answers

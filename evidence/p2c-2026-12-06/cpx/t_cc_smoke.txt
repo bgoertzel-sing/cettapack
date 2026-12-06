@@ -1,0 +1,7 @@
+# t_cc_p2c smoke 2026-12-06T21:23:10Z (gcc -O2 -ffp-contract=off t_cc.c cpx_cache.c cpx_exp.c cpx_term.c cpx_util.c -lm)
+MISS 2b9dad07d7b115814a08a6413acf4d9e-2c38e22183ef134b sig_ms=0.95 export_ms=0.09 /home/openclaw/research-agent/projects/cettapack/scratch/p2c/cpx/cc_smoke/2b9dad07d7b115814a08a6413acf4d9e-2c38e22183ef134b/kb.dag
+HIT 2b9dad07d7b115814a08a6413acf4d9e-2c38e22183ef134b sig_ms=1.00 export_ms=0.00 /home/openclaw/research-agent/projects/cettapack/scratch/p2c/cpx/cc_smoke/2b9dad07d7b115814a08a6413acf4d9e-2c38e22183ef134b/kb.dag
+CACHE_ENTRY_BYTE_EQ_PY tests/test_query_materialize
+MISS 8fc90c8d611c9994840a7977b4955279-58211983529a329e sig_ms=0.19 export_ms=1.98 /home/openclaw/research-agent/projects/cettapack/scratch/p2c/cpx/cc_smoke/8fc90c8d611c9994840a7977b4955279-58211983529a329e/kb.dag
+HIT 8fc90c8d611c9994840a7977b4955279-58211983529a329e sig_ms=0.20 export_ms=0.00 /home/openclaw/research-agent/projects/cettapack/scratch/p2c/cpx/cc_smoke/8fc90c8d611c9994840a7977b4955279-58211983529a329e/kb.dag
+CACHE_ENTRY_BYTE_EQ_PY pytests/py_acceptance_s10_t2

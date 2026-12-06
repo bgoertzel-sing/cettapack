@@ -1,0 +1,2 @@
+CLOSEDQ 0 rq=0 kb@q0 (Friend alice bob) FALLBACK kernel has no answer
+CLOSEDQ 1 rq=2 directVariableHeadKb@q2 (Observed alice) SERVE native answers equal the chainer answers
