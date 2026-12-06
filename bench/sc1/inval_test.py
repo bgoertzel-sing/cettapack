@@ -8,7 +8,12 @@ whitespace edit keeps sig and qsig; a query edit keeps sig and changes qsig.
 """
 import sys, os, random, argparse, subprocess, filecmp, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sigcache import tok, tops, S, is_query, signature
+from sigcache import tok, parse, S, is_query, signature, qkb, get_or_build
+tops = parse   # p1a review 3 item 5: sigcache has no tops; parse(tok(src)) gives the same top-level list ('!' tokens kept)
+def sig3(p, exporter, kernel, deny):
+    # sigcache.signature now returns a dict and takes one deny file; adapt to the (sig, query-sig, info) triple
+    d = [x for x in deny if x]; assert len(d) <= 1, 'one --deny file (sigcache.signature takes one)'
+    r = signature(p, exporter, kernel, deny=d[0] if d else None); return r['sig'], r['dyn'], r
 def emit(fs): return ''.join(('!' if f == '!' else S(f) + '\n') for f in fs)
 def body(f): return f[2] if isinstance(f, list) and len(f) == 3 and f[0] == 'compileadd' and isinstance(f[2], list) and f[2][:1] == [':'] else None
 def main():
@@ -39,20 +44,21 @@ def main():
     with open(k2, 'ab') as o: o.write(b'\0sc-p1 rebuilt kernel build id\n')
     V.append(('kernel-rebuild', emit(fs), k2))
     base_p = os.path.join(a.work, 'base.metta'); open(base_p, 'w').write(emit(fs))
-    s0, q0, _ = signature(base_p, a.exporter, a.kernel, a.deny)
+    s0, q0, _ = sig3(base_p, a.exporter, a.kernel, a.deny)
     ctl = os.path.join(a.work, 'ctl_ws.metta'); open(ctl, 'w').write('; comment\n' + emit(fs).replace('\n', '\n\n'))
-    s1, q1, _ = signature(ctl, a.exporter, a.kernel, a.deny); print('control ws/comment: sig_same=%s qsig_same=%s' % (s1 == s0, q1 == q0))
+    s1, q1, _ = sig3(ctl, a.exporter, a.kernel, a.deny); print('control ws/comment: sig_same=%s qsig_same=%s' % (s1 == s0, q1 == q0))
     qi = [i for i, f in enumerate(fs) if is_query(f)]
     if qi:
-        g = list(fs); g[qi[0]] = ['collapse', ['query', '1', 'scInvalKb', [':', '$p', 'scInvalQ', '$tv']]] ; qc = os.path.join(a.work, 'ctl_q.metta'); open(qc, 'w').write(emit(g))
-        s2, q2, _ = signature(qc, a.exporter, a.kernel, a.deny); print('control query edit: sig_same=%s qsig_changed=%s' % (s2 == s0, q2 != q0))
+        # the static signature keys each query by its KB (QUERY@kb), so the control edit keeps the query's KB
+        kq = qkb(fs[qi[0]]); g = list(fs); g[qi[0]] = ['collapse', ['query', '1', kq, [':', '$p', 'scInvalQ', '$tv']]] ; qc = os.path.join(a.work, 'ctl_q.metta'); open(qc, 'w').write(emit(g))
+        s2, q2, _ = sig3(qc, a.exporter, a.kernel, a.deny); print('control query edit: sig_same=%s qsig_changed=%s' % (s2 == s0, q2 != q0))
     seen = {s0: 'base'}; ok = stale = 0; cache = os.path.join(a.work, 'cache')
     for lab, text, kern in V:
-        p = os.path.join(a.work, 'v.metta'); open(p, 'w').write(text); s, q, _ = signature(p, a.exporter, kern, a.deny)
+        p = os.path.join(a.work, 'v.metta'); open(p, 'w').write(text); s, q, _ = sig3(p, a.exporter, kern, a.deny)
         fresh = s not in seen; seen.setdefault(s, lab)
-        fl = ['--exporter', a.exporter, '--kernel', kern] + sum((['--deny', d] for d in a.deny), [])
-        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sigcache.py'), 'build', p, cache] + fl +
-                       ['--dag-out', os.path.join(a.work, 'c.dag'), '--map-out', os.path.join(a.work, 'c.map')], check=True, stdout=subprocess.DEVNULL)
+        # sigcache has no 'build' subcommand any more: build in-process, then copy the cached dag/map
+        _, _, cdag, cmap, _ = get_or_build(p, cache, a.exporter, kern, None, ([d for d in a.deny if d] or [None])[0])
+        shutil.copyfile(cdag, os.path.join(a.work, 'c.dag')); shutil.copyfile(cmap, os.path.join(a.work, 'c.map'))
         with open(os.path.join(a.work, 'd.dag'), 'w') as o:
             subprocess.run([sys.executable, a.exporter, p, os.path.join(a.work, 'd.map')], stdout=o, check=True, env=dict(os.environ, PYTHONHASHSEED='0'))
         same = filecmp.cmp(os.path.join(a.work, 'c.dag'), os.path.join(a.work, 'd.dag'), False) and filecmp.cmp(os.path.join(a.work, 'c.map'), os.path.join(a.work, 'd.map'), False)
