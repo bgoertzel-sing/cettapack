@@ -15,6 +15,12 @@ long jsg_count_iters, jsg_count_zero, jsg_count_bigiters;
 
 static char g_err[256];
 const char *jsg_last_error(void) { return g_err; }
+/* S6 plan-time budget: 0 = unlimited.  A plan over budget is refused before
+ * its arena is allocated; jsg_last_error_kind() tells why (JSG_ERR_*). */
+static long g_max_work = 0, g_max_table = 0;
+static int g_errkind = 0;
+void jsg_set_budget(long max_work, long max_table) { g_max_work = max_work; g_max_table = max_table; }
+int jsg_last_error_kind(void) { return g_errkind; }
 static void *xmalloc(size_t n) { void *p = malloc(n ? n : 1); if (!p) { fprintf(stderr, "jsg: out of memory\n"); abort(); } return p; }
 static void *xcalloc(size_t n, size_t s) { void *p = calloc(n ? n : 1, s ? s : 1); if (!p) { fprintf(stderr, "jsg: out of memory\n"); abort(); } return p; }
 static void *xrealloc(void *p, size_t n) { p = realloc(p, n ? n : 1); if (!p) { fprintf(stderr, "jsg: out of memory\n"); abort(); } return p; }
@@ -44,6 +50,15 @@ int jsg_model_add_factor(jsg_model *m, int nv, const int *vars, const double *ta
   f->nv = nv; f->vars = xmalloc(sizeof(int) * nv); memcpy(f->vars, vars, sizeof(int) * nv);
   f->size = size; f->tab = xmalloc(sizeof(double) * size); memcpy(f->tab, table, sizeof(double) * size);
   return m->nf++;
+}
+int jsg_model_add_factors(jsg_model *m, int nf, const int *nv, const int *vars, const double *tabs) {
+  for (int f = 0; f < nf; f++) {
+    long sz = 1;
+    if (jsg_model_add_factor(m, nv[f], vars, tabs) < 0) return -(f + 1);
+    for (int i = 0; i < nv[f]; i++) sz *= m->card[vars[i]];
+    vars += nv[f]; tabs += sz;
+  }
+  return 0;
 }
 void jsg_model_free(jsg_model *m) {
   if (!m) return;
@@ -134,6 +149,7 @@ static int new_op(jsg_plan *p, int kind, int nin, const int *inreg, int outns, c
   for (int k = 0; k < nin; k++) { o->inreg[k] = inreg[k]; for (int j = 0; j < n; j++) o->ist[k * n + j] = region_stride(p, inreg[k], vars[j]); }
   o->iters = iters;
   p->st.work_units += iters * (nin + 1);
+  if (p->st.work_units > (1L << 60)) p->st.work_units = 1L << 60;
   return p->nops++;
 }
 
@@ -146,8 +162,11 @@ typedef uint64_t word;
 /* h hidden vars (local ids 0..h-1), adjacency bit matrix adj (h rows of W words).
  * Fills order[] and clique lists (cl[pos] = vars of the clique formed by order[pos],
  * excluding the variable itself, in local ids). */
-static void elim_order(int h, int W, word *adj, const int *lcard, int degcap,
-                       int *order, int **nbr, int *nnbr) {
+/* Returns the number of positions ordered: h, or pos + 1 when maxlog > 0 and
+ * the clique of position pos has more than exp(maxlog) states (S6: the
+ * table budget is refused as soon as the order shows it). */
+static int elim_order(int h, int W, word *adj, const int *lcard, int degcap, double maxlog,
+                      int *order, int **nbr, int *nnbr) {
   int *alive = xmalloc(sizeof(int) * h), *deg = xcalloc(h, sizeof(int)), *dirty = xmalloc(sizeof(int) * h);
   long *fill = xmalloc(sizeof(long) * h); double *wgt = xmalloc(sizeof(double) * h);
   word *alivem = xcalloc(W, sizeof(word));
@@ -161,22 +180,26 @@ static void elim_order(int h, int W, word *adj, const int *lcard, int degcap,
     wgt[v] = wg; }
   int *nb = xmalloc(sizeof(int) * h);
   for (int pos = 0; pos < h; pos++) {
-    /* rescore dirty capped candidates */
-    for (int v = 0; v < h; v++) if (alive[v] && dirty[v]) {
-      dirty[v] = 0;
-      word *rv = adj + (long)v * W;
-      if (deg[v] > degcap) { fill[v] = -1; continue; }
-      long f2 = 0;
-      for (int w = 0; w < W; w++) { word x = rv[w]; while (x) { int u = w * 64 + __builtin_ctzll(x); x &= x - 1;
-        word *ru = adj + (long)u * W; long c = 0;
-        for (int t = 0; t < W; t++) c += __builtin_popcountll(rv[t] & ~ru[t]);
-        f2 += c - 1; /* minus u itself */ } }
-      fill[v] = f2 / 2;
-    }
+    /* one ascending pass over the alive set: rescore dirty capped candidates
+     * and keep the best (least fill, then least clique weight, then lowest index) */
     int best = -1;
-    for (int v = 0; v < h; v++) if (alive[v] && fill[v] >= 0) {
-      if (best < 0 || fill[v] < fill[best] || (fill[v] == fill[best] && wgt[v] < wgt[best] - 1e-12)) best = v;
-    }
+    for (int aw = 0; aw < W; aw++) { word am = alivem[aw]; while (am) { int v = aw * 64 + __builtin_ctzll(am); am &= am - 1;
+      if (dirty[v]) {
+        dirty[v] = 0;
+        word *rv = adj + (long)v * W;
+        if (deg[v] > degcap) { fill[v] = -1; continue; }
+        long f2 = 0;
+        int wlo = 0, whi = W - 1;                 /* rv & ~ru is zero outside rv's nonzero words */
+        while (wlo < W && !rv[wlo]) wlo++;
+        while (whi > wlo && !rv[whi]) whi--;
+        for (int w = wlo; w <= whi && w < W; w++) { word x = rv[w]; while (x) { int u = w * 64 + __builtin_ctzll(x); x &= x - 1;
+          word *ru = adj + (long)u * W; long c = 0;
+          for (int t = wlo; t <= whi; t++) c += __builtin_popcountll(rv[t] & ~ru[t]);
+          f2 += c - 1; /* minus u itself */ } }
+        fill[v] = f2 / 2;
+      }
+      if (fill[v] >= 0 && (best < 0 || fill[v] < fill[best] || (fill[v] == fill[best] && wgt[v] < wgt[best] - 1e-12))) best = v;
+    } }
     if (best < 0) for (int v = 0; v < h; v++) if (alive[v]) {
       if (best < 0 || deg[v] < deg[best] || (deg[v] == deg[best] && wgt[v] < wgt[best] - 1e-12)) best = v;
     }
@@ -185,19 +208,29 @@ static void elim_order(int h, int W, word *adj, const int *lcard, int degcap,
     int k = 0;
     for (int w = 0; w < W; w++) { word x = rv[w]; while (x) { nb[k++] = w * 64 + __builtin_ctzll(x); x &= x - 1; } }
     nbr[pos] = xmalloc(sizeof(int) * (k ? k : 1)); memcpy(nbr[pos], nb, sizeof(int) * k); nnbr[pos] = k;
+    if (maxlog > 0 && wgt[v] > maxlog + 1e-9) {
+      free(alive); free(deg); free(dirty); free(fill); free(wgt); free(alivem); free(nb); free(lc);
+      return pos + 1;
+    }
     /* connect neighbours; mark vars adjacent to both ends of a new edge dirty */
     for (int a = 0; a < k; a++) for (int b = a + 1; b < k; b++) {
       int x = nb[a], y = nb[b];
       word *rx = adj + (long)x * W, *ry = adj + (long)y * W;
       if (!BIT(rx, y)) {
         SETB(rx, y); SETB(ry, x); deg[x]++; deg[y]++; wgt[x] += lc[y]; wgt[y] += lc[x];
-        for (int t = 0; t < W; t++) { word c = rx[t] & ry[t]; while (c) { dirty[t * 64 + __builtin_ctzll(c)] = 1; c &= c - 1; } }
+        /* a common neighbour z outside N(v) loses exactly one missing pair (x, y)
+         * and nothing else changes around it: update its fill count in place
+         * (same value a rescore would give); neighbours of v are rescored */
+        for (int t = 0; t < W; t++) { word c = rx[t] & ry[t]; while (c) { int z = t * 64 + __builtin_ctzll(c); c &= c - 1;
+          if (z == v || dirty[z]) continue;
+          if (BIT(rv, z)) dirty[z] = 1; else if (fill[z] > 0) fill[z]--; } }
       }
     }
     for (int a = 0; a < k; a++) { int x = nb[a]; CLRB(adj + (long)x * W, v); deg[x]--; wgt[x] -= lc[v]; dirty[x] = 1; }
     memset(rv, 0, sizeof(word) * W); alive[v] = 0; CLRB(alivem, v);
   }
   free(alive); free(deg); free(dirty); free(fill); free(wgt); free(alivem); free(nb); free(lc);
+  return h;
 }
 
 /* ---------------- compile ---------------- */
@@ -230,7 +263,7 @@ static int add_reduce(jsg_plan *p, int nv, const int *vars, const double *tab, c
 
 jsg_plan *jsg_compile(const jsg_model *m, int nobs, const int *obsvars,
                       int nq, const int *qvars, int npairs, const int *pairs, int fan, int degcap) {
-  g_err[0] = 0;
+  g_err[0] = 0; g_errkind = 0;
   if (fan <= 0) fan = 12;
   if (fan < 2) fan = 2;
   if (fan > 4096) fan = 4096;
@@ -263,6 +296,36 @@ jsg_plan *jsg_compile(const jsg_model *m, int nobs, const int *obsvars,
     if (p->qindex[a] < 0) { p->qindex[a] = nall; allq[nall++] = a; }
     if (p->qindex[b] < 0) { p->qindex[b] = nall; allq[nall++] = b; }
   }
+  /* hidden variables and interaction graph */
+  int *loc = xmalloc(sizeof(int) * N), h = 0;
+  for (int v = 0; v < N; v++) loc[v] = obsidx[v] < 0 ? h++ : -1;
+  int *hv = xmalloc(sizeof(int) * (h ? h : 1)), *lcard = xmalloc(sizeof(int) * (h ? h : 1));
+  for (int v = 0; v < N; v++) if (loc[v] >= 0) { hv[loc[v]] = v; lcard[loc[v]] = p->card[v]; }
+  p->st.nhidden = h;
+  int W = (h + 63) / 64; if (W == 0) W = 1;
+  word *adj = xcalloc((size_t)(h ? h : 1) * W, sizeof(word));
+  /* edges from the factor scopes minus observed vars (the reduced regions'
+   * scopes), so the order and the S6 table check come before any reduction */
+  for (int f = 0; f < m->nf; f++) {
+    const factor_t *fa = &m->f[f];
+    for (int i = 0; i < fa->nv; i++) { int x = loc[fa->vars[i]]; if (x < 0) continue;
+      for (int j = i + 1; j < fa->nv; j++) { int y = loc[fa->vars[j]]; if (y < 0) continue;
+        SETB(adj + (long)x * W, y); SETB(adj + (long)y * W, x); } }
+  }
+  int *order = xmalloc(sizeof(int) * (h ? h : 1)), **nbr = xmalloc(sizeof(int *) * (h ? h : 1)), *nnbr = xmalloc(sizeof(int) * (h ? h : 1));
+  int nord = elim_order(h, W, adj, lcard, degcap, g_max_table > 0 ? log((double)g_max_table) : 0.0, order, nbr, nnbr);
+  free(adj);
+  if (nord < h) {                 /* S6: a clique above the table budget; refused before any op or arena */
+    int pos = nord - 1; long states = lcard[order[pos]];
+    for (int k = 0; k < nnbr[pos]; k++) states = states > (1L << 48) ? (1L << 48) : states * lcard[nbr[pos][k]];
+    g_errkind = JSG_ERR_TABLE;
+    snprintf(g_err, sizeof g_err, "clique of %d vars, %ld states > %ld (at elimination step %d of %d)",
+             nnbr[pos] + 1, states, g_max_table, nord, h);
+    p->st.max_clique_vars = nnbr[pos] + 1; p->st.max_clique_states = states;
+    for (int i = 0; i < nord; i++) free(nbr[i]);
+    free(nbr); free(nnbr); free(order); free(loc); free(hv); free(lcard); free(allq);
+    goto fail2;
+  }
   /* evidence reduction entries: model factors, then one clamp slot per pair */
   p->red = xcalloc(m->nf + npairs + 1, sizeof(reduce_t));
   p->fid2red = xmalloc(sizeof(int) * (m->nf + 1));
@@ -273,25 +336,6 @@ jsg_plan *jsg_compile(const jsg_model *m, int nobs, const int *obsvars,
     for (int j = 0; j < p->card[a]; j++) ones[j] = 1.0;
     p->clampred[i] = add_reduce(p, 1, &a, ones, obsidx); free(ones);
   }
-  /* hidden variables and interaction graph */
-  int *loc = xmalloc(sizeof(int) * N), h = 0;
-  for (int v = 0; v < N; v++) loc[v] = obsidx[v] < 0 ? h++ : -1;
-  int *hv = xmalloc(sizeof(int) * (h ? h : 1)), *lcard = xmalloc(sizeof(int) * (h ? h : 1));
-  for (int v = 0; v < N; v++) if (loc[v] >= 0) { hv[loc[v]] = v; lcard[loc[v]] = p->card[v]; }
-  p->st.nhidden = h;
-  int W = (h + 63) / 64; if (W == 0) W = 1;
-  word *adj = xcalloc((size_t)(h ? h : 1) * W, sizeof(word));
-  for (int r = 0; r < p->nred; r++) {
-    reduce_t *e = &p->red[r]; if (e->reg < 0) continue;
-    region_t *g = &p->reg[e->reg];
-    for (int i = 0; i < g->ns; i++) for (int j = i + 1; j < g->ns; j++) {
-      int x = loc[g->scope[i]], y = loc[g->scope[j]];
-      SETB(adj + (long)x * W, y); SETB(adj + (long)y * W, x);
-    }
-  }
-  int *order = xmalloc(sizeof(int) * (h ? h : 1)), **nbr = xmalloc(sizeof(int *) * (h ? h : 1)), *nnbr = xmalloc(sizeof(int) * (h ? h : 1));
-  elim_order(h, W, adj, lcard, degcap, order, nbr, nnbr);
-  free(adj);
   int *posof = xmalloc(sizeof(int) * (h ? h : 1));
   for (int i = 0; i < h; i++) posof[order[i]] = i;
   /* buckets: clique of order[pos] = {v} u nbr; parent = earliest-eliminated neighbour */
@@ -302,10 +346,20 @@ jsg_plan *jsg_compile(const jsg_model *m, int nobs, const int *obsvars,
     clq[pos] = xmalloc(sizeof(int) * (nnbr[pos] + 1)); nclq[pos] = 0;
     clq[pos][nclq[pos]++] = hv[order[pos]];
     for (int k = 0; k < nnbr[pos]; k++) {
-      int u = nbr[pos][k]; clq[pos][nclq[pos]++] = hv[u]; states *= lcard[u];
+      int u = nbr[pos][k]; clq[pos][nclq[pos]++] = hv[u]; states = states > (1L << 48) ? (1L << 48) : states * lcard[u];
       if (par < 0 || posof[u] < par) par = posof[u];
     }
     parent[pos] = par;
+    if (g_max_table > 0 && states > g_max_table) {
+      g_errkind = JSG_ERR_TABLE;
+      snprintf(g_err, sizeof g_err, "clique of %d vars, %ld states > %ld", nclq[pos], states, g_max_table);
+      if (states > p->st.max_clique_states) p->st.max_clique_states = states;
+      for (int i = 0; i <= pos; i++) free(clq[i]);
+      for (int i = 0; i < h; i++) free(nbr[i]);
+      free(nbr); free(nnbr); free(clq); free(nclq); free(order); free(posof); free(parent);
+      free(loc); free(hv); free(lcard); free(allq);
+      goto fail2;
+    }
     if (nclq[pos] > MAXCV) { snprintf(g_err, sizeof g_err, "clique of %d vars exceeds %d", nclq[pos], MAXCV); goto fail2; }
     if (nclq[pos] > p->st.max_clique_vars) p->st.max_clique_vars = nclq[pos];
     if (states > p->st.max_clique_states) p->st.max_clique_states = states;
@@ -405,6 +459,14 @@ fail3:
   goto fail2;
   }
 done:
+  if (g_max_work > 0 && p->st.work_units > g_max_work) {
+    g_errkind = JSG_ERR_WORK;
+    snprintf(g_err, sizeof g_err, "%ld work units > %ld", p->st.work_units, g_max_work);
+    for (int i = 0; i < h; i++) { free(nbr[i]); free(clq[i]); }
+    free(nbr); free(nnbr); free(clq); free(nclq); free(order); free(posof); free(parent);
+    free(loc); free(hv); free(lcard); free(allq);
+    goto fail2;
+  }
   p->arena = xcalloc(p->arena_n, sizeof(double));
   p->regdirty = xcalloc(p->nreg, sizeof(int));
   p->cons_off = xcalloc(p->nreg + 1, sizeof(int));

@@ -35,6 +35,8 @@ import jsg  # noqa: E402
 import owners  # noqa: E402
 
 K_DEFAULT = 800          # DECISIONS.md: the joint tier's k
+BUDGET_WORK = 10 ** 7    # S6: plan-time work cap W (sum over ops of |C| * (in(C) + 1))
+BUDGET_TABLE = 1 << 22   # S6: largest clique table, states
 FANIN_SPLIT = 6          # compounds wider than this are split into a balanced tree of exact sub-compounds
 OPS = ("And", "Or", "Not")
 
@@ -176,8 +178,10 @@ class Kernel:
     """JointInfer over PLN statement text.  add_rules() once, tell() the facts
     of labelled cases as they arrive, ask(case facts, query atoms) per round."""
 
-    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None, relevance=True):
+    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None, relevance=True,
+                 budget=(BUDGET_WORK, BUDGET_TABLE)):
         self.k, self.fan, self.degcap, self.fanin_split = k, fan, degcap, fanin_split
+        self.budget = budget                      # S6: (W, table max) for jsg.Plan, or None
         if stated_branch not in ("shared", "local"):
             raise ValueError("stated_branch: shared | local")
         self.stated_branch = stated_branch          # C5 (shared, default) or master's reading (local)
@@ -537,8 +541,16 @@ class Kernel:
         t2 = time.perf_counter(); self.t["prune_key"] += t2 - t1
         sh = self.plans.get(key)
         if sh is None:
-            plan = jsg.Plan(model, self.fan, self.degcap) if kv else None
-            sh = {"key": key, "plan": plan, "roots": roots, "softs": softs, "nobs": len(obsvars),
+            # S6 router: the planner refuses a shape over budget (plan-time work
+            # sum |C| * (in + 1) > W, or a clique table > table_max states)
+            # before allocating it; its queries are declined, route-tagged.
+            budget_decline = None
+            try:
+                plan = jsg.Plan(model, self.fan, self.degcap, budget=self.budget) if kv else None
+            except jsg.BudgetError as b:
+                plan, budget_decline = None, (b.kind, b.detail)
+                self.n["budget_declines"] += 1
+            sh = {"key": key, "plan": plan, "budget": budget_decline, "roots": roots, "softs": softs, "nobs": len(obsvars),
                   "root_vals": {}, "qroots": [(v[0], v[1], o[1], v[2]) for o, v in sorted(qroots.items(), key=str)],
                   "stats": plan.stats() if plan else {}, "text": text}
             self.plans[key] = sh
@@ -546,6 +558,8 @@ class Kernel:
             self.t["plan"] += time.perf_counter() - t2
         else:
             self.n["plan_key_hits"] += 1
+        if sh["budget"] is not None:
+            qmap = {a: (("decline",) + sh["budget"] if m[0] == "var" else m) for a, m in qmap.items()}
         return {"shape": sh, "qmap": qmap, "emap": emap, "guard": guard}
 
     def _guard(self, names, factors, obs, find, zc):
