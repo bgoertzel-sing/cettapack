@@ -41,6 +41,8 @@ RANDOM -> PASS
 PLN (pln.py vs oracles/pln_owner_enum.py, randpln_owners seeds 1-200)
 shared queries 596, impossible 3 (agree), sets with latents 160, max nodes 2, mismatched kinds 0, worst 2.2e-16
 local  queries 596, impossible 3 (agree), sets with latents 0, max nodes 0, mismatched kinds 0, worst 4.4e-16
+stv shared queries 170 (sets skipped, oracle > 3 s: 2), mismatched kinds 0, worst S 1.7e-16, V 2.2e-16, confidence 2.1e-13
+stv local  queries 155 (sets skipped, oracle > 3 s: 7), mismatched kinds 0, worst S 1.7e-16, V 3.9e-16, confidence 2.1e-13
 PLN -> PASS
 
 MINIMAL (one node fewer than the rule)
@@ -50,4 +52,4 @@ k=8, Beta(2,2)                                     dS 5.0e-06  dV 1.6e-08
 k=10, Beta(31,71)                                  dS 9.9e-13  dV 2.5e-15
 k=6, population Beta(4,6) + rule branch Beta(9,2)  dS 1.1e-06  dV 1.0e-08
 
-S3 CHECK -> PASS (10.6s)
+S3 CHECK -> PASS (86.0s)

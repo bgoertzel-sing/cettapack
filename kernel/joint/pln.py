@@ -803,6 +803,103 @@ class Kernel:
         self.t["answer"] += time.perf_counter() - t3
         return answers
 
+    # ---- S3: strength and master's confidence (uncached) ----
+    def stv(self, case_facts, queries, case=None, scope="component"):
+        """(S, V, confidence) per query, as master's event_node_answer: every
+        uncertain parameter (a root's population law Beta(n1+1, n0+1), a c < 1
+        branch) is an owner, integrated by owners.py (Gauss latents; per-grid
+        or doubled model for E[N^2], E[NZ], E[Z^2]).  scope="component": the
+        query's component (joined through shared owners), as master's discovery
+        reaches it; scope="graph": every grounded component with a query or
+        evidence.  Returns {atom: ("stv", S, V, conf) | ("decline", tag, detail)
+        | ("impossible",)}.  Not cached: one model per call."""
+        queries = [parse(q) if isinstance(q, str) else tuple(q) for q in queries]
+        if case is None:
+            case = queries[0][-1]
+        ev_hard, soft, ids = {}, [], set()
+        for line in case_facts:
+            fid, atom, s_, c_ = parse_fact(line)
+            if fid in ids:
+                continue
+            ids.add(fid)
+            if c_ >= 1.0 and s_ in (0.0, 1.0):
+                if ev_hard.setdefault(atom, int(s_)) != int(s_):
+                    return {q: ("impossible",) for q in queries}
+            else:
+                soft.append((fid, atom, branch_mean(s_, c_, self.k)[0]))
+        try:
+            node = self._ground(queries, list(ev_hard) + [a for _, a, _ in soft])
+            names, factors, bad, obs, qv, impossible, var, ties = self._model(case, node, ev_hard, soft, queries)
+        except Decline as d:
+            return {q: ("decline", d.tag, d.detail) for q in queries}
+        if impossible:
+            return {q: ("impossible",) for q in queries}
+        parent = list(range(len(names)))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]; x = parent[x]
+            return x
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+        orep = {}
+        for f in factors:
+            for v in f[0][1:]:
+                union(f[0][0], v)
+            if f[4] is not None and self._shareable(f[4]):
+                union(orep.setdefault(f[4], f[0][0]), f[0][0])
+        for v, w in ties:
+            union(v, w)
+        out = {}
+        for q, qvar in zip(queries, qv):
+            if qvar in obs:
+                out[q] = ("stv", float(obs[qvar]), 0.0, 1.0); continue
+            rq = find(qvar)
+            if any(find(v) == rq for v in bad):
+                why = next(bad[v] for v in bad if find(v) == rq)
+                out[q] = ("decline",) + tuple(why); continue
+            if scope == "graph":
+                comps = {find(v) for v in list(obs) + [qvar]} | {find(f[0][0]) for f in factors if f[2] == "soft"}
+            else:
+                comps = {rq}
+            vs = sorted(v for v in range(len(names)) if find(v) in comps)
+            ren = {v: i for i, v in enumerate(vs)}
+            olaws, oix = [], {}
+
+            def own(key, law):
+                if key not in oix:
+                    oix[key] = len(olaws); olaws.append(list(law))
+                return oix[key]
+            model = {"card": [2] * len(vs), "factors": [], "owners": olaws,
+                     "evidence": [[ren[v], x] for v, x in sorted(obs.items()) if v in ren]}
+            for fi, f in enumerate(factors):
+                if find(f[0][0]) not in comps:
+                    continue
+                scope_ = [ren[v] for v in f[0]]
+                if f[2] == "root":
+                    k = own(("root", f[3], fi), self.root_law(f[3], case))
+                    tab = ["1-t%d" % k, "t%d" % k]
+                elif f[2] == "cpt" and f[4] is not None:
+                    r = self.rule_by_name[f[4][1]]
+                    tab = list(f[1])
+                    for b, law, j in ((0, r.law0, 0), (1, r.law1, 2)):
+                        if law is not None:
+                            key = ("rule", r.name, b) if self._shareable(f[4]) else ("rule", r.name, b, fi)
+                            k = own(key, law)
+                            tab[j], tab[j + 1] = "1-t%d" % k, "t%d" % k
+                else:
+                    tab = list(f[1])
+                model["factors"].append({"vars": scope_, "table": tab})
+            try:
+                a = owners.evaluate_owner_model(model, ren[qvar], True, self.k, self.qmax)
+            except owners.OwnerDecline as d:
+                out[q] = ("decline", d.tag, d.detail); continue
+            out[q] = ("impossible",) if a.get("impossible") else ("stv", a["S"], a["V"], a["confidence"])
+        return out
+
     def summary(self):
         shapes = [s for s in self.plans.values() if s["plan"] is not None]
         return {"plans": self.n["plans"], "plan_key_hits": self.n["plan_key_hits"], "front_miss": self.n["front_miss"],

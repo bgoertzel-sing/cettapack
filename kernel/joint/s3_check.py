@@ -11,10 +11,11 @@ RANDOM     the S0 owner-variant random models (fixtures/randmodels.py):
            (models with <= 12 hidden bits)
 PLN        the compiler (pln.py) on 200 random statement sets with shared rule
            owners (fixtures/randpln_owners.py) against oracles/pln_owner_enum.py,
-           C5 (shared) and master's reading (local); impossible evidence must agree
+           C5 (shared) and master's reading (local); impossible evidence must agree;
+           Kernel.stv (S, V, confidence) against the oracle's exact moments (60 sets)
 MINIMAL    one Gauss node fewer than the rule gives must change the answer
 """
-import json, math, os, sys, time
+import json, math, os, signal, sys, time
 from fractions import Fraction as F
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -157,7 +158,12 @@ def random_models():
     return ok
 
 
+def _alarm(*_):
+    raise TimeoutError
+
+
 def pln_sets():
+    signal.signal(signal.SIGALRM, _alarm)
     import pln
     from fixtures import randpln_owners
     from oracles import pln_owner_enum
@@ -185,6 +191,34 @@ def pln_sets():
         ok = ok and bad == 0 and worst <= 1e-12
         print("%-6s queries %d, impossible %d (agree), sets with latents %d, max nodes %d, mismatched kinds %d, worst %.1e" %
               (mode, nq, nimp, nlat, maxn, bad, worst))
+    # confidence: Kernel.stv (every uncertain parameter an owner) against the
+    # oracle's exact moments, both modes, scope "graph" (the oracle's graph)
+    for mode in ("shared", "local"):
+        w = {"S": 0.0, "V": 0.0, "conf": 0.0}; nq = 0; bad = 0; skipped = 0
+        for seed in range(1, 61):
+            g = randpln_owners.generate(seed)
+            qs = [pln.parse(q) for q in g["queries"]]
+            k = pln.Kernel(stated_branch=mode); k.add_rules(g["rules"]); k.tell(g["told"])
+            a = k.stv(g["case_facts"], qs, scope="graph")
+            signal.alarm(3)                       # the exact moment oracle is exponential: skip sets it cannot do in 3 s
+            try:
+                ex = pln_owner_enum.posterior(g["rules"], g["told"], g["case_facts"], qs, g["case"], stated_branch=mode, moments=True)
+            except TimeoutError:
+                skipped += 1; continue
+            finally:
+                signal.alarm(0)
+            for q in qs:
+                if ex is None:
+                    bad += a[q][0] != "impossible"; continue
+                if a[q][0] != "stv":
+                    bad += 1; continue
+                S, V, conf, _ = exact_answer(ex[q])
+                w["S"] = max(w["S"], abs(a[q][1] - S)); w["V"] = max(w["V"], abs(a[q][2] - V))
+                w["conf"] = max(w["conf"], abs(a[q][3] - conf)); nq += 1
+            k.close()
+        ok = ok and bad == 0 and w["S"] <= 1e-12 and w["V"] <= 1e-12 and w["conf"] <= 1e-9
+        print("stv %-6s queries %d (sets skipped, oracle > 3 s: %d), mismatched kinds %d, worst S %.1e, V %.1e, confidence %.1e" %
+              (mode, nq, skipped, bad, w["S"], w["V"], w["conf"]))
     print("PLN -> %s" % ("PASS" if ok else "FAIL"))
     return ok
 

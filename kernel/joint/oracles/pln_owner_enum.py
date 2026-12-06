@@ -83,8 +83,11 @@ def _law(s, c, k):
     return (a, b), a / (a + b)
 
 
-def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shared"):
-    """{query: Fraction} or None (impossible evidence)."""
+def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shared", moments=False):
+    """{query: Fraction} or None (impossible evidence).  moments=True: every
+    uncertain parameter is an owner (roots: their population law
+    Beta(n1+1, n0+1); c < 1 branches), and the answer per query is
+    {"S", "EN", "EZ", "ENN", "ENZ", "EZZ"} in exact rationals."""
     k = Fraction(k)
     texts = [sexp(x) for x in rules]
     facts = [sexp(x) for x in case_facts]
@@ -118,8 +121,10 @@ def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shar
             for j, (law, mean) in enumerate(laws):
                 if law is None:
                     br.append(("c", mean))
-                elif stated_branch == "local":
+                elif stated_branch == "local" and not moments:
                     br.append(("c", mean))
+                elif stated_branch == "local":
+                    br.append(("o", len(owners))); owners.append(law)
                 else:
                     if j not in shared_ix:
                         shared_ix[j] = len(owners); owners.append(law)
@@ -159,6 +164,14 @@ def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shar
         n0 = sum(1 for v in cs.values() if v == {0})
         return Fraction(n1 + 1, n1 + n0 + 2)
     rates = {a: rate(a) for a in atoms if a not in prod}
+    rown = {}
+    if moments:                                  # roots as owners with their population law
+        for a in atoms:
+            if a not in prod:
+                cs = counts.get(a[:-1], {})
+                n1 = sum(1 for v in cs.values() if v == {1})
+                n0 = sum(1 for v in cs.values() if v == {0})
+                rown[a] = len(owners); owners.append((Fraction(n1 + 1), Fraction(n0 + 1)))
     no = len(owners)
     Z, N = {}, {q: {} for q in queries}
     free = [a for a in atoms if a not in hard]
@@ -175,6 +188,9 @@ def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shar
                     continue
                 m = x
             else:
+                if a in rown:
+                    ex[2 * rown[a] + (0 if w[a] else 1)] += 1
+                    continue
                 m = rates[a]
             p *= m if w[a] else 1 - m
             if p == 0:
@@ -201,4 +217,19 @@ def posterior(rules, told, case_facts, queries, case, k=800, stated_branch="shar
     ez = E(Z)
     if ez == 0:
         return None
-    return {q: E(N[q]) / ez for q in queries}
+    if not moments:
+        return {q: E(N[q]) / ez for q in queries}
+
+    def mul(p1, p2):
+        r = {}
+        for e1, c1 in p1.items():
+            for e2, c2 in p2.items():
+                e = tuple(x + y for x, y in zip(e1, e2))
+                r[e] = r.get(e, 0) + c1 * c2
+        return r
+    ezz = E(mul(Z, Z))
+    out = {}
+    for q in queries:
+        en = E(N[q])
+        out[q] = {"S": en / ez, "EN": en, "EZ": ez, "ENN": E(mul(N[q], N[q])), "ENZ": E(mul(N[q], Z)), "EZZ": ezz}
+    return out
