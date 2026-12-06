@@ -476,13 +476,15 @@ def eval_folds(kb,FR):
             if hasv(h): raise Refuse('p7-c unbound fold result '+S(h))
             res.append((h,r,tuple(gb),tuple(els)))
     return res
-# p2c item 5 (stratified ground_fold). The fold dependency graph is built once per KB (fold_graph). A fold rule is
-# TERMINAL when its result feeds nothing: no rule premise, no fold pattern, no inverted rule head unifies with its head,
-# and the head is not an Or atom (no projection). Terminal results cannot change the non-fold closure, so the closure is
-# grounded without them (one ground_base per stratum of feeding folds; none at all when every fold is terminal, the
-# usual case) and they are spliced into it afterwards, in exactly the positions the legacy loop gives them (D key order,
-# derivation list order, atom insertion order), so the export is byte-identical. A round whose feeding-fold seed equals
-# the previous round's is not re-grounded (same closure, same evaluation). K3_FOLD_STRAT=0: the legacy loop.
+# p2c item 5 (stratified ground_fold). The legacy loop re-grounds the whole non-fold closure from scratch on every round
+# (ground_base(D0 + this round's fold results)), up to |fold rules| + 2 rounds. Here the closure is grounded once, and a
+# round's new fold results are first tried as a semi-naive delta against it (fold_feeds): if no non-fold rule, inversion
+# or projection can use them (the usual case: a fold result is a leaf, or a guard such as NotEqual blocks it), the closure
+# with them is exactly the old one plus the results, and fold_splice inserts them in the positions the legacy loop gives
+# them (D key order, derivation list order, atom insertion order), so the export stays byte-identical. Only when the
+# delta derives something (fold-on-fold through a rule) is the closure re-grounded, as before. The fold rules are then
+# re-evaluated only if a new result can match a fold rule's part (fold_reads). Refusals (no fixpoint, the cycle check
+# below) are unchanged. K3_FOLD_STRAT=0: the legacy loop.
 FOLD_STRAT=os.environ.get('K3_FOLD_STRAT','1')=='1'
 def unify_any(x,y):
     # (p2c: defined before the module-level grounding loop, which fold_graph runs in)
@@ -490,37 +492,53 @@ def unify_any(x,y):
     if isv(x) or isv(y): return True
     if isinstance(x,tuple) and isinstance(y,tuple): return len(x)==len(y) and all(unify_any(a,b) for a,b in zip(x,y))
     return x==y
-def fold_graph(k,FR):
-    # premises that consume atoms (Compute parts consume none; a FoldAll part consumes the atoms its pattern matches)
-    prem=[]
-    for r in k['rules']:
+def fold_item(o): return (o[0],o[1]['nm'],tuple(o[2]))
+def fold_feeds(kb,k,BR,heads,An):
+    # can the non-fold closure An (grounded with rules BR) use any of these fold results?
+    new=[h for h in heads if h not in An]; old=[h for h in heads if h in An]
+    def cons(h):
+        for r in BR:
+            if any(unify_any(p,h) for p in r['parts']) or (r['kind'] in ('one','or') and unify_any(r['head'],h)): return True
+        return isinstance(h,tuple) and h[:1]==('Or',)
+    # an existing atom moved to a seed position changes the join order of any rule that reads it
+    if any(cons(h) for h in old): return True
+    if not new: return False
+    pool=list(An)+new; delta=set(new)
+    for h in new:
+        if isinstance(h,tuple) and h[:1]==('Or',): return True
+    for o in An:
+        if isinstance(o,tuple) and o[:1]==('Or',) and len(o)==3 and (o[1] in delta or o[2] in delta): return True
+    for r in BR:
+        if r['kind'] in ('kex','eres'):
+            if any(unify_any(p,h) for p in r['parts'] for h in new): return True
+            continue
+        if r['kind']=='ex':
+            if any(match(r['parts'][0],h,{}) is not None for h in new): return True
+            continue
+        for _ in joins(r['parts'],{},pool,delta,False): return True
+        if r['kind'] in ('one','or') and any(match(r['head'],h,{}) is not None for h in new): return True
+    return False
+def fold_reads(FR,heads):
+    # can a fold rule's body (its non-fold parts, its fold patterns' conjuncts) match one of these atoms?
+    for r in FR:
         for p in r['parts']:
             if is_compute(p): continue
             if is_fold(p):
-                pat=p[1]; prem.extend(list(pat[1:]) if isinstance(pat,tuple) and pat[0]=='And' and len(pat)>2 else [pat])
-            else: prem.append(p)
-    invh=[r['head'] for r in k['rules'] if r['kind'] in ('one','or')]
-    T=set()
-    for r in FR:
-        h=r['head']
-        if isinstance(h,tuple) and h[:1]==('Or',): continue
-        if any(unify_any(h,p) for p in prem) or any(unify_any(h,x) for x in invh): continue
-        T.add(r['nm'])
-    return T
-def fold_splice(kb,k,D0,seed):
-    # rebuild der/AT as ground_base(D0 + seed) would: D keys = D0 keys, seed heads, then the iteration keys; each list =
-    # D0 entries, every seed derivation (seed order), then the iteration derivations of the closure grounded without the
-    # terminal seeds; atoms = facts, P5 conjuncts, D0 keys + seed heads, then the closure's atoms in order
-    Dn=der[kb]; An=AT[kb]; D0=D0 or {}
-    nts={}
-    for h,r,gb,_ in seed:
-        if r['nm'] not in FT[0]: nts[h]=nts.get(h,0)+1
+                pat=p[1]; ps=list(pat[1:]) if isinstance(pat,tuple) and pat[0]=='And' and len(pat)>2 else [pat]
+            else: ps=[p]
+            if any(unify_any(q,h) for q in ps for h in heads): return True
+    return False
+def fold_splice(kb,k,D0,G,seed,Dg,Ag):
+    # der/AT as ground_base(D0 + seed) builds them, from the closure (Dg, Ag) grounded with D0 + G (G a subsequence of
+    # seed whose other items feed nothing): D keys = D0 keys, seed heads, then the iteration keys; each list = D0 entries,
+    # every seed derivation (seed order), then the iteration derivations; atoms = facts, P5 conjuncts, D0 keys + seed heads,
+    # then the closure's atoms in order
+    D0=D0 or {}; ng={}
+    for h,r,gb,_ in G: ng[h]=ng.get(h,0)+1
     D={h:list(v) for h,v in D0.items()}
     for h,r,gb,_ in seed: D.setdefault(h,[]).append(('mp',r,list(gb),None))
     head=list(D)
-    for h,v in Dn.items():
-        it=v[len(D0.get(h,()))+nts.get(h,0):]
-        D.setdefault(h,[]).extend(it)
+    for h,v in Dg.items(): D.setdefault(h,[]).extend(v[len(D0.get(h,()))+ng.get(h,0):])
     atoms=OSet.fromkeys(k['facts'])
     if P5:
         for a in list(k['facts']):
@@ -528,14 +546,15 @@ def fold_splice(kb,k,D0,seed):
                 for x in a[1:]:
                     if not hasv(x): atoms.add(x)
     for h in head: atoms.add(h)
-    for a in An: atoms.add(a)
+    for a in Ag: atoms.add(a)
     der[kb]=D; AT[kb]=atoms
-FT=[set()]
+def subseq(G,seed):
+    it=iter(map(fold_item,seed)); return all(any(x==y for y in it) for x in map(fold_item,G))
+FSTAT={'full':0,'splice':0,'eval':0,'eval_skip':0}
 def ground_fold(kb,k,D0):
     FR=[r for r in k['rules'] if fold_rule(r)]; BR=[r for r in k['rules'] if not fold_rule(r)]; outs=[]
     key=lambda o: sorted((S(h),r['nm'],S(gb)) for h,r,gb,_ in o)
-    FT[0]=fold_graph(k,FR) if FOLD_STRAT else set()
-    if not FT[0]:
+    if not FOLD_STRAT:
         for rnd in range(len(FR)+2):
             D={h:list(v) for h,v in (D0 or {}).items()}
             for h,r,gb,_ in outs: D.setdefault(h,[]).append(('mp',r,list(gb),None))
@@ -544,19 +563,27 @@ def ground_fold(kb,k,D0):
             outs=new_outs
         else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
     else:
-        prev=None; seed=[]
+        G=None; Dg=Ag=None; cur=None
         for rnd in range(len(FR)+2):
-            seed=outs; nt=[(h,r['nm'],gb) for h,r,gb,_ in outs if r['nm'] not in FT[0]]
-            if nt!=prev:
-                D={h:list(v) for h,v in (D0 or {}).items()}
-                for h,r,gb,_ in outs:
-                    if r['nm'] not in FT[0]: D.setdefault(h,[]).append(('mp',r,list(gb),None))
-                ground_base(kb,k,D,BR); new_outs=eval_folds(kb,FR); prev=nt
-            else: new_outs=outs   # same closure as the previous round: same evaluation
+            seed=outs
+            if G is not None and subseq(G,seed):
+                gi=set(map(fold_item,G)); ex=[o for o in seed if fold_item(o) not in gi]
+                heads=[o[0] for o in ex]
+                if not fold_feeds(kb,k,BR,heads,Ag):
+                    fold_splice(kb,k,D0,G,seed,Dg,Ag); FSTAT['splice']+=1
+                    if fold_reads(FR,[o[0] for o in seed if cur is None or fold_item(o) not in cur]): new_outs=eval_folds(kb,FR); FSTAT['eval']+=1
+                    else: new_outs=outs; FSTAT['eval_skip']+=1   # no fold rule can see the new results: same evaluation
+                    cur=set(map(fold_item,seed))
+                    if key(new_outs)==key(outs): outs=new_outs; break
+                    outs=new_outs; continue
+            D={h:list(v) for h,v in (D0 or {}).items()}
+            for h,r,gb,_ in seed: D.setdefault(h,[]).append(('mp',r,list(gb),None))
+            ground_base(kb,k,D,BR); FSTAT['full']+=1; G=list(seed); Dg=der[kb]; Ag=AT[kb]; cur=set(map(fold_item,seed))
+            new_outs=eval_folds(kb,FR); FSTAT['eval']+=1
             if key(new_outs)==key(outs): outs=new_outs; break
             outs=new_outs
         else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
-        fold_splice(kb,k,D0,seed)
+        if os.environ.get('K3_FOLD_TRACE'): sys.stderr.write('FOLDSTAT %s %r\n'%(kb,FSTAT))
     # (review 1 finding 1: at the fixpoint, outs is the last round's evaluation, so its element lists are the ones counted
     # against the final closure, including a fold's own result when it matches its pattern.)
     # cycle check: no fold may count an element whose derivation uses that fold's own result. A fold rule's derivation
