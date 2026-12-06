@@ -204,11 +204,12 @@ CLOSEDQ=P2C and os.environ.get('CETTAPACK_P2C_CLOSEDQ','1')!='0'; CLOSEDQ_L=[]
 # (no deferral, no replay); only the directive queries are answered in place.
 DEFQ=any((not f.startswith('!')) and '(query ' in f for f in tops(src))
 print('query in a definition: %s (compileadds kept in place)'%DEFQ if DEFQ else 'query in a definition: no',file=sys.stderr)
+RGF=[]   # p2d: the compileadd forms of each route group, in order
 def rflush():
     global rcur
     if rcur:
         G=len(rgroups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
-        rgroups.append((p,len(rcur))); rcur=[]
+        rgroups.append((p,len(rcur))); RGF.append(list(rcur)); rcur=[]
 T_=tops(src); LASTBANG=max([i for i,x in enumerate(T_) if x.startswith('!')] or [-1]); WRITEQ=[]; NCAPW=[0]; P2D_ING=[]
 def hdr():
     global rloaded
@@ -323,6 +324,27 @@ if P2C and (OPENQ or CLOSEDQ_L):
     cap.insert(1,CQ)
     if CLOSEDQ_L: cap.insert(1,'\n'.join(PF))   # the replay's proof facts: the closed-query check joins with them
 if P2D and NCAPW[0]: cap.insert(1,p2d_state.capw_metta(P2D_IMG))
+# p2d (item 3): deferred compileadds as data atoms (pln-dc G J KB ATOM) in the routed files, run by pln-run-dc without
+# import!. Measured on explicit_exists: one import! of a group file costs about 28 ms (9 groups: 540 ms against 300 ms
+# for the same compileadds run in place); data atoms load like the replay data. A compileadd form that is not exactly
+# (compileadd KB ATOM) keeps the import path for the whole file.
+def dc_split(f):
+    x=f[len('!(compileadd '):-1].strip()
+    if not x: return None
+    e=term_end(x,0) if x[0]=='(' else len(re.match(r'[^\s()]+',x).group(0)); kb=x[:e]; a=x[e:].strip()
+    if not a or a[0]!='(' or term_end(a,0)!=len(a) or '"' in f: return None   # (term_end does not skip strings)
+    return kb,a
+P2D_DC=P2D and bool(RGF) and all(dc_split(f) for g in RGF for f in g)
+if P2D_DC:
+    DC=['(pln-dc %d %d %s %s)'%((G,J)+dc_split(f)) for G,g in enumerate(RGF) for J,f in enumerate(g)]
+    DCR=['(= (pln-run-dc $g $j $n) (if (< $j $n) (let $l (collapse (match &self (pln-dc $g $j $k $a) ($k $a))) (let ($k2 $a2) (car-atom $l) (let $_ (collapse (compileadd $k2 $a2)) (pln-run-dc $g (+ $j 1) $n)))) done))']
+    LZI='(let $i (import! &self $p) (pln-run-deferred $g 0 $n))'
+    for L_ in (route,tmpl):
+        k_=next(i for i,x in enumerate(L_) if x.startswith('(= (pln-load-args)'))
+        assert L_[k_-1]==LZ and LZ.count(LZI)==1
+        L_[k_-1]=LZ.replace(LZI,'(pln-run-dc $g 0 $n)')
+        L_[k_+1:k_+1]=DCR+DC
+print('p2d: deferred compileadds as data atoms: %s'%('yes (%d)'%sum(len(g) for g in RGF) if P2D_DC else 'no'),file=sys.stderr) if P2D else None
 if P2D: open(outp+'.p2dmodel.json','w').write(json.dumps(p2d_state.state_model(P2D_IMG),indent=0)+'\n')
 if P2D:
     print('p2d: %d directives ingest the deferred compileadds first%s; %d routed queries instrumented for writes'%(len(P2D_ING),''.join(' [d%d %s]'%x for x in P2D_ING),NCAPW[0]),file=sys.stderr)

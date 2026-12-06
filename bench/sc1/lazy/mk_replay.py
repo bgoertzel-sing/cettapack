@@ -44,11 +44,11 @@ P2C = os.environ.get('CETTAPACK_P2C', '1') != '0'
 # for each item of the chainer's cross-query state (bench/sc1/lazy/p2d_state.py) that routed query RQ changed, then
 # (capw-end RQ). Not program output. CETTAPACK_P2D=0 restores main 1a50f24's behaviour.
 P2D = P2C and os.environ.get('CETTAPACK_P2D', '1') != '0'
-CAPW = {}; CAPWEND = set()
+CAPW = {}; CAPWEND = {}
 for l in open(capout):
     l = l.rstrip('\n')
     if P2D and l.startswith('(capw '): e = elems(l); CAPW.setdefault(int(e[1]), []).append(tuple(e[2:6])); continue
-    if P2D and l.startswith('(capw-end '): CAPWEND.add(int(l[len('(capw-end '):-1])); continue
+    if P2D and l.startswith('(capw-end '): k_ = int(l[len('(capw-end '):-1]); CAPWEND[k_] = CAPWEND.get(k_, 0) + 1; continue
     if P2C and l.startswith('(capq '): CAPQ.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if P2C and l.startswith('(capqc '): CAPQC.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if not l.startswith('(cap '): exp.append(l); continue
@@ -61,29 +61,44 @@ if P2D and os.path.exists(pref + '.p2dmodel.json'):
     import json
     MODEL = json.load(open(pref + '.p2dmodel.json'))
 IDC = set(MODEL.get('id_counters', []))
-WLOG = []
+WLOG = []; EFF_USED = [0]
+EFF_MAX = int(os.environ.get('P2D_EFFECT_MAX', '262144'))
+def evars(txt, tag):
+    return re.sub(r'\$V(\d+)', lambda m: '$pln_e%s_%s' % (tag, m.group(1)), txt)
 def writer(q, kind):
-    # p2d: (is_writer, why). A routed query is a writer if, on the capture run, it changed a cross-query space (as a
-    # multiset of atoms, variables numbered per atom: a pure re-store in another order is not a change) or a counter
+    # p2d: (is_writer, why, effect). A routed query is a writer if, on the capture run, it changed a cross-query space (as
+    # a multiset of atoms, variables numbered per atom: a pure re-store in another order is not a change) or a counter
     # that is not an id counter, and something runs after it. Id counters only name fresh objects; whether a skipped
-    # increment shows in the output is left to the whole-file gate.
-    rq = q['rq']
+    # increment shows in the output is left to the whole-file gate. effect: when the query ran exactly once on the capture
+    # and changed only spaces, the spaces' contents after it, so that a native answer can replay the effect
+    # (pln-qi-eff: ingest the deferred compileadds before it, answer natively, then set each space to its recorded
+    # content); None otherwise (the writer stays on the chainer).
+    rq = q['rq']; eff = None
     if rq not in CAPWEND: r = (True, 'write check not evaluated on capture')
     else:
-        ch = []; ids = []; ro = []
+        ch = []; chs = []; ids = []; ro = []
         for k, n, a, b in CAPW.get(rq, []):
             if k == 'space':
                 ea = sorted(canon(x) for x in (elems(a) if a.startswith('(') else [a]))
                 eb = sorted(canon(x) for x in (elems(b) if b.startswith('(') else [b]))
-                (ro if ea == eb else ch).append(n)
+                if ea == eb: ro.append(n)
+                else: ch.append(n); chs.append((n, b))
             elif n in IDC: ids.append(n)
             else: ch.append(n)
         extra = (' (id counters advanced: %s)' % ','.join(ids) if ids else '') + (' (re-stored in another order: %s)' % ','.join(ro) if ro else '')
-        if ch and q.get('later', True): r = (True, 'writes cross-query state read later: %s%s' % (','.join(ch), extra))
+        if ch and q.get('later', True):
+            r = (True, 'writes cross-query state read later: %s%s' % (','.join(ch), extra))
+            if len(chs) == len(ch) and CAPWEND.get(rq) == 1 and len(set(n for n, b in chs)) == len(chs) and sum(len(b) for n, b in chs) <= EFF_MAX:
+                eff = '(%s)' % ' '.join('(%s %s)' % (n, evars(b, '%d_%d' % (rq, i))) for i, (n, b) in enumerate(chs))
+            elif CAPWEND.get(rq) != 1: r = (True, r[1] + ' (ran %d times on the capture)' % CAPWEND.get(rq))
         elif ch: r = (False, 'writes %s but nothing runs after it%s' % (','.join(ch), extra))
         else: r = (False, 'no cross-query write%s' % extra)
-    WLOG.append('WRITEQ %s rq=%d %s %s writer=%s %s' % (kind, rq, q['nk'], q['stmt'], 'yes' if r[0] else 'no', r[1]))
-    return r
+    WLOG.append('WRITEQ %s rq=%d %s %s writer=%s %s%s' % (kind, rq, q['nk'], q['stmt'], 'yes' if r[0] else 'no', r[1], ' effect=replayable' if eff else ''))
+    return r[0], r[1], eff
+def eff_q(qi, eff):
+    assert qi.startswith('(pln-qi '), qi[:40]
+    EFF_USED[0] += 1
+    return '(pln-qi-eff %s %s' % (eff, qi[len('(pln-qi '):])
 def unq(s):
     assert s[0] == '"' and s[-1] == '"', s[:40]
     o = []; i = 1
@@ -123,12 +138,15 @@ if P2C and os.path.exists(pref + '.openq.json'):
     OQ = json.load(open(pref + '.openq.json')); log = []
     for q in OQ:
         d, why, nk_, nc_ = openq_decide(q, CAPQ.get(q['qx'], []))
+        ef_ = None
         if P2D:
-            w_, ww_ = writer(q, 'open')
-            if w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
+            w_, ww_, ef_ = writer(q, 'open')
+            if w_ and d == 'SERVE' and ef_: why = why + '; writer, effect replayed: ' + ww_
+            elif w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
+            if not w_: ef_ = None
         log.append('OPENQ %d rq=%d %s %s %s kernel=%d chainer=%d %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, nk_, nc_, why))
         assert t.count('(pln-qx %d)' % q['qx']) == 1, q['qx']
-        t = t.replace('(pln-qx %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['qo'], 1)
+        t = t.replace('(pln-qx %d)' % q['qx'], (eff_q(q['qi'], ef_) if ef_ else q['qi']) if d == 'SERVE' else q['qo'], 1)
     open(pref + '.openq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qx ' not in t
 def closedq_decide(q, lines):
@@ -164,20 +182,23 @@ if P2C and os.path.exists(pref + '.closedq.json'):
     CQ = json.load(open(pref + '.closedq.json')); log = []
     for q in CQ:
         d, why = closedq_decide(q, CAPQC.get(q['qx'], []))
+        ef_ = None
         if P2D:
-            w_, ww_ = writer(q, 'closed')
-            if w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
+            w_, ww_, ef_ = writer(q, 'closed')
+            if w_ and d == 'SERVE' and ef_: why = why + '; writer, effect replayed: ' + ww_
+            elif w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
+            if not w_: ef_ = None
         log.append('CLOSEDQ %d rq=%d %s %s %s %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, why))
         assert t.count('(pln-qc %d)' % q['qx']) == 1, q['qx']
-        t = t.replace('(pln-qc %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['fb'], 1)
+        t = t.replace('(pln-qc %d)' % q['qx'], (eff_q(q['qi'], ef_) if ef_ else q['qi']) if d == 'SERVE' else q['fb'], 1)
     open(pref + '.closedq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qc ' not in t
 if P2D and os.path.exists(pref + '.writeq.json'):
     import json
     for q in json.load(open(pref + '.writeq.json')):
-        w_, ww_ = writer(q, 'defq')
+        w_, ww_, ef_ = writer(q, 'defq')
         assert t.count('(pln-qw %d)' % q['wx']) == 1, q['wx']
-        t = t.replace('(pln-qw %d)' % q['wx'], q['fb'] if w_ else q['qi'], 1)
+        t = t.replace('(pln-qw %d)' % q['wx'], (eff_q(q['qi'], ef_) if ef_ else q['fb']) if w_ else q['qi'], 1)
     assert '(pln-qw ' not in t
 if P2D: open(pref + '.writeq.log', 'w').write(''.join(x + '\n' for x in WLOG))
 need = t.count('!(pln-replay ')
@@ -190,6 +211,12 @@ if mode == 'defs':
 else:
     body = '\n'.join(['(= (pln-replay $j) (let $l (collapse (match &self (pln-rep $j $x) $x)) (let $m (car-atom $l) (superpose $m))))']
                       + ['(pln-rep %d %s)' % (j, defs[j]) for j in range(need)])
+if EFF_USED[0]:
+    # p2d effect replay: pln-qi-eff (definitions only in replay files that use them)
+    body = '\n'.join([body,
+        '(= (pln-wadd $sp $A) (if (== $A ()) done (let $a (car-atom $A) (let $_ (add-atom $sp $a) (pln-wadd $sp (cdr-atom $A))))))',
+        '(= (pln-wset $L) (if (== $L ()) done (let ($sp $atoms) (car-atom $L) (let $_ (remove-all-atoms $sp) (let $_2 (pln-wadd $sp $atoms) (pln-wset (cdr-atom $L)))))))',
+        '(= (pln-qi-eff $effs $steps $kb $nk $pat $stmt $ps) (let $_ (pln-ingest-upto 0 $ps) (let $r (collapse (pln-qi $steps $kb $nk $pat $stmt $ps)) (let $_2 (pln-wset $effs) (superpose $r)))))'])
 open(pref + '.replay.metta', 'w').write(t.replace(';;REPLAY_DEFS', body, 1))
 print('replay', need, 'defs')
 if len(sys.argv) > 3: open(sys.argv[3], 'w').write(''.join(x + '\n' for x in exp))
