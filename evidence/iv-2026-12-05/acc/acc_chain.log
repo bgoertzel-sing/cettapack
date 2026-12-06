@@ -1,0 +1,7 @@
+start 14:02:58 load=6.11
+accept rc=0 14:15:09
+summ rc=0
+fb rc=0 14:16:44
+tveq rc=0 14:17:23
+proof rc=0 14:17:25
+ACC_CHAIN_DONE
