@@ -1,0 +1,4 @@
+(pln-proof-k kb1@q1 "(A e1 bob)" (A e1 bob) = (And (A e1 bob) (M e1 cook)) (?J marginal-proj 1 bc))
+(pln-proof-k kb2@q2 "(And (Permitted e2) (M e2 leave) (A e2 rex))" (And (Permitted e2) (M e2 leave) (A e2 rex)) neg)
+(pln-proof-k kb2@q3 "(And (Name rex "Rex") (M e2 leave) (A e2 rex) (Permitted e2))" (And (Name rex "Rex") (M e2 leave) (A e2 rex) (Permitted e2)) (conjunction nm neg))
+(pln-proof-k kb4@q5 "(And (P e4) (R e4))" (And (P e4) (R e4)) (conjunction (?J marginal-proj 0 b1) (?J marginal-proj 0 b2)))

@@ -1,0 +1,56 @@
+== e2e_frontier_pooling
+open queries kept on the chainer: 6
+queries 6 groups 5 deferred 7 snapshot True
+proto2 stdout:
+Q 0 (And (A e1 bob) (P e1 dinner) (M e1 cook)) bc
+Q 1 (A e1 bob) = (And (A e1 bob) (M e1 cook)) (?J marginal-proj 1 bc)
+Q 2 (And (Permitted e2) (M e2 leave) (A e2 rex)) neg
+Q 3 (And (Name rex "Rex") (M e2 leave) (A e2 rex) (Permitted e2)) (conjunction nm neg)
+Q 5 (And (P e4) (R e4)) (conjunction (?J marginal-proj 0 b1) (?J marginal-proj 0 b2))
+proto2 stderr (last 2):
+NOANS 4: no kernel answer (refused or empty); no native proof
+== e2e_logic_config
+open queries kept on the chainer: 1
+queries 10 groups 10 deferred 13 snapshot True
+proto2 stdout:
+Q 1 (B) (?J marginal-proj 1 ab)
+Q 2 (B) (?J marginal-proj 1 ab)
+Q 3 (B) (?J marginal-proj 1 ab)
+Q 4 (B) ((proj 1 ab) a)
+proto2 stderr (last 2):
+NOANS 7: no kernel answer (refused or empty); no native proof
+NOANS 8: no kernel answer (refused or empty); no native proof
+== e2e_query_compute_in_compound
+open queries kept on the chainer: 1
+queries 2 groups 2 deferred 5 snapshot True
+proto2 stdout:
+Q 0 (And (P 1) (Compute + (1 1) 2) (P 2)) (total-implication (by query-compound (conjunction p1 cpu p2)) (by query-compound (conjunction p2 cpu p3)))
+proto2 stderr (last 2):
+NOANS 1: no kernel answer (refused or empty); no native proof
+== e2e_numeric_pattern_dist
+open queries kept on the chainer: 1
+queries 1 groups 1 deferred 13 snapshot True
+proto2 stdout:
+Q 0 (XYZSample (Pair (XY 10.0 100.0) 19.0)) (by sampleRule (conjunction fx5 fy5 cpu fz6))
+proto2 stderr (last 2):
+== e2e_test
+open queries kept on the chainer: 4
+queries 4 groups 5 deferred 24 snapshot True
+proto2 stdout:
+Q 0 (ScoreTotal 6) (by foldRule cpu)
+Q 1 (Count MissingTotal 42) (by foldZeroRule cpu)
+Q 2 (DerivedTotal 6) (by foldDerivedRule cpu)
+Q 3 (Cardinality (DogsIn house1) 5) (by dogsInHouseRule (conjunction prf1 cpu))
+Q 4 (Count C 3) (?X rev)
+proto2 stderr (last 2):
+== e2e_query_adds
+open queries kept on the chainer: 0
+queries 5 groups 3 deferred 8 snapshot True
+proto2 stdout:
+Q 0 (A) pa
+Q 1 (B) pb
+Q 2 (And (A) (B)) (conjunction pa pb)
+Q 3 (And (A) (B)) (conjunction pa2 pb2)
+proto2 stderr (last 2):
+    op,ch,p=s.D[i]; e=s; r=None
+KeyError: 10

@@ -1,0 +1,28 @@
+| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |
+|---|---|---|---|---|---|---|---|---|
+| e2e_frontier_pooling | 1174 | 4 | n/a (replay rc!=0) | FAIL | no | 1175 | 1.00 | 0/1 |
+| e2e_logic_config | 664 | 982 | 0.68 | PASS | no (cost) | 665 | 1.00 | 0/0 |
+| e2e_query_compute_in_compound | 896 | 1113 | 0.81 | PASS | no (cost) | 897 | 1.00 | 0/0 |
+| e2e_numeric_pattern_dist | 381 | 427 | 0.89 | PASS | no (cost) | 382 | 1.00 | 0/0 |
+| e2e_test | 755 | 920 | 0.82 | PASS | no (cost) | 756 | 1.00 | 0/0 |
+| e2e_query_adds | 432 | 387 | 1.12 | PASS | yes | 387 | 1.12 | 0/0 |
+
+Signature check in the router column: per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)
+Sum of medians: chainer 4302 ms, router 4262 ms -> 1.01x
+
+| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |
+|---|---|---|---|---|---|---|---|---|
+| e2e_frontier_pooling | 69 | 1167 | 0 | 0.0 | 6 | 1174 | 4 | n/a (not routed) |
+| e2e_logic_config | 66 | 681 | -21 | 67.4 | 10 | 664 | 982 | n/a (not routed) |
+| e2e_query_compute_in_compound | 62 | 909 | -56 | 178.5 | 2 | 896 | 1113 | n/a (not routed) |
+| e2e_numeric_pattern_dist | 61 | 358 | -28 | 12.0 | 1 | 381 | 427 | n/a (not routed) |
+| e2e_test | 63 | 653 | 101 | -1.0 | 4 | 755 | 920 | n/a (not routed) |
+| e2e_query_adds | 121 | 450 | -9 | 62.8 | 5 | 432 | 387 | 12.69 |
+
+Cold detail: export_py_ms (python export_kb3 inside sigcache MISS), cexport = in-process C export (0014) run minus empty run:
+  e2e_frontier_pooling export_py=68.1 cexport_run=24 empty=3 sig_hit=72 (inner 37.0)
+  e2e_logic_config export_py=61.0 cexport_run=24 empty=3 sig_hit=60 (inner 34.4)
+  e2e_query_compute_in_compound export_py=55.4 cexport_run=22 empty=3 sig_hit=55 (inner 31.2)
+  e2e_numeric_pattern_dist export_py=61.3 cexport_run=22 empty=3 sig_hit=61 (inner 36.0)
+  e2e_test export_py=64.5 cexport_run=22 empty=3 sig_hit=57 (inner 32.4)
+  e2e_query_adds export_py=63.8 cexport_run=24 empty=3 sig_hit=66 (inner 37.6)
