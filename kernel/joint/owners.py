@@ -161,11 +161,15 @@ def quadrature_model(model, moments=False, qmax=QMAX):
     return out, {"latents": {k: (v, n) for k, (v, n, _) in lat.items()}, "nv": nv}
 
 
-def answer(S, r_nn, r_nz, r_zz, k=800):
+def answer(S, r_nn, r_nz, r_zz, k=800, q=None, vz=None):
     """Master's event_node_answer from the scale-free ratios E[N^2]/E[Z]^2,
-    E[NZ]/E[Z]^2, E[Z^2]/E[Z]^2; returns (S, V, confidence)."""
-    q = r_nn - 2.0 * S * r_nz + S * S * r_zz
-    vz = r_zz - 1.0
+    E[NZ]/E[Z]^2, E[Z^2]/E[Z]^2 (q = Q/E[Z]^2 and vz = Var Z/E[Z]^2 when
+    computed directly);
+    returns (S, V, confidence)."""
+    if q is None:
+        q = r_nn - 2.0 * S * r_nz + S * S * r_zz
+    if vz is None:
+        vz = r_zz - 1.0
     q = max(q, 0.0); vz = max(vz, 0.0)
     V = min(S * (1.0 - S), q + max(S, 1.0 - S) * math.sqrt(vz * q))
     sp = min(max(S, 1e-6), 1.0 - 1e-6)
@@ -177,7 +181,62 @@ def answer(S, r_nn, r_nz, r_zz, k=800):
     return S, V, n / (n + float(k))
 
 
-def evaluate_owner_model(model, query, confidence=True, k=800, qmax=QMAX):
+GRIDMAX = 4096      # per-node moments while the product of the owners' node counts stays this small
+
+
+def grid_model(model, qmax=QMAX, gridmax=GRIDMAX):
+    """One copy of the world variables and ONE latent M over the product grid
+    of every non-point owner's moment rule (n = u + 1 nodes each).  The joint
+    (M, q) then gives Z_g and N_g per grid point g up to one scale, so
+    Q = sum_g w_g (N_g - S Z_g)^2 is a sum of squares (no cancellation between
+    large terms).  Returns (model, weights) or None when the grid is too big."""
+    owners_ = model.get("owners", [])
+    uses = owner_uses(model)
+    lat, sizes = [], []
+    for k, law in enumerate(owners_):
+        if uses[k] == 0 or (isinstance(law[0], str) and law[0] == "point"):
+            continue
+        n = nodes_for(uses[k], True)
+        if n > qmax:
+            raise OwnerDecline("owner-degree", "owner %d used %d times needs %d nodes > %d" % (k, uses[k], n, qmax))
+        a, b = (float(Fraction(x)) if isinstance(x, str) else float(x) for x in law)
+        lat.append((k, gauss_beta(a, b, n))); sizes.append(n)
+    G = 1
+    for n in sizes:
+        G *= n
+    if G > gridmax:
+        return None
+    pts, wts = [], []
+    for g in range(G):
+        r, th, w = g, {}, 1.0
+        for (k, (t, ww)), n in zip(reversed(lat), reversed(sizes)):
+            th[k] = t[r % n]; w *= ww[r % n]; r //= n
+        pts.append(th); wts.append(w)
+    nv = len(model["card"])
+    M = nv
+    out = {"card": list(model["card"]) + [G], "factors": [{"vars": [M], "table": list(wts)}],
+           "evidence": [list(e) for e in model.get("evidence", [])], "queries": [], "pairs": []}
+
+    def point(k):
+        x = owners_[k][1]
+        return float(Fraction(x)) if isinstance(x, str) else float(x)
+    for f in model["factors"]:
+        ents = [_entry(e) for e in f["table"]]
+        if all(e[0] == "c" for e in ents):
+            out["factors"].append({"vars": list(f["vars"]), "table": [e[1] for e in ents]}); continue
+        tab = []
+        for g in range(G):
+            for kind, x in ents:
+                if kind == "c":
+                    tab.append(x)
+                else:
+                    th = pts[g][x] if x in pts[g] else point(x)
+                    tab.append(th if kind == "t" else 1.0 - th)
+        out["factors"].append({"vars": [M] + list(f["vars"]), "table": tab})
+    return out, wts, M
+
+
+def evaluate_owner_model(model, query, confidence=True, k=800, qmax=QMAX, gridmax=GRIDMAX):
     """S (and V, confidence) of P(query = 1 | evidence) for an owner model."""
     m1, _ = quadrature_model(dict(model, queries=[query]), False, qmax)
     r1 = jsg.evaluate(m1)
@@ -186,9 +245,26 @@ def evaluate_owner_model(model, query, confidence=True, k=800, qmax=QMAX):
     S = r1["marg"][query][1]
     out = {"S": S, "logz": r1["logz"]}
     if confidence:
+        gm = grid_model(model, qmax, gridmax)
+        if gm is not None:
+            m3, wts, M = gm
+            G = len(wts)
+            m3["queries"] = [M, query]
+            m3["pairs"] = [[M, g, query, 1] for g in range(G)]
+            r3 = jsg.evaluate(m3)
+            P, R = r3["marg"][M], r3["pairs"]
+            rzz = sum(P[g] * P[g] / wts[g] for g in range(G))
+            rnz = sum(R[g] * P[g] / wts[g] for g in range(G))
+            rnn = sum(R[g] * R[g] / wts[g] for g in range(G))
+            q = sum((R[g] - S * P[g]) ** 2 / wts[g] for g in range(G))
+            vz = sum((P[g] - wts[g]) ** 2 / wts[g] for g in range(G))     # = rzz - 1, as a sum of squares
+            out.update(r_nn=rnn, r_nz=rnz, r_zz=rzz, route="grid:%d" % G)
+            out["S"], out["V"], out["confidence"] = answer(S, rnn, rnz, rzz, k, q, vz)
+            return out
         m2, _ = quadrature_model(dict(model, queries=[query]), True, qmax)
         r2 = jsg.evaluate(m2)
         rzz = math.exp(r2["logz"] - 2.0 * r1["logz"])
         out.update(r_nn=r2["pairs"][0] * rzz, r_nz=r2["marg"][query][1] * rzz, r_zz=rzz)
+        out["route"] = "doubled"
         out["S"], out["V"], out["confidence"] = answer(S, out["r_nn"], out["r_nz"], rzz, k)
     return out
