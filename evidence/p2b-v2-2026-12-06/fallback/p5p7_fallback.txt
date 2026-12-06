@@ -1,0 +1,27 @@
+p5_pos_subset     PASS  Q 0 1 0.90000000000000002 0.98890122086570476 atom=(And (A e1 bob) (M e1 cook))
+                       chainer: (: (conjunction (marginal-proj 1 bc) (marginal-proj 0 bc)) (And (A e1 bob) (M e1 cook)) (STV 0.9 0.9889012208657048))
+p57_c_budget      PASS  REFUSED 0 p57-c budget 4 < 6 + 2*2
+                       chainer: (: (conjunction (marginal-proj 1 bc) (marginal-proj 0 bc)) (And (A e1 bob) (M e1 cook)) (STV 0.9 0.9889012208657048))
+p5_a_strong       PASS  REFUSED 0 p5-a strong projection (0.0, 0.99) != marginal (0.0, 0.0) for (P x)
+                       chainer: (: (marginal-proj 0 s) (P x) (STV 0.0 0.0))
+p5_b_overlap      PASS  REFUSED 0 p5-b evidence overlap outside a same-source pool in (And (B e) (C e))
+                       chainer: ()
+p5_b_overlap_none PASS  REFUSED 0 p5-b evidence overlap outside a same-source pool in (And (B e) (C e))
+                       chainer: ()
+p5_c_derived      PASS  REFUSED 0 p5-c rule-derived And source of (Past (sk fido))
+                       chainer: (: (conjunction (marginal-proj 2 (by r fp)) (marginal-proj 0 (by r fp)) (marginal-proj 1 (by r fp))) (And (Past (sk fido)) (M (sk fido) bark) (A (sk fido) fido)) (STV 1.0 0.8918896517282313))
+p7_pos_compute    PASS  Q 0 4 1 0.81802722464490152 atom=(S 10.0 20.0 2)
+                       chainer: (: (by r (conjunction f1 cpu f2)) (S 10.0 20.0 2) (STV 1.0 0.8180272246449015))
+p7_pos_fold       PASS  Q 0 1 1 0.99980003996701161 atom=(Tot 7)
+                       chainer: (: (by fr (foldall-proof p1 p2 p3)) (Tot 7) (STV 1.0 0.9998000399670116))
+p7_a_builtin      PASS  REFUSED 0 p7-a builtin / not whitelisted
+                       chainer: (: (by r (conjunction f1 cpu)) (H a 2) (STV 1.0 0.999700089898053))
+p7_c_cycle        PASS  REFUSED 0 p7-c fold values reach no fixpoint (cyclic folds)
+                       chainer: (: (by fr (foldall-proof t1 t2)) (Total all 3) (STV 1.0 0.9998000399670116))
+p7_c_fn           PASS  REFUSED 0 p7-c fold function (|-> ($acc $e) (* $acc $e)) not whitelisted
+                       chainer: (: (by fr (foldall-proof p1 p2)) (Prod 6) (STV 1.0 0.9998000399670116))
+p7_c_float_order  PASS  REFUSED 0 p7-c float fold order (Sc $n $v)
+                       chainer: (: (by fr (foldall-proof p1 p2 p3)) (Tot 0.6000000000000001) (STV 1.0 0.9998000399670116))
+p7_c_multiproof   PASS  REFUSED 0 p7-c fold element with 2 proofs: (Sc a 1)
+                       chainer: (: (by fr (foldall-proof (merge/revision p1 (by r b1)))) (Tot 1) (STV 1.0 0.9998000399670116))
+P5/P7 forced fallback + positives: 13/13 pass
