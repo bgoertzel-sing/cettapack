@@ -32,7 +32,7 @@ def oracle(c):
     if b["status"] != "ok":
         return b
     return {"status": "ok", "exact": [[pair(lo), pair(hi)] for lo, hi in b["exact"]], "arg": b["arg"],
-            "interior_ok": b["interior_ok"]}
+            "interior_ok": b["interior_ok"], "zero_vertices": b["zero_vertices"]}
 
 
 from fractions import Fraction  # noqa: E402

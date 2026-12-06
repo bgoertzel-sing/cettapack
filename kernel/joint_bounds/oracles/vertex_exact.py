@@ -41,8 +41,8 @@ def _point(spec, theta):
 
 def bounds(spec, interior=3, seed=0):
     """{"status", "exact": [[L, U] per query], "arg": vertices, "interior_ok"}.
-    status 'evidence-zero' if D = 0 at some vertex (then vertices may not
-    suffice and no bounds are claimed)."""
+    Vertices where D = 0 are left out (no distribution there gives the
+    evidence mass); status 'evidence-zero' if that is every vertex."""
     br = [(F(*lo), F(*hi)) for lo, hi in spec["branches"]]
     K = len(br)
     nq = len(spec["queries"])
@@ -52,7 +52,7 @@ def bounds(spec, interior=3, seed=0):
     for v in range(1 << K):
         theta = [br[k][(v >> k) & 1] for k in range(K)]
         N, D = _point(spec, theta)
-        if D == 0:
+        if D == 0:  # no distribution here gives the evidence mass: not part of the answer
             zero = True
             continue
         for q in range(nq):
@@ -61,13 +61,15 @@ def bounds(spec, interior=3, seed=0):
                 lo[q], alo[q] = r, v
             if hi[q] is None or r > hi[q]:
                 hi[q], ahi[q] = r, v
-    if zero or lo[0] is None:
+    if lo[0] is None:  # D = 0 at every vertex
         return {"status": "evidence-zero"}
     rng = random.Random(seed)
     ok = True
     for _ in range(interior):  # vertices suffice: interior points lie inside
         theta = [a + (b - a) * F(rng.randint(1, 99), 100) for a, b in br]
         N, D = _point(spec, theta)
+        if D == 0:
+            continue
         ok &= all(lo[q] <= N[q] / D <= hi[q] for q in range(nq))
     return {"status": "ok", "exact": [[lo[q], hi[q]] for q in range(nq)], "arg": [[alo[q], ahi[q]] for q in range(nq)],
-            "interior_ok": ok}
+            "interior_ok": ok, "zero_vertices": zero}

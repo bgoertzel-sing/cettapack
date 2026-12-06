@@ -9,7 +9,7 @@
  *             The query is P(q | e) = N(t) / D(t). N and D are multilinear,
  *             so along any one t_k the ratio is linear-fractional, hence
  *             monotone where D > 0: the extremes over the box are at
- *             vertices. The 2^K vertex values are computed in nonnegative
+ *             vertices (vertices with D = 0 are skipped; see jb_vertex.c). The 2^K vertex values are computed in nonnegative
  *             arithmetic (no cancellation), and the result is padded outward
  *             by a rigorous rounding-error bound.
  *
@@ -30,7 +30,7 @@
 enum {
   JB_OK = 0,
   JB_INFEASIBLE = 1,      /* the constraints admit no distribution with P(e) > 0 */
-  JB_EVIDENCE_ZERO = 2,   /* jb_vertex: D = 0 at some vertex; vertices may not suffice */
+  JB_EVIDENCE_ZERO = 2,   /* jb_vertex: D = P(e) = 0 at every vertex, so everywhere */
   JB_BAD_INPUT = 3,
   JB_ITER_LIMIT = 4
 };
@@ -66,12 +66,26 @@ typedef struct {
 int jb_lp(int nworlds, int ncons, const jb_constraint *cons, uint64_t evidence,
           int nq, const uint64_t *query, jb_layout *layout, jb_lp_result *out);
 
+/* Exact re-check in C. The same constraints with rational bounds
+ * lo = lo_num / lo_den, hi = hi_num / hi_den; layout and basis from jb_lp;
+ * sense +1 checks the lower end (basis_lo), -1 the upper end (basis_hi).
+ * On JB_CERT_OK *value is the exact optimum rounded outward (down for the
+ * lower end, up for the upper end; within 3 ulps). Otherwise the caller
+ * must fall back to an exact solver (recheck.py). */
+enum { JB_CERT_OK = 0, JB_CERT_REJECT = 1, JB_CERT_OVERFLOW = 2, JB_CERT_LAYOUT = 3 };
+typedef struct {
+  uint64_t event, cond;
+  int64_t lo_num, lo_den, hi_num, hi_den;
+} jb_rcons;
+int jb_lp_certify(int nworlds, int ncons, const jb_rcons *cons, uint64_t evidence, uint64_t query,
+                  const jb_layout *layout, const int *basis, int sense, double *value);
+
 typedef struct {
   int status;
   double lo, hi;        /* padded outward; sound for the given inputs */
   double raw_lo, raw_hi;/* unpadded float vertex extremes */
   int arg_lo, arg_hi;   /* vertex index: bit k set = t_k at phi_k */
-  double dmin;          /* min over vertices of D = P(e) */
+  double dmin;          /* min over vertices of D = P(e); 0: some vertex was skipped */
 } jb_vertex_result;
 
 /* plo/phi: branch intervals; qlo/qhi: their complements 1 - plo, 1 - phi, or

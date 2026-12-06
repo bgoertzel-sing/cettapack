@@ -32,6 +32,40 @@ class VertexResult(C.Structure):
 _lib.jb_lp.restype = C.c_int
 _lib.jb_lp.argtypes = [C.c_int, C.c_int, C.POINTER(Constraint), C.c_uint64, C.c_int,
                        C.POINTER(C.c_uint64), C.POINTER(Layout), C.POINTER(LPResult)]
+class RCons(C.Structure):
+    _fields_ = [("event", C.c_uint64), ("cond", C.c_uint64), ("lo_num", C.c_int64), ("lo_den", C.c_int64),
+                ("hi_num", C.c_int64), ("hi_den", C.c_int64)]
+
+
+_lib.jb_lp_certify.restype = C.c_int
+_lib.jb_lp_certify.argtypes = [C.c_int, C.c_int, C.POINTER(RCons), C.c_uint64, C.c_uint64, C.POINTER(Layout),
+                               C.POINTER(C.c_int), C.c_int, C.POINTER(C.c_double)]
+CERT = {0: "ok", 1: "reject", 2: "overflow", 3: "layout"}
+
+
+def certify(worlds, constraints, evidence, query, layout, result):
+    """C exact re-check of both ends. constraints: [(event, cond, lo, hi)] with
+    Fractions. Returns ((lo, hi) outward-rounded floats or None per end, codes)."""
+    n = len(constraints)
+    big = 1 << 62
+    for _, _, lo, hi in constraints:
+        if max(abs(lo.numerator), lo.denominator, abs(hi.numerator), hi.denominator) >= big:
+            return (None, None), (3, 3)
+    cs = (RCons * max(1, n))(*[RCons(e, c, lo.numerator, lo.denominator, hi.numerator, hi.denominator)
+                               for e, c, lo, hi in constraints])
+    lay = Layout(layout["nrows"], layout["ncols"])
+    for i, (a, b) in enumerate(zip(layout["row_con"], layout["row_kind"])):
+        lay.row_con[i], lay.row_kind[i] = a, b
+    vals, codes = [], []
+    for sense, key in ((1, "basis_lo"), (-1, "basis_hi")):
+        bas = (C.c_int * MAX_ROWS)(*result[key])
+        v = C.c_double()
+        rc = _lib.jb_lp_certify(worlds, n, cs, evidence, query, C.byref(lay), bas, sense, C.byref(v))
+        vals.append(v.value if rc == 0 else None)
+        codes.append(rc)
+    return tuple(vals), tuple(codes)
+
+
 _lib.jb_vertex.restype = C.c_int
 _lib.jb_vertex.argtypes = [C.c_int] + [C.POINTER(C.c_double)] * 4 + [
     C.c_int, C.POINTER(C.c_double), C.POINTER(C.c_uint8), C.POINTER(C.c_uint8),

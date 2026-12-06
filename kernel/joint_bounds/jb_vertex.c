@@ -54,8 +54,13 @@ int jb_vertex(int K, const double *plo, const double *phi, const double *qlo, co
    * N and D are each within (2K+nE+1)u relative; the ratio within twice that
    * plus one division. Pad by 4x that bound. */
   double rel = 4.0 * (2.0 * (2 * K + nE + 1) + 1) * U;
-  int status = JB_OK;
-  if (!(dmin > 0)) status = JB_EVIDENCE_ZERO;
+  /* Vertices with D = 0 are skipped: along any edge from a point with D > 0
+   * to such a vertex, D and N (0 <= N <= D, both linear on the edge) vanish
+   * there together, so the ratio is constant on the edge and the other end
+   * does as well. Only if D = 0 at every vertex is the evidence impossible
+   * (D is multilinear and nonnegative, so then D = 0 on the whole box). */
+  int status = JB_EVIDENCE_ZERO;
+  for (int v = 0; v < V; v++) if (D[v] > 0) { status = JB_OK; break; }
   for (int q = 0; q < nq; q++) {
     jb_vertex_result *r = &out[q];
     r->status = status;
@@ -74,7 +79,6 @@ int jb_vertex(int K, const double *plo, const double *phi, const double *qlo, co
     double l = nextafter(lo * (1 - rel), -INFINITY), h = nextafter(hi * (1 + rel), INFINITY);
     r->lo = l < 0 ? 0 : l;
     r->hi = h > 1 ? 1 : h;
-    if (status != JB_OK) { r->lo = 0; r->hi = 1; } /* vacuous: not certified */
   }
   free(buf);
   return status;

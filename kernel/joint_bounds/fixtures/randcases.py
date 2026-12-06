@@ -28,7 +28,17 @@ def lp_case(seed):
         names.append(f"({op} {names[a]} {names[b]})" if op != "not" else f"(not {names[a]})")
     sub = rng.choice(("marginal", "marginal", "interval", "conditional"))
     cons = []
+    joint = None
+    if sub == "conditional" and rng.random() < 0.8:  # constraints read off a random joint: feasible
+        weights = [rng.randint(0, 9) for _ in range(W)]
+        weights[rng.randrange(W)] += 1
+        tot = sum(weights)
+        joint = lambda m: F(sum(x for w, x in enumerate(weights) if (m >> w) & 1), tot)  # noqa: E731
     for i in range(n):
+        if joint is not None:
+            m = joint(atoms[i])
+            cons.append((atoms[i], full, m, m))
+            continue
         if sub == "interval" and rng.random() < 0.5:
             a, b = sorted((_frac(rng), _frac(rng)))
             cons.append((atoms[i], full, a, b))
@@ -39,7 +49,14 @@ def lp_case(seed):
         for _ in range(rng.randint(1, 3)):
             e, c = rng.randrange(len(atoms)), rng.randrange(len(atoms))
             a, b = sorted((_frac(rng), _frac(rng)))
-            if rng.random() < 0.3:
+            if joint is not None and joint(atoms[c]) > 0:
+                v = joint(atoms[e] & atoms[c]) / joint(atoms[c])
+                d = rng.choice((5, 10, 20))
+                a = F(max(0, int(v * d) - rng.randint(0, 2)), d)
+                b = min(F(1), F(-int(-v * d) + rng.randint(0, 2), d))
+                if rng.random() < 0.2:
+                    a = b = v
+            elif rng.random() < 0.3:
                 b = a
             cons.append((atoms[e], atoms[c], a, b))
     q = rng.randrange(n, len(atoms)) if rng.random() < 0.7 else rng.randrange(len(atoms))
