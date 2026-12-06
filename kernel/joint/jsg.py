@@ -1,0 +1,136 @@
+"""ctypes binding for kernel/joint/libjsg.so (the C plan compiler + jt_run).
+
+Model format (shared with the fixtures; the oracles read the same JSON but
+never import this module):
+  {"card": [2, 2, ...],
+   "factors": [{"vars": [i, j], "table": [..]}],   # row-major, last var fastest;
+                                                    # entries are numbers or "p/q" strings
+   "evidence": [[var, value], ...],
+   "queries": [var, ...],
+   "pairs": [[a, va, b, vb], ...]}
+Library path: $JSG_LIB, else build/libjsg.so next to this file.
+"""
+import ctypes, os
+from fractions import Fraction
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_lib = None
+
+
+def lib():
+    global _lib
+    if _lib is None:
+        path = os.environ.get("JSG_LIB") or os.path.join(_here, "build", "libjsg.so")
+        L = ctypes.CDLL(path)
+        P, I, D = ctypes.c_void_p, ctypes.c_int, ctypes.c_double
+        IP, DP = ctypes.POINTER(I), ctypes.POINTER(D)
+        L.jsg_model_new.restype = P; L.jsg_model_new.argtypes = [I, IP]
+        L.jsg_model_add_factor.restype = I; L.jsg_model_add_factor.argtypes = [P, I, IP, DP]
+        L.jsg_model_free.argtypes = [P]
+        L.jsg_compile.restype = P; L.jsg_compile.argtypes = [P, I, IP, I, IP, I, IP, I, I]
+        L.jsg_plan_free.argtypes = [P]
+        L.jsg_last_error.restype = ctypes.c_char_p
+        L.jsg_run.restype = I; L.jsg_run.argtypes = [P, IP, DP, DP, DP]
+        L.jsg_set_obs.restype = I; L.jsg_set_obs.argtypes = [P, I, I]
+        L.jsg_set_factor.restype = I; L.jsg_set_factor.argtypes = [P, I, DP]
+        L.jsg_run_dirty.restype = I; L.jsg_run_dirty.argtypes = [P, DP, DP, DP, IP]
+        L.jsg_plan_stats.argtypes = [P, ctypes.c_void_p]
+        _lib = L
+    return _lib
+
+
+class Stats(ctypes.Structure):
+    _fields_ = [("nops", ctypes.c_int), ("nreduce", ctypes.c_int), ("ncliques", ctypes.c_int),
+                ("max_clique_vars", ctypes.c_int), ("max_clique_states", ctypes.c_long),
+                ("work_units", ctypes.c_long), ("arena_doubles", ctypes.c_long), ("nhidden", ctypes.c_int)]
+
+
+def _num(x):
+    return float(Fraction(x)) if isinstance(x, str) else float(x)
+
+
+def _iarr(xs):
+    return (ctypes.c_int * max(1, len(xs)))(*xs)
+
+
+def _darr(xs):
+    return (ctypes.c_double * max(1, len(xs)))(*xs)
+
+
+class Plan:
+    """One compiled shape: model structure, observed variable set, queries, pairs."""
+
+    def __init__(self, model, fan=0, degcap=0):
+        L = lib()
+        card = model["card"]
+        self.card = list(card)
+        m = L.jsg_model_new(len(card), _iarr(card))
+        if not m:
+            raise ValueError("bad model")
+        try:
+            for f in model["factors"]:
+                if L.jsg_model_add_factor(m, len(f["vars"]), _iarr(f["vars"]), _darr([_num(t) for t in f["table"]])) < 0:
+                    raise ValueError("bad factor %r" % (f["vars"],))
+            self.obsvars = [v for v, _ in model.get("evidence", [])]
+            self.queries = list(model.get("queries", []))
+            self.pairs = [list(q) for q in model.get("pairs", [])]
+            flat = [x for q in self.pairs for x in q]
+            self.p = L.jsg_compile(m, len(self.obsvars), _iarr(self.obsvars), len(self.queries), _iarr(self.queries),
+                                   len(self.pairs), _iarr(flat), fan, degcap)
+            if not self.p:
+                raise ValueError("compile failed: " + L.jsg_last_error().decode())
+        finally:
+            L.jsg_model_free(m)
+        self.margn = sum(card[q] for q in self.queries)
+        self._marg = (ctypes.c_double * max(1, self.margn))()
+        self._pair = (ctypes.c_double * max(1, len(self.pairs)))()
+        self._logz = ctypes.c_double()
+
+    def stats(self):
+        s = Stats(); lib().jsg_plan_stats(self.p, ctypes.byref(s))
+        return {k: getattr(s, k) for k, _ in Stats._fields_}
+
+    def _out(self, rc):
+        if rc != 0:
+            return {"impossible": True, "rc": rc}
+        marg, k = {}, 0
+        for q in self.queries:
+            marg[q] = [self._marg[k + j] for j in range(self.card[q])]
+            k += self.card[q]
+        return {"marg": marg, "pairs": [self._pair[i] for i in range(len(self.pairs))], "logz": self._logz.value}
+
+    def run(self, obsvals):
+        rc = lib().jsg_run(self.p, _iarr(list(obsvals)), self._marg, self._pair, ctypes.byref(self._logz))
+        return self._out(rc)
+
+    def set_obs(self, i, val):
+        if lib().jsg_set_obs(self.p, i, val) != 0:
+            raise ValueError("bad obs edit")
+
+    def set_factor(self, fid, table):
+        if lib().jsg_set_factor(self.p, fid, _darr([_num(t) for t in table])) != 0:
+            raise ValueError("bad factor edit")
+
+    def run_dirty(self):
+        nd = ctypes.c_int()
+        rc = lib().jsg_run_dirty(self.p, self._marg, self._pair, ctypes.byref(self._logz), ctypes.byref(nd))
+        out = self._out(rc); out["ndirty"] = nd.value
+        return out
+
+    def close(self):
+        if self.p:
+            lib().jsg_plan_free(self.p); self.p = None
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
+
+
+def evaluate(model, fan=0, degcap=0):
+    p = Plan(model, fan, degcap)
+    try:
+        return p.run([v for _, v in model.get("evidence", [])])
+    finally:
+        p.close()
