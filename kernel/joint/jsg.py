@@ -38,6 +38,8 @@ def lib():
         L.jsg_set_factor.restype = I; L.jsg_set_factor.argtypes = [P, I, DP]
         L.jsg_run_dirty.restype = I; L.jsg_run_dirty.argtypes = [P, DP, DP, DP, IP]
         L.jsg_plan_stats.argtypes = [P, ctypes.c_void_p]
+        L.jsg_factor_slot.restype = I; L.jsg_factor_slot.argtypes = [P, I, ctypes.POINTER(ctypes.c_long), ctypes.POINTER(ctypes.c_long)]
+        L.jsg_obs_slot.restype = I; L.jsg_obs_slot.argtypes = [P, I]
         _lib = L
     return _lib
 
@@ -136,6 +138,19 @@ class Plan:
     def set_factor(self, fid, table):
         if lib().jsg_set_factor(self.p, fid, _darr([_num(t) for t in table])) != 0:
             raise ValueError("bad factor edit")
+
+    def factor_slot(self, fid):
+        """S5 touch test, O(1): ("arena", off, size) when factor fid feeds the
+        plan's ops through an arena range, ("view", size) when its reduced
+        region is read in place from the plan-owned table, ("const",) when
+        evidence reduced it to a constant, None for an id the plan lacks."""
+        off, size = ctypes.c_long(), ctypes.c_long()
+        r = lib().jsg_factor_slot(self.p, fid, ctypes.byref(off), ctypes.byref(size))
+        return {1: ("arena", off.value, size.value), 2: ("const",), 3: ("view", size.value)}.get(r)
+
+    def obs_slot(self, i):
+        """Number of reduce entries an edit of observation i touches (O(1))."""
+        return lib().jsg_obs_slot(self.p, i)
 
     def run_dirty(self):
         nd = ctypes.c_int()

@@ -692,6 +692,20 @@ int jsg_set_factor(jsg_plan *p, int factor_id, const double *table) {
   return 0;
 }
 
+int jsg_factor_slot(const jsg_plan *p, int factor_id, long *off, long *size) {
+  if (!p || factor_id < 0 || !p->fid2red) return -1;
+  int r = p->fid2red[factor_id]; if (r < 0 || r >= p->nred) return -1;
+  const reduce_t *e = &p->red[r];
+  if (e->reg < 0) { if (off) *off = -1; if (size) *size = 0; return 2; }
+  if (off) *off = p->reg[e->reg].off;
+  if (size) *size = p->reg[e->reg].size;
+  return p->reg[e->reg].off < 0 ? 3 : 1;   /* 3: a view, read in place from the plan-owned table */
+}
+int jsg_obs_slot(const jsg_plan *p, int obs_index) {
+  if (!p || obs_index < 0 || obs_index >= p->nobs) return -1;
+  return p->obsred_off[obs_index + 1] - p->obsred_off[obs_index];
+}
+
 int jsg_run_dirty(jsg_plan *p, double *marg, double *pairp, double *logz, int *ndirty) {
   if (!p->ran) { int rc = run_dirty_internal(p, 1, ndirty); p->ran = 1; return readout(p, rc, marg, pairp, logz); }
   int rc = run_dirty_internal(p, 0, ndirty);

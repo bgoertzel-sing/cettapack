@@ -25,7 +25,7 @@ and the query set; plans are cached by it, and a front cache maps
 (rule-set version, evidence set, query set) straight to the shape, so a repeat
 shape costs no grounding.
 """
-import hashlib, os, re, sys, time
+import hashlib, heapq, os, re, sys, time
 from collections import defaultdict
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +37,7 @@ import owners  # noqa: E402
 K_DEFAULT = 800          # DECISIONS.md: the joint tier's k
 BUDGET_WORK = 10 ** 7    # S6: plan-time work cap W (sum over ops of |C| * (in(C) + 1))
 BUDGET_TABLE = 1 << 22   # S6: largest clique table, states
+CASE_INDEX_MAX = 64      # S5: per-case component indexes kept (most recent cases)
 FANIN_SPLIT = 6          # compounds wider than this are split into a balanced tree of exact sub-compounds
 OPS = ("And", "Or", "Not")
 
@@ -174,12 +175,21 @@ def atoms_flat(t):
             yield from atoms_flat(x)
 
 
+class _CaseIndex:
+    __slots__ = ("version", "src", "n", "last", "text", "ids", "lines", "items", "other", "sig", "open", "bad")
+
+    def __init__(self, version):
+        self.version, self.src, self.n, self.last, self.text = version, None, 0, None, []
+        self.ids, self.lines, self.items, self.other = set(), {}, {}, []
+        self.sig, self.open, self.bad = {}, set(), set()
+
+
 class Kernel:
     """JointInfer over PLN statement text.  add_rules() once, tell() the facts
     of labelled cases as they arrive, ask(case facts, query atoms) per round."""
 
     def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None, relevance=True,
-                 budget=(BUDGET_WORK, BUDGET_TABLE)):
+                 budget=(BUDGET_WORK, BUDGET_TABLE), incremental=True):
         self.k, self.fan, self.degcap, self.fanin_split = k, fan, degcap, fanin_split
         self.budget = budget                      # S6: (W, table max) for jsg.Plan, or None
         if stated_branch not in ("shared", "local"):
@@ -188,6 +198,9 @@ class Kernel:
         self.qmax = owners.QMAX if qmax is None else qmax
         self.rule_by_name = {}
         self.relevance, self._rel, self.qf_memo = relevance, None, {}
+        self.cidx = {}                            # S5: case -> _CaseIndex (insertion order = age)
+        self.pver = {}                            # S5: atom pattern -> count version (rate slots)
+        self.incremental = incremental            # S5: value edits re-run dirty ops only
         self.rules, self.by_pred, self.by_key, self.version = [], defaultdict(list), defaultdict(list), 0
         self.reports = {}                         # fact id -> (atom, s, c), told facts (other cases)
         self.hard = defaultdict(dict)             # atom[:-1] -> {case: value, or None on conflicting labels}
@@ -244,6 +257,7 @@ class Kernel:
             if old == v or old is None:
                 continue
             cnt = self.npat.setdefault(pat, [0, 0])
+            self.pver[pat] = self.pver.get(pat, 0) + 1     # S5: the rate slot's version
             if old == -1:
                 cases[case] = v; cnt[1 - v] += 1
             else:                                  # two labels of one case disagree: the case no longer counts
@@ -551,7 +565,7 @@ class Kernel:
                 plan, budget_decline = None, (b.kind, b.detail)
                 self.n["budget_declines"] += 1
             sh = {"key": key, "plan": plan, "budget": budget_decline, "roots": roots, "softs": softs, "nobs": len(obsvars),
-                  "root_vals": {}, "qroots": [(v[0], v[1], o[1], v[2]) for o, v in sorted(qroots.items(), key=str)],
+                  "root_vals": {}, "root_stamp": {}, "obs_last": None, "qroots": [(v[0], v[1], o[1], v[2]) for o, v in sorted(qroots.items(), key=str)],
                   "stats": plan.stats() if plan else {}, "text": text}
             self.plans[key] = sh
             self.n["plans"] += 1
@@ -633,6 +647,77 @@ class Kernel:
         self.qf_memo = {}
         return comp
 
+    def _case_index(self, case, case_facts, rel):
+        """S5 per-case component index: the case's fact lines split once by
+        template component, {component: [(position, line)]}, plus each
+        component's hard evidence and its guard signature.  The index is kept
+        for the rule-set version and updated incrementally: a list that only
+        grew since the last ask (the same list object, or an equal prefix) adds
+        just its new lines; anything else rebuilds the index.  Position order
+        is the text order, so the lines handed to the S2 path are unchanged."""
+        ix = self.cidx.get(case)
+        n = len(case_facts)
+        if ix is not None and ix.version == self.version:
+            if case_facts is ix.src and n == ix.n and (n == 0 or case_facts[-1] is ix.last):
+                self.n["index_hits"] += 1
+                return ix
+            if n >= ix.n and (ix.n == 0 or case_facts[ix.n - 1] == ix.last) and case_facts[:ix.n] == ix.text:
+                self.n["index_appends"] += 1
+                self._index_add(ix, case_facts, ix.n, rel, case)
+                return ix
+        ix = _CaseIndex(self.version)
+        self.n["index_builds"] += 1
+        self._index_add(ix, case_facts, 0, rel, case)
+        self.cidx[case] = ix
+        while len(self.cidx) > CASE_INDEX_MAX:              # oldest case first
+            self.cidx.pop(next(iter(self.cidx)))
+        return ix
+
+    def _index_add(self, ix, case_facts, start, rel, case):
+        loc, relget, shp, cp = self._local, rel.get, self._shape, case + ")"
+        ids, lines, items, other = ix.ids, ix.lines, ix.items, ix.other
+        touched = set()
+        for pos in range(start, len(case_facts)):
+            line = case_facts[pos]
+            p = line.split()
+            n = len(p)
+            if n > 1 and p[0] == "(:":
+                if p[1] in ids:
+                    continue                              # C4: one report id gives one factor (the first)
+                ids.add(p[1])
+            if not (n == 8 and p[0] == "(:" and p[4] == cp and p[5] == "(STV" and p[2][:1] == "(" and p[7][-2:] == "))"):
+                other.append((pos, line)); continue      # not the flat one-case form: the S2 path
+            k = (p[2][1:], p[3])
+            c = relget(k, k)
+            lc = lines.get(c)
+            if lc is None:
+                lines[c] = [(pos, line)]
+            else:
+                lc.append((pos, line))
+            sv, cv = p[6], p[7]
+            if not (cv == "1))" or float(cv[:-2]) >= 1.0):
+                continue                                  # soft: a strictly positive factor
+            if sv == "1" or sv == "0":
+                v = int(sv)
+            else:
+                f = float(sv)
+                if f not in (0.0, 1.0):
+                    continue                              # soft
+                v = int(f)
+            it = items.get(c)
+            if it is None:
+                items[c] = [((loc.get(k, 0), v), line)]
+            else:
+                it.append(((loc.get(k, 0), v), line))
+            touched.add(c)
+        for c in touched:                                 # new hard evidence: the verdict is open again
+            it = items[c]
+            ix.sig[c] = (shp.get(c, "free"), (it[0][0],) if len(it) == 1 else tuple(sorted(x[0] for x in it)))
+            ix.bad.discard(c); ix.open.add(c)
+        ix.src, ix.n = case_facts, len(case_facts)
+        ix.last = case_facts[-1] if case_facts else None
+        ix.text = list(case_facts)
+
     def _possible(self, lines, case):
         """Is the evidence of one query-free template component possible?
         Built and guarded by the S2 path (_ask_core with no queries)."""
@@ -666,47 +751,33 @@ class Kernel:
         for q in queries:
             k = q[:-1]
             qc.add(rel.get(k, k))
-        keep, skip, ids, cp = [], {}, set(), case + ")"
-        loc, relget = self._local, rel.get
-        for line in case_facts:
-            p = line.split()
-            n = len(p)
-            if n > 1 and p[0] == "(:":
-                if p[1] in ids:
-                    continue                              # C4: one report id gives one factor (the first)
-                ids.add(p[1])
-            if not (n == 8 and p[0] == "(:" and p[4] == cp and p[5] == "(STV" and p[2][:1] == "(" and p[7][-2:] == "))"):
-                keep.append(line); continue              # not the flat one-case form: the S2 path
-            k = (p[2][1:], p[3])
-            c = relget(k, k)
-            if c in qc:
-                keep.append(line); continue
-            sv, cv = p[6], p[7]
-            if not (cv == "1))" or float(cv[:-2]) >= 1.0):
-                continue                                  # soft: a strictly positive factor
-            if sv == "1" or sv == "0":
-                v = int(sv)
-            else:
-                f = float(sv)
-                if f not in (0.0, 1.0):
-                    continue                              # soft
-                v = int(f)
-            it = skip.get(c)
-            if it is None:
-                skip[c] = [((loc.get(k, 0), v), line)]
-            else:
-                it.append(((loc.get(k, 0), v), line))
-        bad, miss, seen = False, [], set()
-        shp, memo = self._shape, self.qf_memo
-        for c, items in skip.items():
-            sig = (shp.get(c, "free"), (items[0][0],) if len(items) == 1 else tuple(sorted(x[0] for x in items)))
-            ok = memo.get(sig)
-            if ok is None:
-                if sig not in seen:
-                    seen.add(sig); miss.append((sig, items))
-            elif not ok:
-                bad = True
-        self.n["qf_guard_hits"] += len(skip) - len(miss)
+        ix = self._case_index(case, case_facts, rel)
+        # the query's components' lines and the lines outside the flat form, in text order
+        groups = [g for g in [ix.other] + [ix.lines.get(c) for c in qc] if g]
+        if not groups:
+            keep = []
+        elif len(groups) == 1:
+            keep = [x[1] for x in groups[0]]
+        else:
+            keep = [x[1] for x in heapq.merge(*groups)]
+        # query-free components: only their hard evidence matters (zero mass);
+        # each component's verdict is kept on the index, so a query touches
+        # only the components whose verdict is still open
+        bad = any(c not in qc for c in ix.bad)
+        miss, seen, memo = [], set(), self.qf_memo
+        if not bad and ix.open:
+            for c in list(ix.open):
+                if c in qc:
+                    continue
+                ok = memo.get(ix.sig[c])
+                if ok is None:
+                    if ix.sig[c] not in seen:
+                        seen.add(ix.sig[c]); miss.append((ix.sig[c], ix.items[c]))
+                    continue
+                ix.open.discard(c)
+                if not ok:
+                    ix.bad.add(c); bad = True
+        self.n["qf_open_checked"] += len(miss)
         if miss and not bad:
             # one guarded build for all new (component, evidence) pairs; only
             # when that evidence is impossible are they decided one by one
@@ -718,7 +789,13 @@ class Kernel:
                     ok = self.qf_memo[key] = self._possible([x[1] for x in items], case)
                     bad = bad or not ok
             self.n["qf_guard_builds"] += 1
-        self.n["facts_set_aside"] += sum(len(v) for v in skip.values())
+            for c in list(ix.open):                      # settle the verdicts just decided
+                ok = memo.get(ix.sig[c])
+                if ok is not None and c not in qc:
+                    ix.open.discard(c)
+                    if not ok:
+                        ix.bad.add(c)
+        self.n["facts_set_aside"] += ix.n - len(keep)     # lines not handed to the S2 path
         self.t["relevance"] += time.perf_counter() - t0
         ans = self._ask_core(keep, queries, case)
         if bad:
@@ -780,12 +857,26 @@ class Kernel:
                 self.n["guard_impossible"] += 1
             plan = sh["plan"]
             if plan is not None and not conflict:
-                rv = sh["root_vals"]
+                # S5 version slots: a root slot is stamped with its pattern's
+                # count version and the asked case's own label (C3 leaves it
+                # out), so an unchanged rate costs two lookups and no edit
+                rv, pver, hard = sh["root_vals"], self.pver, self.hard
                 for fid, pat in sh["roots"]:
+                    hp = hard.get(pat)
+                    stamp = (pver.get(pat, 0), hp.get(case) if hp else None)
+                    if sh["root_stamp"].get(fid) == stamp:
+                        continue
+                    sh["root_stamp"][fid] = stamp
                     r = self.root_rate(pat, case)
                     if rv.get(fid) != r:
                         plan.set_factor(fid, [1.0 - r, r]); rv[fid] = r
+                        self.n["slot_edits"] += 1
                 for pfid, ufids, pat, n in sh["qroots"]:       # a shared root owner: its law's Gauss rule
+                    hp = hard.get(pat)
+                    stamp = (pver.get(pat, 0), hp.get(case) if hp else None)
+                    if sh["root_stamp"].get(pfid) == stamp:
+                        continue
+                    sh["root_stamp"][pfid] = stamp
                     law = self.root_law(pat, case)
                     if rv.get(pfid) != law:
                         th, w = owners.gauss_beta(law[0], law[1], n)
@@ -794,11 +885,24 @@ class Kernel:
                         for u in ufids:
                             plan.set_factor(u, tab)
                         rv[pfid] = law
-                for f, a, m in soft:
+                        self.n["slot_edits"] += 1
+                for f, a, m in soft:                            # fact slots: edit only a changed likelihood
                     fid = sh["softs"].get((show(ab(a)), _abstract_id(f, case)))
-                    if fid is not None:
-                        plan.set_factor(fid, [1.0 - m, m])
-                out = plan.run(obsvals)
+                    if fid is not None and rv.get(("soft", fid)) != m:
+                        plan.set_factor(fid, [1.0 - m, m]); rv[("soft", fid)] = m
+                        self.n["slot_edits"] += 1
+                # S5: a value edit re-runs only its dirty ops; the first run of a
+                # plan (or of a new shape) is a full run
+                last = sh["obs_last"]
+                if last is None or not self.incremental:
+                    out = plan.run(obsvals)
+                else:
+                    for i, v in enumerate(obsvals):
+                        if last[i] != v:
+                            plan.set_obs(i, v)
+                    out = plan.run_dirty()
+                    self.n["dirty_ops"] += out["ndirty"]
+                sh["obs_last"] = obsvals
                 self.n["evals"] += 1
         t3 = time.perf_counter(); self.t["eval"] += t3 - t2
         answers = {}

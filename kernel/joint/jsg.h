@@ -56,6 +56,16 @@ int jsg_run(jsg_plan *p, const int *obsvals, double *marg, double *pairp, double
 /* Incremental edits on a plan that has been run once. */
 int jsg_set_obs(jsg_plan *p, int obs_index, int value);
 int jsg_set_factor(jsg_plan *p, int factor_id, const double *table);
+/* S5 slot map, O(1): does an edit touch this plan, and where?
+ * jsg_factor_slot: 1 and the arena range [*off, *off + *size) of the factor's
+ * reduced region when it feeds the plan's ops; 2 when evidence reduced it to a
+ * constant (it moves only P(E) and impossibility); 3 when its region is a
+ * view read in place from the plan-owned table (*off = -1, *size = region
+ * size); -1 for a bad id.
+ * jsg_obs_slot: the number of reduce entries an edit of observation i marks
+ * dirty (0: the observation touches nothing), -1 for a bad index. */
+int jsg_factor_slot(const jsg_plan *p, int factor_id, long *off, long *size);
+int jsg_obs_slot(const jsg_plan *p, int obs_index);
 /* re-run only dirty ops; *ndirty gets the number of ops re-run */
 int jsg_run_dirty(jsg_plan *p, double *marg, double *pairp, double *logz, int *ndirty);
 

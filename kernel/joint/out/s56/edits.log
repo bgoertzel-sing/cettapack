@@ -1,0 +1,1 @@
+EDITS sequences=1000 steps=10 answers=29425 edits={'start': 1000, 'tell': 1688, 'add': 1645, 'flip': 2680, 'drop': 1723, 'soft': 2264} worst=0.000e+00 dirty_ops=52389 over 9596 evals fails=0 -> PASS
