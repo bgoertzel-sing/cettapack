@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "tvf3.h"
-typedef struct { char op; int k, *ch; double p[8]; TV tv; int done, empty; int iv; double lo, hi; } Node;
+typedef struct { char op; int k, *ch; double p[8]; TV tv; int done, empty; int iv, ivd, ivx; double lo, hi; } Node;
 static Node *nd; static long fires[128];
 static int n_empty(int i);
 #include "tvi3.h"
@@ -27,7 +27,7 @@ static int n_empty(int i){ return nd[i].empty; }
 int main(int argc,char**argv){ FILE*f=argc>1?fopen(argv[1],"r"):stdin; if(!f){perror("open");return 2;}
   char t[4]; int N; if(fscanf(f,"%3s %d",t,&N)!=2||t[0]!='N') return 3; nd=calloc(N,sizeof(Node));
   while(fscanf(f,"%3s",t)==1){ int id; if(fscanf(f,"%d",&id)!=1) return 3;
-    if(t[0]=='Q'){ int k; if(fscanf(f,"%d",&k)!=1) return 3; for(int j=0;j<k;j++){ int a; if(fscanf(f,"%d",&a)!=1) return 3; TV r=ev(a); if(nd[a].empty) printf("Q %d %d empty\n",id,a); else if(nd[a].iv) printf("Q %d %d %.17g %.17g %.17g %.17g\n",id,a,r.s,r.c,nd[a].lo,nd[a].hi); else printf("Q %d %d %.17g %.17g\n",id,a,r.s,r.c);} if(!k) printf("Q %d none\n",id); continue; }
+    if(t[0]=='Q'){ int k; if(fscanf(f,"%d",&k)!=1) return 3; for(int j=0;j<k;j++){ int a; if(fscanf(f,"%d",&a)!=1) return 3; TV r=ev(a); int pi=nd[a].iv; if(!pi && iv_seen && !nd[a].empty){ double l,h; iv_of(a,&l,&h); pi=nd[a].ivx; } if(nd[a].empty) printf("Q %d %d empty\n",id,a); else if(pi) printf("Q %d %d %.17g %.17g %.17g %.17g\n",id,a,r.s,r.c,nd[a].lo,nd[a].hi); else printf("Q %d %d %.17g %.17g\n",id,a,r.s,r.c);} if(!k) printf("Q %d none\n",id); continue; }
     if(id<0||id>=N) return 4;
     Node*n=&nd[id]; n->op=t[0];
     if(t[0]=='L'){ if(fscanf(f,"%lf %lf",&n->tv.s,&n->tv.c)!=2) return 3; n->done=1; }
