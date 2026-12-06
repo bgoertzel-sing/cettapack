@@ -29,9 +29,16 @@ def _fact_parts(line):
     return fid, atom, s, c
 
 
-def edit_sequences(n, steps=10, seed0=1):
+def edit_sequences(n, steps=10, seed0=1, modes=("copy",)):
+    """modes (S5 fixes), one per sequence in turn: "copy" asks with a new list
+    after every edit; "inplace" keeps ONE list object and edits it in place
+    (held[:] = ...); "observe" does the same through observe(case, held) and
+    ask(None, ...)."""
     worst, fails, kinds, nask, dirty, evals = 0.0, 0, {}, 0, 0, 0
+    nmode = {}
     for seed in range(seed0, seed0 + n):
+        mode = modes[(seed - seed0) % len(modes)]; nmode[mode] = nmode.get(mode, 0) + 1
+        held = []
         g = randpln.generate(seed)
         rng = random.Random(1000 + seed)
         told = list(g["told"]); rng.shuffle(told)
@@ -67,7 +74,14 @@ def edit_sequences(n, steps=10, seed0=1):
             kinds[kind] = kinds.get(kind, 0) + 1
             qs = g["queries"]
             d0, e0 = inc.n["dirty_ops"], inc.n["evals"]
-            a = inc.ask(facts, qs, case=case)
+            if mode == "copy":
+                a = inc.ask(facts, qs, case=case)
+            else:
+                held[:] = facts                                   # same object, edited in place
+                if mode == "observe":
+                    inc.observe(case, held); a = inc.ask(None, qs, case=case)
+                else:
+                    a = inc.ask(held, qs, case=case)
             dirty += inc.n["dirty_ops"] - d0; evals += inc.n["evals"] - e0
             full = pln.Kernel(incremental=False); full.add_rules(g["rules"]); full.tell(told[:ntold])
             b = full.ask(facts, qs, case=case); full.close()
@@ -81,8 +95,8 @@ def edit_sequences(n, steps=10, seed0=1):
                 elif x[0] == "point":
                     worst = max(worst, abs(x[1] - y[1]))
         inc.close()
-    print("EDITS sequences=%d steps=%d answers=%d edits=%s worst=%.3e dirty_ops=%d over %d evals fails=%d -> %s" % (
-        n, steps, nask, kinds, worst, dirty, evals, fails, "PASS" if fails == 0 else "FAIL"), flush=True)
+    print("EDITS sequences=%d modes=%s steps=%d answers=%d edits=%s worst=%.3e dirty_ops=%d over %d evals fails=%d -> %s" % (
+        n, nmode, steps, nask, kinds, worst, dirty, evals, fails, "PASS" if fails == 0 else "FAIL"), flush=True)
     return fails == 0
 
 
@@ -170,7 +184,8 @@ def grids():
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "edits"
     if what == "edits":
-        ok = edit_sequences(int(sys.argv[2]) if len(sys.argv) > 2 else 1000)
+        ok = edit_sequences(int(sys.argv[2]) if len(sys.argv) > 2 else 1000,
+                            modes=tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ("copy",))
     elif what == "device":
         ok = device_edit()
     elif what == "grid":

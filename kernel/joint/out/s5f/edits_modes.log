@@ -1,0 +1,2 @@
+EDITS sequences=3000 modes={'copy': 1000, 'inplace': 1000, 'observe': 1000} steps=10 answers=89210 edits={'start': 3000, 'tell': 5039, 'add': 4932, 'flip': 8180, 'drop': 5005, 'soft': 6844} worst=0.000e+00 dirty_ops=164143 over 28958 evals fails=0 -> PASS
+EXIT 0
