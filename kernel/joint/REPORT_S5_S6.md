@@ -8,7 +8,7 @@ Supersedes: t-2026-12-06-cettapack-jsg-s4-bounds
 The order asked for S5 and S6 of the joint-subgraph design on top of S3 with S4 merged in. S5 is the cache and incremental update: a slot map with an O(1) touch test, value edits that re-run only dirty ops, version slots, and a per-case component index. S6 is the router and budget: work and table caps at plan time, and a route-tagged DECLINE above them. The suite adapter now also sends cases with no completion (unknown dependence, unknown branches) to the S4 primitives and answers Bounded. All of this is built and committed on hive/t-2026-12-06-cettapack-jsg-s5-s6. Every check the order lists passes except one cell, explained below.
 
 - Incremental equals full replan. On 1,000 random edit sequences (10,000 edits, 29,425 answers) the worst difference is 0, below the 1e-12 tolerance. On the device example (M=1,000) one observation flip re-runs 12 of 1,101 ops (14 of 1,103 with the pair readout), and the result is bit-identical to a fresh plan.
-- Budget: a 20x20 grid is declined (budget-table) in 0.72 ms of planner CPU, under the 1 ms target.
+- Budget: a 20x20 grid is declined (budget-table) in 0.69 ms of planner CPU, under the 1 ms target.
 - The 56 suite games give byte-identical beliefs to S3. All 3.2 families are answered, w10 included: no declines, coverage 1.0.
 - Pin fixtures: the 21 master (S, V) graphs (fixtures/joint/master_sv, s3_check) are unchanged.
 - Lures 1,000x, warm: 1,557 -> 40 µs per query with the index. Treewidth w10 warm: 124 -> 12 µs (dirty-op runs).
