@@ -19,7 +19,7 @@ P5 if a J node or an And goal (pool label / And statement), P7 if a cpu leaf, el
 Writes OUT_TSV: id, gap, kernel status (cmp tsv), served yes/no, reason. Prints totals.
 env: CETTA_DIAG_TMO (default 600)."""
 import sys, os, re, subprocess, collections, json
-OUT, IMG, EXPD, CMP, REF, OTSV = sys.argv[1:7]; NAMES = sys.argv[7:]
+OUT, IMG, EXPD, CMP, REF, OTSV = [os.path.abspath(x) for x in sys.argv[1:7]]; NAMES = sys.argv[7:]
 X = os.path.join(IMG, 'examples')
 def cv(s):
     ids = {}
@@ -124,6 +124,7 @@ for n in NAMES:
                 k = next((i for i in range(max(len(a), len(b))) if (a[i] if i < len(a) else None) != (b[i] if i < len(b) else None)), None)
                 if k is not None: file_reason += ' (first differing output line %d: replay %r, plain %r)' % (k + 1, (b[k] if k < len(b) else '<end>')[:160], (a[k] if k < len(a) else '<end>')[:160])
             except OSError: pass
+    elif any(l.startswith('KEEP %s after cold' % n) for l in log): file_reason = 'cold gate failed, plain output printed and file kept on chainer: ' + next((l for l in log if l.startswith('COLDGATE %s ' % n)), '')
     elif not hit1: file_reason = 'file key not HIT'
     elif keep:
         # which accept.sh keep rule fired (same order of checks as accept.sh)
@@ -144,9 +145,10 @@ for n in NAMES:
         src = open(rp).read()
         for f in tops(src):
             if not f.startswith('!'): continue
-            for m in re.finditer(r'\((pln-qi|pln-qo|pln-qraw|pln-qi-full-fallback) ', f):
+            for m in re.finditer(r'\((pln-qi|pln-qo|pln-qraw|pln-qi-full-fallback|pln-qi-eff) ', f):
                 k = m.group(1); i = m.end()
                 if k == 'pln-qi': a = args(f, i, 5); rq.append(('qi', a[1], a[2], a[4]))
+                elif k == 'pln-qi-eff': a = args(f, i, 6); rq.append(('qi', a[2], a[3], a[5]))   # p2d: writer served natively, effect replayed
                 elif k == 'pln-qi-full-fallback': a = args(f, i, 4); rq.append(('qc', a[1], None, a[3]))
                 elif k == 'pln-qo': a = args(f, i, 4); rq.append(('qo', a[1], None, a[3]))
                 else: a = args(f, i, 3); rq.append(('qraw', a[1], None, None))

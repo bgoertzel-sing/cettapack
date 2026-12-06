@@ -1,0 +1,94 @@
+# CeTTa supercompilation Phase 2D: cold path as one run, side-effect-aware routing, cheaper replay
+
+Hive task t-2026-12-06-cettapack-sc-p2d-cold-side-effects. Started from cettapack main 1a50f24 (P2C merged).
+Branch hive/t-2026-12-06-cettapack-sc-p2d-cold-side-effects. Evidence: evidence/p2d-2026-12-07/ (README.md, RESULT.md).
+No CeTTa source is patched in this phase; every run uses P2C's cetta-sc1 binary (sha256 40a16c29db2c14b5).
+
+## Flags
+
+CETTAPACK_P2D (default on whenever CETTAPACK_P2C is on) gates every change to gen_lazy.py and mk_replay.py. With
+CETTAPACK_P2D=0 their output is byte-identical to main 1a50f24 (bench/sc-cov/p2d_gen_identity.sh). The P2D router is a new
+script, bench/sc1/accept/accept_p2d.sh; accept.sh, summ.py, pln_lazy.metta and pln_capq.metta are unchanged.
+
+## 1. Cold path as one run (accept_p2d.sh, p2d_coldgate.py)
+
+On a key MISS the router does, in order:
+
+1. Key and export in one process: `t_cc cc` computes the full key and, on a miss, exports dag/map with the in-process C
+   exporter into the cache entry. The Python export (sigcache.py + export_kb3.py) is gone from the key-miss path. The C
+   export is byte-equal to export_kb3.py (P2C: 96 of 96; here the router compares both after every cold run, outside the
+   timed path: EXPORTCMP lines). With one component-id memo for all programs (P2D_MEMO; a live router has one cache) the
+   cetta binary and the chainer image are hashed once, not once per program.
+2. proof_proto2.py and gen_lazy.py on that dag/map.
+3. The capture program runs in place of the plain program.
+4. mk_replay.py builds the replay file and the expanded capture stdout (every tagged line replaced by what the plain
+   program prints) from that same run.
+5. The cold gate decides what is printed (p2d_coldgate.py). How a difference is detected at run time:
+   - P2D_COLD_VERIFY=par (the default, and the mode of every run in the evidence): the plain program is started
+     concurrently with step 1 and runs while steps 1 to 4 run. The gate compares the expanded capture stdout with the plain
+     stdout byte for byte, and the two exit statuses. Only if they are identical is the expanded capture stdout printed as
+     the program's output. On any difference the plain stdout is printed instead, a COLDGATE line logs the first
+     differing line, and the file gets a keep marker, so its replay is never used. The wall time of the cold run is
+     the longer of the two runs plus the offline steps, but CPU time is two runs.
+   - Structural checks run in both modes and also send the plain output to the user: capture exit status non-zero,
+     mk_replay.py refusing the capture (a missing, out-of-order or malformed (cap J ...) line, or a malformed capq/capqc/
+     capw line), or the program text using one of the tag heads (cap, capq, capqc, capw, capw-end).
+   - P2D_COLD_VERIFY=struct: no plain run unless a structural check fails; then the plain program runs (a second run)
+     and its output is printed. This mode makes the cold path one chainer run in CPU too, but a difference that leaves
+     the capture structurally intact would not be seen before printing. It is not the default.
+6. `t_cc put` stores the replay sha in the cache entry.
+
+The warm rounds are P2C's (same arms, gate, key check, keep rule). The cost rule is P2C's: the file stays on the chainer
+if the round-1 replay plus key check is not faster than the capture. Because the capture now runs next to the plain
+program, the capture time used is capped by the round-1 plain time (min of the two), so the concurrency can only make
+the rule stricter.
+
+## 2. Side effects (gen_lazy.py, mk_replay.py, p2d_state.py)
+
+P2C's four failing files had two different causes.
+
+(a) Deferred compileadds. The replay defers compileadds and ingests them only when a query falls back to the chainer. A
+statement that reads or writes chainer state outside a routed query (query-materialize, cached-base-rate, set-base-rate,
+a match on &kb, a forward-chain before a query) then ran against an empty or stale chainer KB when the earlier queries had
+been answered natively (query_materialize, forward_backward_compose). Fix: p2d_state.touches_state() decides from the
+chainer image's own definitions whether a directive (with its routed queries removed) can touch chainer state: a &space
+token, a state primitive (match, get-atoms, add-atom, get-state, callPredicate, ...), or a function whose definition
+touches state, transitively over the call graph of the image and the program. Such a directive first ingests every
+deferred compileadd before it (pln-ingest-upto), so it sees the chainer KB the plain program would have at that point.
+
+(b) Writer queries. A chainer query can leave state that a later query or statement reads; in these files it is the
+base-rate cache (harvest-base-rates at the end of every chainer run). Detection is by analysis of the capture run:
+- p2d_state.state_model() derives the chainer's cross-query state from the image sources: every &space the chainer
+  names (except &self) plus the KB index spaces, and every change-state!/next-search-id counter, minus the per-query
+  scratch state that chainer-run-many clears or resets at the start of every chainer run (its explicit
+  remove-all-atoms list, the bwd_gid/bwd_pid/bwd_live_epoch reset, and bwd_root_count, which it assigns before reading).
+- The capture wraps every routed query: pln-wsnap snapshots that state, the query runs, and pln-capw prints
+  (capw RQ KIND NAME BEFORE AFTER) for every item whose value is not a variant (=@=) of its value before, then
+  (capw-end RQ). These lines are not program output; mk_replay.py removes them from the expanded capture.
+- mk_replay.py: a query is a writer if it changed a space (compared as a multiset of atoms with variables numbered per
+  atom, so a pure re-store in another order is not a change) or a counter that is not an id counter, and something runs
+  after it. Id counters (next-search-id keys, ctxid, particleid) only name fresh objects; whether a skipped increment
+  shows in the output is left to the whole-file gate.
+- A writer whose native answer passes P2C's closed/open-query check is served natively and its effect is replayed
+  (pln-qi-eff): the deferred compileadds before it are ingested (so the order of compileadds and effects is the plain
+  program's), the native answer is computed, and each changed space is set to the content the capture recorded after
+  that query. This is allowed only if the query ran exactly once on the capture, changed only spaces, and the recorded
+  content is at most 256 KB; otherwise the writer stays on the chainer (pln-qi-full-fallback).
+- Every decision is logged per query in PREFIX.writeq.log (and in closedq.log/openq.log for the routed decision).
+
+No later query is removed or skipped: every query directive of the program is in the replay file, either answered
+natively (after the capture showed the native answers equal the chainer's) or by the chainer. The whole-file gate still
+compares the replay's stdout with the plain program's in every round.
+
+forward_incremental_base_rates fails its own assertion on the chainer (plain exit status 1); it is left out of the count.
+
+## 3. Cheaper replay and key (item 3)
+
+Profile (scratch/p2d/prof1-3.log, explicit_exists, 3 runs each): process start plus the chainer import is 62-69 ms and
+is the floor of every run, routed or not; the replay header (proof facts, wrappers) adds 5 ms; the kernel load adds about
+0 ms; the key check on a HIT is 1-2 ms. The cost in the kept files was the lazy ingest: one import! of a deferred-group
+file costs about 28 ms, so explicit_exists' 9 groups took 540 ms against 300 ms for the same compileadds run in place.
+Change: the deferred compileadds are data atoms (pln-dc G J KB ATOM) in the routed file and pln-run-dc runs them without
+import! (a compileadd form that is not exactly (compileadd KB ATOM) keeps the import path). Data atoms load like the
+replay data (P2C measured 3957 definitions at 15.5 s, data atoms at 0.12 s). On a key MISS the key now costs 1-2 ms with
+the shared id memo, against 160-175 ms in P2C (each program hashed the 100 MB cetta binary again).
