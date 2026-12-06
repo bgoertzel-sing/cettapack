@@ -176,13 +176,14 @@ class Kernel:
     """JointInfer over PLN statement text.  add_rules() once, tell() the facts
     of labelled cases as they arrive, ask(case facts, query atoms) per round."""
 
-    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None):
+    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None, relevance=True):
         self.k, self.fan, self.degcap, self.fanin_split = k, fan, degcap, fanin_split
         if stated_branch not in ("shared", "local"):
             raise ValueError("stated_branch: shared | local")
         self.stated_branch = stated_branch          # C5 (shared, default) or master's reading (local)
         self.qmax = owners.QMAX if qmax is None else qmax
         self.rule_by_name = {}
+        self.relevance, self._rel, self.qf_memo = relevance, None, {}
         self.rules, self.by_pred, self.by_key, self.version = [], defaultdict(list), defaultdict(list), 0
         self.reports = {}                         # fact id -> (atom, s, c), told facts (other cases)
         self.hard = defaultdict(dict)             # atom[:-1] -> {case: value, or None on conflicting labels}
@@ -562,14 +563,160 @@ class Kernel:
         return g, pos
 
     # ---- per query ----
+    # ---- template-level relevance (S3: the lures speed-up) ----
+    def _relevance(self):
+        """Components of the template graph, once per rule-set version:
+        {atom[:-1] -> component id}, or None when the templates are not all
+        single-case (an atom with another variable, or $t not last), where a
+        case's ground graph need not be a copy of the template graph."""
+        if self._rel is not None and self._rel[0] == self.version:
+            return self._rel[1]
+        parent = {}
+
+        def find(x):
+            while parent.setdefault(x, x) != x:
+                parent[x] = parent[parent[x]]; x = parent[x]
+            return x
+        comp = {}
+        for r in self.rules:
+            atoms = list(atoms_of(r.ante)) + [r.concl]
+            if any(not isinstance(a, tuple) or len(a) < 2 or a[-1] != "$t"
+                   or any(is_var(x) for x in atoms_flat(a[:-1])) for a in atoms):
+                comp = None; break
+            keys = [a[:-1] for a in atoms]
+            r0 = find(keys[0])
+            for k in keys[1:]:
+                rk = find(k)
+                if rk != r0:
+                    parent[rk] = r0
+        shape, local = {}, {}
+        if comp is not None:
+            comp = {k: find(k) for k in parent}
+            # each component's support shape: its rules in statement order, atoms
+            # numbered by first appearance, and which branch means are exactly 0
+            # or 1.  Zero mass depends on nothing else (other entries are
+            # positive), so components with equal shapes share guard results.
+            parts, nloc = defaultdict(list), defaultdict(int)
+
+            def lid(k):
+                if k not in local:
+                    c = comp[k]; local[k] = nloc[c]; nloc[c] += 1
+                return local[k]
+
+            def lt(t):
+                if isinstance(t, tuple) and t and t[0] in OPS:
+                    return "(" + t[0] + " " + " ".join(lt(x) for x in t[1:]) + ")"
+                return str(lid(t[:-1]))
+            zo = lambda m: str(m) if m in (0.0, 1.0) else "p"
+            for r in self.rules:
+                a = lt(r.ante)
+                parts[comp[r.concl[:-1]]].append("%s>%d:%s,%s" % (a, lid(r.concl[:-1]), zo(r.m1), zo(r.m0)))
+            shape = {c: ";".join(v) for c, v in parts.items()}
+        self._shape, self._local = shape, local
+        self._rel = (self.version, comp)
+        self.qf_memo = {}
+        return comp
+
+    def _possible(self, lines, case):
+        """Is the evidence of one query-free template component possible?
+        Built and guarded by the S2 path (_ask_core with no queries)."""
+        self._ask_core(lines, [], case)
+        return not self._last_conflict
+
     def ask(self, case_facts, queries, case=None):
         """case_facts: fact lines of the asked case (its evidence); queries: ground
         atoms (text or tuples), all of one case (their last argument).
-        Returns {atom tuple: ("point", p) | ("decline", tag, detail) | ("impossible",)}."""
-        t0 = time.perf_counter()
+        Returns {atom tuple: ("point", p) | ("decline", tag, detail) | ("impossible",)}.
+
+        Template-level relevance: every template is single-case, so a case's
+        ground graph is a copy of the template graph and each ground component
+        lies inside one template component.  Facts in a template component that
+        holds no query are set aside before parsing (by their first two
+        tokens): such a component factors out of P(q | e) (C1), so the answer
+        is unchanged.  What it can still do is make the evidence impossible
+        (zero mass, through zero CPT entries, certain links or conflicting
+        labels).  Zero mass depends only on which entries are zero -- root
+        rates (Laplace) and soft facts are strictly positive -- so it is decided
+        once per (component, hard evidence values) and remembered for the
+        rule-set version.  Answers are byte-identical to the S2 path."""
         queries = [parse(q) if isinstance(q, str) else tuple(q) for q in queries]
         if case is None:
             case = queries[0][-1]
+        rel = self._relevance() if (self.relevance and queries) else None
+        if rel is None:
+            return self._ask_core(case_facts, queries, case)
+        t0 = time.perf_counter()
+        qc = set()
+        for q in queries:
+            k = q[:-1]
+            qc.add(rel.get(k, k))
+        keep, skip, ids, cp = [], {}, set(), case + ")"
+        loc, relget = self._local, rel.get
+        for line in case_facts:
+            p = line.split()
+            n = len(p)
+            if n > 1 and p[0] == "(:":
+                if p[1] in ids:
+                    continue                              # C4: one report id gives one factor (the first)
+                ids.add(p[1])
+            if not (n == 8 and p[0] == "(:" and p[4] == cp and p[5] == "(STV" and p[2][:1] == "(" and p[7][-2:] == "))"):
+                keep.append(line); continue              # not the flat one-case form: the S2 path
+            k = (p[2][1:], p[3])
+            c = relget(k, k)
+            if c in qc:
+                keep.append(line); continue
+            sv, cv = p[6], p[7]
+            if not (cv == "1))" or float(cv[:-2]) >= 1.0):
+                continue                                  # soft: a strictly positive factor
+            if sv == "1" or sv == "0":
+                v = int(sv)
+            else:
+                f = float(sv)
+                if f not in (0.0, 1.0):
+                    continue                              # soft
+                v = int(f)
+            it = skip.get(c)
+            if it is None:
+                skip[c] = [((loc.get(k, 0), v), line)]
+            else:
+                it.append(((loc.get(k, 0), v), line))
+        bad, miss, seen = False, [], set()
+        shp, memo = self._shape, self.qf_memo
+        for c, items in skip.items():
+            sig = (shp.get(c, "free"), (items[0][0],) if len(items) == 1 else tuple(sorted(x[0] for x in items)))
+            ok = memo.get(sig)
+            if ok is None:
+                if sig not in seen:
+                    seen.add(sig); miss.append((sig, items))
+            elif not ok:
+                bad = True
+        self.n["qf_guard_hits"] += len(skip) - len(miss)
+        if miss and not bad:
+            # one guarded build for all new (component, evidence) pairs; only
+            # when that evidence is impossible are they decided one by one
+            if self._possible([x[1] for _, items in miss for x in items], case):
+                for key, _ in miss:
+                    self.qf_memo[key] = True
+            else:
+                for key, items in miss:
+                    ok = self.qf_memo[key] = self._possible([x[1] for x in items], case)
+                    bad = bad or not ok
+            self.n["qf_guard_builds"] += 1
+        self.n["facts_set_aside"] += sum(len(v) for v in skip.values())
+        self.t["relevance"] += time.perf_counter() - t0
+        ans = self._ask_core(keep, queries, case)
+        if bad:
+            for q, a in ans.items():
+                if a[0] != "decline":
+                    ans[q] = ("impossible",)
+                    if a[0] != "impossible":
+                        self.declines["evidence-impossible"] += 1
+            self.n["guard_impossible"] += 1
+        return ans
+
+    def _ask_core(self, case_facts, queries, case):
+        """The S2 path: parse every fact, front cache, compile, guard, evaluate."""
+        t0 = time.perf_counter()
 
         def ab(a):
             return a[:-1] + ("$t",) if a[-1] == case and all(isinstance(x, str) for x in a) else _abstract(a, case)
@@ -650,6 +797,7 @@ class Kernel:
             else:
                 answers[q] = ("point", out["marg"][sh["plan"].queries[mq[1]]][1])
         self.n["queries"] += len(queries)
+        self._last_conflict = conflict or (out is not None and bool(out.get("impossible")))
         self.t["answer"] += time.perf_counter() - t3
         return answers
 

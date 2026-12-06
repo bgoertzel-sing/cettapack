@@ -98,6 +98,25 @@ class TestCompiler(unittest.TestCase):
         moved = self.kernel(rules, ["a", "b"]).ask([fact("b", 1), mb], ["(M a t1)"])
         self.assertGreater(moved[("M", "a", "t1")][1], base + 1e-3)
 
+    def test_relevance_identical(self):
+        # S3 template-level relevance: facts in query-free template components
+        # are set aside; answers (and impossible evidence) equal the S2 path
+        nimp = 0
+        for seed in range(1, 151):
+            g = randpln.generate(seed)
+            out = []
+            for rel in (True, False):
+                k = pln.Kernel(relevance=rel); k.add_rules(g["rules"]); k.tell(g["told"])
+                out.append(k.ask(g["case_facts"], g["queries"])); k.close()
+            self.assertEqual(out[0], out[1])
+            nimp += any(a[0] == "impossible" for a in out[0].values())
+        # a certain link in a query-free component, contradicted: impossible both ways
+        rules = [link("(N a $t)", "b", 1, 0), link("(N x $t)", "y")]
+        for rel in (True, False):
+            k = pln.Kernel(relevance=rel); k.add_rules(rules); k.tell(told(["a", "x"]))
+            a = k.ask([fact("a", 1), fact("b", 0)], ["(N y t1)"])
+            self.assertEqual(a[("N", "y", "t1")], ("impossible",))
+
     def test_cycle_declines(self):
         rules = [link("(N a $t)", "b"), link("(N b $t)", "a")]
         a = self.kernel(rules, []).ask([], ["(N a t1)"])
