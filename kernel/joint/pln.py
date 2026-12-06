@@ -218,6 +218,8 @@ class Kernel:
                 self.by_pred[concl[0]].append(r)
         self.version += 1
         self.close()
+        if self.relevance:
+            self._relevance()                     # template components and shapes: once per rule-set version
         self.t["rules"] += time.perf_counter() - t0
 
     def tell(self, lines):

@@ -117,6 +117,40 @@ class TestCompiler(unittest.TestCase):
             a = k.ask([fact("a", 1), fact("b", 0)], ["(N y t1)"])
             self.assertEqual(a[("N", "y", "t1")], ("impossible",))
 
+    def test_relevance_keeps_answers_and_guard(self):
+        # S3 lures speed-up: facts in a query-free template component are set
+        # aside before parsing; the answer is unchanged and zero mass there is
+        # still caught (certain Not link observed equal on both ends; alias
+        # observed with two values; a plain conflict on one atom)
+        rules = [link("(N a $t)", "b", 0.7, 0.2), link("(N x $t)", "y", 0, 1),
+                 link("(N u $t)", "w", 1, 0), link("(N p $t)", "q", 0.9, 0.0)]
+        cases = [([fact("b", 1)], "possible"),
+                 ([fact("b", 1), fact("x", 1), fact("y", 1)], "impossible"),       # y = Not x
+                 ([fact("b", 1), fact("u", 1), fact("w", 0)], "impossible"),       # w = u
+                 ([fact("b", 1), fact("p", 0), fact("q", 1)], "impossible"),       # q needs p
+                 ([fact("b", 1), fact("p", 1), fact("q", 1)], "possible"),
+                 ([fact("b", 1), fact("x", 1), fact("x", 0, fid="other")], "impossible")]
+        for rel in (True, False):
+            k = pln.Kernel(relevance=rel); k.add_rules(rules); k.tell(told(list("axup")))
+            for facts, want in cases * 2:                 # twice: the second pass hits the memo
+                a = k.ask(facts, ["(N a t1)"])[("N", "a", "t1")]
+                self.assertEqual(a[0], "point" if want == "possible" else "impossible", (rel, facts))
+        on, off = pln.Kernel(), pln.Kernel(relevance=False)
+        for k in (on, off):
+            k.add_rules(rules); k.tell(told(list("axup")))
+        for facts, _ in cases:
+            self.assertEqual(repr(on.ask(facts, ["(N a t1)", "(N b t1)"])), repr(off.ask(facts, ["(N a t1)", "(N b t1)"])))
+        self.assertGreater(on.n["facts_set_aside"], 0)
+
+    def test_relevance_random_identical(self):
+        for seed in range(1, 121):
+            g = randpln.generate(seed)
+            r = []
+            for rel in (True, False):
+                k = pln.Kernel(relevance=rel); k.add_rules(g["rules"]); k.tell(g["told"])
+                r.append(repr(k.ask(g["case_facts"], g["queries"])))
+            self.assertEqual(r[0], r[1], seed)
+
     def test_cycle_declines(self):
         rules = [link("(N a $t)", "b"), link("(N b $t)", "a")]
         a = self.kernel(rules, []).ask([], ["(N a t1)"])
