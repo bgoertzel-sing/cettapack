@@ -58,7 +58,7 @@ def inplace_probe(nmodels=200, seed0=0, mode="ask"):
 
 def index_view(ix):
     return (ix.n, sorted(ix.ids), {c: list(v) for c, v in ix.lines.items()}, {c: list(v) for c, v in ix.items.items()},
-            list(ix.other), dict(ix.sig), set(ix.open), set(ix.bad))
+            list(ix.other), dict(ix.sig), bool(ix.bad))  # which verdicts are settled depends on set order (settling stops at the first bad); whether one is bad does not
 
 
 class TestInPlaceEdits(unittest.TestCase):

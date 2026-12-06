@@ -1,0 +1,3 @@
+BENCH5F lures l pln=/hive/protomega2/work/tmp/s5f/before_tree/kernel/joint rounds=20 lines(med)=1201 cold=3546.0/11223.7 warm_same=41.1/108.6 warm_copy=40.7/54.0 warm_new=44.3/91.7 observe=- cold_obs=- warm_obs=- load1=7.01
+BENCH5F lures m pln=/hive/protomega2/work/tmp/s5f/before_tree/kernel/joint rounds=20 lines(med)=121 cold=754.1/1092.4 warm_same=31.9/40.2 warm_copy=25.5/27.7 warm_new=23.8/33.4 observe=- cold_obs=- warm_obs=- load1=7.01
+EXIT 0

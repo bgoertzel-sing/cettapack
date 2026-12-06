@@ -803,9 +803,53 @@ class Kernel:
             self.cidx[case] = ix
         else:
             t0 = time.perf_counter()
-            self._case_index(case, lines, rel)
-            self.t["observe"] += time.perf_counter() - t0
+            ix = self._case_index(case, lines, rel)
+            t1 = time.perf_counter()
+            self._settle(ix, (), case)
+            self.t["observe"] += t1 - t0
+            self.t["observe_guard"] += time.perf_counter() - t1
         return len(lines)
+
+    def _settle(self, ix, qc, case):
+        """Decide the open zero-mass verdicts of the case's components outside
+        qc (the query's components), from the memo or by one guarded build;
+        True when one of them makes the evidence impossible.  ask() calls it
+        with its query components; observe() with none, so the verdicts are
+        settled when the facts arrive (a verdict depends only on the
+        component's hard evidence, so settling it early changes no answer)."""
+        bad = any(c not in qc for c in ix.bad)
+        miss, seen, memo = [], set(), self.qf_memo
+        if not bad and ix.open:
+            for c in list(ix.open):
+                if c in qc:
+                    continue
+                ok = memo.get(ix.sig[c])
+                if ok is None:
+                    if ix.sig[c] not in seen:
+                        seen.add(ix.sig[c]); miss.append((ix.sig[c], ix.items[c]))
+                    continue
+                ix.open.discard(c)
+                if not ok:
+                    ix.bad.add(c); bad = True
+        self.n["qf_open_checked"] += len(miss)
+        if miss and not bad:
+            # one guarded build for all new (component, evidence) pairs; only
+            # when that evidence is impossible are they decided one by one
+            if self._possible([x[1] for _, items in miss for x in items], case):
+                for key, _ in miss:
+                    self.qf_memo[key] = True
+            else:
+                for key, items in miss:
+                    ok = self.qf_memo[key] = self._possible([x[1] for x in items], case)
+                    bad = bad or not ok
+            self.n["qf_guard_builds"] += 1
+            for c in list(ix.open):                      # settle the verdicts just decided
+                ok = memo.get(ix.sig[c])
+                if ok is not None and c not in qc:
+                    ix.open.discard(c)
+                    if not ok:
+                        ix.bad.add(c)
+        return bad
 
     def _possible(self, lines, case):
         """Is the evidence of one query-free template component possible?
@@ -859,38 +903,7 @@ class Kernel:
         # query-free components: only their hard evidence matters (zero mass);
         # each component's verdict is kept on the index, so a query touches
         # only the components whose verdict is still open
-        bad = any(c not in qc for c in ix.bad)
-        miss, seen, memo = [], set(), self.qf_memo
-        if not bad and ix.open:
-            for c in list(ix.open):
-                if c in qc:
-                    continue
-                ok = memo.get(ix.sig[c])
-                if ok is None:
-                    if ix.sig[c] not in seen:
-                        seen.add(ix.sig[c]); miss.append((ix.sig[c], ix.items[c]))
-                    continue
-                ix.open.discard(c)
-                if not ok:
-                    ix.bad.add(c); bad = True
-        self.n["qf_open_checked"] += len(miss)
-        if miss and not bad:
-            # one guarded build for all new (component, evidence) pairs; only
-            # when that evidence is impossible are they decided one by one
-            if self._possible([x[1] for _, items in miss for x in items], case):
-                for key, _ in miss:
-                    self.qf_memo[key] = True
-            else:
-                for key, items in miss:
-                    ok = self.qf_memo[key] = self._possible([x[1] for x in items], case)
-                    bad = bad or not ok
-            self.n["qf_guard_builds"] += 1
-            for c in list(ix.open):                      # settle the verdicts just decided
-                ok = memo.get(ix.sig[c])
-                if ok is not None and c not in qc:
-                    ix.open.discard(c)
-                    if not ok:
-                        ix.bad.add(c)
+        bad = self._settle(ix, qc, case)
         self.n["facts_set_aside"] += ix.n - len(keep)     # lines not handed to the S2 path
         self.t["relevance"] += time.perf_counter() - t0
         ans = self._ask_core(keep, queries, case)
