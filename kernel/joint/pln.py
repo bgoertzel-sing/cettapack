@@ -186,10 +186,10 @@ _FLAT_LINE = re.compile(r"^(?:\(: ([^\s()]+) \(([^\s()]+) ([^\s()]+) ([^\s()]+)\
 
 
 class _CaseIndex:
-    __slots__ = ("version", "n", "last", "text", "ids", "lines", "items", "other", "sig", "open", "bad")
+    __slots__ = ("version", "n", "last", "text", "ids", "lines", "items", "other", "sig", "open", "bad", "render")
 
     def __init__(self, version):
-        self.version, self.n, self.last, self.text = version, 0, None, []
+        self.version, self.n, self.last, self.text, self.render = version, 0, None, [], None
         self.ids, self.lines, self.items, self.other = set(), {}, {}, []
         self.sig, self.open, self.bad = {}, set(), set()
 
@@ -208,6 +208,7 @@ class Kernel:
         self.qmax = owners.QMAX if qmax is None else qmax
         self.rule_by_name = {}
         self.relevance, self._rel, self.qf_memo = relevance, None, {}
+        self._finfo = None                        # jsg-integrate: observe_items filing table
         self.cidx = {}                            # S5: case -> _CaseIndex (insertion order = age)
         self.pver = {}                            # S5: atom pattern -> count version (rate slots)
         self.incremental = incremental            # S5: value edits re-run dirty ops only
@@ -683,7 +684,7 @@ class Kernel:
         objects compare by pointer, so an unchanged list costs one pass."""
         ix = self.cidx.get(case)
         n = len(case_facts)
-        if ix is not None and ix.version == self.version:
+        if ix is not None and ix.version == self.version and ix.render is None:
             m = ix.n
             if n == m and case_facts == ix.text:
                 self.n["index_hits"] += 1
@@ -810,6 +811,73 @@ class Kernel:
             self.t["observe_guard"] += time.perf_counter() - t1
         return len(lines)
 
+    def observe_items(self, case, items, render):
+        """jsg-integrate: index a case's hard evidence handed in as structured
+        items, not text.  items: (pred, subj, value) in report order, value
+        True/False or 1/0 (a hard fact, confidence 1); render(pred, subj, case,
+        value) gives the fact line the caller would have written.  Each item
+        is filed by one lookup of its (pred, subj) in the template components;
+        lines are rendered only when a query's component or an open zero-mass
+        verdict needs them, so answers are those of observe(case, lines) on the
+        rendered lines.  A repeated (pred, subj) keeps the first item (C4).
+        Always rebuilds the case's index, and ask(list) on a case indexed from
+        items always rebuilds from its own lines."""
+        rel = self._relevance() if self.relevance else None
+        if rel is None:
+            return self.observe(case, [render(p, a, case, v) for p, a, v in items])
+        t0 = time.perf_counter()
+        fi = self._fileinfo()
+        ix = _CaseIndex(self.version)
+        ix.render = render
+        lines, it, seen = ix.lines, ix.items, ix.ids
+        pos = 0
+        for p, a, v in items:
+            k = (p, a)
+            if k in seen:
+                continue
+            seen.add(k)
+            f = fi.get(k)
+            if f is None:
+                f = (k, 0)
+            c = f[0]
+            v = 1 if v else 0
+            e = (pos, k, v)
+            lc = lines.get(c)
+            if lc is None:
+                lines[c] = [e]; it[c] = [((f[1], v), e)]
+            else:
+                lc.append(e); it[c].append(((f[1], v), e))
+            pos += 1
+        shp = self._shape
+        for c, x in it.items():
+            ix.sig[c] = (shp.get(c, "free"), (x[0][0],) if len(x) == 1 else tuple(sorted(y[0] for y in x)))
+        ix.open.update(it)
+        ix.n = pos
+        self.n["index_builds_items"] += 1
+        self.cidx.pop(case, None)
+        self.cidx[case] = ix
+        while len(self.cidx) > CASE_INDEX_MAX:              # oldest case first
+            self.cidx.pop(next(iter(self.cidx)))
+        t1 = time.perf_counter()
+        self._settle(ix, (), case)
+        self.t["observe"] += t1 - t0
+        self.t["observe_guard"] += time.perf_counter() - t1
+        return pos
+
+    def _fileinfo(self):
+        """{(pred, subj): (component, local index)} for the rule-set version."""
+        f = self._finfo
+        if f is None or f[0] != self.version:
+            loc = self._local
+            f = self._finfo = (self.version, {k: (c, loc.get(k, 0)) for k, c in self._rel[1].items()})
+        return f[1]
+
+    @staticmethod
+    def _rendered(ix, entries, case):
+        """Fact lines of index entries filed by observe_items: (pos, (pred, subj), value)."""
+        r = ix.render
+        return [r(e[1][0], e[1][1], case, e[2]) for e in entries]
+
     def _settle(self, ix, qc, case):
         """Decide the open zero-mass verdicts of the case's components outside
         qc (the query's components), from the memo or by one guarded build;
@@ -835,6 +903,8 @@ class Kernel:
         if miss and not bad:
             # one guarded build for all new (component, evidence) pairs; only
             # when that evidence is impossible are they decided one by one
+            if ix.render is not None:                   # filed by observe_items: render these lines only
+                miss = [(key, [(None, ln) for ln in self._rendered(ix, [x[1] for x in items], case)]) for key, items in miss]
             if self._possible([x[1] for _, items in miss for x in items], case):
                 for key, _ in miss:
                     self.qf_memo[key] = True
@@ -896,6 +966,8 @@ class Kernel:
         groups = [g for g in [ix.other] + [ix.lines.get(c) for c in qc] if g]
         if not groups:
             keep = []
+        elif ix.render is not None:                     # filed by observe_items: render the query's lines
+            keep = self._rendered(ix, groups[0] if len(groups) == 1 else heapq.merge(*groups), case)
         elif len(groups) == 1:
             keep = [x[1] for x in groups[0]]
         else:
