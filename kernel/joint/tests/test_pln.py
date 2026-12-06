@@ -65,16 +65,38 @@ class TestCompiler(unittest.TestCase):
         self.assertEqual(a[("N", "a", "t1")][:2], ("decline", "multi-producer"))
         self.assertEqual(a[("N", "x", "t1")][0], "point")   # another component is still answered
 
-    def test_shared_owner_declines(self):
-        # one template rule with a confidence < 1 branch, grounded twice in one graph
-        rules = ["(: r (Implication (N $x $t) (M $x $t)) (CTV (STV 0.8 0.9) (STV 0.1 1)))",
+    def test_shared_owner_quadrature(self):
+        # S3: one template rule with a confidence < 1 branch, grounded twice in
+        # one graph, is one owner: a Gauss latent, equal to the exact-rational
+        # owner oracle; under master's reading (local) it equals the mean
+        from oracles import pln_owner_enum
+        rules = ["(: r (Implication (N $x $t) (M $x $t)) (CTV (STV 0.8 0.02) (STV 0.1 1)))",
                  "(: o (Implication (And (M a $t) (M b $t)) (N e $t)) (CTV (STV 1 1) (STV 0 1)))"]
-        a = self.kernel(rules, ["a", "b"]).ask([fact("e", 1)], ["(N a t1)"])
-        self.assertEqual(a[("N", "a", "t1")][:2], ("decline", "shared-owner"))
-        # the same rule with a point law (c = 1) is not a shared uncertain owner
+        for mode in ("shared", "local"):
+            k = self.kernel(rules, ["a", "b"])
+            k.stated_branch = mode
+            a = k.ask([fact("e", 1)], ["(N a t1)"])
+            ex = pln_owner_enum.posterior(rules, told(["a", "b"]), [fact("e", 1)], [("N", "a", "t1")], "t1", stated_branch=mode)
+            self.assertEqual(a[("N", "a", "t1")][0], "point")
+            self.assertLessEqual(abs(a[("N", "a", "t1")][1] - float(ex[("N", "a", "t1")])), 1e-15)
+        # the cost rule: an owner needing more Gauss nodes than qmax is declined, tagged
+        k = self.kernel(rules, ["a", "b"]); k.qmax = 1
+        a = k.ask([fact("e", 1)], ["(N a t1)"])
+        self.assertEqual(a[("N", "a", "t1")][:2], ("decline", "owner-degree"))
+        # a point law (c = 1) is not an owner
         rules[0] = "(: r (Implication (N $x $t) (M $x $t)) (CTV (STV 0.8 1) (STV 0.1 1)))"
         a = self.kernel(rules, ["a", "b"]).ask([fact("e", 1)], ["(N a t1)"])
         self.assertEqual(a[("N", "a", "t1")][0], "point")
+
+    def test_owner_joins_components(self):
+        # evidence on b's chain moves the shared owner and so the answer about a:
+        # the two otherwise separate components are joined through the owner
+        rules = ["(: r (Implication (N $x $t) (M $x $t)) (CTV (STV 0.5 0.01) (STV 0.2 1)))"]
+        k = self.kernel(rules, ["a", "b"])
+        base = k.ask([], ["(M a t1)"])[("M", "a", "t1")][1]
+        mb = "(: m-b-t1 (M b t1) (STV 1 1))"
+        moved = self.kernel(rules, ["a", "b"]).ask([fact("b", 1), mb], ["(M a t1)"])
+        self.assertGreater(moved[("M", "a", "t1")][1], base + 1e-3)
 
     def test_cycle_declines(self):
         rules = [link("(N a $t)", "b"), link("(N b $t)", "a")]

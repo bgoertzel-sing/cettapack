@@ -32,6 +32,7 @@ _here = os.path.dirname(os.path.abspath(__file__))
 if _here not in sys.path:
     sys.path.insert(0, _here)
 import jsg  # noqa: E402
+import owners  # noqa: E402
 
 K_DEFAULT = 800          # DECISIONS.md: the joint tier's k
 FANIN_SPLIT = 6          # compounds wider than this are split into a balanced tree of exact sub-compounds
@@ -97,6 +98,16 @@ def branch_mean(s, c, k=K_DEFAULT):
     return (n * s + 1.0) / (n + 2.0), False
 
 
+def branch_law(s, c, k=K_DEFAULT):
+    """C5: the branch's Beta law (alpha, beta), None for a point (c = 1)."""
+    if c >= 1.0:
+        return None
+    if c <= 0.0:
+        return (1.0, 1.0)
+    n = k * c / (1.0 - c)
+    return (n * s + 1.0, n * (1.0 - s) + 1.0)
+
+
 def atoms_of(t):
     """The atoms inside an antecedent (compounds unfolded)."""
     if isinstance(t, tuple) and t and t[0] in OPS:
@@ -121,12 +132,13 @@ def parse_fact(line):
 
 
 class Rule:
-    __slots__ = ("name", "ante", "concl", "m1", "pt1", "m0", "pt0", "idx")
+    __slots__ = ("name", "ante", "concl", "m1", "pt1", "m0", "pt0", "idx", "law1", "law0")
 
     def __init__(self, name, ante, concl, b1, b0, k, idx):
         self.name, self.ante, self.concl, self.idx = name, ante, concl, idx
         self.m1, self.pt1 = branch_mean(b1[0], b1[1], k)
         self.m0, self.pt0 = branch_mean(b0[0], b0[1], k)
+        self.law1, self.law0 = branch_law(b1[0], b1[1], k), branch_law(b0[0], b0[1], k)
 
     def certain(self):
         """'alias', 'not', 'const1', 'const0' or None (a stochastic CPT)."""
@@ -164,8 +176,13 @@ class Kernel:
     """JointInfer over PLN statement text.  add_rules() once, tell() the facts
     of labelled cases as they arrive, ask(case facts, query atoms) per round."""
 
-    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT):
+    def __init__(self, k=K_DEFAULT, fan=0, degcap=0, fanin_split=FANIN_SPLIT, stated_branch="shared", qmax=None):
         self.k, self.fan, self.degcap, self.fanin_split = k, fan, degcap, fanin_split
+        if stated_branch not in ("shared", "local"):
+            raise ValueError("stated_branch: shared | local")
+        self.stated_branch = stated_branch          # C5 (shared, default) or master's reading (local)
+        self.qmax = owners.QMAX if qmax is None else qmax
+        self.rule_by_name = {}
         self.rules, self.by_pred, self.by_key, self.version = [], defaultdict(list), defaultdict(list), 0
         self.reports = {}                         # fact id -> (atom, s, c), told facts (other cases)
         self.hard = defaultdict(dict)             # atom[:-1] -> {case: value, or None on conflicting labels}
@@ -192,7 +209,7 @@ class Kernel:
             if not isinstance(concl, tuple) or concl[0] in OPS:
                 raise ValueError("conclusion is not an atom: %r" % line[:100])
             r = Rule(t[1], t[2][1], concl, b1, b0, self.k, len(self.rules))
-            self.rules.append(r)
+            self.rules.append(r); self.rule_by_name[r.name] = r
             # index by (predicate, first argument) when the template fixes it, else by predicate
             if len(concl) > 1 and isinstance(concl[1], str) and not is_var(concl[1]):
                 self.by_key[(concl[0], concl[1])].append(r)
@@ -226,6 +243,14 @@ class Kernel:
                 cases[case] = None; cnt[1 - old] -= 1
         self.t["tell"] += time.perf_counter() - t0
 
+    def root_law(self, pat, case=None):
+        """C3 as a law: Beta(n1+1, n0+1) over the labelled cases other than ``case``."""
+        n1, n0 = self.npat.get(pat, (0, 0))
+        own = self.hard.get(pat, {}).get(case) if case is not None else None
+        if own is not None:
+            n1, n0 = n1 - own, n0 - (1 - own)
+        return (n1 + 1.0, n0 + 1.0)
+
     def root_rate(self, pat, case=None):
         """C3: the mean of Beta(n1+1, n0+1) over the labelled cases other than ``case``."""
         n1, n0 = self.npat.get(pat, (0, 0))
@@ -233,6 +258,11 @@ class Kernel:
         if own is not None:
             n1, n0 = n1 - own, n0 - (1 - own)
         return (n1 + 1.0) / (n1 + n0 + 2.0)
+
+    def _shareable(self, o):
+        """A rule owner is shared across its applications under C5 (default);
+        under master's reading a stated link's branches are local."""
+        return o[0] != "rule" or self.stated_branch == "shared"
 
     # ---- grounding and factor model (front-cache miss) ----
     def _ground(self, queries, ev_atoms):
@@ -377,6 +407,17 @@ class Kernel:
             rv, rw = find(v), find(w)
             if rv != rw:
                 parent[rw] = rv
+        # S3: a shared owner couples every component that uses it (evidence in
+        # one moves the owner's posterior and so the answers in another), so
+        # components are joined through their owners before pruning.
+        orep = {}
+        for f in factors:
+            o = f[4]
+            if o is None or not self._shareable(o):
+                continue
+            r0, rr = find(f[0][0]), find(orep.setdefault(o, f[0][0]))
+            if rr != r0:
+                parent[r0] = rr
         keep_roots = {find(v) for v in qv if v not in obs}
         comp_bad, comp_owner = defaultdict(list), defaultdict(lambda: defaultdict(int))
         for v, why in bad.items():
@@ -389,10 +430,16 @@ class Kernel:
             if comp_bad[c]:
                 declined[c] = (comp_bad[c][0][0], comp_bad[c][0][1])
             else:
-                shared = sorted(str(o) for o, n in comp_owner[c].items() if n > 1)
-                if shared:
-                    declined[c] = ("shared-owner", shared[0])
+                big = sorted(str(o) for o, n in comp_owner[c].items()
+                             if n > 1 and self._shareable(o) and owners.nodes_for(n) > self.qmax)
+                if big:                                    # the cost rule: too many Gauss nodes
+                    declined[c] = ("owner-degree", big[0])
         live = keep_roots - set(declined)
+        qown = {}                                          # shared owner -> uses (one latent per uncertain branch)
+        for c in live:
+            for o, n in comp_owner[c].items():
+                if n > 1 and self._shareable(o):
+                    qown[o] = n
         # Evidence in a dropped component cannot move a kept answer, but it can
         # have zero mass, and then nothing is defined.  Only a component with a
         # zero table entry can (roots and soft facts are strictly positive), so
@@ -410,16 +457,55 @@ class Kernel:
             return tag + "|" + " ".join(names[v] for v in f[0])
         kf = sorted(((fdesc(f), f) for f in factors if find(f[0][0]) in live), key=lambda x: x[0])
         model = {"card": [2] * len(kv), "factors": [], "evidence": [], "queries": [], "pairs": []}
-        roots, softs, desc = [], {}, []
+        # quadrature latents (owners.py): one per uncertain branch of a shared
+        # owner, n = ceil((uses + 1) / 2) Gauss nodes; named and ordered canonically
+        lat = {}
+        for o in sorted(qown, key=str):
+            n = owners.nodes_for(qown[o])
+            if o[0] == "root":
+                br = [("root", None)]
+            else:
+                r = self.rule_by_name[o[1]]
+                br = [(b, law) for b, law in ((1, r.law1), (0, r.law0)) if law is not None]
+            for b, law in br:
+                nodes = owners.gauss_beta(law[0], law[1], n) if law is not None else None
+                lat[(o, b)] = (len(model["card"]), n, nodes)
+                model["card"].append(n)
+        roots, softs, desc, qroots = [], {}, [], {}
         for fid, (d, f) in enumerate(kf):
             scope = [ren[v] for v in f[0]]
             tab = f[1] if f[1] is not None else [0.5, 0.5]
+            o = f[4]
+            if o in qown and f[2] == "root":
+                L, n, _ = lat[(o, "root")]
+                scope, tab = [L] + scope, [0.5] * (2 * n)
+                qroots.setdefault(o, [None, [], n])[1].append(fid)
+                d += "|L%d" % n
+            elif o in qown:
+                r = self.rule_by_name[o[1]]
+                l1, l0 = lat.get((o, 1)), lat.get((o, 0))
+                n1, n0 = (l1[1] if l1 else 1), (l0[1] if l0 else 1)
+                tab = []
+                for i1 in range(n1):
+                    t1 = l1[2][0][i1] if l1 else r.m1
+                    for i0 in range(n0):
+                        t0 = l0[2][0][i0] if l0 else r.m0
+                        tab += [1.0 - t0, t0, 1.0 - t1, t1]
+                scope = ([l1[0]] if l1 else []) + ([l0[0]] if l0 else []) + scope
+                d += "|L%d,%d" % (n1 if l1 else 0, n0 if l0 else 0)
             model["factors"].append({"vars": scope, "table": tab})
-            if f[2] == "root":
+            if f[2] == "root" and o not in qown:
                 roots.append((fid, f[3]))
             elif f[2] == "soft":
                 softs[f[3]] = fid
             desc.append(d)
+        for (o, b), (L, n, nodes) in sorted(lat.items(), key=lambda x: x[1][0]):
+            if o[0] == "root":
+                qroots[o][0] = len(model["factors"])
+                model["factors"].append({"vars": [L], "table": [1.0 / n] * n})
+            else:
+                model["factors"].append({"vars": [L], "table": list(nodes[1])})
+            desc.append("latent:%s:%s|%d" % (show(o[1]) if isinstance(o[1], tuple) else o[1], b, n))
         obsvars = sorted(ren[v] for v in obs if v in ren)
         opos = {v: i for i, v in enumerate(obsvars)}
         model["evidence"] = [[v, 0] for v in obsvars]
@@ -450,7 +536,8 @@ class Kernel:
         if sh is None:
             plan = jsg.Plan(model, self.fan, self.degcap) if kv else None
             sh = {"key": key, "plan": plan, "roots": roots, "softs": softs, "nobs": len(obsvars),
-                  "root_vals": {}, "stats": plan.stats() if plan else {}, "text": text}
+                  "root_vals": {}, "qroots": [(v[0], v[1], o[1], v[2]) for o, v in sorted(qroots.items(), key=str)],
+                  "stats": plan.stats() if plan else {}, "text": text}
             self.plans[key] = sh
             self.n["plans"] += 1
             self.t["plan"] += time.perf_counter() - t2
@@ -535,6 +622,15 @@ class Kernel:
                     r = self.root_rate(pat, case)
                     if rv.get(fid) != r:
                         plan.set_factor(fid, [1.0 - r, r]); rv[fid] = r
+                for pfid, ufids, pat, n in sh["qroots"]:       # a shared root owner: its law's Gauss rule
+                    law = self.root_law(pat, case)
+                    if rv.get(pfid) != law:
+                        th, w = owners.gauss_beta(law[0], law[1], n)
+                        plan.set_factor(pfid, w)
+                        tab = [x for t in th for x in (1.0 - t, t)]
+                        for u in ufids:
+                            plan.set_factor(u, tab)
+                        rv[pfid] = law
                 for f, a, m in soft:
                     fid = sh["softs"].get((show(ab(a)), _abstract_id(f, case)))
                     if fid is not None:

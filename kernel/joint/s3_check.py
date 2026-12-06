@@ -9,6 +9,9 @@ SHARED     shared_param cases (design section 1 table: the same laws and use
 RANDOM     the S0 owner-variant random models (fixtures/randmodels.py):
            S against enum_exact (all), moments and V against moments_exact
            (models with <= 12 hidden bits)
+PLN        the compiler (pln.py) on 200 random statement sets with shared rule
+           owners (fixtures/randpln_owners.py) against oracles/pln_owner_enum.py,
+           C5 (shared) and master's reading (local); impossible evidence must agree
 MINIMAL    one Gauss node fewer than the rule gives must change the answer
 """
 import json, math, os, sys, time
@@ -154,6 +157,38 @@ def random_models():
     return ok
 
 
+def pln_sets():
+    import pln
+    from fixtures import randpln_owners
+    from oracles import pln_owner_enum
+    print("\nPLN (pln.py vs oracles/pln_owner_enum.py, randpln_owners seeds 1-200)")
+    ok, res = True, {}
+    for mode in ("shared", "local"):
+        worst, nq, nimp, nlat, maxn, bad = 0.0, 0, 0, 0, 0, 0
+        for seed in range(1, 201):
+            g = randpln_owners.generate(seed)
+            qs = [pln.parse(q) for q in g["queries"]]
+            k = pln.Kernel(stated_branch=mode); k.add_rules(g["rules"]); k.tell(g["told"])
+            a = k.ask(g["case_facts"], qs)
+            ex = pln_owner_enum.posterior(g["rules"], g["told"], g["case_facts"], qs, g["case"], stated_branch=mode)
+            for q in qs:
+                if ex is None:
+                    nimp += 1; bad += a[q][0] != "impossible"; continue
+                if a[q][0] != "point":
+                    bad += 1; continue
+                worst = max(worst, abs(a[q][1] - float(ex[q]))); nq += 1
+            lat = [ln for s_ in k.plans.values() for ln in s_["text"].splitlines() if ln.startswith("latent:")]
+            nlat += bool(lat)
+            maxn = max([maxn] + [int(ln.rsplit("|", 1)[1]) for ln in lat])
+            k.close()
+        res[mode] = worst
+        ok = ok and bad == 0 and worst <= 1e-12
+        print("%-6s queries %d, impossible %d (agree), sets with latents %d, max nodes %d, mismatched kinds %d, worst %.1e" %
+              (mode, nq, nimp, nlat, maxn, bad, worst))
+    print("PLN -> %s" % ("PASS" if ok else "FAIL"))
+    return ok
+
+
 def minimal():
     print("\nMINIMAL (one node fewer than the rule)")
     real = owners.nodes_for
@@ -172,5 +207,6 @@ if __name__ == "__main__":
     ok = fixtures()[1]
     ok = shared() and ok
     ok = random_models() and ok
+    ok = pln_sets() and ok
     minimal()
     print("\nS3 CHECK -> %s (%.1fs)" % ("PASS" if ok else "FAIL", time.time() - t0))
