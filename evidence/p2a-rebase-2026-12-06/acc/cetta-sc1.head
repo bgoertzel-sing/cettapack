@@ -1,0 +1,7 @@
+ad5228eb19e45950f0b0a9e27a49920ce208293b 0014-pln-in-process-export-C-port-of-export_kb3-and-buffer-load.patch
+c4e0bb33c90ecf942c7dcd08153a9118a32a5e71 0013-pln-in-process-cettapack-PLN-kernel-primitive-with-chainer-fallback.patch
+d10e3d61b5eae7eb2476a6405460ae52564f9b11 petta libpl: opt-in native heap_pop for PeTTaChainer (cettapack_native_heaps/1)
+0705c65703bb1a5aef475f66271c09aeb9bd775c fnprof: Prolog foreign-call timing per function and predicate (CETTA_FNPROF_FOREIGN=1)
+ab1012251e9b0cbe9147a888832bae35c78af499 fnprof: opt-in PeTTa function profiler (CETTA_FNPROF=1), off by default
+9c25ad10e689a71a3bfc65f9cb52394541b5eddc match-rows: row hooks, compiled code inside the matcher's row loop
+1e35160570b7776a82d4cb1a2a8ff84a91c6c9626ee29e1646a9d012a8a141df  /home/openclaw/research-agent/projects/cettapack/scratch/p2a-rebase/cetta-sc1
