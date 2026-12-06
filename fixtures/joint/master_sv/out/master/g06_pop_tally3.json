@@ -1,0 +1,28 @@
+{
+    "graph": "g06_pop_tally3.metta",
+    "query": "(Or (P a) (P b) (P c))",
+    "refine": false,
+    "steps": 1000,
+    "evidence_confidence_k": 800.0,
+    "master_commit": "33cca3436747b94402a7f83f245c3aec43322ddf",
+    "master_dirty": false,
+    "swipl_version": 90336,
+    "prequeries": [],
+    "prequery_answers": [],
+    "public_answers": [
+        {
+            "tv": [
+                "STV",
+                0.975,
+                0.006563775057654787
+            ],
+            "repr": "Answer(proof=['node', ['conjunction', 'report1', ['proof-ref', 71], ['population-prior', ['P', '$_0']], ['population-prior', ['P', '$_1']], ['population-prior', ['P', '$_2']]]], statement=['Or', ['P', 'a'], ['P', 'b'], ['P', 'c']], tv=['STV', 0.975, 0.006563775057654787])"
+        }
+    ],
+    "hook_records": [
+        "component(['Or',['Not',block([['P',a],['P',b],['P',c]])]],2,[population(['P',A])-beta(4.0,2.0),branch(['Report1',now],0)-point(0.2),branch(['Report1',now],1)-point(0.6)],[m(13r14,17156570009030461r18014398509481984,403r462,617993948866951397r693554342615056384,1626885341753223942636318533343763r1784852045121346997307358113169408)])",
+        "answer(['Or',['Not',block([['P',a],['P',b],['P',c]])]],m(13r14,17156570009030461r18014398509481984,403r462,617993948866951397r693554342615056384,1626885341753223942636318533343763r1784852045121346997307358113169408),a(0.975,0.0038778409090909093,conservative))",
+        "graph(['Or',['Not',block([['P',a],['P',b],['P',c]])]],['STV',0.975,0.006563775057654787])"
+    ],
+    "seconds": 0.271
+}

@@ -1,0 +1,5 @@
+;@query (A x)
+;@shared none (two uniform roots; one has a c=0 fact)
+(: ax (A x) (STV 0.9 0))
+(: obsRule1 (Implication (Or (A x) (B y)) (Report1 now)) (CTV (STV 0.7 1) (STV 0.2 1)))
+(: report1 (Report1 now) (STV 1 1))

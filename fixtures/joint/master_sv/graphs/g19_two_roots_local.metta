@@ -1,0 +1,6 @@
+;@query (A s)
+;@shared none (two roots with their own counts)
+(: as (A s) (STV 0.4 0.01))
+(: bs (B s) (STV 0.7 0.02))
+(: obsRule1 (Implication (Or (A s) (B s)) (Report1 now)) (CTV (STV 0.9 1) (STV 0.05 1)))
+(: report1 (Report1 now) (STV 1 1))
