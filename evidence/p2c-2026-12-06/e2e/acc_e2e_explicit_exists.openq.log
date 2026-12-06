@@ -1,0 +1,3 @@
+OPENQ 0 rq=4 explicitExistsConclusionKb@q4 (GeneratedBy alice $witness) FALLBACK kernel=0 chainer=0 no kernel answer
+OPENQ 1 rq=7 implicitExistsConclusionKb (GeneratedBy bob $witness) FALLBACK kernel=0 chainer=1 no kernel answer
+OPENQ 2 rq=9 explicitExistsKb (Exists ($x) (P $x)) FALLBACK kernel=0 chainer=0 no kernel answer

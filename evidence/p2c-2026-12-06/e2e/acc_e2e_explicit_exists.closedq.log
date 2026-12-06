@@ -1,0 +1,16 @@
+CLOSEDQ 0 rq=0 explicitExistsKb@q0 (T) SERVE native answers equal the chainer answers
+CLOSEDQ 1 rq=1 explicitExistsJoinKb@q1 (HasDoctorChild alice) FALLBACK kernel has no answer
+CLOSEDQ 2 rq=2 explicitExistsJoinKb@q2 (HasDoctorChild eve) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 explicitExistsConclusionKb@q3 (ExistentialClaim
+            (GeneratedBy alice (exists-slot 0))) SERVE native answers equal the chainer answers
+CLOSEDQ 4 rq=5 explicitExistsConclusionKb (HasGenerated alice) FALLBACK kernel has no answer
+CLOSEDQ 5 rq=6 aggregatedWitnessKb (ExistentialClaim (Generated (exists-slot 0))) FALLBACK kernel has no answer
+CLOSEDQ 6 rq=8 disjointInverseKb (A (exists a_b 0 (beta))) FALLBACK kernel has no answer
+CLOSEDQ 7 rq=10 existentialResidualKb@q10 (ExistentialClaim
+            (And
+               (Cat (exists-slot 0))
+               (Chases fido (exists-slot 0)))) FALLBACK kernel has no answer
+CLOSEDQ 8 rq=11 existentialResidualKb@q11 (KnownWitnessDisjunction fido) FALLBACK kernel has no answer
+CLOSEDQ 9 rq=12 existentialResidualKb@q12 (OtherWitnessEstimate fido) FALLBACK kernel has no answer
+CLOSEDQ 10 rq=13 existentialResidualKb@q13 (KnownWitnessDisjunction fido) FALLBACK kernel has no answer
+CLOSEDQ 11 rq=14 existentialResidualKb (OtherWitnessEstimate fido) FALLBACK kernel has no answer

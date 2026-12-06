@@ -1,0 +1,4 @@
+OPENQ 0 rq=0 kb@q0 (ScoreTotal $x) SERVE kernel=1 chainer=1 bound atoms equal in order
+OPENQ 1 rq=1 kb@q1 (Count MissingTotal $x) SERVE kernel=1 chainer=1 bound atoms equal in order
+OPENQ 2 rq=2 kb@q2 (DerivedTotal $x) SERVE kernel=1 chainer=1 bound atoms equal in order
+OPENQ 3 rq=3 kb@q3 (Cardinality (DogsIn house1) $x) SERVE kernel=1 chainer=1 bound atoms equal in order

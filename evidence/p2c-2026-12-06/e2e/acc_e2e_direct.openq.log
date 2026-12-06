@@ -1,0 +1,2 @@
+OPENQ 0 rq=1 directKb@q1 (Grandfather $who c) SERVE kernel=1 chainer=1 bound atoms equal in order
+OPENQ 1 rq=2 directKb@q2 (Old $who) SERVE kernel=1 chainer=1 bound atoms equal in order

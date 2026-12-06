@@ -1,0 +1,9 @@
+CLOSEDQ 0 rq=0 plnLogicKb@q0 (Or (A) (B)) FALLBACK kernel has no answer
+CLOSEDQ 1 rq=1 plnProjectionNeedsEvidenceKb@q1 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 2 rq=2 plnMarginalProjectionKb@q2 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 3 rq=3 plnProjectionKb@q3 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 4 rq=4 plnOrProjectionKb@q4 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 5 rq=5 predicateLogicKb@q5 (Or (A) (B)) FALLBACK kernel has no answer
+CLOSEDQ 6 rq=7 plnAfterSwitchKb (Or (A) (B)) FALLBACK kernel has no answer
+CLOSEDQ 7 rq=8 customEitherKb (Either (A) (B)) FALLBACK kernel has no answer
+CLOSEDQ 8 rq=9 noOrKb (Or (A) (B)) FALLBACK kernel has no answer
