@@ -24,9 +24,11 @@ def is_query(f):
     if f[0]=='test' and len(f)>1 and isinstance(f[1],list) and f[1][:1] in (['query'],['collapse']): return True
     return False
 def qkb(f):
+    # p2c: a (test (collapse X) ..) whose X is not a query (test_explicit_exists) made this walk index into a string and
+    # crash the router's key step; it now stops at a non-list (unchanged result wherever it did not crash)
     q=f
-    while q and q[0]!='query': q=q[1]
-    return q[2] if len(q)>2 else '?'
+    while isinstance(q,list) and q and q[0]!='query': q=q[1] if len(q)>1 else None
+    return q[2] if isinstance(q,list) and len(q)>2 else '?'
 def H(b): return hashlib.sha256(b).hexdigest()
 def fileh(p): return H(open(p,'rb').read()) if p else H(b'')
 def dirh(d):
