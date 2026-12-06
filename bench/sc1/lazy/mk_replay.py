@@ -38,11 +38,12 @@ exp = []
 defs = {}
 # p2c (t-2026-12-06-cettapack-sc-p2c-live) open-query gate: (capq QX KERNEL-LIST CHAINER-ANSWERS) lines from the capture
 # (gen_lazy.py pln_capq.metta) are not program output; each decides whether open query QX is served natively.
-CAPQ = {}
+CAPQ = {}; CAPQC = {}
 P2C = os.environ.get('CETTAPACK_P2C', '1') != '0'
 for l in open(capout):
     l = l.rstrip('\n')
     if P2C and l.startswith('(capq '): CAPQ.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
+    if P2C and l.startswith('(capqc '): CAPQC.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if not l.startswith('(cap '): exp.append(l); continue
     rest = l[len('(cap '):-1]
     j, lst = rest.split(' ', 1)
@@ -92,6 +93,41 @@ if P2C and os.path.exists(pref + '.openq.json'):
         t = t.replace('(pln-qx %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['qo'], 1)
     open(pref + '.openq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qx ' not in t
+def closedq_decide(q, lines):
+    # serve iff every capture line for this query prints a non-empty native answer list identical (same printed atoms,
+    # same order, same multiplicity) to the chainer's answer list
+    if not lines: return 'FALLBACK', 'query not evaluated on capture'
+    v = None
+    for l in lines:
+        e = elems(l)
+        if len(e) != 6: return 'FALLBACK', 'malformed capqc line'
+        if v is not None and v != tuple(e[2:6]): return 'FALLBACK', 'capture lines differ'
+        v = tuple(e[2:6])
+    N, K, nat, ch = v
+    if N == '0': return 'FALLBACK', 'kernel has no answer'
+    if K != N: return 'FALLBACK', 'kernel answer without a proof fact (proof form not rendered; guard prefix %s of %s)' % (K, N)
+    if nat == '()': return 'FALLBACK', 'native join or pattern unify gave no answer'
+    if nat == ch: return 'SERVE', 'native answers equal the chainer answers'
+    ne = elems(nat); ce = elems(ch) if ch.startswith('(') else []
+    if sorted(ne) == sorted(ce): return 'FALLBACK', 'same answers, different order'
+    nst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
+    cst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
+    ntv = [elems(a)[3] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
+    ctv = [elems(a)[3] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
+    if len(ne) != len(ce): return 'FALLBACK', 'answer count differs (native %d, chainer %d)' % (len(ne), len(ce))
+    if nst == cst and ntv == ctv: return 'FALLBACK', 'proof differs (statement and TV equal)'
+    if nst == cst: return 'FALLBACK', 'TV differs'
+    return 'FALLBACK', 'answers differ'
+if P2C and os.path.exists(pref + '.closedq.json'):
+    import json
+    CQ = json.load(open(pref + '.closedq.json')); log = []
+    for q in CQ:
+        d, why = closedq_decide(q, CAPQC.get(q['qx'], []))
+        log.append('CLOSEDQ %d rq=%d %s %s %s %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, why))
+        assert t.count('(pln-qc %d)' % q['qx']) == 1, q['qx']
+        t = t.replace('(pln-qc %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['fb'], 1)
+    open(pref + '.closedq.log', 'w').write(''.join(x + '\n' for x in log))
+    assert '(pln-qc ' not in t
 need = t.count('!(pln-replay ')
 assert sorted(defs) == list(range(need)), ('capture lines', len(defs), 'directives', need)
 # replay data are plain atoms (pln-rep J (r1 r2 ...)), not one function definition per directive:

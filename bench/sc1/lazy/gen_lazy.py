@@ -180,6 +180,8 @@ def qscan(f):
         yield QM(m.start(),(m.group(1),kb,f[k:term_end(f,k) if f[k]=='(' else k+re.match(r'[^\s()]*',f[k:]).end()]))
 # GEN_LAZY_OPEN=native turns the open-query rule off (sp_fixture.sh tests the partial-stream rule on an open query)
 OPENRULE=os.environ.get('GEN_LAZY_OPEN','chainer')!='native'
+# p2c closed-query check (default on with CETTAPACK_P2C; CETTAPACK_P2C_CLOSEDQ=0 turns it off)
+CLOSEDQ=P2C and os.environ.get('CETTAPACK_P2C_CLOSEDQ','1')!='0'; CLOSEDQ_L=[]
 # A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not
 # rewritten and needs the chainer KB whenever it runs. Then the routed file keeps every compileadd in place
 # (no deferral, no replay); only the directive queries are answered in place.
@@ -226,6 +228,15 @@ for f in tops(src):
                 last=e; NOPEN[0]+=1; continue
             if OPENRULE and is_open(st): out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
             out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
+            if CLOSEDQ and not DEFQ:
+                # p2c closed-query check: the replay template gets a placeholder that mk_replay.py resolves to pln-qi (the
+                # capture's native answers, computed as pln-qi would, equal the chainer's exactly) or to the chainer call
+                QX=len(CLOSEDQ_L)
+                CLOSEDQ_L.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
+                                  'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'fb':'(pln-qi-full-fallback %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
+                outx.append(f[last:m.start()]); outx.append('(pln-qc %d)'%QX)
+                capx.append(f[lastc:m.start()]); capx.append('(pln-capqc %d %s %s %s (collapse %s))'%(QX,nk,st,re.sub(r'\$([A-Za-z0-9_]+)',r'$cqv_\1',pat),f[m.start():e])); lastc=e
+                last=e; continue
             outx.append(f[last:m.start()]); outx.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
         out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out))
@@ -249,14 +260,15 @@ if NRAW[0]:
     for L_ in (route,tmpl):
         k_=next(i for i,x in enumerate(L_) if x.startswith('(= (pln-load-args)')); L_.insert(k_+1,QR)
 cap.insert(0,'(= (pln-cap $j $rs) (cap $j $rs))')
-if P2C and OPENQ:
+if P2C and (OPENQ or CLOSEDQ_L):
     # p2c: the capture run loads the in-process kernel (same DAG/map as the replay) and prints, for each open query,
     # one line (capq QX KERNEL-LIST CHAINER-ANSWERS) before returning the chainer's answers unchanged, in order.
     # mk_replay.py removes these lines from the expanded capture and compares the two lists.
     CQ=open(os.path.join(HERE,'pln_capq.metta')).read().strip().replace('@DAG@',os.path.abspath(dag)).replace('@MAP@',os.path.abspath(mp))
     cap.insert(1,CQ)
-    open(outp+'.openq.json','w').write(json.dumps(OPENQ,indent=0)+'\n')
-elif P2C and os.path.exists(outp+'.openq.json'): os.remove(outp+'.openq.json')
+    if CLOSEDQ_L: cap.insert(1,'\n'.join(PF))   # the replay's proof facts: the closed-query check joins with them
+open(outp+'.openq.json','w').write(json.dumps(OPENQ,indent=0)+'\n') if P2C and OPENQ else (os.remove(outp+'.openq.json') if P2C and os.path.exists(outp+'.openq.json') else None)
+open(outp+'.closedq.json','w').write(json.dumps(CLOSEDQ_L,indent=0)+'\n') if CLOSEDQ_L else (os.remove(outp+'.closedq.json') if P2C and os.path.exists(outp+'.closedq.json') else None)
 tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
 open(outp+'.replay.tmpl','w').write('\n'.join(tmpl)+'\n')
 open(outp+'.capture.metta','w').write('\n'.join(cap)+'\n')

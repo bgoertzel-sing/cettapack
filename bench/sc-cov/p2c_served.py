@@ -130,9 +130,10 @@ for n in NAMES:
         src = open(rp).read()
         for f in tops(src):
             if not f.startswith('!'): continue
-            for m in re.finditer(r'\((pln-qi|pln-qo|pln-qraw) ', f):
+            for m in re.finditer(r'\((pln-qi|pln-qo|pln-qraw|pln-qi-full-fallback) ', f):
                 k = m.group(1); i = m.end()
                 if k == 'pln-qi': a = args(f, i, 5); rq.append(('qi', a[1], a[2], a[4]))
+                elif k == 'pln-qi-full-fallback': a = args(f, i, 4); rq.append(('qc', a[1], None, a[3]))
                 elif k == 'pln-qo': a = args(f, i, 4); rq.append(('qo', a[1], None, a[3]))
                 else: a = args(f, i, 3); rq.append(('qraw', a[1], None, None))
     # proto2 / openq reasons
@@ -143,6 +144,12 @@ for n in NAMES:
         for l in open(op_):
             m = re.match(r'^OPENQ \d+ rq=(\d+) \S+ .*? (SERVE|FALLBACK) kernel=\d+ chainer=\d+ (.*)$', l.rstrip('\n'))
             if m: oq[int(m.group(1))] = (m.group(2), m.group(3))
+    cq = {}
+    cp_ = os.path.join(X, 'acc_%s.closedq.log' % n)
+    if os.path.exists(cp_):
+        for l in open(cp_):
+            m = re.match(r'^CLOSEDQ \d+ rq=(\d+) \S+ .*? (SERVE|FALLBACK) (.*)$', l.rstrip('\n'))
+            if m: cq[int(m.group(1))] = (m.group(2), m.group(3))
     trace = {}; marks = set(); diag_ok = False
     if file_reason is None and os.path.exists(rp):
         dg = os.path.join(X, 'acc_%s.diag.metta' % n)
@@ -190,6 +197,7 @@ for n in NAMES:
             if len(cands_) > 1: why = 'several router queries map to this id'
             elif st is not None and qi in mstmt and cv(mstmt[qi]) != cv(st): why = 'misaligned (router stmt != map stmt)'
             elif k == 'qraw': why = 'constant proof term: kept on chainer (pln-qraw)'
+            elif k == 'qc': why = 'closed query refused on capture: ' + cq.get(j, ('', 'closed-query check'))[1]
             elif k == 'qo': why = 'open query kept on chainer: ' + (oq.get(j, ('', 'open-query rule'))[1])
             else:
                 tr = trace.get(nk, [])
