@@ -40,8 +40,15 @@ defs = {}
 # (gen_lazy.py pln_capq.metta) are not program output; each decides whether open query QX is served natively.
 CAPQ = {}; CAPQC = {}
 P2C = os.environ.get('CETTAPACK_P2C', '1') != '0'
+# p2d (t-2026-12-06-cettapack-sc-p2d-cold-side-effects): writer detection. The capture prints (capw RQ KIND NAME PRE POST)
+# for each item of the chainer's cross-query state (bench/sc1/lazy/p2d_state.py) that routed query RQ changed, then
+# (capw-end RQ). Not program output. CETTAPACK_P2D=0 restores main 1a50f24's behaviour.
+P2D = P2C and os.environ.get('CETTAPACK_P2D', '1') != '0'
+CAPW = {}; CAPWEND = set()
 for l in open(capout):
     l = l.rstrip('\n')
+    if P2D and l.startswith('(capw '): e = elems(l); CAPW.setdefault(int(e[1]), []).append(tuple(e[2:6])); continue
+    if P2D and l.startswith('(capw-end '): CAPWEND.add(int(l[len('(capw-end '):-1])); continue
     if P2C and l.startswith('(capq '): CAPQ.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if P2C and l.startswith('(capqc '): CAPQC.setdefault(int(l.split(' ', 2)[1]), []).append(l); continue
     if not l.startswith('(cap '): exp.append(l); continue
@@ -49,6 +56,34 @@ for l in open(capout):
     j, lst = rest.split(' ', 1)
     defs[int(j)] = lst; exp.extend(canon(e) for e in elems(lst))
 t = open(pref + '.replay.tmpl').read()
+MODEL = {}
+if P2D and os.path.exists(pref + '.p2dmodel.json'):
+    import json
+    MODEL = json.load(open(pref + '.p2dmodel.json'))
+IDC = set(MODEL.get('id_counters', []))
+WLOG = []
+def writer(q, kind):
+    # p2d: (is_writer, why). A routed query is a writer if, on the capture run, it changed a cross-query space (as a
+    # multiset of atoms, variables numbered per atom: a pure re-store in another order is not a change) or a counter
+    # that is not an id counter, and something runs after it. Id counters only name fresh objects; whether a skipped
+    # increment shows in the output is left to the whole-file gate.
+    rq = q['rq']
+    if rq not in CAPWEND: r = (True, 'write check not evaluated on capture')
+    else:
+        ch = []; ids = []; ro = []
+        for k, n, a, b in CAPW.get(rq, []):
+            if k == 'space':
+                ea = sorted(canon(x) for x in (elems(a) if a.startswith('(') else [a]))
+                eb = sorted(canon(x) for x in (elems(b) if b.startswith('(') else [b]))
+                (ro if ea == eb else ch).append(n)
+            elif n in IDC: ids.append(n)
+            else: ch.append(n)
+        extra = (' (id counters advanced: %s)' % ','.join(ids) if ids else '') + (' (re-stored in another order: %s)' % ','.join(ro) if ro else '')
+        if ch and q.get('later', True): r = (True, 'writes cross-query state read later: %s%s' % (','.join(ch), extra))
+        elif ch: r = (False, 'writes %s but nothing runs after it%s' % (','.join(ch), extra))
+        else: r = (False, 'no cross-query write%s' % extra)
+    WLOG.append('WRITEQ %s rq=%d %s %s writer=%s %s' % (kind, rq, q['nk'], q['stmt'], 'yes' if r[0] else 'no', r[1]))
+    return r
 def unq(s):
     assert s[0] == '"' and s[-1] == '"', s[:40]
     o = []; i = 1
@@ -88,6 +123,9 @@ if P2C and os.path.exists(pref + '.openq.json'):
     OQ = json.load(open(pref + '.openq.json')); log = []
     for q in OQ:
         d, why, nk_, nc_ = openq_decide(q, CAPQ.get(q['qx'], []))
+        if P2D:
+            w_, ww_ = writer(q, 'open')
+            if w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
         log.append('OPENQ %d rq=%d %s %s %s kernel=%d chainer=%d %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, nk_, nc_, why))
         assert t.count('(pln-qx %d)' % q['qx']) == 1, q['qx']
         t = t.replace('(pln-qx %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['qo'], 1)
@@ -126,11 +164,22 @@ if P2C and os.path.exists(pref + '.closedq.json'):
     CQ = json.load(open(pref + '.closedq.json')); log = []
     for q in CQ:
         d, why = closedq_decide(q, CAPQC.get(q['qx'], []))
+        if P2D:
+            w_, ww_ = writer(q, 'closed')
+            if w_ and d == 'SERVE': d, why = 'FALLBACK', 'kept on the chainer: ' + ww_
         log.append('CLOSEDQ %d rq=%d %s %s %s %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, why))
         assert t.count('(pln-qc %d)' % q['qx']) == 1, q['qx']
         t = t.replace('(pln-qc %d)' % q['qx'], q['qi'] if d == 'SERVE' else q['fb'], 1)
     open(pref + '.closedq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qc ' not in t
+if P2D and os.path.exists(pref + '.writeq.json'):
+    import json
+    for q in json.load(open(pref + '.writeq.json')):
+        w_, ww_ = writer(q, 'defq')
+        assert t.count('(pln-qw %d)' % q['wx']) == 1, q['wx']
+        t = t.replace('(pln-qw %d)' % q['wx'], q['fb'] if w_ else q['qi'], 1)
+    assert '(pln-qw ' not in t
+if P2D: open(pref + '.writeq.log', 'w').write(''.join(x + '\n' for x in WLOG))
 need = t.count('!(pln-replay ')
 assert sorted(defs) == list(range(need)), ('capture lines', len(defs), 'directives', need)
 # replay data are plain atoms (pln-rep J (r1 r2 ...)), not one function definition per directive:

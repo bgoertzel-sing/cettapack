@@ -15,9 +15,19 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 # the query natively only if the bound atoms are equal, in order. CETTAPACK_P2C=0 restores main 1217669's output.
 P2C=os.environ.get('CETTAPACK_P2C','1')!='0'
 def qs_(s): return s.replace('\\','\\\\').replace('"','\\"') if P2C else s
+# p2d (t-2026-12-06-cettapack-sc-p2d-cold-side-effects), default on with P2C; CETTAPACK_P2D=0 restores main 1a50f24's output.
+# (a) a directive that can read or write chainer state outside its routed queries (p2d_state.touches_state: a &space, a
+#     state primitive, or a function whose definition touches state, transitively) first ingests every deferred compileadd
+#     before it, so it sees the chainer KB the plain program would have at that point;
+# (b) writer detection: the capture snapshots the chainer's cross-query state (p2d_state.state_model) before and after
+#     each routed query and prints what changed (capw lines); mk_replay.py keeps a query that changed it on the chainer.
+P2D=P2C and os.environ.get('CETTAPACK_P2D','1')!='0'
 sys.path.insert(0, os.path.join(HERE,'..','..','s2','eq','timing'))
 ex,dag,mp,p2o,outp=sys.argv[1:6]
 src=open(ex).read()
+if P2D:
+    sys.path.insert(0,HERE); import p2d_state
+    P2D_IMG=os.environ.get('P2D_IMG') or os.path.dirname(os.path.dirname(os.path.abspath(ex)))
 # top-level form splitter and query extractor, same as S2 gen_t3b_wrap.py / ordfix gen_t3_wrap_ord.py
 def tops(s):
     out=[];i=0;n=len(s)
@@ -114,6 +124,12 @@ W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().stri
 LZ=open(os.path.join(HERE,'pln_lazy.metta')).read().strip()
 pre=['\n'.join(PF),W,LZ,'!(callPredicate (Predicate (cettapack_pln_load "%s" "%s")))'%(os.path.abspath(dag),os.path.abspath(mp))]
 def is_cadd(f): return f.startswith('!(compileadd ')
+# p2d (a): a non-compileadd directive without a routed query that can touch chainer state ends the current deferred group
+# here (and in the route section below, so the group files stay aligned); the routed files ingest every group before it.
+DEFQ0=any((not f.startswith('!')) and '(query ' in f for f in tops(src))
+def p2d_reader(f):
+    if not (P2D and not DEFQ0 and f.startswith('!') and not is_cadd(f)): return None
+    return p2d_state.touches_state(f[1:],P2D_IMG,src)
 eager=[];lazy=[];loaded=False;nq=0;g=0;cur=[];groups=[]
 def flush():
     global cur
@@ -136,6 +152,7 @@ for f in tops(src):
             lazy.append('!(pln-query-lazy-k %s %s %s %s (%s))'%(N,nk,kb,st,ps))
             nq+=1
     else:
+        if P2D and '(query ' not in f and p2d_reader(f): flush()
         eager.append(f)
         if is_cadd(f): cur.append(f)
         else: lazy.append(f)
@@ -192,14 +209,28 @@ def rflush():
     if rcur:
         G=len(rgroups); p=os.path.abspath('%s.g%d.metta'%(outp,G))
         rgroups.append((p,len(rcur))); rcur=[]
-for f in tops(src):
+T_=tops(src); LASTBANG=max([i for i,x in enumerate(T_) if x.startswith('!')] or [-1]); WRITEQ=[]; NCAPW=[0]; P2D_ING=[]
+def hdr():
+    global rloaded
+    if not rloaded:
+        hd=[pre[0],W,LZ,'(= (pln-load-args) ("%s" "%s"))'%(os.path.abspath(dag),os.path.abspath(mp))]
+        route.extend(hd); tmpl.extend(hd); rloaded=True
+def capw(rqi,q):
+    # p2d (b): snapshot the cross-query state, run the chainer query, print what it changed (pln-capw, p2d_state.py)
+    NCAPW[0]+=1
+    return '(let $pln_w0 (pln-wsnap) (pln-capw %d $pln_w0 (collapse %s)))'%(rqi,q)
+def ingest_wrap(g):
+    # p2d (a): ingest every deferred group before the directive runs (pln-ingest-upto is idempotent per group)
+    if not rgroups: return g
+    return '!(let $_p2d (pln-ingest-upto 0 (%s)) %s)'%(' '.join('("%s" %d)'%(p,n) for p,n in rgroups),g[1:])
+for di,f in enumerate(T_):
     if f.startswith('!') and '(query ' in f:
-        if not rloaded:
-            hd=[pre[0],W,LZ,'(= (pln-load-args) ("%s" "%s"))'%(os.path.abspath(dag),os.path.abspath(mp))]
-            route.extend(hd); tmpl.extend(hd); rloaded=True
+        hdr()
         rflush()
         out=[];outc=[];last=0;outx=[];capx=[];lastc=0
-        for m in (re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f) if not P2C else qscan(f)):
+        MS=list(re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f) if not P2C else qscan(f))
+        for mi,m in enumerate(MS):
+            later_=di<LASTBANG or mi<len(MS)-1   # p2d: something runs after this query (a reader of what it writes)
             e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
             if P2C and (not m.group(3).startswith('$') or kb.startswith('(')):
                 # p2c: a query whose proof term is a constant ((: prf (Count C $x) $tv), test.metta#37) is not answered here
@@ -222,11 +253,15 @@ for f in tops(src):
                 QX=len(OPENQ)
                 OPENQ.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
                               'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'qo':'(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
+                if P2D: OPENQ[-1]['later']=later_
                 out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps))
                 outx.append(f[last:m.start()]); outx.append('(pln-qx %d)'%QX)
-                capx.append(f[lastc:m.start()]); capx.append('(pln-capq %d %s %s (collapse %s))'%(QX,nk,st,f[m.start():e])); lastc=e
+                capx.append(f[lastc:m.start()]); capx.append('(pln-capq %d %s %s %s)'%(QX,nk,st,capw(rq-1,f[m.start():e]) if P2D else '(collapse %s)'%f[m.start():e])); lastc=e
                 last=e; NOPEN[0]+=1; continue
-            if OPENRULE and is_open(st): out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
+            if OPENRULE and is_open(st):
+                out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps))
+                if P2D: outx.append(f[last:m.start()]); outx.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps))
+                last=e; NOPEN[0]+=1; continue
             out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             if CLOSEDQ and not DEFQ:
                 # p2c closed-query check: the replay template gets a placeholder that mk_replay.py resolves to pln-qi (the
@@ -234,9 +269,19 @@ for f in tops(src):
                 QX=len(CLOSEDQ_L)
                 CLOSEDQ_L.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
                                   'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'fb':'(pln-qi-full-fallback %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
+                if P2D: CLOSEDQ_L[-1]['later']=later_
                 outx.append(f[last:m.start()]); outx.append('(pln-qc %d)'%QX)
-                capx.append(f[lastc:m.start()]); capx.append('(pln-capqc %d %s %s %s (collapse %s))'%(QX,nk,st,re.sub(r'\$([A-Za-z0-9_]+)',r'$cqv_\1',pat),f[m.start():e])); lastc=e
+                capx.append(f[lastc:m.start()]); capx.append('(pln-capqc %d %s %s %s %s)'%(QX,nk,st,re.sub(r'\$([A-Za-z0-9_]+)',r'$cqv_\1',pat),capw(rq-1,f[m.start():e]) if P2D else '(collapse %s)'%f[m.start():e])); lastc=e
                 last=e; continue
+            if P2D:
+                # p2d (b) where the closed-query check does not run (a query inside a definition keeps every compileadd in
+                # place): the replay gets (pln-qw WX), resolved by mk_replay.py to pln-qi unless the query writes state
+                WX=len(WRITEQ)
+                WRITEQ.append({'wx':WX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,'later':later_,
+                               'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'fb':'(pln-qi-full-fallback %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
+                outx.append(f[last:m.start()]); outx.append('(pln-qw %d)'%WX)
+                capx.append(f[lastc:m.start()]); capx.append('(superpose %s)'%capw(rq-1,f[m.start():e])); lastc=e
+                outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e; continue
             outx.append(f[last:m.start()]); outx.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
         out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out))
@@ -245,9 +290,19 @@ for f in tops(src):
         else:
             tmpl.append(route[-1])
             cap.append(f)   # capture = the chainer-only program: queries stay as written
+        if P2D and not DEFQ:
+            # p2d (a): the directive's own code outside its routed queries (e.g. a forward-chain before the query)
+            rest=f
+            for m in reversed(MS): rest=rest[:m.start()]+rest[term_end(rest,m.start()):]
+            tk=p2d_reader(rest)
+            if tk and rgroups: route[-1]=ingest_wrap(route[-1]); tmpl[-1]=ingest_wrap(tmpl[-1]); P2D_ING.append((di,tk))
     else:
         if is_cadd(f) and not DEFQ:
             rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
+        elif P2D and p2d_reader(f):
+            rflush(); g_=ingest_wrap(f)
+            if g_!=f: hdr(); P2D_ING.append((di,p2d_reader(f)))
+            route.append(g_); tmpl.append(g_); cap.append(f)
         else: route.append(f); tmpl.append(f); cap.append(f)
 rflush()
 print('open queries kept on the chainer: %d'%NOPEN[0],file=sys.stderr) if not (P2C and OPENQ) else print('open queries: %d (%d checked against the chainer on capture, rest kept on the chainer)'%(NOPEN[0],len(OPENQ)),file=sys.stderr)
@@ -267,6 +322,11 @@ if P2C and (OPENQ or CLOSEDQ_L):
     CQ=open(os.path.join(HERE,'pln_capq.metta')).read().strip().replace('@DAG@',os.path.abspath(dag)).replace('@MAP@',os.path.abspath(mp))
     cap.insert(1,CQ)
     if CLOSEDQ_L: cap.insert(1,'\n'.join(PF))   # the replay's proof facts: the closed-query check joins with them
+if P2D and NCAPW[0]: cap.insert(1,p2d_state.capw_metta(P2D_IMG))
+if P2D: open(outp+'.p2dmodel.json','w').write(json.dumps(p2d_state.state_model(P2D_IMG),indent=0)+'\n')
+if P2D:
+    print('p2d: %d directives ingest the deferred compileadds first%s; %d routed queries instrumented for writes'%(len(P2D_ING),''.join(' [d%d %s]'%x for x in P2D_ING),NCAPW[0]),file=sys.stderr)
+    open(outp+'.writeq.json','w').write(json.dumps(WRITEQ,indent=0)+'\n') if WRITEQ else (os.remove(outp+'.writeq.json') if os.path.exists(outp+'.writeq.json') else None)
 open(outp+'.openq.json','w').write(json.dumps(OPENQ,indent=0)+'\n') if P2C and OPENQ else (os.remove(outp+'.openq.json') if P2C and os.path.exists(outp+'.openq.json') else None)
 open(outp+'.closedq.json','w').write(json.dumps(CLOSEDQ_L,indent=0)+'\n') if CLOSEDQ_L else (os.remove(outp+'.closedq.json') if P2C and os.path.exists(outp+'.closedq.json') else None)
 tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
