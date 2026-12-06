@@ -1,0 +1,1 @@
+{"prog": "rt_smokes_e11.metta", "sha": "fb2eb1542c6affe7", "injected": 2, "lock_wait_ms": 0, "gate_ms": 16480, "gate_rc": 1, "mode": "answer_lines", "plain_ms": 15520, "plain_rc": 1, "fast_rc": 1, "agree": false, "diff_caps": [0, 1, 2, 3, 4, 5, 6, 7, 8], "n_diff": 9, "revoked_memo": 9}

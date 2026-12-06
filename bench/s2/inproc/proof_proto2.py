@@ -67,6 +67,8 @@ def P(i,ctx):
 k=0
 for qi,roots in Q:
     TIE[0]=False
+    if not roots:   # no derivation left (e.g. a rule_rm/fact_rm edit removed the only support): no native proof, the query falls back to the chainer
+        sys.stderr.write('EMPTY %d: query has no proof roots; no native proof\n'%qi); continue
     if len(roots)==2: pr='(total-implication %s %s)'%(P(roots[0],k),P(roots[1],k+1)); k+=2
     elif hasC(roots[0]):
         a=P(roots[0],k); NEG[0]=True; b=P(roots[0],k+1); NEG[0]=False

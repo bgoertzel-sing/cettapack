@@ -1,0 +1,14 @@
+ROUTE smokes hit rc=0 answer_ms=211 total_ms=283
+ROUTE rt_smokes_e10 full_chainer rc=1 capture_rc=1 fe=off answer_ms=18710 total_ms=51196
+ROUTE rt_smokes_e9 fe_fast rc=1 check_ms=0.325 rebuild_ms=112 answer_ms=88 total_ms=239
+ROUTE rt_smokes_e11 fe_fast rc=1 check_ms=0.315 rebuild_ms=170 answer_ms=91 total_ms=299
+FE-GATE rt_smokes_e9.metta agree gate_ms=14033 at=2026-12-05T20:17:10Z fe_mismatch_total=0
+FE-GATE rt_smokes_e11.metta agree gate_ms=10784 at=2026-12-05T20:17:33Z fe_mismatch_total=0
+FE-GATE rt_smokes_e11.metta agree gate_ms=17185 at=2026-12-05T20:18:12Z fe_mismatch_total=0
+ROUTE rt_smokes_e11 fe_fast rc=1 check_ms=0.318 rebuild_ms=1203 answer_ms=347 total_ms=2017
+FE-GATE rt_smokes_e11.metta agree gate_ms=11903 at=2026-12-05T20:18:37Z fe_mismatch_total=0
+FE-GATE rt_smokes_e11.metta agree gate_ms=18437 at=2026-12-05T20:58:44Z fe_mismatch_total=0
+ROUTE rt_smokes_e11 fe_fast rc=1 check_ms=136.719 rebuild_ms=656 answer_ms=84 total_ms=1340
+FE-GATE rt_smokes_e11.metta agree gate_ms=11323 at=2026-12-05T20:59:07Z fe_mismatch_total=0
+FE-GATE rt_smokes_e11.metta MISMATCH gate_ms=16480 at=2026-12-05T21:05:17Z fe_mismatch_total=1
+ROUTE rt_smokes_e11 full_chainer rc=1 capture_rc=1 fe=full_revoked answer_ms=14168 total_ms=30323

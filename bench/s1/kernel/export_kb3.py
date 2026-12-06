@@ -35,6 +35,12 @@ top=[T(x) for x in parse(tok(open(sys.argv[1]).read())) if isinstance(x,list)]
 IV=any(f==('cettapack-contract','interval-andor') for f in top); OPA,OPB,OPM=('I','J','N') if IV else ('A','B','M')
 KB={}; tests=[]; unsup=set()
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[]})
+def snap(kb):
+    """per-query KB snapshot <kb>@q<N> (the KB as it stands at the query's position)"""
+    kb0=K(kb); key='%s@q%d'%(kb,len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; return key
+# sc-fe fast-edit path only (CETTAPACK_FE_SNAP=1): test- and collapse-wrapped queries also get their own snapshot, so two
+# queries on one KB never share proof keys in the replay. Unset (default) = the 1a behaviour, byte for byte.
+import os as _os; FE_SNAP=_os.environ.get('CETTAPACK_FE_SNAP')=='1'
 for f in top:
     if f[0]=='compileadd' and len(f)==3 and isinstance(f[2],tuple) and f[2][0]==':':
         k=K(f[1]); _,nm,body,tv=f[2]; nm=S(nm) if isinstance(nm,tuple) else nm
@@ -53,11 +59,11 @@ for f in top:
     elif f[0]=='set-base-rate': K(f[1])['br'].append((f[2],stv(f[3])))
     elif f[0]=='set-concept-prior-confidence': K(f[1])['pc']=float(f[2])
     elif f[0]=='query' and len(f)==4 and isinstance(f[3],tuple) and f[3][0]==':':
-        kb0=K(f[2]); key='%s@q%d'%(f[2],len(tests)); KB[key]={'facts':dict(kb0['facts']),'rules':list(kb0['rules']),'br':list(kb0['br']),'pc':kb0.get('pc',1e-06)}; tests.append((key,f[3][2],['from-r1-stdout']))
+        key=snap(f[2]); tests.append((key,f[3][2],['from-r1-stdout']))
     elif f[0]=='collapse' and len(f)==2 and isinstance(f[1],tuple) and f[1][0]=='query' and len(f[1])==4 and isinstance(f[1][3],tuple) and f[1][3][0]==':':
-        tests.append((f[1][2],f[1][3][2],[]))
+        tests.append((snap(f[1][2]) if FE_SNAP else f[1][2],f[1][3][2],[]))
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
-        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((q[2],q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
+        q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((snap(q[2]) if FE_SNAP else q[2],q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2]))))
 def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
