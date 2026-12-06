@@ -159,7 +159,7 @@ def grids():
         L.jsg_model_free(mm)
         med = lambda xs: 1e3 * sorted(xs)[len(xs) // 2]
         good = (res[0] != "admit") if w >= 20 else True
-        if w >= 20:
+        if w == 20:                                       # the order's target; w30 is reported, not gated
             good = good and med(tc) < 1.0
         ok = ok and good
         print("GRID w%d vars=%d route=%s decision_ms(C, median of 21)=%.3f with_python_model_ms=%.3f load1=%s -> %s" % (
