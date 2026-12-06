@@ -169,13 +169,15 @@ def qscan(f):
     # (contextualFactsKb LOCAL Nil), test_implication_premise, did not match the old regex and stayed an unrouted chainer
     # query that never ingested the deferred compileadds)
     for m in re.finditer(r'\(query\s+(\d+)\s+',f):
-        i=m.end(); e=term_end(f,i); kb=f[i:e]; j=e
+        # a symbol ends at any whitespace (term_end stops only at ' ', '(' and ')': a KB name followed by a newline,
+        # existential_residual, took the newline and lost its @qN snapshot key)
+        i=m.end(); e=term_end(f,i) if f[i]=='(' else i+re.match(r'[^\s()]+',f[i:]).end(); kb=f[i:e]; j=e
         while j<len(f) and f[j].isspace(): j+=1
         if not f.startswith('(:',j): continue
         k=j+2
         while k<len(f) and f[k].isspace(): k+=1
         if k>=len(f): continue
-        yield QM(m.start(),(m.group(1),kb,f[k:term_end(f,k)]))
+        yield QM(m.start(),(m.group(1),kb,f[k:term_end(f,k) if f[k]=='(' else k+re.match(r'[^\s()]*',f[k:]).end()]))
 # GEN_LAZY_OPEN=native turns the open-query rule off (sp_fixture.sh tests the partial-stream rule on an open query)
 OPENRULE=os.environ.get('GEN_LAZY_OPEN','chainer')!='native'
 # A (query ...) outside a !-directive (e.g. inside a definition, base_rate_acceptance_game's accepted?) is not

@@ -58,13 +58,13 @@ def term_end(s, i):
                 if d == 0: return k + 1
         return len(s)
     k = i
-    while k < len(s) and s[k] not in ' ()': k += 1
+    while k < len(s) and s[k] not in ' ()' and not s[k].isspace(): k += 1
     return k
 def args(s, i, n):
     # n whitespace-separated terms starting at s[i]
     r = []
     for _ in range(n):
-        while s[i] == ' ': i += 1
+        while s[i].isspace(): i += 1
         e = term_end(s, i); r.append(s[i:e]); i = e
     return r
 def gap_of(stem, qi):
