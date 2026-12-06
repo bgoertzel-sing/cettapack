@@ -1,13 +1,13 @@
-# jsg-integrate: joint tier in the 1a router + structured evidence + end-to-end ChainerGame timing through CeTTa
-
-Supersedes: t-2026-12-06-cettapack-jsg-s5-fixes
-
 ## Summary
 Asked: put the joint tier into the 1a router (opt-in, with DECLINE fallback and route tags), pass evidence as structured items, and time ChainerGame end to end through CeTTa against master 33cca343.
 
 Answer: all three are done and committed on hive/t-2026-12-06-cettapack-jsg-integrate (local; the deploy key is read-only). With JSG=1, the router (bench/sc1/accept/accept.sh) runs a recorded ChainerGame program as a CeTTa program. The joint tier runs inside the same process through SWI janus, and every answer prints with its route tag. Any other file is declined with the reason logged, then takes the unchanged 1a path. With the flag off, the 1a acceptance (RUNS=3, 13 files) gives all 210 outputs byte-identical to the v3.2 run, with the same router decisions. On 12 games (445 keys), every key took the jsg route, none were declined, coverage was 1.0 and learned_error at most 2.5e-16. Warm CeTTa runs took 3.5 s in total, against 110.8 s for master's timed suite section: 31.6x, or 7.9 vs 249 ms per key. Master itself misses the exact answer on 4 of the 12 games. The slowest step is the tier's start-up (`import pln`, mostly numpy): about 150 of ~276 ms per run. Structured evidence cuts lures l from 3.5-5.2 to 2.0-2.5 ms/query. Elsewhere it is within noise.
 
 Open: a declined key reaches the CeTTa chainer, but the chainer returns no answer on ChainerGame keys, so the fallback is wired and counted but does not answer yet. Suggested next step: make numpy a lazy import (it is used in one function).
+
+Supersedes: t-2026-12-06-cettapack-jsg-s5-fixes
+
+# jsg-integrate: joint tier in the 1a router + structured evidence + end-to-end ChainerGame timing through CeTTa
 
 ## 1. Do 1: structured evidence (observe_items), commit 8c52557
 `Kernel.observe_items` takes the round's evidence as structured items and renders the text lines only on demand. The
