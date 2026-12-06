@@ -50,7 +50,7 @@ Also corrected: r1 said 131 of the 142 gated edits agreed. In fact 21 of the 142
 Flag-off acceptance ran at f8a7829. Since then the only production-path change is 81304ac, which affects only queries that used to crash, and the run5 verdicts (after query_budget) equal run4.
 
 ## r1 report (kept for reference; superseded where r2 above differs)
-## What was built (all under bench/sc-fe, plus one guarded change in bench/s1/kernel/export_kb3.py)
+### r1: What was built (all under bench/sc-fe, plus one guarded change in bench/s1/kernel/export_kb3.py)
 
 | file | role |
 |---|---|
