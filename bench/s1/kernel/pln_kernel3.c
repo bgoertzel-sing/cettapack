@@ -1,6 +1,7 @@
 /* pln_kernel3.c: demand-driven evaluator over export_kb3.py op DAG (unboxed TV, memoized).
    Ops: L leaf | A And left-fold | O Or-fold from (0,1) | M CTV modus ponens | R revision fold (higher-conf first) | X overlap: max conf | G Not (1-s, c)
-   p2a P9: F BaseRateAcc fold (wsum+=s*c, csum+=c; (wsum/csum, csum/(csum+800))) | U inversion with node rates (V, rates = children 1, 2) */
+   p2a P9: F BaseRateAcc fold (wsum+=s*c, csum+=c; (wsum/csum, csum/(csum+800))) | U inversion with node rates (V, rates = children 1, 2)
+   p2b P5: J AndMarginalProjection (s, n/(n+800)), n = s*c2n(c) (tv_formulas.metta L120); not counted in the fires line */
 #include <stdio.h>
 #include <stdlib.h>
 #include "tvf3.h"
@@ -22,6 +23,7 @@ static TV ev(int i){ Node*n=&nd[i]; if(n->done) return n->tv; TV r=n->tv;
   case 'W': { TV a={n->p[0],n->p[1]}, b={n->p[2],n->p[3]}, i={n->p[4],n->p[5]}; CTV c=IMPLCTV(a,b,i), iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['W']++; } break;
   case 'F': { double w=0.0, cs=0.0; for(int j=0;j<n->k;j++){ TV a=ev(n->ch[j]); w=w+(a.s*a.c); cs=cs+a.c; fires['F']++; } r.s=w/cs; r.c=cs/(cs+800.0); } break;
   case 'U': { TV a=ev(n->ch[1]), b=ev(n->ch[2]); CTV c={{n->p[0],n->p[1]},{n->p[2],n->p[3]}}, iv; if(!INV(a,b,c,&iv)){ n->empty=1; break; } r=MP(ev(n->ch[0]),iv.pos,iv.neg); fires['U']++; } break;
+  case 'J': { TV a=ev(n->ch[0]); if(n_empty(n->ch[0])){ n->empty=1; break; } double cn=a.s*c2n(a.c); r.s=a.s; r.c=cn/(cn+800.0); } break;
   case 'G': { TV a=ev(n->ch[0]); if(n_empty(n->ch[0])){ n->empty=1; break; } r.s=1.0-a.s; r.c=a.c; fires['G']++; } break;
   case 'X': r=ev(n->ch[0]); for(int j=1;j<n->k;j++){ TV b=ev(n->ch[j]); if(b.c>r.c) r=b; fires['X']++; } break;
   default: if(!iv_eval(n,&r)) n->empty=1; break; }

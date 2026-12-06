@@ -4,6 +4,7 @@
 #      W id ch a b i (Inversion of ImplicationCTV) | P id or other (OrProjection) | R/X id k c.. (revision / overlap max-conf)
 #      F id k c.. (p2a P9: BaseRateAcc fold, wsum+=s*c, csum+=c -> (wsum/csum, csum/(csum+800)))
 #      U id ch fa fb P N (p2a P9: V with node-valued base rates fa, fb)
+#      J id 1 c (p2b P5: AndMarginalProjection (s, n/(n+800)), n = s*c2n(c))
 # Q qi k ids..   argv[1]=example.metta argv[2]=map out
 import sys,re,os
 def tok(s): s=re.sub(r';[^\n]*','',s); return re.findall(r'\(|\)|[^\s()]+',s)
@@ -36,6 +37,7 @@ top=[T(x) for x in parse(tok(open(sys.argv[1]).read())) if isinstance(x,list)]
 # the interval ops I/J/N of tvi3.h. Absent (default): op letters A/B/M, output byte-identical to the bit-exact path.
 IV=any(f==('cettapack-contract','interval-andor') for f in top); OPA,OPB,OPM=('I','J','N') if IV else ('A','B','M')
 KB={}; tests=[]; unsup=set(); BUD=[]  # BUD[i]: budget literal of tests[i] (str), for P9 (c)
+DEFS={}  # p2b P7: top-level (= (f ..) body) definitions (fold-function whitelist: KeepAcc)
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[],'gen':0,'scbr':[]})
 def snap(kb,new=True):
     # new=False (collapse/test forms): an unknown KB stays unknown (-> UNSUPPORTED query-kb), as before step 0
@@ -69,6 +71,7 @@ for f in top:
         tests.append((snap(f[1][2],False),f[1][3][2],[])); BUD.append(f[1][1])
     elif f[0]=='test' and isinstance(f[1],tuple) and (f[1][0]=='query' or (f[1][0]=='collapse' and isinstance(f[1][1],tuple) and f[1][1][0]=='query')):
         q=f[1] if f[1][0]=='query' else f[1][1]; tests.append((snap(q[2],False),q[3][2],re.findall(r'STV ([0-9.e-]+) ([0-9.e-]+)',S(f[2])))); BUD.append(q[1])
+    elif f[0]=='=' and len(f)==3 and isinstance(f[1],tuple) and f[1] and type(f[1][0]) is str: DEFS.setdefault(f[1][0],[]).append((f[1],f[2]))
 def c2n(c): return (c*800)/(1-min(c,0.9999))
 def pymerge(a,b):
     n1=c2n(a[1]); n2=c2n(b[1]); c=n1+n2
@@ -126,9 +129,352 @@ def cands(p,pool):
                 if not best: break
         return best
     return pool
+# ---- p2b (t-2026-12-06-cettapack-sc-p2b-p5-p7): P5 And-statements, P7a/b scalar Compute + numeric FoldAll ----
+# Design: p2-coverage-design.md section 3. K3_P5=0 / K3_P7=0 turn each part off (then the export is byte-identical
+# to p2a ff7f692). A query the design's conditions cannot serve exactly is REFUSED (falls back to the chainer).
+P5=os.environ.get('K3_P5','1')=='1'; P7_ON=[os.environ.get('K3_P7','1')=='1']
+P5_MAXC=int(os.environ.get('K3_P5_MAXC','4096')); P5_MAXM=int(os.environ.get('K3_P5_MAXM','7'))
+class Refuse(Exception): pass
+NUMI=re.compile(r'-?[0-9]+$'); NUMF=re.compile(r'-?[0-9]+\.[0-9]+(?:e[-+]?[0-9]+)?$')
+def num(t):
+    # MeTTa number token -> int / float; None for a non-number. A float token must be in the printer's canonical form.
+    if type(t) is not str: return None
+    if NUMI.match(t): return int(t)
+    if NUMF.match(t):
+        v=float(t)
+        if repr(v)!=t: raise Refuse('p7-a non-canonical number '+t)
+        return v
+    return None
+def fmtnum(v):
+    if type(v) is int: return str(v)
+    if v!=v or v in (float('inf'),float('-inf')) or not (v==0.0 or 1e-4<=abs(v)<1e15): raise Refuse('p7-a float %r outside the printable range'%v)
+    return repr(v)
+def is_compute(x): return isinstance(x,tuple) and len(x) in (4,5) and x[0]=='Compute' and isinstance(x[2],tuple) and (len(x)==4 or x[3]=='->')
+def is_fold(x): return isinstance(x,tuple) and len(x)==7 and x[0]=='FoldAll' and x[5]=='->'
+P7_WL=('+','-','*','NotEqual')
+def compute_val(x,b):
+    # (a) whitelisted builtins only: + - * on int/float (IEEE double, int op int stays int), NotEqual
+    f=x[1]; args=sub(x[2],b)
+    if f not in P7_WL: raise Refuse('p7-a builtin %s not whitelisted'%S(f))
+    if hasv(args) or len(args)!=2: raise Refuse('p7-a compute arguments '+S(args))
+    if f=='NotEqual':
+        na=num(args[0]) if type(args[0]) is str else None; nb=num(args[1]) if type(args[1]) is str else None
+        if na is not None and nb is not None and type(na)!=type(nb): raise Refuse('p7-a NotEqual int/float '+S(args))
+        return 'True' if args[0]!=args[1] else 'False'
+    a=num(args[0]); c=num(args[1])
+    if a is None or c is None: raise Refuse('p7-a non-numeric arguments '+S(args))
+    return fmtnum(a+c if f=='+' else (a-c if f=='-' else a*c))
+def compute_bind(x,b):
+    o=x[-1]
+    if x[1]=='NotEqual' and hasv(sub(o,b)): raise Refuse('p7-a NotEqual with an unbound result')
+    return match(o,compute_val(x,b),b)
+# -- TV formulas in Python, bit-exact with tvf3.h / pln_kernel3.c (same operations, same order; IEEE double) --
+def t_mn(a,b): return a if a<b else b
+def t_mx(a,b): return a if a>b else b
+def t_iclip(s): return t_mx(0.000001,t_mn(0.999999,s))
+def t_c2n(c): return (c*800)/(1-t_mn(c,0.9999))
+def t_ivar(s,c): cs=t_iclip(s); return (cs*(1.0-cs))/(t_c2n(c)+1.0)
+def t_cfv(s,V):
+    if V<=0.0: return 0.9999
+    cs=t_iclip(s); maxvar=cs*(1.0-cs); v=t_mn(V,maxvar); nB=maxvar/v-1.0; return t_mx(0.000001,nB/(nB+800.0))
+def t_mpc(as_,ac,bsa,bca,bsn,bcn):
+    Va=t_ivar(bsa,bca); Vna=t_ivar(bsn,bcn); Vz=t_ivar(as_,ac); sB=(bsa*as_)+(bsn*(1.0-as_))
+    VarsB=((as_*as_)*Va)+((((1.0-as_)*(1.0-as_))*Vna)+((((bsa-bsn)*(bsa-bsn))*Vz)+(Vz*(Va+Vna))))
+    return t_cfv(sB,VarsB)
+def t_MP(a,P,N): return ((P[0]*a[0])+(N[0]*(1-a[0])), t_mpc(a[0],a[1],P[0],P[1],N[0],N[1]))
+def t_pc(s1,V1,s2,V2,sB): return t_cfv(sB,(V1*V2)+((V1*(s2*s2))+((s1*s1)*V2)))
+def t_and(i,a): return (i[0]*a[0], 0.0 if (i[1]<=0.0 or a[1]<=0.0) else t_pc(i[0],t_ivar(i[0],i[1]),a[0],t_ivar(a[0],a[1]),i[0]*a[0]))
+def t_merge(a,b):
+    n1=t_c2n(a[1]); n2=t_c2n(b[1]); c=n1+n2
+    if c<=0.0: return ((a[0]+b[0])/2,0.0)
+    return (((a[0]*n1)+(b[0]*n2))/c, c/(c+800))
+def t_or(i,a):
+    s=(i[0]+a[0])-(i[0]*a[0]); return (s, 0.0 if (i[1]<=0.0 or a[1]<=0.0) else t_pc(1.0-i[0],t_ivar(i[0],i[1]),1.0-a[0],t_ivar(a[0],a[1]),s))
+def t_hneg(a,b,i): return (b[0] if a[0]>=1.0 else t_mx(0.0,t_mn(1.0,(b[0]-(a[0]*i[0]))/(1.0-a[0]))), 0.25*t_mn(a[1],t_mn(b[1],i[1])))
+def t_invc(sa,sb,sab):
+    if sa<=0.0 or sb<=0.0: return False
+    return (t_mx(0.0,((sa+sb)-1.0)/sa)<=sab) and (sab<=t_mn(1.0,sb/sa))
+def t_rv(p,Vp,sa,Vsa,q,Vq): d1=sa/q; d2=p/q; d3=(p*sa)/(q*q); return ((d1*d1)*Vp)+(((d2*d2)*Vsa)+((d3*d3)*Vq))
+def t_INV(a,b,ip):
+    if b[0]<=0.0 or b[0]>=1.0: return ((0.0,0.0),(0.0,0.0))
+    if a[0]>0.0 and not t_invc(a[0],b[0],ip[0]): return None
+    Va=t_ivar(ip[0],ip[1]); Vsa=t_ivar(a[0],a[1]); Vsb=t_ivar(b[0],b[1])
+    sp=t_mn(1.0,(ip[0]*a[0])/b[0]); sn=t_mn(1.0,((1.0-ip[0])*a[0])/(1.0-b[0]))
+    return ((sp,t_cfv(sp,t_rv(ip[0],Va,a[0],Vsa,b[0],Vsb))),(sn,t_cfv(sn,t_rv(1.0-ip[0],Va,a[0],Vsa,1.0-b[0],Vsb))))
+def t_orproj(e,d):
+    if d[0]>=1.0: return (0.0,0.0)
+    den=1.0-d[0]; su=t_mn(1.0,t_mx(0.0,(e[0]-d[0])/den)); Ve=t_ivar(e[0],e[1]); Vd=t_ivar(d[0],d[1]); den2=den*den; sl=(1.0-e[0])/den2
+    Vu=(Ve/den2)+((sl*sl)*Vd); return (su, 0.0 if (e[1]<=0.0 or d[1]<=0.0) else t_cfv(su,Vu))
+def t_marg(a): n=a[0]*t_c2n(a[1]); return (a[0], n/(n+800.0))   # AndMarginalProjection (tv_formulas.metta L120)
+def t_andproj(ab,a): return (0.0,0.0) if a[0]==0.0 else (t_mn(1.0,ab[0]/a[0]), t_mn(ab[1],a[1]))   # AndProjection
+TVC={}
+def tve(i):
+    # TV of DAG node i, as pln_kernel3 computes it; an empty node raises Refuse
+    if i in TVC: return TVC[i]
+    p=out[i].split(); op=p[0]; fl=lambda k: float(p[k])
+    def chl(): k=int(p[2]); return [int(x) for x in p[3:3+k]]
+    if op=='L': r=(fl(2),fl(3))
+    elif op=='A':
+        c=chl(); r=tve(c[0])
+        for x in c[1:]: r=t_and(r,tve(x))
+    elif op=='O':
+        r=(0.0,1.0)
+        for x in chl(): r=t_or(r,tve(x))
+    elif op=='B':
+        c=chl(); r=tve(c[0])
+        for x in c[1:]: r=t_or(r,tve(x))
+    elif op=='R':
+        c=chl(); r=tve(c[0])
+        for x in c[1:]: b=tve(x); r=t_merge(r,b) if r[1]>=b[1] else t_merge(b,r)
+    elif op=='X':
+        c=chl(); r=tve(c[0])
+        for x in c[1:]:
+            b=tve(x)
+            if b[1]>r[1]: r=b
+    elif op=='M': r=t_MP(tve(int(p[2])),(fl(3),fl(4)),(fl(5),fl(6)))
+    elif op=='C': a,b,ii=(fl(3),fl(4)),(fl(5),fl(6)),(fl(7),fl(8)); r=t_MP(tve(int(p[2])),ii,t_hneg(a,b,ii))
+    elif op in 'VW':
+        a,b,ii=(fl(3),fl(4)),(fl(5),fl(6)),(fl(7),fl(8)); iv=t_INV(a,b,ii)
+        if iv is None: raise Refuse('p5 empty inversion inside a P5 candidate')
+        r=t_MP(tve(int(p[2])),iv[0],iv[1])
+    elif op=='U':
+        iv=t_INV(tve(int(p[3])),tve(int(p[4])),(fl(5),fl(6)))
+        if iv is None: raise Refuse('p5 empty inversion inside a P5 candidate')
+        r=t_MP(tve(int(p[2])),iv[0],iv[1])
+    elif op=='P': r=t_orproj(tve(int(p[2])),tve(int(p[3])))
+    elif op=='F':
+        w=0.0; cs=0.0
+        for x in chl(): a=tve(x); w=w+(a[0]*a[1]); cs=cs+a[1]
+        r=(w/cs, cs/(cs+800.0))
+    elif op=='G': a=tve(chl()[0]); r=(1.0-a[0],a[1])
+    elif op=='J': r=t_marg(tve(chl()[0]))
+    else: raise Refuse('p5 unknown op '+op)
+    TVC[i]=r; return r
+# -- P5 state --
+MARGS_C={}; DAND_C={}; SRCS={}; JSRC={}
+def margs(kb):
+    # conjunct -> [(stored And fact, index)], over the KB's STV And facts (each yields (marginal-proj i src), ev {src})
+    if kb not in MARGS_C:
+        d={}
+        F=KB[kb]['facts']
+        for a in F:
+            if isinstance(a,tuple) and len(a)>2 and a[0]=='And' and not F[a][0].startswith('hyp'):
+                for j,x in enumerate(a[1:]): d.setdefault(x,[]).append((a,j))
+        MARGS_C[kb]=d
+    return MARGS_C[kb]
+def dand(kb):
+    # conjunct -> rule-derived (non-fact) And atoms containing it: condition (c), such a source falls back. A hypothetical
+    # And (the antecedent of an Implication query, a 'hyp' fact) is not modelled either: the chainer's (ctx proof ..)
+    # premises are not marginal projections
+    if kb not in DAND_C:
+        d={}; F=KB[kb]['facts']
+        for x in AT[kb]:
+            if isinstance(x,tuple) and len(x)>2 and x[0]=='And' and (x not in F or F[x][0].startswith('hyp')):
+                for y in x[1:]: d.setdefault(y,[]).append(x)
+        DAND_C[kb]=d
+    return DAND_C[kb]
+def p5_marginal(kb,a,S_,j):
+    # (marginal-proj j S_) as a source of atom a: op J over S_'s leaf. Refusals (a) and (c).
+    F=KB[kb]['facts']; nm,s,c=F[S_]
+    if der[kb].get(S_): REFUSE.append('p5-c rule-derived proofs of the And source '+S(S_)); return None
+    others=[x for i,x in enumerate(S_[1:]) if i!=j]
+    def indep(o): return o in F or bool(der[kb].get(o)) or any(S2!=S_ for S2,_ in margs(kb).get(o,()))
+    if others and all(indep(o) for o in others):
+        # (a) the strong projection ((proj j S_) ev) can be built: it is not modelled, so it must give the marginal's TV
+        if not all(o in F and not der[kb].get(o) and all(S2==S_ for S2,_ in margs(kb).get(o,())) for o in others):
+            REFUSE.append('p5-a strong projection over derived evidence for '+S(a)); return None
+        e=F[others[0]][1:]
+        for o in others[1:]: e=t_and(e,F[o][1:])
+        st=t_andproj((s,c),e); mg=t_marg((s,c))
+        if st!=mg: REFUSE.append('p5-a strong projection %r != marginal %r for %s'%(st,mg,S(a))); return None
+    leaf=new('L @ %r %r'%(s,c),{nm},nm)
+    i=new('J @ 1 %d'%leaf,{nm},'marginal-proj %d %s'%(j,nm)); JSRC[i]=(S_,j,leaf); return i
+def fact_ev(e): return frozenset(x for x in e if not (type(x) is str and x.startswith('rule:')))
+def rfold(tvs):
+    r=tvs[0]
+    for b in tvs[1:]: r=t_merge(r,b) if r[1]>=b[1] else t_merge(b,r)
+    return r
+def gmerge(items):
+    # the chainer's goal-level merge (merge-proof-candidates, chainer_utils.metta): fold over the live proofs in order
+    acc=items[0]
+    for b in items[1:]:
+        if acc[1]&b[1]:
+            if acc[1] and b[1] and acc[1]<=b[1]: acc=b
+            elif acc[1] and b[1] and b[1]<=acc[1]: pass
+            elif acc[0][1]>=b[0][1]: pass
+            else: acc=b
+        else:
+            t=t_merge(acc[0],b[0]) if acc[0][1]>=b[0][1] else t_merge(b[0],acc[0]); acc=(t,acc[1]|b[1],('rev',acc[2],b[2]))
+    return acc
+def emit_merge(x):
+    if type(x) is int: return x
+    a,b=emit_merge(x[1]),emit_merge(x[2]); return new('R @ 2 %d %d'%(a,b),ev[a]|ev[b],'merge/revision')
+def p5_goal(kb,g,comp):
+    # one ground And goal: frontier over the conjuncts in query order (chainer advance-frontier-waiter-heap), then the
+    # goal-level merge of all frontier results and a direct And fact, which must not depend on proof order
+    from itertools import product, permutations
+    F=KB[kb]['facts']; alts=[]
+    if der[kb].get(g): raise Refuse('p5-c rule-derived proofs of the And goal '+S(g))
+    for x in g[1:]:
+        if is_compute(x): alts.append([('cpu',node(kb,x))]); continue   # P7 (b): a cpu premise is an AND part (1, 1)
+        n=node(kb,x)
+        if n is None: return None
+        srcs=SRCS.get((kb,x),[n]); L=[('pool' if s_ in JSRC else 'ind',s_) for s_ in srcs]
+        if len(srcs)>1:
+            if out[n][0]!='R': raise Refuse('p5-b overlapping proofs of the conjunct '+S(x))
+            tvs=[tve(s_) for s_ in srcs]
+            if len(tvs)>6 or len(set(rfold(list(pm)) for pm in permutations(tvs)))>1: raise Refuse('p5-order merge of the conjunct '+S(x))
+            L.append(('ind',n))
+        alts.append(L)
+    tot=1
+    for L in alts: tot*=len(L)
+    if tot>P5_MAXC: raise Refuse('p5 frontier size %d'%tot)
+    cands=[]
+    for combo in product(*alts):
+        seen=set(); parts=[]; pools={}
+        for kind,x in combo:
+            fe=fact_ev(ev[x])
+            if kind=='pool':
+                S_,j,leaf=JSRC[x]
+                if S_ in pools and (seen&fe)<=pools[S_]['fe']:
+                    pp=pools[S_]; pp['idx'].add(j); pp['fe']|=fe; seen|=fe; continue
+                if seen&fe: raise Refuse('p5-b evidence overlap outside a same-source pool in '+S(g))
+                pp={'S':S_,'idx':{j},'fe':set(fe),'first':x,'leaf':leaf}; pools[S_]=pp; parts.append(('pool',pp)); seen|=fe
+            else:
+                if seen&fe: raise Refuse('p5-b evidence overlap outside a same-source pool in '+S(g))
+                parts.append(('ind',x)); seen|=fe
+        # a complete pool has the source TV, a partial pool the first marginal's TV; parts AND-folded left to right
+        pn=[(p[1] if p[0]=='ind' else (p[1]['leaf'] if len(p[1]['idx'])==len(p[1]['S'])-1 else p[1]['first'])) for p in parts]
+        e=U([x for _,x in combo])
+        c=pn[0] if len(pn)==1 else new('A @ %d %s'%(len(pn),' '.join(map(str,pn))),e,'conjunction')
+        if comp: c=new('M @ %d 1.0 1.0 0.0 1.0'%c,e,'by query-compound')   # P7 (b): query-compound MP, CTV((1,1),(0,1))
+        cands.append(c)
+    if g in F: nm,s,c=F[g]; cands.append(new('L @ %r %r'%(s,c),{nm},nm))
+    if not cands: return None
+    if len(cands)==1: x=cands[0]
+    else:
+        if len(cands)>P5_MAXM: raise Refuse('p5-order %d goal candidates'%len(cands))
+        items=[(tve(c),frozenset(ev[c]),c) for c in cands]; res=set(); best=None
+        for pm in permutations(items):
+            r=gmerge(pm); res.add(r[0])
+            if best is None: best=r
+            if len(res)>1: raise Refuse('p5-order goal merge depends on proof order in '+S(g))
+        x=emit_merge(best[2])
+    mp[x]+=' = '+S(g); return x
+def p5_atoms(kb):
+    # atoms a P5 query can bind: the closure, conjuncts of stored And facts (marginals), and conjuncts of rule-derived
+    # And atoms (so that node() refuses them under (c) instead of answering nothing)
+    A=AT[kb]; return list(A)+[x for x in margs(kb) if x not in A]+[x for x in dand(kb) if x not in A and x not in margs(kb)]
+def solve_and(kb,pat):
+    parts=list(pat[1:]); comp=any(is_compute(x) for x in parts)
+    if comp and not P7_ON[0]: raise Refuse('p7 off: Compute in an And query')
+    pool=p5_atoms(kb); gs=[]
+    for b in joins(parts,{},pool):
+        g=sub(pat,b)
+        if hasv(g): raise Refuse('p5 unbound And goal '+S(g))
+        if g not in gs: gs.append(g)
+    ans=[]
+    for g in gs:
+        x=p5_goal(kb,g,comp)
+        if x is not None: ans.append(x)
+    return ans
+# -- P7 (c): FoldAll, stratified after the closure of the non-fold rules --
+KBREF={}
+def fold_rule(r): return any(is_fold(p) for p in r['parts'])
+def comp_rule(r): return any(is_compute(p) or is_fold(p) for p in r['parts'])
+def exact_grain(xs):
+    from fractions import Fraction
+    fr=[Fraction(x) for x in xs]; g=max(f.denominator for f in fr); return sum(abs(f) for f in fr)*g<2**53
+def fold_fn(fn):
+    if isinstance(fn,tuple) and len(fn)==3 and fn[0]=='|->' and isinstance(fn[1],tuple) and len(fn[1])==2 and all(isv(v) for v in fn[1]) \
+       and fn[1][0]!=fn[1][1] and fn[2] in (('+',fn[1][0],fn[1][1]),('+',fn[1][1],fn[1][0])): return '+'
+    if type(fn) is str and len(DEFS.get(fn,[]))==1:
+        h,body=DEFS[fn][0]
+        if len(h)==3 and isv(h[1]) and isv(h[2]) and h[1]!=h[2] and body==h[1]: return 'keep'
+    raise Refuse('p7-c fold function %s not whitelisted'%S(fn))
+def fold_joins(body,b,pool,kb,gb,els):
+    if not body: yield b,gb,els; return
+    p=body[0]
+    if is_compute(p):
+        nb=compute_bind(p,b)
+        if nb is not None: yield from fold_joins(body[1:],nb,pool,kb,gb+[sub(p,nb)],els)
+        return
+    if is_fold(p):
+        _,pat,var,init,fn,_,res=p; pat2=sub(pat,b); fk=fold_fn(fn)
+        conj=list(pat2[1:]) if isinstance(pat2,tuple) and pat2[0]=='And' and len(pat2)>2 else [pat2]
+        if P5 and any(unify_any(cj,x) for cj in conj for x in margs(kb)): raise Refuse('p7-c fold over marginal projections '+S(pat2))
+        vals=[]; used=[]
+        for sb in joins(conj,{},pool):
+            for a2 in [sub(cj,sb) for cj in conj]:
+                if hasv(a2): raise Refuse('p7-c unbound fold element '+S(a2))
+                ds=der[kb].get(a2,[]); npf=(1 if a2 in KB[kb]['facts'] else 0)+len(ds)
+                if npf!=1 or any(d[0]!='mp' for d in ds): raise Refuse('p7-c fold element with %d proofs: %s'%(npf,S(a2)))
+                used.append(a2)
+            vals.append(sub(sub(var,b),sb))
+        if fk=='+':
+            acc=num(init); xs=[num(v) for v in vals]
+            if acc is None or None in xs: raise Refuse('p7-c non-numeric fold over '+S(pat2))
+            if (type(acc) is float or float in map(type,xs)) and not exact_grain([acc]+xs): raise Refuse('p7-c float fold order '+S(pat2))
+            for v in xs: acc=acc+v
+            tot=fmtnum(acc)
+        else:
+            if type(init) is not str: raise Refuse('p7-c fold init '+S(init))
+            tot=init
+        nb=match(res,tot,b)
+        if nb is not None: yield from fold_joins(body[1:],nb,pool,kb,gb+[('foldall-cpu',S(pat2))],els+used)
+        return
+    for a in cands(sub(p,b),pool):
+        nb=match(p,a,b)
+        if nb is not None: yield from fold_joins(body[1:],nb,pool,kb,gb+[a],els)
+def eval_folds(kb,FR):
+    pool=list(AT[kb]); res=[]
+    for r in FR:
+        for b,gb,els in fold_joins(r['parts'],{},pool,kb,[],[]):
+            h=sub(r['head'],b)
+            if hasv(h): raise Refuse('p7-c unbound fold result '+S(h))
+            res.append((h,r,tuple(gb),tuple(els)))
+    return res
+def ground_fold(kb,k,D0):
+    FR=[r for r in k['rules'] if fold_rule(r)]; BR=[r for r in k['rules'] if not fold_rule(r)]; outs=[]
+    key=lambda o: sorted((S(h),r['nm'],S(gb)) for h,r,gb,_ in o)
+    for rnd in range(len(FR)+2):
+        D={h:list(v) for h,v in (D0 or {}).items()}
+        for h,r,gb,_ in outs: D.setdefault(h,[]).append(('mp',r,list(gb),None))
+        ground_base(kb,k,D,BR); new_outs=eval_folds(kb,FR)
+        if key(new_outs)==key(outs): break
+        outs=new_outs
+    else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
+    # cycle check: no fold may count an element whose derivation uses that fold's own result
+    fnm=set(r['nm'] for r in FR); FD={}; ch=True
+    while ch:
+        ch=False
+        for a,ds in der[kb].items():
+            s=set(FD.get(a,()))
+            for d in ds:
+                if d[0]=='mp' and isinstance(d[1],dict) and d[1]['nm'] in fnm: s.add(d[1]['nm'])
+                for g2 in d[2]: s|=FD.get(g2,set())
+            if s!=FD.get(a,set()): FD[a]=s; ch=True
+    for h,r,gb,els in outs:
+        for e2 in els:
+            if r['nm'] in FD.get(e2,()): raise Refuse('p7-c fold-on-fold cycle through '+S(e2))
+def kbref_hits(kb,pat):
+    # after a P7 refusal in a KB: queries that may use a Compute/FoldAll rule fall back
+    rs=KB[kb]['rules']; T2=[r['head'] for r in rs if comp_rule(r)]; ch=True
+    while ch:
+        ch=False
+        for r in rs:
+            if r['head'] not in T2 and any(unify_any(p,h) for p in r['parts'] for h in T2): T2.append(r['head']); ch=True
+    ps=list(pat[1:]) if isinstance(pat,tuple) and pat and pat[0]=='And' else [pat]
+    return any(unify_any(p,h) for p in ps for h in T2)
 def joins(body,b,pool,delta=None,hn=True):
     # semi-naive (sc-p1 Do 2a): with delta, only joins using >=1 atom new since the last round; same order as naive
     if not body: yield b; return
+    if P7_ON[0] and is_compute(body[0]):
+        # p2b P7 (a): a Compute part binds its result; it consumes no atom
+        if len(body)==1 and not hn: return
+        nb=compute_bind(body[0],b)
+        if nb is not None: yield from joins(body[1:],nb,pool,delta,hn)
+        return
     last=len(body)==1
     for a in cands(sub(body[0],b),pool):
         nw=hn or a in delta
@@ -147,13 +493,19 @@ def inv_rates_ok(kb,r,ga,a):
 class OSet(dict):
     # insertion-ordered set: pool=list(atoms) must not depend on PYTHONHASHSEED (sc-p1 acceptance 8)
     def add(self,x): self[x]=None
-def ground(kb,k,D0=None):
+def ground_base(kb,k,D0=None,rules=None):
     atoms=OSet.fromkeys(k['facts']); D=D0 or {}; seen=set()
+    if P5:
+        # p2b P5: every conjunct of a stored And fact is provable (marginal projection), so it can feed rules
+        for a in list(k['facts']):
+            if isinstance(a,tuple) and len(a)>2 and a[0]=='And' and not k['facts'][a][0].startswith('hyp'):
+                for x in a[1:]:
+                    if not hasv(x): atoms.add(x)
     for h in list(D): atoms.add(h)
     prev=set()
     for it in range(30):
         ch=False; pool=list(atoms); delta=set(pool)-prev; prev=set(pool)
-        for r in k['rules']:
+        for r in (k['rules'] if rules is None else rules):
             if r['kind'] in ('kex','eres'):
                 idx={x:i for i,x in enumerate(k['facts'])}; cj=[]
                 for b in joins(r['parts'],{},pool):
@@ -198,6 +550,17 @@ def ground(kb,k,D0=None):
                         seen.add(('proj',o,i)); D.setdefault(x,[]).append(('proj',i,[o,y],None)); atoms.add(x); ch=True
         if not ch: break
     der[kb]=D; AT[kb]=atoms
+def ground(kb,k,D0=None):
+    if not P7_ON[0] or not any(comp_rule(r) for r in k['rules']): return ground_base(kb,k,D0)
+    D1={h:list(v) for h,v in D0.items()} if D0 else None
+    try:
+        if any(fold_rule(r) for r in k['rules']): ground_fold(kb,k,D0)
+        else: ground_base(kb,k,D0)
+    except Refuse as e:
+        # p2b P7: a refused Compute/FoldAll rule; re-ground without P7 (p2a behaviour), its dependent queries fall back
+        KBREF[kb]=str(e); P7_ON[0]=False
+        try: ground_base(kb,k,D1)
+        finally: P7_ON[0]=True
 for kb,k in list(KB.items()): ground(kb,k)
 HYP='HYP*'
 import os
@@ -327,6 +690,9 @@ def node(kb,a):
     if key in ids: return ids[key]
     if key in busy: return None
     busy.add(key); src=[]; F=KB[kb]['facts']
+    if P7_ON[0] and (is_compute(a) or (isinstance(a,tuple) and a[:1]==('foldall-cpu',))):
+        # p2b P7 (b), (c): a cpu premise (Compute, or a FoldAll evaluated at export) is an AND part with TV (1, 1)
+        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; mp[i]+=' = '+S(a); return i
     if a in F: nm,s,c=F[a]; src.append(new('L @ %r %r'%(s,c),set() if nm.startswith('hyp') else {nm},nm))
     if a not in F and isinstance(a,tuple) and a[0] in ('And','Or') and len(a)>2:
         ch=[node(kb,x) for x in a[1:]]
@@ -376,11 +742,17 @@ def node(kb,a):
             if bb is None: bb=(0.0,0.0)
             if ba is None: unsup.add('stv-impl-without-base-rate '+r['nm']); continue
             src.append(new('C @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,'by '+r['nm']))
+    if P5:
+        if dand(kb).get(a): REFUSE.append('p5-c rule-derived And source of '+S(a))
+        else:
+            for S_,j in margs(kb).get(a,()):
+                x=p5_marginal(kb,a,S_,j)
+                if x is not None: src.append(x)
     na=('Not',a)
     if not (isinstance(a,tuple) and a and a[0]=='Not') and na in der[kb]:
         x=node(kb,na)
         if x is not None: src.append(new('G @ 1 %d'%x,ev[x],'negated'))
-    busy.discard(key)
+    SRCS[key]=list(src); busy.discard(key)
     if not src: return None
     if len(src)==1: i=src[0]
     else:
@@ -389,7 +761,8 @@ def node(kb,a):
     ids[key]=i; mp[i]+=' = '+S(a); return i
 tests_q=[]
 for qi,(kb,pat,exp) in enumerate(tests):
-    ids.clear(); REFUSE.clear(); tests_q.append(qi)
+    ids.clear(); REFUSE.clear(); tests_q.append(qi); SRCS.clear()
+    if kb in KBREF and kbref_hits(kb,pat): REFUSE.append(KBREF[kb])
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
         def VS(x): return {x} if isv(x) else (set().union(*[VS(y) for y in x]) if isinstance(x,tuple) and x else set())
@@ -400,8 +773,11 @@ for qi,(kb,pat,exp) in enumerate(tests):
             if x is not None: ans.append(x)
     elif isinstance(pat,tuple) and pat[0]=='Inheritance' and len(pat)==3 and not hasv(pat[1]) and not hasv(pat[2]):
         sk=shape(kb,pat[1]); x=node(sk,('Inheritance',HYP,pat[2])); ans=[x] if x is not None else []
+    elif P5 and isinstance(pat,tuple) and pat[0]=='And' and len(pat)>2:
+        try: ans=solve_and(kb,pat)
+        except Refuse as e: REFUSE.append(str(e)); ans=[]
     else:
-        ans=[node(kb,a) for a in sorted(AT[kb],key=S) if match(pat,a,{}) is not None]
+        ans=[node(kb,a) for a in sorted(AT[kb] if not P5 else p5_atoms(kb),key=S) if match(pat,a,{}) is not None]
         if not ans and not hasv(pat): ans=[node(kb,pat)]
     ans=[x for x in ans if x is not None]
     if REFUSE: sys.stderr.write('REFUSED %d %s\n'%(qi,REFUSE[0])); ans=[]
