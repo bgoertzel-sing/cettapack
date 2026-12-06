@@ -52,9 +52,14 @@ class JointKernel:
     def beliefs(self, observation, keys, budget):
         t0 = time.perf_counter()
         st = self._st()
-        facts = st.observation_facts(observation)
+        # S5 fixes: the period's facts are indexed when they arrive (observe);
+        # the kernel keeps its own copy, so the ask reads that index directly.
+        # A repeated beliefs call for the same period re-observes, and observe
+        # compares the lines with its copy, so a changed observation is never
+        # answered from the old index.
+        self.kernel.observe(observation.period, st.observation_facts(observation))
         atoms = ["(%s %s %s)" % tuple(key) for key in keys]
-        ans = self.kernel.ask(facts, atoms, case=observation.period)
+        ans = self.kernel.ask(None, atoms, case=observation.period)
         out = {}
         for key in keys:
             a = ans[tuple(key)]
