@@ -1,0 +1,5 @@
+;@query (A s)
+;@shared none (one root, one stated link, soft report)
+(: as (A s) (STV 0.3 0.02))
+(: link (Implication (A s) (B s)) (CTV (STV 0.9 0.05) (STV 0.2 0.05)))
+(: bs (B s) (STV 0.8 0.6))

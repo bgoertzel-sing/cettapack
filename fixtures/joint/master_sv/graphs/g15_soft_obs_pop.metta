@@ -1,0 +1,7 @@
+;@query (A x1)
+;@shared population (A $x), but only x1 is discovered (x2, x3 are not connected to the query)
+!(set-base-rate &kb (A $x) (STV 0.4 0.005))
+(: linkAB (Implication (A $x) (B $x)) (CTV (STV 0.8 0.01) (STV 0.2 0.01)))
+(: b1 (B x1) (STV 0.9 0.5))
+(: b2 (B x2) (STV 0.2 0.3))
+(: b3 (B x3) (STV 0.7 0.9))

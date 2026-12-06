@@ -1,0 +1,23 @@
+graph                    shared           master S              ref S       dS           master V       dV    dconf kind ok
+g01_pop2_and                  2  0.815718845031590  0.815718845031590  0.0e+00  0.066027402199562  0.0e+00  0.0e+00 conservative True
+g02_pop3_or                   3  0.878128323655317  0.878128323655317  0.0e+00  0.021761690798254  3.5e-18  1.7e-18 conservative True
+g03_pop5_and                  5  0.404564811181133  0.404564811181133  5.6e-17  0.192421593831024  0.0e+00  0.0e+00 conservative True
+g04_pop3_member               3  0.777671679796292  0.777671679796292  1.1e-16  0.119878687712239  1.4e-17  3.3e-19 conservative True
+g05_two_pops                  2  0.214180078095992  0.214180078095992  0.0e+00  0.067667907629892  1.4e-17  6.5e-19 conservative True
+g06_pop_tally3                3  0.975000000000000  0.975000000000000  0.0e+00  0.003877840909091  4.3e-19  8.7e-19 conservative True
+g07_rule3_and                 3  0.615226337448560  0.615226337448560  1.1e-16  0.132988681862760  0.0e+00  2.2e-19 conservative True
+g08_rule5_or                  5  0.968465983542858  0.968465983542858  0.0e+00  0.004688816780234  0.0e+00  0.0e+00 conservative True
+g09_rule2_soft_ante           2  0.556843311559780  0.556843311559780  0.0e+00  0.048780658686079  0.0e+00  0.0e+00 conservative True
+g10_rule_and_pop              3  0.955988262860035  0.957068943481366  1.1e-03  0.005292595796393  7.2e-04  1.3e-03 conservative explained
+g11_point_pop                 2  0.305906352502623  0.305906352502623  5.6e-17  0.005995768327080  1.7e-18  6.9e-18 conservative True
+g12_uniform_roots             0  0.608695652173913  0.608695652173913  0.0e+00  0.117132037551726  0.0e+00  0.0e+00 conservative True
+g13_not_pop                   2  0.815844977590298  0.815844977590298  1.1e-16  0.012549525441552  1.7e-18  5.2e-18 conservative True
+g14_not_or_pop                3  0.150867566103759  0.150867566103759  2.8e-17  0.015573678912730  0.0e+00  0.0e+00 conservative True
+g15_soft_obs_pop              0  0.631887616425515  0.631887616425515  0.0e+00  0.068421950172305  1.4e-17  1.3e-18 conservative True
+g16_and_or_pop                3  0.413290895061728  0.413290895061728  0.0e+00  0.047339001987409  6.9e-18  8.7e-19 conservative True
+g17_certain_or_pop            2  0.320415879017013  0.320415879017013  0.0e+00  0.070546378520091  0.0e+00  0.0e+00 conservative True
+g18_chain_local               0  0.512882245715607  0.512882245715607  0.0e+00  0.022771996106617  0.0e+00  0.0e+00 conservative True
+g19_two_roots_local           0  0.509723268040411  0.509723268040411  0.0e+00  0.031802076951949  0.0e+00  0.0e+00 conservative True
+g20_soft_obs_pop3             3  0.837599163258018  0.837599163258018  0.0e+00  0.062068958716120  0.0e+00  0.0e+00 conservative True
+g21_rule_and_pop_warm         3  0.957391234267187  0.957068943481366  3.2e-04  0.004362376087794  2.1e-04  4.5e-04 conservative explained
+every graph matches within 1e-09 or is explained (reference with master's logged laws matches): True (19/21; 17 with a shared owner)

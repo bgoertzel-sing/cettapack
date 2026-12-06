@@ -1,0 +1,10 @@
+;@query (And (P a) (R c))
+;@shared populations (P $x) 2x and (R $x) 2x
+!(set-base-rate &kb (P $x) (STV 0.6 0.005))
+!(set-base-rate &kb (R $x) (STV 0.4 0.01))
+(: carrierP (Implication (P $x) (AuxP $x)) (CTV (STV 0.5 1) (STV 0.5 1)))
+(: carrierR (Implication (R $x) (AuxR $x)) (CTV (STV 0.5 1) (STV 0.5 1)))
+(: obsRule1 (Implication (And (P a) (P b)) (Report1 now)) (CTV (STV 0.8 1) (STV 0.1 1)))
+(: report1 (Report1 now) (STV 1 1))
+(: obsRule2 (Implication (Or (R c) (R d)) (Report2 now)) (CTV (STV 0.3 1) (STV 0.9 1)))
+(: report2 (Report2 now) (STV 1 1))
