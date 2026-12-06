@@ -45,7 +45,8 @@ static void iv_or(double *l1,double *h1,double l2,double h2){ *l1=mx(*l1,l2); *h
 /* p*a + n*(1-a) over the box [al,ah] x [pl,ph] x [nl,nh] (multilinear: extremes at the corners), outward rounded. */
 static void iv_mp(double al,double ah,TV P,TV Q,double *lo,double *hi){ double pl,ph,ql,qh; *lo=2.0; *hi=-1.0;
   iv_par(P.s,P.c,&pl,&ph); iv_par(Q.s,Q.c,&ql,&qh);
-  for(int u=0;u<8;u++){ double a=u&1?ah:al, p=u&2?ph:pl, q=u&4?qh:ql;
+  int du=(al!=ah)|((pl!=ph)<<1)|((ql!=qh)<<2);  /* corners that differ; a degenerate side is visited once */
+  for(int u=0;u<8;u++){ if(u&~du) continue; double a=u&1?ah:al, p=u&2?ph:pl, q=u&4?qh:ql;
     double vl=add_dn(mul_dn(p,a),mul_dn(q,sub_dn(1.0,a))), vh=add_up(mul_up(p,a),mul_up(q,sub_up(1.0,a)));
     if(vl<*lo){ *lo=vl; }
     if(vh>*hi){ *hi=vh; } } }
