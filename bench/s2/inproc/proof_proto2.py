@@ -106,10 +106,13 @@ def P(i,ctx):
     if P2C: BAD[0]='op %s has no proof form'%op
     return '(?%s)'%op
 def isimpl(s): return bool(s) and s.startswith('(Implication ')
+# p2c: the (inheritance-implication-fold ..) form is the chainer's for an Inheritance statement (the shape query); a C
+# node under another statement (experimental_toothbrush_member#27, (Member X removed)) prints as the plain proof
+def isinh(s): return bool(s) and s.startswith('(Inheritance ')
 k=0
 for qi,roots in Q:
     TIE[0]=False; BAD[0]=None
-    if P2C and roots and not (len(roots)==2 and isimpl(QS.get(qi))) and not hasC(roots[0]):
+    if P2C and roots and not (len(roots)==2 and isimpl(QS.get(qi))) and not (hasC(roots[0]) and isinh(QS.get(qi))):
         # p2c: one proof per root (an open query has one root per answer; before p2c two roots always printed as a
         # total-implication pair, and roots after the first were dropped)
         for r0 in roots:
