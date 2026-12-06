@@ -108,7 +108,10 @@ def closedq_decide(q, lines):
     if K != N: return 'FALLBACK', 'kernel answer without a proof fact (proof form not rendered; guard prefix %s of %s)' % (K, N)
     if nat == '()': return 'FALLBACK', 'native join or pattern unify gave no answer'
     if nat == ch: return 'SERVE', 'native answers equal the chainer answers'
-    ne = elems(nat); ce = elems(ch) if ch.startswith('(') else []
+    # the printer numbers variables across the whole capqc line; the program prints each answer atom on its own, numbered
+    # from $V0, so compare answers element by element with per-element numbering (canon), as the expanded capture does
+    ne = [canon(a) for a in elems(nat)]; ce = [canon(a) for a in elems(ch)] if ch.startswith('(') else []
+    if ne == ce: return 'SERVE', 'native answers equal the chainer answers (variables renumbered per answer)'
     if sorted(ne) == sorted(ce): return 'FALLBACK', 'same answers, different order'
     nst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
     cst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
