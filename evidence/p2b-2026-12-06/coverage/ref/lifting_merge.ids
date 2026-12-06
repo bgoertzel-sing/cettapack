@@ -1,0 +1,6 @@
+lifting_merge#4	test	twoImplKb	(B i)
+lifting_merge#8	test	diffImplKb	(B i)
+lifting_merge#14	test	conjKb	(B i)
+lifting_merge#19	test	sharedRuleKb	(D m)
+lifting_merge#24	test	mlKb	(C i)
+lifting_merge#30	test	rtKb	(D i)

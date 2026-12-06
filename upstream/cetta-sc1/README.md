@@ -11,6 +11,10 @@ Base: CeTTa a9b3a811 plus everything in upstream/cetta-s2/README.md, including 0
   the step-0 per-query KB snapshots. It does NOT port P9 (base-rate fold F and inversion U): a program whose
   python export uses F/U differs, so such programs must not be routed through the in-process export until P9 is
   ported. (sc-p1: 15 + 74 programs, evidence/sc1-2026-12-04/do2b, against the exporter of that time.)
+  p2b: P5 (marginal op J, And-goal frontier) and P7a/b (Compute, FoldAll) are not ported either: a program whose
+  python export contains a J node or a P7 cpu leaf differs from the C export and must not use the in-process export
+  until they are ported. The 13 1a workloads and w4 contain neither (their python exports are byte-identical to p2a's,
+  evidence/p2b-2026-12-06/identity).
 - src/cettapack_pln.{c,h}: cpln_load_buf(dag,n,map,n) loads from memory with the same parsers via fmemopen.
   cpln_export_load_text / cpln_export_load_file export a program and load the result.
 - src/petta_libpl.c: a foreign predicate, cettapack_pln_export_load(+Path), next to cettapack_pln_load/2.

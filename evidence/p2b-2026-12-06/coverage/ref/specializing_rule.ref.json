@@ -1,0 +1,48 @@
+{
+"specializing_rule#5": [
+[
+"(Friend alice bob)",
+[
+0.9,
+0.03939074332138302
+]
+]
+],
+"specializing_rule#6": [
+[
+"(Friend alice bob)",
+[
+0.9,
+0.03939074332138302
+]
+]
+],
+"specializing_rule#11": [
+[
+"(Sibling alice bob)",
+[
+0.9,
+0.03939074332138302
+]
+]
+],
+"specializing_rule#16": [
+[
+"(Related alice bob)",
+[
+0.8076923077136262,
+0.9285714285102494
+]
+]
+],
+"specializing_rule#21": [],
+"specializing_rule#23": [
+[
+"(Knows alice bob)",
+[
+0.9,
+0.8999999999819711
+]
+]
+]
+}

@@ -1,0 +1,14 @@
+base_rate_acceptance_game_pettachainer FB_NA (chainer-only replay, no native path)
+deductionrevision FB_GATE_PASS rc=0 plain_rc=0 ms=2545 diff_lines=0
+direct FB_GATE_PASS rc=0 plain_rc=0 ms=833 diff_lines=0
+existential_residual FB_GATE_PASS rc=0 plain_rc=0 ms=1439 diff_lines=0
+flyingraven FB_GATE_PASS rc=0 plain_rc=0 ms=7473 diff_lines=0
+machine_failure_inversion FB_GATE_PASS rc=0 plain_rc=0 ms=951 diff_lines=0
+raveninduction FB_GATE_PASS rc=0 plain_rc=0 ms=2771 diff_lines=0
+raveninduction_implication_pettachainer FB_GATE_PASS rc=0 plain_rc=0 ms=814 diff_lines=0
+s0_w2_wmtm FB_NA (chainer-only replay, no native path)
+s0_w3_benchgen FB_GATE_PASS rc=0 plain_rc=0 ms=56776 diff_lines=0
+smokes FB_GATE_PASS rc=0 plain_rc=0 ms=12677 diff_lines=0
+stationops_fold_inverse FB_GATE_PASS rc=0 plain_rc=0 ms=546 diff_lines=0
+toothbrush FB_GATE_PASS rc=0 plain_rc=0 ms=1231 diff_lines=0
+FB_DONE

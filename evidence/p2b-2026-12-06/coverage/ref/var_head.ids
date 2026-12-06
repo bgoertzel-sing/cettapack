@@ -1,0 +1,3 @@
+var_head#4	test	kb	(Friend alice bob)
+var_head#5	test	kb	(Friend alice $x)
+var_head#8	test	directVariableHeadKb	(Observed alice)

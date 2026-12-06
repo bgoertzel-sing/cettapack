@@ -1,0 +1,3 @@
+frontier_pooling.xerr:REFUSED 4 p5-c rule-derived And source of (Past (sk fido))
+py_conjunction_frontier.xerr:REFUSED 0 p5-a strong projection (0.0, 0.99) != marginal (0.0, 0.0) for (Member event paint)
+py_conjunction_frontier.xerr:REFUSED 1 p5-a strong projection (0.0, 0.99) != marginal (0.0, 0.0) for (Member event paint)

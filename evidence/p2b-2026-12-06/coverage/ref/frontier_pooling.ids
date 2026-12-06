@@ -1,0 +1,6 @@
+frontier_pooling#2	test	kb1	(And (A $e bob) (P $e dinner) (M $e cook))
+frontier_pooling#3	test	kb1	(And (A $e bob) (M $e cook))
+frontier_pooling#5	test	kb2	(And (Permitted $e) (M $e leave) (A $e rex))
+frontier_pooling#7	test	kb2	(And (Name $r "Rex") (M $e leave) (A $e $r) (Permitted $e))
+frontier_pooling#10	test	kb3	(And (Past $e) (M $e bark) (A $e fido))
+frontier_pooling#13	test	kb4	(And (P $e) (R $e))

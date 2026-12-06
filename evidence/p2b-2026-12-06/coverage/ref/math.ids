@@ -1,0 +1,3 @@
+math#6	test	mathkb	(Provable (→ $𝜑 (→ $𝜓 $𝜑)))
+math#7	test	mathkb	(Provable (→ a a))
+math#8	test	mathkb	(Provable (PropQ))

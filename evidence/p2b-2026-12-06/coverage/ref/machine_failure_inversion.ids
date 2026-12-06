@@ -1,0 +1,4 @@
+machine_failure_inversion#6	test	machineForwardKb	(Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion#7	test	machineForwardKb	(NoOutput press)
+machine_failure_inversion#15	test	machineInverseKb	(Or (Defective press) (UpstreamFailure press))
+machine_failure_inversion#16	test	machineInverseKb	(Defective press)

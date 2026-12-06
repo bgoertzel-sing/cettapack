@@ -1,0 +1,5 @@
+forward_incremental_member_inheritance#7	bare	forwardOpenMemberFoldKb	(Inheritance $open-subj $open-concept)
+forward_incremental_member_inheritance#12	bare	forwardCompoundOpenMemberFoldKb	(Inheritance (Qualified Human $open-qualifier) Mortal)
+forward_incremental_member_inheritance#20	bare	forwardMemberFoldKb	(Inheritance Human Mortal)
+forward_incremental_member_inheritance#41	test	forwardMemberFoldKb	(Inheritance Human Mortal)
+forward_incremental_member_inheritance#48	bare	computedForwardDeltaKb	(Inheritance Human Mortal)

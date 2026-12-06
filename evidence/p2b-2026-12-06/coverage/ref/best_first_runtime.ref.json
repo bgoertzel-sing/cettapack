@@ -1,0 +1,122 @@
+{
+"best_first_runtime#8": [
+[
+"(SwitchGoal)",
+[
+1.0,
+0.7094641445679878
+]
+]
+],
+"best_first_runtime#9": [],
+"best_first_runtime#10": [],
+"best_first_runtime#11": [
+[
+"(SwitchGoal)",
+[
+1.0,
+0.699950950923023
+]
+]
+],
+"best_first_runtime#12": [
+[
+"(SwitchGoal)",
+[
+1.0,
+0.7094641445679878
+]
+]
+],
+"best_first_runtime#13": [
+[
+"(SwitchGoal)",
+[
+1.0,
+0.7094641445679878
+]
+]
+],
+"best_first_runtime#18": [
+[
+"(StrengthPriorityGoal)",
+[
+0.8,
+0.9999000095740854
+]
+]
+],
+"best_first_runtime#19": [
+[
+"(StrengthPriorityGoal)",
+[
+0.8,
+0.9999000095740854
+]
+]
+],
+"best_first_runtime#25": [
+[
+"(ChainedPriorityGoal)",
+[
+0.8,
+0.9998999995760428
+]
+]
+],
+"best_first_runtime#26": [
+[
+"(ChainedPriorityGoal)",
+[
+0.8,
+0.9998999995760428
+]
+]
+],
+"best_first_runtime#31": [
+[
+"(NegPriorityGoal)",
+[
+0.9,
+0.999900009088072
+]
+]
+],
+"best_first_runtime#32": [
+[
+"(NegPriorityGoal)",
+[
+0.9,
+0.999900009088072
+]
+]
+],
+"best_first_runtime#33": [
+[
+"(NegPriorityGoal)",
+[
+0.9,
+0.999900009088072
+]
+]
+],
+"best_first_runtime#41": [
+[
+"(IncumbentGoal)",
+[
+1.0,
+0.8918896597655677
+]
+]
+],
+"best_first_runtime#42": [
+[
+"(IncumbentGoal)",
+[
+1.0,
+0.9039912235037112
+]
+]
+],
+"best_first_runtime#43": []
+}

@@ -1,0 +1,104 @@
+{
+"explicit_exists#4": [
+[
+"(T)",
+[
+0.9199999999999999,
+0.7123799943249737
+]
+]
+],
+"explicit_exists#10": [
+[
+"(HasDoctorChild alice)",
+[
+1.0,
+0.999700089898053
+]
+]
+],
+"explicit_exists#11": [],
+"explicit_exists#14": [
+[
+"(ExistentialClaim (GeneratedBy alice (exists-slot 0)))",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"explicit_exists#15": [],
+"explicit_exists#20": [
+[
+"(ExistentialClaim (Generated (exists-slot 0)))",
+[
+1.0,
+0.999800029971008
+]
+]
+],
+"explicit_exists#23": [
+[
+"(GeneratedBy bob (exists generateImplicit 0 (bob)))",
+[
+1.0,
+0.9998000399670116
+]
+]
+],
+"explicit_exists#28": [
+[
+"(A (exists a_b 0 (beta)))",
+[
+1.0,
+1e-06
+]
+]
+],
+"explicit_exists#29": [],
+"explicit_exists#42": [
+[
+"(ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))",
+[
+0.95,
+0.899999998460563
+]
+]
+],
+"explicit_exists#43": [
+[
+"(KnownWitnessDisjunction fido)",
+[
+0.0494,
+0.9010944415002473
+]
+]
+],
+"explicit_exists#44": [
+[
+"(OtherWitnessEstimate fido)",
+[
+0.9474016410687987,
+0.8948358186906257
+]
+]
+],
+"explicit_exists#47": [
+[
+"(KnownWitnessDisjunction fido)",
+[
+0.61976,
+0.9043600864574071
+]
+]
+],
+"explicit_exists#48": [
+[
+"(OtherWitnessEstimate fido)",
+[
+0.8685041026719965,
+0.7430346472921185
+]
+]
+]
+}

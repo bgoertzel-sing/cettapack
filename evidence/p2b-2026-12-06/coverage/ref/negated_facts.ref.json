@@ -1,0 +1,22 @@
+{
+"negated_facts#2": [
+[
+"(P a)",
+[
+0.19999999999999996,
+0.9
+]
+]
+],
+"negated_facts#3": [
+[
+"(Not (P a))",
+[
+0.8,
+0.9
+]
+]
+],
+"negated_facts#5": [],
+"negated_facts#6": []
+}

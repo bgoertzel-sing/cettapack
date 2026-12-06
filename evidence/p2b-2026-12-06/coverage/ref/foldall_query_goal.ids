@@ -1,0 +1,2 @@
+foldall_query_goal#10	test	kb	(FoldAll (XYZSample (Pair $xy $z)) (Pair $xy $z) (PairCounts ()) DistValueCountAcc -> $counts)
+foldall_query_goal#11	test	kb	(FoldAll (PairFact $p) $p (PairCounts ()) DistValueCountAcc -> $counts)

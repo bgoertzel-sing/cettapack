@@ -1,0 +1,9 @@
+total cpu s (min of 3): p2a 1.36 p2b 1.74
+tests/test_negated_evidence_merge.metta                 p2a 0.026 p2b 0.043 diff +0.017
+examples/machine_failure_inversion.metta                p2a 0.035 p2b 0.046 diff +0.011
+tests/test_nary_conjuction.metta                        p2a 0.035 p2b 0.045 diff +0.010
+pytests/py_conjunction_frontier.metta                   p2a 0.032 p2b 0.042 diff +0.010
+pytests/py_acceptance_s10_t2.metta                      p2a 0.039 p2b 0.049 diff +0.010
+examples/direct.metta                                   p2a 0.022 p2b 0.031 diff +0.009
+tests/test_foldall_merged_outputs.metta                 p2a 0.019 p2b 0.028 diff +0.009
+pytests/py_acceptance_s10_t3.metta                      p2a 0.041 p2b 0.049 diff +0.009

@@ -1,0 +1,77 @@
+{
+"forward_backward_compose#6": [],
+"forward_backward_compose#7": [
+[
+"(Goal)",
+[
+1.0,
+0.999700089898053
+]
+]
+],
+"forward_backward_compose#8": [],
+"forward_backward_compose#12": [
+[
+"(Provable (\u2192 (PropP) (PropT)))",
+[
+1.0,
+0.999700089898053
+]
+]
+],
+"forward_backward_compose#14": [],
+"forward_backward_compose#16": [],
+"forward_backward_compose#22": [],
+"forward_backward_compose#23": [],
+"forward_backward_compose#24": [
+[
+"(Implication ($V0 $V1) ($V0 $V1))",
+[
+1.0,
+1.0
+],
+[
+0.0,
+1.0
+]
+]
+],
+"forward_backward_compose#25": [],
+"forward_backward_compose#29": [
+[
+"(T)",
+[
+0.9199999999999999,
+0.7123799943249737
+]
+]
+],
+"forward_backward_compose#42": [],
+"forward_backward_compose#47": [
+[
+"(C)",
+[
+1.0,
+0.9996001597861454
+]
+]
+],
+"forward_backward_compose#54": [
+[
+"(Expert kebede)",
+[
+1.0,
+0.9497292914682098
+]
+]
+],
+"forward_backward_compose#55": [
+[
+"(SeniorExpert kebede)",
+[
+1.0,
+0.9495489046959086
+]
+]
+]
+}

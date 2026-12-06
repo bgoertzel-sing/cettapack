@@ -1,0 +1,28 @@
+| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |
+|---|---|---|---|---|---|---|---|---|
+| e2e_frontier_pooling | 1445 | 2025 | 0.71 | PASS | no (cost) | 1446 | 1.00 | 0/0 |
+| e2e_logic_config | 748 | 956 | 0.78 | PASS | no (cost) | 749 | 1.00 | 0/0 |
+| e2e_query_compute_in_compound | 989 | 1325 | 0.75 | PASS | no (cost) | 990 | 1.00 | 0/0 |
+| e2e_numeric_pattern_dist | 439 | 471 | 0.93 | PASS | no (no native answer) | 440 | 1.00 | 0/0 |
+| e2e_test | 746 | 953 | 0.78 | PASS | yes | 953 | 0.78 | 0/0 |
+| e2e_query_adds | 567 | 85 | n/a (replay rc!=0) | FAIL | no | 568 | 1.00 | 0/1 |
+
+Signature check in the router column: per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)
+Sum of medians: chainer 4934 ms, router 5146 ms -> 0.96x
+
+| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |
+|---|---|---|---|---|---|---|---|---|
+| e2e_frontier_pooling | 87 | 1411 | 142 | 45.7 | 6 | 1445 | 2025 | n/a (not routed) |
+| e2e_logic_config | 86 | 882 | 3 | 57.7 | 10 | 748 | 956 | n/a (not routed) |
+| e2e_query_compute_in_compound | 84 | 1079 | -68 | 191.0 | 2 | 989 | 1325 | n/a (not routed) |
+| e2e_numeric_pattern_dist | 104 | 480 | -110 | -210.0 | 1 | 439 | 471 | n/a (not routed) |
+| e2e_test | 108 | 1225 | 29 | -7.8 | 4 | 746 | 953 | n/a |
+| e2e_query_adds | 101 | 677 | -1 | 2.4 | 5 | 567 | 85 | n/a (not routed) |
+
+Cold detail: export_py_ms (python export_kb3 inside sigcache MISS), cexport = in-process C export (0014) run minus empty run:
+  e2e_frontier_pooling export_py=60.3 cexport_run=37 empty=3 sig_hit=60 (inner 33.6)
+  e2e_logic_config export_py=61.2 cexport_run=39 empty=3 sig_hit=70 (inner 40.5)
+  e2e_query_compute_in_compound export_py=75.8 cexport_run=35 empty=3 sig_hit=95 (inner 50.7)
+  e2e_numeric_pattern_dist export_py=86.2 cexport_run=45 empty=7 sig_hit=110 (inner 61.2)
+  e2e_test export_py=66.5 cexport_run=42 empty=5 sig_hit=72 (inner 42.3)
+  e2e_query_adds export_py=60.6 cexport_run=28 empty=3 sig_hit=84 (inner 52.6)

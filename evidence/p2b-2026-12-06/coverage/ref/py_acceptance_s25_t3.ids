@@ -1,0 +1,6 @@
+py_acceptance_s25_t3#170	bare	kbpys25t3	(AcceptContract contractReliable)
+py_acceptance_s25_t3#171	bare	kbpys25t3	(AcceptContract contractFast)
+py_acceptance_s25_t3#172	bare	kbpys25t3	(AcceptContract contractCheap)
+py_acceptance_s25_t3#173	bare	kbpys25t3	(AcceptContract contractLocal)
+py_acceptance_s25_t3#174	bare	kbpys25t3	(AcceptContract contractHighVolume)
+py_acceptance_s25_t3#175	bare	kbpys25t3	(AcceptContract contractFragile)

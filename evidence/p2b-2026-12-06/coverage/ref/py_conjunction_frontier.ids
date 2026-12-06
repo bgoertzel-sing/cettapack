@@ -1,0 +1,2 @@
+py_conjunction_frontier#7	bare	kbpyconjfrontier	(And (Member $e paint) (Agent $e dario))
+py_conjunction_frontier#8	bare	kbpyconjfrontier	(And (Member $e paint) (Agent $e $d) (Name $d Dario) (Past $e))

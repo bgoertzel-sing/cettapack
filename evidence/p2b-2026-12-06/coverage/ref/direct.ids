@@ -1,0 +1,3 @@
+direct#8	test	directKb	(Grandfather a c)
+direct#9	test	directKb	(Grandfather $who c)
+direct#10	test	directKb	(Old $who)

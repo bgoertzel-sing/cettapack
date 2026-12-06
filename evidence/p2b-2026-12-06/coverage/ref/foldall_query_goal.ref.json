@@ -1,0 +1,20 @@
+{
+"foldall_query_goal#10": [
+[
+"(FoldAll (XYZSample (Pair $V0 $V1)) (Pair $V0 $V1) (PairCounts ()) DistValueCountAcc -> (PairCounts (((Pair (XY 10.0 100.0) 20.0) 1.0) ((Pair (XY 10.0 100.0) 21.0) 1.0))))",
+[
+1.0,
+1.0
+]
+]
+],
+"foldall_query_goal#11": [
+[
+"(FoldAll (PairFact $V0) $V0 (PairCounts ()) DistValueCountAcc -> (PairCounts (((Pair alpha 1) 1.0) ((Pair beta 2) 1.0))))",
+[
+1.0,
+1.0
+]
+]
+]
+}

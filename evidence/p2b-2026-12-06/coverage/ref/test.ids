@@ -1,0 +1,5 @@
+test#23	test	kb	(ScoreTotal $x)
+test#25	test	kb	(Count MissingTotal $x)
+test#33	test	kb	(DerivedTotal $x)
+test#35	test	kb	(Cardinality (DogsIn house1) $x)
+test#37	test	kb	(Count C $x)

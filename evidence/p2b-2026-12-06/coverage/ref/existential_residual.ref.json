@@ -1,0 +1,47 @@
+{
+"existential_residual#10": [
+[
+"(ExistentialClaim (And (Cat (exists-slot 0)) (Chases fido (exists-slot 0))))",
+[
+0.95,
+0.899999998460563
+]
+]
+],
+"existential_residual#12": [
+[
+"(KnownWitnessDisjunction fido)",
+[
+0.0494,
+0.9010944415002473
+]
+]
+],
+"existential_residual#13": [
+[
+"(OtherWitnessEstimate fido)",
+[
+0.9474016410687987,
+0.8948358186906257
+]
+]
+],
+"existential_residual#17": [
+[
+"(KnownWitnessDisjunction fido)",
+[
+0.61976,
+0.9043600864574071
+]
+]
+],
+"existential_residual#18": [
+[
+"(OtherWitnessEstimate fido)",
+[
+0.8685041026719965,
+0.7430346472921185
+]
+]
+]
+}
