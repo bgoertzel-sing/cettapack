@@ -125,3 +125,5 @@ Known-answer canaries (tests/test_s56.py): And / Or of two premises with margina
     CGB_SRC=... python3 bench_s2.py lures:l lures:m treewidth:w10
 
 Run Python without the conda toolchain on PATH (its python lacks the vendored numpy). make needs the toolchain's gcc.
+
+Load: the order caps load1 at 8. It reached 8.4 once, briefly, at 15:43, while a beliefs dump, the suite runs and the unit tests overlapped. Otherwise load1 stayed at 7.5 or below.
