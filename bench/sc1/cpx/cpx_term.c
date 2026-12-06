@@ -38,9 +38,26 @@ T cpx_at(T t, int i){ return kids[nd[t].off+i]; }
 const char *cpx_name(T t){ return nd[t].kind==0?chars+nd[t].off:NULL; }
 int cpx_isv(T t){ return nd[t].kind==0 && nd[t].len>0 && chars[nd[t].off]=='$'; }
 int cpx_hasv(T t){ if(cpx_isv(t)) return 1; if(nd[t].kind==1) for(int i=0;i<nd[t].len;i++) if(cpx_hasv(cpx_at(t,i))) return 1; return 0; }
-void buf_put(Buf *b, const char *s, size_t n){ if(b->n+n+1>b->cap){ b->cap=(b->n+n+1)*2; b->p=realloc(b->p,b->cap); } memcpy(b->p+b->n,s,n); b->n+=n; b->p[b->n]=0; }
+typedef struct XH { struct XH *p, *n; size_t pad[2]; } XH;   /* 32-byte header keeps 16-byte alignment */
+static XH xroot={&xroot,&xroot,{0,0}};
+int cpx_track;
+void *cpx_xmalloc(size_t n){
+  if(!cpx_track) return malloc(n?n:1);
+  XH *h=malloc(sizeof(XH)+n); if(!h) abort(); h->n=xroot.n; h->p=&xroot; xroot.n->p=h; xroot.n=h; return h+1;
+}
+void *cpx_xrealloc(void *q, size_t n){
+  if(!cpx_track) return realloc(q,n?n:1);
+  if(!q) return cpx_xmalloc(n);
+  XH *h=(XH*)q-1, *pp=h->p, *nn=h->n; XH *h2=realloc(h,sizeof(XH)+n); if(!h2) abort(); pp->n=h2; nn->p=h2; return h2+1;
+}
+void cpx_xfree(void *q){
+  if(!q) return; if(!cpx_track){ free(q); return; }
+  XH *h=(XH*)q-1; h->p->n=h->n; h->n->p=h->p; free(h);
+}
+void cpx_xrelease(void){ XH *h=xroot.n; while(h!=&xroot){ XH *n=h->n; free(h); h=n; } xroot.n=xroot.p=&xroot; }
+void buf_put(Buf *b, const char *s, size_t n){ if(b->n+n+1>b->cap){ b->cap=(b->n+n+1)*2; b->p=cpx_xrealloc(b->p,b->cap); } memcpy(b->p+b->n,s,n); b->n+=n; b->p[b->n]=0; }
 void buf_puts(Buf *b, const char *s){ buf_put(b,s,strlen(s)); }
-void buf_free(Buf *b){ free(b->p); b->p=0; b->n=b->cap=0; }
+void buf_free(Buf *b){ cpx_xfree(b->p); b->p=0; b->n=b->cap=0; }
 void cpx_S(Buf *b, T t){
   if(nd[t].kind==0){ buf_put(b,chars+nd[t].off,nd[t].len); return; }
   buf_put(b,"(",1); for(int i=0;i<nd[t].len;i++){ if(i) buf_put(b," ",1); cpx_S(b,cpx_at(t,i)); } buf_put(b,")",1);

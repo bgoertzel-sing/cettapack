@@ -12,7 +12,15 @@ T cpx_at(T t, int i);                         /* i-th child */
 const char *cpx_name(T t);                    /* symbol text (NULL for tuples) */
 int cpx_isv(T t);                             /* symbol starting with '$' */
 int cpx_hasv(T t);
-/* growable string buffer */
+/* tracked allocation (p2c): with cpx_track set, blocks are linked into one list and cpx_xrelease() frees them all
+   (the exporter's per-export state, including what a refusal unwinds past); with cpx_track clear they are plain
+   malloc/realloc/free. A block must be freed or reallocated in the mode it was allocated in. */
+extern int cpx_track;
+void *cpx_xmalloc(size_t n);
+void *cpx_xrealloc(void *p, size_t n);
+void cpx_xfree(void *p);
+void cpx_xrelease(void);
+/* growable string buffer (allocated with cpx_x*: an exporter-internal Buf is tracked, a caller's Buf is not) */
 typedef struct { char *p; size_t n, cap; } Buf;
 void buf_put(Buf *b, const char *s, size_t n);
 void buf_puts(Buf *b, const char *s);
