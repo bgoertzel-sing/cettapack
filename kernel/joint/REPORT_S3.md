@@ -24,7 +24,7 @@ Commits on top of fe3a574:
 - 4ad7d5f: PLN owners;
 - e8d935d: relevance;
 - e688d54: Kernel.stv, dumps;
-- the report commit.
+- a4d776e: this report and the check logs (branch head).
 
 ## What was built (all under kernel/joint/)
 
