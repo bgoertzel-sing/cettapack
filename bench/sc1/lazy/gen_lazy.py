@@ -144,7 +144,7 @@ open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
 # original (query N KB PAT). The kernel is loaded lazily on the first query, so no extra printed line.
 # Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
 # still needs; see RESULTS.md).
-route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0;OPENQ=[]
+route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0;OPENQ=[];NRAW=[0]
 NOPEN=[0]
 def is_open(st):
     # open = a variable outside every (Implication ..)/(BiImplication ..) subterm. A rule statement's variables are
@@ -174,8 +174,17 @@ for f in tops(src):
             route.extend(hd); tmpl.extend(hd); rloaded=True
         rflush()
         out=[];outc=[];last=0;outx=[];capx=[];lastc=0
-        for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f):
+        for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+' if not P2C else r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\S+)\s+',f):
             e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
+            if P2C and not m.group(3).startswith('$'):
+                # p2c: a query whose proof term is a constant ((: prf (Count C $x) $tv), test.metta#37) is not answered here
+                # (queries() only takes a variable proof), but it needs the chainer KB: before p2c an earlier open query's
+                # fallback had ingested the deferred compileadds by then; now they may all be served natively. pln-qraw
+                # ingests the groups before it and runs the query on the chainer. It counts as a query snapshot (rq).
+                pat=f[m.start():e]; pat=pat[pat.index('(:'):pat.rindex(')')].strip(); rq+=1; NRAW[0]+=1
+                ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
+                for o_ in (out,outx): o_.append(f[last:m.start()]); o_.append('(pln-qraw %s %s %s (%s))'%(N,kb,pat,ps))
+                outc.append(f[last:m.start()]); outc.append(f[m.start():e]); last=e; continue
             st=queries(f[m.start():e])[0][2]
             pat=f[m.start():e]; pat=pat[pat.index('(:'):pat.rindex(')')].strip()
             nk='%s@q%d'%(kb,rq); nk=nk if nk in MK else kb; rq+=1
@@ -211,6 +220,11 @@ print('open queries kept on the chainer: %d'%NOPEN[0],file=sys.stderr) if not (P
 # capture file (cold, also the gate reference): the chainer-only program, except that each static compileadd
 # prints its results as one tagged line (cap J (r1 r2 ...)). Expanding every tagged line into its elements
 # must give the plain program's stdout byte for byte (checked per workload by run_gate.sh).
+if NRAW[0]:
+    # the pln-qraw definition goes after the header (pln_lazy.metta has pln-ingest-upto); p2c only
+    QR='(= (pln-qraw $steps $kb $pat $ps) (let $_ (pln-ingest-upto 0 $ps) (query $steps $kb $pat)))'
+    for L_ in (route,tmpl):
+        k_=next(i for i,x in enumerate(L_) if x.startswith('(= (pln-load-args)')); L_.insert(k_+1,QR)
 cap.insert(0,'(= (pln-cap $j $rs) (cap $j $rs))')
 if P2C and OPENQ:
     # p2c: the capture run loads the in-process kernel (same DAG/map as the replay) and prints, for each open query,
@@ -223,7 +237,7 @@ elif P2C and os.path.exists(outp+'.openq.json'): os.remove(outp+'.openq.json')
 tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
 open(outp+'.replay.tmpl','w').write('\n'.join(tmpl)+'\n')
 open(outp+'.capture.metta','w').write('\n'.join(cap)+'\n')
-assert rq==nq, (rq,nq)
+assert rq-NRAW[0]==nq, (rq,NRAW[0],nq)
 open(outp+'.route.metta','w').write('\n'.join(route)+'\n')
 # forced-fallback variants (fixture for the chainer path): no kernel load, so every native lookup is empty
 LD=pre[-1]
