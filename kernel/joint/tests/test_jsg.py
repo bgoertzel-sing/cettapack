@@ -49,6 +49,39 @@ class TestEvaluator(unittest.TestCase):
                     self.assertLessEqual(abs(a - float(b)), 1e-12, s)
 
 
+def grid(w):
+    idx = lambda i, j: i * w + j
+    f = [{"vars": [idx(i, j)], "table": [0.6, 0.4]} for i in range(w) for j in range(w)]
+    for i in range(w):
+        for j in range(w):
+            if j + 1 < w: f.append({"vars": [idx(i, j), idx(i, j + 1)], "table": [0.9, 0.1, 0.2, 0.8]})
+            if i + 1 < w: f.append({"vars": [idx(i, j), idx(i + 1, j)], "table": [0.9, 0.1, 0.2, 0.8]})
+    return {"card": [2] * (w * w), "factors": f, "evidence": [], "queries": [0], "pairs": []}
+
+
+class TestBudget(unittest.TestCase):
+    """S6: the planner refuses a shape over budget before allocating it."""
+
+    def test_grid_w20_declines_on_table(self):
+        with self.assertRaises(jsg.BudgetError) as e:
+            jsg.Plan(grid(20), budget=(10 ** 7, 1 << 22))
+        self.assertEqual(e.exception.kind, "budget-table")
+
+    def test_work_cap(self):
+        p = jsg.Plan(grid(10)); w = p.stats()["work_units"]; p.close()
+        with self.assertRaises(jsg.BudgetError) as e:
+            jsg.Plan(grid(10), budget=(w - 1, 1 << 22))
+        self.assertEqual(e.exception.kind, "budget-work")
+        jsg.Plan(grid(10), budget=(w, 1 << 22)).close()   # exactly at the cap: admitted
+
+    def test_budget_is_reset_and_unchanged_answers(self):
+        r0 = jsg.evaluate(CHAIN)
+        with self.assertRaises(jsg.BudgetError):
+            jsg.Plan(grid(20), budget=(10 ** 7, 1 << 22))
+        jsg.Plan(grid(12)).close()                          # no budget: unlimited again
+        self.assertEqual(jsg.evaluate(CHAIN), r0)
+
+
 class TestOracles(unittest.TestCase):
     def test_oracles_agree_small(self):
         for s in randmodels.SEEDS[:25]:

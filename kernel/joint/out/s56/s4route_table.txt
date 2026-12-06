@@ -1,0 +1,12 @@
+unidentified-stated_l_s1 coverage=1 bounds_sound=1 bounds_excess=1.21e-14 ms_per_query=6.82
+unidentified-stated_l_s2 coverage=1 bounds_sound=0.848 bounds_excess=1.32e-14 ms_per_query=8.42
+unidentified-stated_m_s1 coverage=1 bounds_sound=1 bounds_excess=1.22e-14 ms_per_query=4.59
+unidentified-stated_m_s2 coverage=1 bounds_sound=1 bounds_excess=1.26e-14 ms_per_query=2.72
+unidentified-stated_s_s1 coverage=1 bounds_sound=1 bounds_excess=1.25e-14 ms_per_query=2.82
+unidentified-stated_s_s2 coverage=1 bounds_sound=1 bounds_excess=1.25e-14 ms_per_query=2.32
+unknown-dependence_l_s1 coverage=1 admissible=1 sound=1 width_excess=1.39e-17 overcommitted=0 ms_per_query=1.1
+unknown-dependence_l_s2 coverage=1 admissible=1 sound=1 width_excess=1.39e-17 overcommitted=0 ms_per_query=1.15
+unknown-dependence_m_s1 coverage=1 admissible=1 sound=1 width_excess=2.78e-18 overcommitted=0 ms_per_query=1.1
+unknown-dependence_m_s2 coverage=1 admissible=1 sound=1 width_excess=2.78e-18 overcommitted=0 ms_per_query=2.65
+unknown-dependence_s_s1 coverage=1 admissible=1 sound=1 width_excess=2.78e-18 overcommitted=0 ms_per_query=1.05
+unknown-dependence_s_s2 coverage=1 admissible=1 sound=1 width_excess=2.78e-18 overcommitted=0 ms_per_query=1.05

@@ -5,11 +5,11 @@
    degree cap 2: deep product trees, min-degree fallback); all marginals and
    pairs must agree with the exact oracle values to <= 1e-12, and log P(E)
    to <= 1e-12 relative.
-2. Device family (if $JSG_DEVICE_DIR is set): device_M{M}.json for M in
-   1,3,10,11,100,1000 against the rational cutset oracle (computed here) to
-   <= 1e-12, and the oracle against expected.json to the printed digits.
-   The device spec is kept outside the repository (order: no note-derived
-   content in the repo).
+2. Device family: device_M{M} for M in 1,3,10,11,100,1000 against the
+   rational cutset oracle (computed here) to <= 1e-12, and the oracle against
+   the expected values to the printed digits.  The models come from the
+   committed generator fixtures/device_gen.py (S2), or from device_M{M}.json
+   and expected.json in $JSG_DEVICE_DIR when that is set.
 """
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,12 +45,21 @@ def check_random():
     return nfail == 0
 
 
+def _device(ddir, M):
+    if ddir:
+        return json.load(open(os.path.join(ddir, "device_M%d.json" % M)))
+    from fixtures import device_gen
+    return device_gen.device(M)
+
+
 def check_device(ddir):
     from oracles import cutset_exact
-    exp = json.load(open(os.path.join(ddir, "expected.json")))
+    from fixtures import device_gen
+    exp = json.load(open(os.path.join(ddir, "expected.json"))) if ddir else device_gen.expected()
     ok = True
+    print("DEVICE models from %s" % (ddir or "fixtures/device_gen.py"))
     for M in (1, 3, 10, 11, 100, 1000):
-        m = json.load(open(os.path.join(ddir, "device_M%d.json" % M)))
+        m = _device(ddir, M)
         o = cutset_exact.solve(m)
         p = jsg.Plan(m); res = p.run([v for _, v in m["evidence"]]); st = p.stats(); p.close()
         fo, fr = flat(o, m), flat(res, m)
@@ -115,7 +124,7 @@ def check_logscale(ddir):
     from oracles import cutset_exact
     ok = True
     for M in (100, 1000):
-        m = json.load(open(os.path.join(ddir, "device_M%d.json" % M)))
+        m = _device(ddir, M)
         o = cutset_exact.solve(m)
         r = jsg.evaluate(m, 4096, 0)
         d = max(abs(float(a) - b) for a, b in zip(flat(o, m), flat(r, m))) if not r.get("impossible") else float("inf")
@@ -152,10 +161,7 @@ if __name__ == "__main__":
     else:
         print("SUITE skipped (set CGB_SRC to ChainerGame-benchmarks/src)")
     dd = os.environ.get("JSG_DEVICE_DIR")
-    if dd:
-        ok = check_device(dd) and ok
-        ok = check_logscale(dd) and ok
-    else:
-        print("DEVICE skipped (set JSG_DEVICE_DIR to the private device spec directory)")
+    ok = check_device(dd) and ok
+    ok = check_logscale(dd) and ok
     print("S1 CHECK -> %s" % ("PASS" if ok else "FAIL"))
     sys.exit(0 if ok else 1)

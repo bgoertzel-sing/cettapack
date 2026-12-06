@@ -1,0 +1,6 @@
+GRID w5 vars=25 route=('admit', 4194, 64) decision_ms(C, median of 21)=0.026 with_python_model_ms=0.097 load1=6.81 -> PASS
+GRID w10 vars=100 route=('admit', 458778, 16384) decision_ms(C, median of 21)=0.134 with_python_model_ms=0.397 load1=6.81 -> PASS
+GRID w12 vars=144 route=('admit', 2715930, 131072) decision_ms(C, median of 21)=0.270 with_python_model_ms=0.643 load1=6.81 -> PASS
+GRID w20 vars=400 route=('budget-table', 'clique of 24 vars, 16777216 states > 4194304 (at elimination step 355 of 400)') decision_ms(C, median of 21)=0.700 with_python_model_ms=1.573 load1=6.81 -> PASS
+GRID w30 vars=900 route=('budget-table', 'clique of 23 vars, 8388608 states > 4194304 (at elimination step 728 of 900)') decision_ms(C, median of 21)=1.948 with_python_model_ms=3.872 load1=6.81 -> PASS
+EXIT 0

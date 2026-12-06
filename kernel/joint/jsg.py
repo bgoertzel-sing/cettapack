@@ -27,14 +27,19 @@ def lib():
         L.jsg_model_new.restype = P; L.jsg_model_new.argtypes = [I, IP]
         L.jsg_model_add_factor.restype = I; L.jsg_model_add_factor.argtypes = [P, I, IP, DP]
         L.jsg_model_free.argtypes = [P]
+        L.jsg_model_add_factors.restype = I; L.jsg_model_add_factors.argtypes = [P, I, IP, IP, DP]
         L.jsg_compile.restype = P; L.jsg_compile.argtypes = [P, I, IP, I, IP, I, IP, I, I]
         L.jsg_plan_free.argtypes = [P]
         L.jsg_last_error.restype = ctypes.c_char_p
+        L.jsg_set_budget.argtypes = [ctypes.c_long, ctypes.c_long]
+        L.jsg_last_error_kind.restype = I
         L.jsg_run.restype = I; L.jsg_run.argtypes = [P, IP, DP, DP, DP]
         L.jsg_set_obs.restype = I; L.jsg_set_obs.argtypes = [P, I, I]
         L.jsg_set_factor.restype = I; L.jsg_set_factor.argtypes = [P, I, DP]
         L.jsg_run_dirty.restype = I; L.jsg_run_dirty.argtypes = [P, DP, DP, DP, IP]
         L.jsg_plan_stats.argtypes = [P, ctypes.c_void_p]
+        L.jsg_factor_slot.restype = I; L.jsg_factor_slot.argtypes = [P, I, ctypes.POINTER(ctypes.c_long), ctypes.POINTER(ctypes.c_long)]
+        L.jsg_obs_slot.restype = I; L.jsg_obs_slot.argtypes = [P, I]
         _lib = L
     return _lib
 
@@ -57,10 +62,22 @@ def _darr(xs):
     return (ctypes.c_double * max(1, len(xs)))(*xs)
 
 
+class BudgetError(ValueError):
+    """S6: the planner refused the shape before allocating it.  kind is
+    "budget-table" (a clique table above max_table states) or "budget-work"
+    (sum over ops of |C| * (in(C) + 1) above max_work)."""
+
+    def __init__(self, kind, detail):
+        ValueError.__init__(self, detail)
+        self.kind, self.detail = kind, detail
+
+
 class Plan:
     """One compiled shape: model structure, observed variable set, queries, pairs."""
 
-    def __init__(self, model, fan=0, degcap=0):
+    def __init__(self, model, fan=0, degcap=0, budget=None):
+        """budget: (max_work, max_table) or None (unlimited); over budget ->
+        BudgetError, raised before the arena is allocated."""
         L = lib()
         card = model["card"]
         self.card = list(card)
@@ -68,17 +85,28 @@ class Plan:
         if not m:
             raise ValueError("bad model")
         try:
-            for f in model["factors"]:
-                if L.jsg_model_add_factor(m, len(f["vars"]), _iarr(f["vars"]), _darr([_num(t) for t in f["table"]])) < 0:
-                    raise ValueError("bad factor %r" % (f["vars"],))
+            fs = model["factors"]
+            rc = L.jsg_model_add_factors(m, len(fs), _iarr([len(f["vars"]) for f in fs]),
+                                         _iarr([v for f in fs for v in f["vars"]]),
+                                         _darr([_num(t) for f in fs for t in f["table"]]))
+            if rc < 0:
+                raise ValueError("bad factor %r" % (fs[-rc - 1]["vars"],))
             self.obsvars = [v for v, _ in model.get("evidence", [])]
             self.queries = list(model.get("queries", []))
             self.pairs = [list(q) for q in model.get("pairs", [])]
             flat = [x for q in self.pairs for x in q]
-            self.p = L.jsg_compile(m, len(self.obsvars), _iarr(self.obsvars), len(self.queries), _iarr(self.queries),
-                                   len(self.pairs), _iarr(flat), fan, degcap)
+            L.jsg_set_budget(*(budget or (0, 0)))
+            try:
+                self.p = L.jsg_compile(m, len(self.obsvars), _iarr(self.obsvars), len(self.queries), _iarr(self.queries),
+                                       len(self.pairs), _iarr(flat), fan, degcap)
+            finally:
+                L.jsg_set_budget(0, 0)
             if not self.p:
-                raise ValueError("compile failed: " + L.jsg_last_error().decode())
+                kind = L.jsg_last_error_kind()
+                msg = L.jsg_last_error().decode()
+                if kind in (1, 2):
+                    raise BudgetError("budget-table" if kind == 1 else "budget-work", msg)
+                raise ValueError("compile failed: " + msg)
         finally:
             L.jsg_model_free(m)
         self.margn = sum(card[q] for q in self.queries)
@@ -110,6 +138,19 @@ class Plan:
     def set_factor(self, fid, table):
         if lib().jsg_set_factor(self.p, fid, _darr([_num(t) for t in table])) != 0:
             raise ValueError("bad factor edit")
+
+    def factor_slot(self, fid):
+        """S5 touch test, O(1): ("arena", off, size) when factor fid feeds the
+        plan's ops through an arena range, ("view", size) when its reduced
+        region is read in place from the plan-owned table, ("const",) when
+        evidence reduced it to a constant, None for an id the plan lacks."""
+        off, size = ctypes.c_long(), ctypes.c_long()
+        r = lib().jsg_factor_slot(self.p, fid, ctypes.byref(off), ctypes.byref(size))
+        return {1: ("arena", off.value, size.value), 2: ("const",), 3: ("view", size.value)}.get(r)
+
+    def obs_slot(self, i):
+        """Number of reduce entries an edit of observation i touches (O(1))."""
+        return lib().jsg_obs_slot(self.p, i)
 
     def run_dirty(self):
         nd = ctypes.c_int()

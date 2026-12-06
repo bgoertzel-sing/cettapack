@@ -1,0 +1,3 @@
+BENCH lures s rounds=20 keys=22 cold_us_per_query(med/max)=629.6 / 960.5 warm_us_per_query(med/max)=52.0 / 58.4 cold_steps_median_us: answer=2.2 eval=27.9 ground=231.4 parse=25.3 plan=47.9 prune_key=285.2 load1=6.38
+BENCH lures m rounds=20 keys=22 cold_us_per_query(med/max)=4177.2 / 9658.9 warm_us_per_query(med/max)=277.1 / 300.4 cold_steps_median_us: answer=2.4 eval=95.1 ground=2001.9 parse=191.1 plan=59.9 prune_key=1831.6 load1=6.38
+BENCH lures l rounds=20 keys=22 cold_us_per_query(med/max)=62300.3 / 80015.5 warm_us_per_query(med/max)=2721.4 / 3871.8 cold_steps_median_us: answer=3.4 eval=840.5 ground=32131.3 parse=1819.7 plan=118.7 prune_key=38086.7 load1=6.51

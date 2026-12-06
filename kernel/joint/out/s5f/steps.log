@@ -1,0 +1,6 @@
+STEPS lures l rounds=20 per case: observe_index_us=2704.5 observe_guard_us=987.3 | cold ask(None) per query us=242.3: answer=2.7 eval=24.6 ground=52.5 parse=8.9 plan=84.3 prune_key=47.1 relevance=5.5
+COMPARE largest case lines=1201 same_strings_us=1.4 rerendered_us=9.7
+COMPARE told block lines=25300 same_strings_us=26.8 rerendered_us=209.2
+load1=6.48
+# 16:44 lures l recorded rounds (20), _index_add only, median us per case, alternating runs:
+#   regex 1777.8 / split 1757.4 / regex 1709.7 / split 1672.8   (block findall alone 333 us vs per-line split 197 us, largest case 1201 lines)

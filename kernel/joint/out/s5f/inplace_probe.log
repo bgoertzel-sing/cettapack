@@ -1,0 +1,4 @@
+INPLACE_PROBE pln=/hive/protomega2/work/tmp/s5f/before mode=ask models=1000 applicable=1000 stale=415 first=[(0, 2, {('Node', 'a8', 't1'): ('point', 0.5388029925187033), ('Node', 'a5', 't1'): ('point', 0.32011929379886866), ('Node', 'a6', 't1'): ('point', 0.0)}, {('Node', 'a8', 't1'): ('point', 0.5388029925187033), ('Node', 'a5', 't1'): ('point', 0.3407886828602801), ('Node', 'a6', 't1'): ('point', 0.0)})]
+INPLACE_PROBE pln=/hive/protomega2/work/s5f-wt/kernel/joint mode=ask models=1000 applicable=1000 stale=0 first=[]
+INPLACE_PROBE pln=/hive/protomega2/work/s5f-wt/kernel/joint mode=observe models=1000 applicable=1000 stale=0 first=[]
+EXIT 0

@@ -1,0 +1,2 @@
+DEVICE_EDIT M=1000 pairs=False ops=1101 dirty=12 edit_us(median)=8.76 max|incr-fresh|=0.000e+00 slot(Y500 factor)=('view', 4) obs_slot=1 slot_lookup_us=0.90 -> PASS
+DEVICE_EDIT M=1000 pairs=True ops=1103 dirty=14 edit_us(median)=11.58 max|incr-fresh|=0.000e+00 slot(Y500 factor)=('view', 4) obs_slot=1 slot_lookup_us=0.90 -> PASS

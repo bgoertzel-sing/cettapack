@@ -1,0 +1,21 @@
+RANDOM seeds=500 queries=1204 impossible=119 worst|kernel-rational|=2.220e-16 -> PASS
+NESTED seeds with nested compounds=449 worst|nested-flat|=2.220e-16 -> PASS
+SUITE-NESTED explaining-away pair seed 1 keys=27 max|nested-flat|=0.000e+00 missing=0 -> PASS
+SUITE-NESTED explaining-away pair seed 2 keys=30 max|nested-flat|=0.000e+00 missing=0 -> PASS
+SUITE-NESTED explaining-away s seed 1 keys=22 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED explaining-away s seed 2 keys=23 max|nested-flat|=1.110e-16 missing=0 -> PASS
+SUITE-NESTED explaining-away m seed 1 keys=29 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED explaining-away m seed 2 keys=33 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED explaining-away l seed 1 keys=42 max|nested-flat|=1.110e-16 missing=0 -> PASS
+SUITE-NESTED explaining-away l seed 2 keys=36 max|nested-flat|=1.665e-16 missing=0 -> PASS
+SUITE-NESTED interventions s seed 1 keys=32 max|nested-flat|=5.551e-17 missing=0 -> PASS
+SUITE-NESTED interventions s seed 2 keys=34 max|nested-flat|=1.110e-16 missing=0 -> PASS
+SUITE-NESTED interventions m seed 1 keys=38 max|nested-flat|=1.110e-16 missing=0 -> PASS
+SUITE-NESTED interventions m seed 2 keys=50 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED interventions l seed 1 keys=73 max|nested-flat|=1.110e-16 missing=0 -> PASS
+SUITE-NESTED interventions l seed 2 keys=82 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED treewidth w3 seed 1 keys=60 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED treewidth w3 seed 2 keys=60 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED treewidth w6 seed 1 keys=120 max|nested-flat|=2.220e-16 missing=0 -> PASS
+SUITE-NESTED treewidth w6 seed 2 keys=120 max|nested-flat|=2.220e-16 missing=0 -> PASS
+S2 CHECK -> PASS (52.0 s)
