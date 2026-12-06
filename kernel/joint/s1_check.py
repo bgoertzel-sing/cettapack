@@ -124,9 +124,33 @@ def check_logscale(ddir):
     return ok
 
 
+def check_suite():
+    """Optional ($CGB_SRC): suite rounds converted by oracles/suite_bridge.py,
+    evaluator vs the suite's own exact posterior (World.posterior), and the
+    speed models' text files written to $JSG_BENCH_DIR if set."""
+    from oracles import suite_bridge
+    ok, bd = True, os.environ.get("JSG_BENCH_DIR")
+    for fam, sizes in (("explaining_away", ("s", "m", "l")), ("treewidth", ("w3", "w6", "w10"))):
+        for size in sizes:
+            for seed in (1, 2):
+                m, post = suite_bridge.instance(fam, size, seed)
+                p = jsg.Plan(m); st = p.stats(); r = p.run([x for _, x in m["evidence"]]); p.close()
+                d = max(abs(r["marg"][q][1] - x) for q, x in zip(m["queries"], post))
+                good = d <= 1e-12; ok = ok and good
+                print("SUITE %s %s seed %d hidden=%d maxclique=%d work=%d max|JT-suite|=%.3e -> %s" % (
+                    fam, size, seed, st["nhidden"], st["max_clique_vars"], st["work_units"], d, "PASS" if good else "FAIL"), flush=True)
+                if bd and size in ("l", "w10"):
+                    jsg.to_text(m, os.path.join(bd, "%s_%s_s%d.txt" % (fam, size, seed)))
+    return ok
+
+
 if __name__ == "__main__":
     ok = check_random()
     ok = check_incremental() and ok
+    if os.environ.get("CGB_SRC"):
+        ok = check_suite() and ok
+    else:
+        print("SUITE skipped (set CGB_SRC to ChainerGame-benchmarks/src)")
     dd = os.environ.get("JSG_DEVICE_DIR")
     if dd:
         ok = check_device(dd) and ok

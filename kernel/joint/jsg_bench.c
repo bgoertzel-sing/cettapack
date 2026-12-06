@@ -85,6 +85,11 @@ int main(int argc, char **argv) {
     printf(", \"edit_obs\": %d, \"edit_plan_ops\": %d, \"edit_dirty_ops\": %d, \"edit_cpu_us\": %.3f, \"edit_vs_fresh_maxdiff\": %.3e, \"edit_with_pairs_dirty_ops\": %d, \"edit_with_pairs_cpu_us\": %.3f", edit, se.nops, nd, et / ei * 1e6, d, ndp, etp);
     jsg_plan_free(q); jsg_plan_free(pe); p = pfull;
   }
+#ifdef JSG_COUNT
+  { extern long jsg_count_iters, jsg_count_zero, jsg_count_bigiters;
+    jsg_count_iters = jsg_count_zero = jsg_count_bigiters = 0; jsg_run(p, ox, marg, pp, &lz);
+    printf(", \"steps\": %ld, \"zero_product_steps\": %ld, \"steps_in_ops_ge_1024\": %ld", jsg_count_iters, jsg_count_zero, jsg_count_bigiters); }
+#endif
   printf("}\n");
   jsg_plan_free(p); jsg_model_free(m);
   return 0;

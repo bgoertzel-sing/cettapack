@@ -9,6 +9,9 @@
 #include <math.h>
 
 #define MAXCV 64              /* variables per op (odometer digits) */
+#ifdef JSG_COUNT                /* instrumented build: count odometer steps and zero products */
+long jsg_count_iters, jsg_count_zero, jsg_count_bigiters;
+#endif
 
 static char g_err[256];
 const char *jsg_last_error(void) { return g_err; }
@@ -149,16 +152,19 @@ static void elim_order(int h, int W, word *adj, const int *lcard, int degcap,
   long *fill = xmalloc(sizeof(long) * h); double *wgt = xmalloc(sizeof(double) * h);
   word *alivem = xcalloc(W, sizeof(word));
   for (int v = 0; v < h; v++) { alive[v] = 1; dirty[v] = 1; SETB(alivem, v); }
+  double *lc = xmalloc(sizeof(double) * (h ? h : 1));
+  for (int v = 0; v < h; v++) lc[v] = log((double)lcard[v]);
   for (int v = 0; v < h; v++) { int d = 0; for (int w = 0; w < W; w++) d += __builtin_popcountll(adj[(long)v * W + w]); deg[v] = d; }
+  /* clique weight (log states of v and its neighbours), kept up to date incrementally */
+  for (int v = 0; v < h; v++) { word *rv = adj + (long)v * W; double wg = lc[v];
+    for (int w = 0; w < W; w++) { word x = rv[w]; while (x) { int u = w * 64 + __builtin_ctzll(x); x &= x - 1; wg += lc[u]; } }
+    wgt[v] = wg; }
   int *nb = xmalloc(sizeof(int) * h);
   for (int pos = 0; pos < h; pos++) {
     /* rescore dirty capped candidates */
     for (int v = 0; v < h; v++) if (alive[v] && dirty[v]) {
       dirty[v] = 0;
       word *rv = adj + (long)v * W;
-      double wg = log((double)lcard[v]);
-      for (int w = 0; w < W; w++) { word x = rv[w]; while (x) { int u = w * 64 + __builtin_ctzll(x); x &= x - 1; wg += log((double)lcard[u]); } }
-      wgt[v] = wg;
       if (deg[v] > degcap) { fill[v] = -1; continue; }
       long f2 = 0;
       for (int w = 0; w < W; w++) { word x = rv[w]; while (x) { int u = w * 64 + __builtin_ctzll(x); x &= x - 1;
@@ -184,14 +190,14 @@ static void elim_order(int h, int W, word *adj, const int *lcard, int degcap,
       int x = nb[a], y = nb[b];
       word *rx = adj + (long)x * W, *ry = adj + (long)y * W;
       if (!BIT(rx, y)) {
-        SETB(rx, y); SETB(ry, x); deg[x]++; deg[y]++;
+        SETB(rx, y); SETB(ry, x); deg[x]++; deg[y]++; wgt[x] += lc[y]; wgt[y] += lc[x];
         for (int t = 0; t < W; t++) { word c = rx[t] & ry[t]; while (c) { dirty[t * 64 + __builtin_ctzll(c)] = 1; c &= c - 1; } }
       }
     }
-    for (int a = 0; a < k; a++) { int x = nb[a]; CLRB(adj + (long)x * W, v); deg[x]--; dirty[x] = 1; }
+    for (int a = 0; a < k; a++) { int x = nb[a]; CLRB(adj + (long)x * W, v); deg[x]--; wgt[x] -= lc[v]; dirty[x] = 1; }
     memset(rv, 0, sizeof(word) * W); alive[v] = 0; CLRB(alivem, v);
   }
-  free(alive); free(deg); free(dirty); free(fill); free(wgt); free(alivem); free(nb);
+  free(alive); free(deg); free(dirty); free(fill); free(wgt); free(alivem); free(nb); free(lc);
 }
 
 /* ---------------- compile ---------------- */
@@ -458,6 +464,9 @@ static int run_op(jsg_plan *p, op_t *o) {
     double prod = 1.0;
     for (int k = 0; k < nin; k++) { prod *= in[k][idx[k]]; if (prod == 0.0) break; }
     out[oidx] += prod;
+#ifdef JSG_COUNT
+    jsg_count_iters++; if (prod == 0.0) jsg_count_zero++; if (o->iters >= 1024) jsg_count_bigiters++;
+#endif
     int j = n - 1;
     for (; j >= 0; j--) {
       if (++digit[j] < o->card[j]) { oidx += o->ost[j]; for (int k = 0; k < nin; k++) idx[k] += ist[k * n + j]; break; }

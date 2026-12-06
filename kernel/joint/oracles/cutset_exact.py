@@ -6,8 +6,8 @@ most `comp_max` variables.  For each assignment k of K:
   w(k) = prod(factors over observed/cutset vars only) * prod_c Z_c(k),
 where Z_c(k) is the local sum over component c's assignments.  Components with
 the same local structure, tables, evidence and cutset links are evaluated once
-per k and raised to their multiplicity, so a family of M identical devices
-under shared latent variables costs O(distinct device kinds) per k.  Query
+per k and raised to their multiplicity, so a family of M identical units
+under shared latent variables costs O(distinct component kinds) per k.  Query
 marginals and pairs are read from the components that hold them.
 """
 import math

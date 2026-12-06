@@ -8,7 +8,7 @@ and compute answers by different algorithms:
                shared Beta owners integrated as polynomials (E[N]/E[Z])
   cutset_exact cutset conditioning in exact rationals, identical conditionally
                independent components grouped and raised to a power (the
-               device-family oracle; works for any model with a small cutset)
+               oracle for repeated-unit families; any model with a small cutset)
 Factor table entries: numbers or "p/q" strings; in owner models also "t<k>"
 (the rate of owner k) or "1-t<k>".  model["owners"] = [[alpha, beta], ...]
 gives each owner's Beta law (integers).
