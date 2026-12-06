@@ -1,0 +1,15 @@
+{"case": "imported_spec", "expect": "not_covered", "verdict": "not_covered", "reason": "base:0", "check_ms": 0.023, "flags": "ok 0 spec:sci_fxa_speclib.metta:_!(set-specializing-predicate_Symmetric)\nmerge ?", "pass_verdict": true}
+{"case": "imported_spec_definition_only", "expect": "not_covered", "verdict": "not_covered", "reason": "base:0", "check_ms": 0.023, "flags": "ok 0 spec:sci_fxa_specdef.metta:_(=_(fxa-helper_$p)_(set-specializing-predicate_$p))\nmerge ?", "pass_verdict": true}
+{"case": "added_spec_directive", "expect": "not_covered", "verdict": "not_covered", "reason": "spec_in_edit", "check_ms": 0.142, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "added_import", "expect": "not_covered", "verdict": "not_covered", "reason": "directive_change", "check_ms": 0.116, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "changed_base_rate", "expect": "not_covered", "verdict": "not_covered", "reason": "directive_change", "check_ms": 0.126, "flags": "ok 1\nmerge 0", "pass_verdict": true}
+{"case": "inversion_only_functor_tv", "expect": "covered", "verdict": "covered", "reason": "ok", "check_ms": 0.139, "flags": "ok 1\nmerge 0", "pass_verdict": true, "rebuild_ok": true, "memo_miss": 10, "agree": true, "mode": "answer_lines", "gate_ms": 765}
+{"case": "exists_rule_ctv", "expect": "covered", "verdict": "covered", "reason": "ok", "check_ms": 0.128, "flags": "ok 1\nmerge 0", "pass_verdict": true, "rebuild_ok": true, "memo_miss": 10, "agree": true, "mode": "replay_bytes", "gate_ms": 1218}
+{"case": "exists_body_atom", "expect": "not_covered", "verdict": "not_covered", "reason": "changes_derivation:dogChasesCat", "check_ms": 0.123, "flags": "ok 1\nmerge 0", "pass_verdict": true}
+{"case": "drop_bang_fact", "expect": "not_covered", "verdict": "not_covered", "reason": "not_executed_form", "check_ms": 0.125, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "var_head_base_tv", "expect": "not_covered", "verdict": "not_covered", "reason": "var_or_opaque_kb:smokesKb", "check_ms": 0.138, "flags": "ok 1\nmerge ?", "pass_verdict": true}
+{"case": "parallel_rule_add", "expect": "not_covered", "verdict": "not_covered", "reason": "adds_derivation:fxaRule", "check_ms": 0.118, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "query_budget_change", "expect": "not_covered", "verdict": "not_covered", "reason": "query_budget:smokesKb", "check_ms": 0.146, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "tv_at_merge", "expect": "not_covered", "verdict": "not_covered", "reason": "tv_at_merge", "check_ms": 0.127, "flags": "ok 1\nmerge 1", "pass_verdict": true}
+{"case": "exists_body_functor_fact", "expect": "covered", "verdict": "covered", "reason": "ok", "check_ms": 0.127, "flags": "ok 1\nmerge 0", "pass_verdict": true, "rebuild_ok": true, "memo_miss": 2, "agree": true, "mode": "replay_bytes", "gate_ms": 1266}
+fe_adv rc=0

@@ -67,6 +67,29 @@ CASES = [  # name, lines, query, expected ('tv', s, c, atom) | ('refused', prefi
                       '!(compileadd k (: r (Implication (Base $n) (Sc $n 1)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
                       '!(compileadd k (: fr (Implication (FoldAll (Sc $n $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (Tot $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'],
   q('k', '(Tot $x)'), ('refused', 'p7-c fold element with 2 proofs')),
+ # P7 (c), review 1 finding 1: a self-cycle whose fixpoint is reached at once: the result (Total all 0) matches the
+ # fold's own pattern and adds 0, so the value does not change; the check must use the final round's elements
+ ('p7_c_cycle_fix', ['!(compileadd k (: t1 (Total a 0) (STV 1.0 1.0)))', '!(compileadd k (: t2 (Total b 0) (STV 1.0 1.0)))',
+                     '!(compileadd k (: fr (Implication (FoldAll (Total $k $n) $n 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (Total all $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'],
+  q('k', '(Total all $x)'), ('refused', 'p7-c fold-on-fold cycle')),
+ # P7 (c), review 1 finding 1: a cycle through a second fold: f1 folds (P $n $v) into (T1 t), f2 folds (T1 $v) into (T2 t),
+ # and a rule derives (P z 5) from (T2 $t). Both values reach a fixpoint (8), but f1 counts an element derived from its own result
+ ('p7_c_cycle2', ['!(compileadd k (: p1 (P a 1) (STV 1.0 1.0)))', '!(compileadd k (: p2 (P b 2) (STV 1.0 1.0)))',
+                  '!(compileadd k (: f1 (Implication (FoldAll (P $n $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (T1 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
+                  '!(compileadd k (: f2 (Implication (FoldAll (T1 $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (T2 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
+                  '!(compileadd k (: r (Implication (T2 $t) (P z 5)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'],
+  q('k', '(T2 $x)'), ('refused', 'p7-c fold-on-fold cycle')),
+ # the same query on (T1 $x) of that program: also refused (the whole KB's P7 is off after the refusal)
+ ('p7_c_cycle2_t1', ['!(compileadd k (: p1 (P a 1) (STV 1.0 1.0)))', '!(compileadd k (: p2 (P b 2) (STV 1.0 1.0)))',
+                  '!(compileadd k (: f1 (Implication (FoldAll (P $n $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (T1 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
+                  '!(compileadd k (: f2 (Implication (FoldAll (T1 $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (T2 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
+                  '!(compileadd k (: r (Implication (T2 $t) (P z 5)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'],
+  q('k', '(T1 $x)'), ('refused', 'p7-c fold-on-fold cycle')),
+ # P7 positive (review 1 finding 5): acyclic fold-on-fold is stratified and served; the chainer prints (T2 13) with this STV
+ ('p7_pos_strat', ['!(compileadd k (: p1 (P a 1) (STV 1.0 1.0)))', '!(compileadd k (: p2 (P b 2) (STV 1.0 1.0)))',
+                   '!(compileadd k (: f1 (Implication (FoldAll (P $n $v) $v 0 (|-> ($acc $e) (+ $acc $e)) -> $t) (T1 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))',
+                   '!(compileadd k (: f2 (Implication (FoldAll (T1 $v) $v 10 (|-> ($acc $e) (+ $acc $e)) -> $t) (T2 $t)) (CTV (STV 1.0 1.0) (STV 0.0 1.0))))'],
+  q('k', '(T2 $x)'), ('tv', '1.0', '0.9998000399670116', '(T2 13)')),
 ]
 def chainer(f):
     if not IMG: return ''

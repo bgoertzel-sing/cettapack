@@ -471,17 +471,24 @@ def ground_fold(kb,k,D0):
         D={h:list(v) for h,v in (D0 or {}).items()}
         for h,r,gb,_ in outs: D.setdefault(h,[]).append(('mp',r,list(gb),None))
         ground_base(kb,k,D,BR); new_outs=eval_folds(kb,FR)
-        if key(new_outs)==key(outs): break
+        if key(new_outs)==key(outs): outs=new_outs; break
         outs=new_outs
     else: raise Refuse('p7-c fold values reach no fixpoint (cyclic folds)')
-    # cycle check: no fold may count an element whose derivation uses that fold's own result
-    fnm=set(r['nm'] for r in FR); FD={}; ch=True
+    # (review 1 finding 1: at the fixpoint, outs is the last round's evaluation, so its element lists are the ones counted
+    # against the final closure, including a fold's own result when it matches its pattern.)
+    # cycle check: no fold may count an element whose derivation uses that fold's own result. A fold rule's derivation
+    # records a foldall-cpu marker in place of its elements, so its dependence goes through FE (the elements it counted),
+    # not through d[2] (review 1 finding 1: a cycle through a second fold was missed).
+    fnm=set(r['nm'] for r in FR); FD={}; ch=True; FE={}
+    for h,r,gb,els in outs: FE.setdefault((h,r['nm'],tuple(gb)),[]).extend(els)
     while ch:
         ch=False
         for a,ds in der[kb].items():
             s=set(FD.get(a,()))
             for d in ds:
-                if d[0]=='mp' and isinstance(d[1],dict) and d[1]['nm'] in fnm: s.add(d[1]['nm'])
+                if d[0]=='mp' and isinstance(d[1],dict) and d[1]['nm'] in fnm:
+                    s.add(d[1]['nm'])
+                    for e2 in FE.get((a,d[1]['nm'],tuple(d[2])),()): s|=FD.get(e2,set())
                 for g2 in d[2]: s|=FD.get(g2,set())
             if s!=FD.get(a,set()): FD[a]=s; ch=True
     for h,r,gb,els in outs:
