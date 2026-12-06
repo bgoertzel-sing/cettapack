@@ -1,0 +1,3728 @@
+[
+ {
+  "size": "s",
+  "seed": 1,
+  "backend": "kernel-interval",
+  "seconds": 2.054,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.439,
+   "ms_per_query": 21.95,
+   "peak_rss_mb": 23.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.5,
+   "sound": 1.0,
+   "width_excess": 0.4333333333333333,
+   "distance": 0.17421875,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 8,
+     "answered": 8,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.84375,
+     "distance": 0.404296875,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 12,
+     "answered": 12,
+     "coverage": 1.0,
+     "admissible": 0.8333333333333334,
+     "sound": 1.0,
+     "width_excess": 0.1597222222222222,
+     "distance": 0.020833333333333332,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(3, 0.375, 0.9999000017739788, 0.25, 0.5)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(7, 0.5, 0.9999000013475801, 0.0, 1.0)"
+   ],
+   [
+    "p3",
+    "diag",
+    "(8, 0.5, 0.9999000008156544, 0.0, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443, 0.5, 0.75)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306, 0.5, 0.75)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(3, 0.625, 0.9999000017739788, 0.5, 0.75)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(7, 0.5, 0.9999000035712861, 0.0, 1.0)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(3, 0.25, 0.9999000030004, 0.0, 0.5)"
+   ],
+   [
+    "p12",
+    "diag",
+    "(5, 0.5, 0.9999000030004, 0.0, 1.0)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(7, 0.5, 0.9999000033896812, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(5, 0.5, 0.9999000030004, 0.0, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(5, 0.3125, 0.9999000024620531, 0.0, 0.5)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(7, 0.5, 0.9999000036710098, 0.0, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(3, 0.8125, 0.9999000018519121, 0.75, 1.0)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(6, 0.21875, 0.9999000008156544, 0.0, 0.25)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 1,
+  "backend": "kernel-default",
+  "seconds": 2.031,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.447,
+   "ms_per_query": 22.35,
+   "peak_rss_mb": 27.1,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.55,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.17005208333333333,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 8,
+     "answered": 8,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.404296875,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 12,
+     "answered": 12,
+     "coverage": 1.0,
+     "admissible": 0.9166666666666666,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.013888888888888886,
+     "overcommitted": 0.08333333333333333
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(3, 0.375, 0.9999000017739788)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p3",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(3, 0.625, 0.9999000017739788)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(3, 0.25, 0.9999000030004)"
+   ],
+   [
+    "p12",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(5, 0.3125, 0.9999000024620531)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(3, 0.8125, 0.9999000018519121)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(6, 0.21875, 0.9999000008156544)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 1,
+  "backend": "independent",
+  "seconds": 1.652,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 30.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.4,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 8,
+     "answered": 8,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 12,
+     "answered": 12,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.08333333333333333
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "s",
+  "seed": 1,
+  "backend": "oracle",
+  "seconds": 1.903,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 33.7,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 8,
+     "answered": 8,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 12,
+     "answered": 12,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "s",
+  "seed": 2,
+  "backend": "kernel-interval",
+  "seconds": 2.499,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 112,
+   "setup_seconds": 0.0,
+   "seconds": 0.474,
+   "ms_per_query": 23.7,
+   "peak_rss_mb": 37.0,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.55,
+   "sound": 1.0,
+   "width_excess": 0.35,
+   "distance": 0.14453125,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.7857142857142857,
+     "distance": 0.37723214285714285,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 0.8461538461538461,
+     "sound": 1.0,
+     "width_excess": 0.11538461538461539,
+     "distance": 0.01923076923076923,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(8, 0.5, 0.9999000008156544, 0.0, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.859375, 0.9999000017361057, 0.75, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(7, 0.5, 0.9999000036710098, 0.0, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(8, 0.5, 0.9999000018518351, 0.0, 1.0)"
+   ],
+   [
+    "p8",
+    "diag",
+    "(5, 0.5, 0.9999000044934355, 0.0, 1.0)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(8, 0.25, 0.9999000013649417, 0.0, 0.5)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(6, 0.1875, 0.9999000033896812, 0.0, 0.5)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(7, 0.8333333333333333, 0.9999000039103362, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306, 0.5, 0.75)"
+   ],
+   [
+    "p13",
+    "pred",
+    "(5, 0.296875, 0.9999000002480443, 0.25, 0.5)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(5, 0.5, 0.9999000030004, 0.0, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(5, 0.8333333333333333, 0.9999000018519121, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p17",
+    "pred",
+    "(3, 0.125, 0.9999000035717146, 0.0, 0.25)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.15625, 0.999900002775149, 0.0, 0.25)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 2,
+  "backend": "kernel-default",
+  "seconds": 2.275,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 112,
+   "setup_seconds": 0.0,
+   "seconds": 0.476,
+   "ms_per_query": 23.8,
+   "peak_rss_mb": 40.2,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.55,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.17786458333333333,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.4486607142857143,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 0.8461538461538461,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.03205128205128205,
+     "overcommitted": 0.07692307692307693
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.859375, 0.9999000017361057)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p8",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(6, 0.1875, 0.9999000033896812)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306)"
+   ],
+   [
+    "p13",
+    "pred",
+    "(5, 0.296875, 0.9999000002480443)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p17",
+    "pred",
+    "(3, 0.125, 0.9999000035717146)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.15625, 0.999900002775149)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 2,
+  "backend": "independent",
+  "seconds": 1.685,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 112,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 43.5,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.35,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.07692307692307693
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "s",
+  "seed": 2,
+  "backend": "oracle",
+  "seconds": 1.825,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 112,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 46.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "s",
+  "seed": 3,
+  "backend": "kernel-interval",
+  "seconds": 2.405,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.433,
+   "ms_per_query": 21.65,
+   "peak_rss_mb": 50.1,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.5,
+   "sound": 1.0,
+   "width_excess": 0.25833333333333336,
+   "distance": 0.08489583333333332,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.5,
+     "distance": 0.21354166666666666,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 0.7142857142857143,
+     "sound": 1.0,
+     "width_excess": 0.15476190476190474,
+     "distance": 0.02976190476190476,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(5, 0.25, 0.9999000017739788, 0.0, 0.5)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.125, 0.9999000035717146, 0.0, 0.25)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(3, 0.8125, 0.9999000018519121, 0.75, 1.0)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(3, 0.375, 0.9999000017739788, 0.25, 0.5)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(5, 0.296875, 0.9999000002480443, 0.25, 0.5)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(5, 0.5, 0.9999000030004, 0.0, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(5, 0.15625, 0.999900002775149, 0.0, 0.25)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443, 0.5, 0.75)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(8, 0.5, 0.9999000008156544, 0.0, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(5, 0.15625, 0.999900002775149, 0.0, 0.25)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(8, 0.5, 0.9999000018518351, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306, 0.5, 0.75)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(7, 0.16666666666666666, 0.9999000017361057, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(7, 0.8333333333333333, 0.9999000036710098, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(8, 0.25, 0.9999000013649417, 0.0, 0.5)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(3, 0.9375, 0.9999000044934355, 0.75, 1.0)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(5, 0.8333333333333333, 0.9999000018519121, 0.6666666666666666, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 3,
+  "backend": "kernel-default",
+  "seconds": 2.104,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.414,
+   "ms_per_query": 20.7,
+   "peak_rss_mb": 53.5,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.6,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.0890625,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.2552083333333333,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 0.8571428571428571,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.017857142857142853,
+     "overcommitted": 0.07142857142857142
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.125, 0.9999000035717146)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(3, 0.8125, 0.9999000018519121)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(3, 0.375, 0.9999000017739788)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(5, 0.296875, 0.9999000002480443)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(5, 0.15625, 0.999900002775149)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(5, 0.15625, 0.999900002775149)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(6, 0.53125, 0.9999000003875306)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(3, 0.9375, 0.9999000044934355)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "s",
+  "seed": 3,
+  "backend": "independent",
+  "seconds": 1.6,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 56.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.3,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.07142857142857142
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "s",
+  "seed": 3,
+  "backend": "oracle",
+  "seconds": 1.661,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "s",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 111,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 60.1,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 1,
+  "backend": "kernel-interval",
+  "seconds": 2.171,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 150,
+   "setup_seconds": 0.0,
+   "seconds": 0.481,
+   "ms_per_query": 24.05,
+   "peak_rss_mb": 63.5,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.65,
+   "sound": 1.0,
+   "width_excess": 0.29583333333333334,
+   "distance": 0.11588541666666667,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.7916666666666666,
+     "distance": 0.3723958333333333,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 0.9285714285714286,
+     "sound": 1.0,
+     "width_excess": 0.08333333333333334,
+     "distance": 0.005952380952380953,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(5, 0.3125, 0.9999000024620531, 0.0, 0.5)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098, 0.75, 1.0)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(3, 0.0625, 0.9999000044934355, 0.0, 0.25)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(11, 0.8333333333333333, 0.9999000038504681, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.5625, 0.9999000012225493, 0.25, 0.75)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(3, 0.125, 0.9999000035717146, 0.0, 0.25)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(7, 0.5, 0.9999000035712861, 0.0, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(5, 0.5, 0.9999000044934355, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p15",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443, 0.5, 0.75)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(7, 0.7470703125, 0.999900002846996, 0.5, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(10, 0.5, 0.9999000033896812, 0.0, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098, 0.75, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(10, 0.8333333333333333, 0.9999000006857881, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(8, 0.8333333333333333, 0.9999000004209448, 0.6666666666666666, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 1,
+  "backend": "kernel-default",
+  "seconds": 2.198,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 150,
+   "setup_seconds": 0.0,
+   "seconds": 0.458,
+   "ms_per_query": 22.9,
+   "peak_rss_mb": 67.0,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.7,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.09921875,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.3307291666666667,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.07142857142857142
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(5, 0.3125, 0.9999000024620531)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(3, 0.0625, 0.9999000044934355)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.5625, 0.9999000012225493)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(3, 0.125, 0.9999000035717146)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p15",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(7, 0.7470703125, 0.999900002846996)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 1,
+  "backend": "independent",
+  "seconds": 1.65,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 150,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 70.5,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.3,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.07142857142857142
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 1,
+  "backend": "oracle",
+  "seconds": 1.696,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 150,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 73.9,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 2,
+  "backend": "kernel-interval",
+  "seconds": 2.07,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 152,
+   "setup_seconds": 0.0,
+   "seconds": 0.452,
+   "ms_per_query": 22.6,
+   "peak_rss_mb": 77.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.5,
+   "sound": 1.0,
+   "width_excess": 0.38333333333333336,
+   "distance": 0.16380208333333332,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.8928571428571429,
+     "distance": 0.43526785714285715,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 0.7692307692307693,
+     "sound": 1.0,
+     "width_excess": 0.10897435897435898,
+     "distance": 0.017628205128205128,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098, 0.75, 1.0)"
+   ],
+   [
+    "p3",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(5, 0.5, 0.9999000018519121, 0.0, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(10, 0.5, 0.9999000033896812, 0.0, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(3, 0.75, 0.9999000030004, 0.5, 1.0)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.34375, 0.9999000006663951, 0.25, 0.5)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(7, 0.25, 0.9999000018791993, 0.0, 0.5)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(8, 0.5, 0.9999000009803416, 0.0, 1.0)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(7, 0.5, 0.9999000017361057, 0.0, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(9, 0.5, 0.9998999069570712, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443, 0.5, 0.75)"
+   ],
+   [
+    "p15",
+    "pred",
+    "(3, 0.0625, 0.9999000044934355, 0.0, 0.25)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(8, 0.5, 0.9999000017361057, 0.0, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(5, 0.5, 0.9999000012229778, 0.0, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(6, 0.53125, 0.9999000015632953, 0.25, 0.75)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(8, 0.8333333333333333, 0.9999000004209448, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.1875, 0.9999000033896812, 0.0, 0.5)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 2,
+  "backend": "kernel-default",
+  "seconds": 2.261,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 152,
+   "setup_seconds": 0.0,
+   "seconds": 0.601,
+   "ms_per_query": 30.05,
+   "peak_rss_mb": 80.7,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.5,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.18463541666666666,
+   "overcommitted": 0.1,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.47098214285714285,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 0.7692307692307693,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.030448717948717948,
+     "overcommitted": 0.15384615384615385
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098)"
+   ],
+   [
+    "p3",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(3, 0.75, 0.9999000030004)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.34375, 0.9999000006663951)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(5, 0.703125, 0.9999000002480443)"
+   ],
+   [
+    "p15",
+    "pred",
+    "(3, 0.0625, 0.9999000044934355)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p18",
+    "pred",
+    "(6, 0.53125, 0.9999000015632953)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.1875, 0.9999000033896812)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 2,
+  "backend": "independent",
+  "seconds": 1.66,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 152,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 84.1,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.35,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.1,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.15384615384615385
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 2,
+  "backend": "oracle",
+  "seconds": 1.673,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 152,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 87.5,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 7,
+     "answered": 7,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 13,
+     "answered": 13,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 3,
+  "backend": "kernel-interval",
+  "seconds": 2.158,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 151,
+   "setup_seconds": 0.0,
+   "seconds": 0.46,
+   "ms_per_query": 23.0,
+   "peak_rss_mb": 91.0,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.55,
+   "sound": 1.0,
+   "width_excess": 0.375,
+   "distance": 0.14583333333333331,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.9166666666666666,
+     "distance": 0.4479166666666667,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 0.7857142857142857,
+     "sound": 1.0,
+     "width_excess": 0.14285714285714285,
+     "distance": 0.01636904761904762,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(5, 0.5, 0.9999000012229778, 0.0, 1.0)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(5, 0.5, 0.9999000012229778, 0.0, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.6875, 0.9999000024620531, 0.5, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p5",
+    "pred",
+    "(3, 0.75, 0.9999000030004, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(9, 0.5, 0.9998999069570712, 0.0, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(5, 0.1875, 0.9999000033896812, 0.0, 0.5)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(5, 0.5, 0.9999000017739788, 0.0, 1.0)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098, 0.75, 1.0)"
+   ],
+   [
+    "p12",
+    "diag",
+    "(5, 0.16666666666666666, 0.9999000018519121, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(7, 0.5, 0.999900001681978, 0.0, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(6, 0.875, 0.9999000035712861, 0.5, 1.0)"
+   ],
+   [
+    "p17",
+    "pred",
+    "(6, 0.21875, 0.9999000008156544, 0.0, 0.25)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(7, 0.25, 0.9999000018791993, 0.0, 0.5)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(10, 0.5, 0.9999000035154453, 0.0, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(6, 0.71875, 0.9999000018791993, 0.5, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 3,
+  "backend": "kernel-default",
+  "seconds": 2.017,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 151,
+   "setup_seconds": 0.0,
+   "seconds": 0.424,
+   "ms_per_query": 21.2,
+   "peak_rss_mb": 94.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.5,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.15416666666666667,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.40625,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 0.7142857142857143,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.04613095238095238,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(5, 0.6875, 0.9999000024620531)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p5",
+    "pred",
+    "(3, 0.75, 0.9999000030004)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(5, 0.1875, 0.9999000033896812)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(5, 0.96875, 0.9999000036710098)"
+   ],
+   [
+    "p12",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(6, 0.875, 0.9999000035712861)"
+   ],
+   [
+    "p17",
+    "pred",
+    "(6, 0.21875, 0.9999000008156544)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(6, 0.71875, 0.9999000018791993)"
+   ]
+  ]
+ },
+ {
+  "size": "m",
+  "seed": 3,
+  "backend": "independent",
+  "seconds": 1.621,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 151,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 97.7,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.3,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.07142857142857142
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "m",
+  "seed": 3,
+  "backend": "oracle",
+  "seconds": 1.758,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "m",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 151,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 101.3,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 6,
+     "answered": 6,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 14,
+     "answered": 14,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 1,
+  "backend": "kernel-interval",
+  "seconds": 3.064,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.59,
+   "ms_per_query": 29.5,
+   "peak_rss_mb": 104.6,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.8,
+   "sound": 1.0,
+   "width_excess": 0.16666666666666669,
+   "distance": 0.0677734375,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.6875,
+     "distance": 0.3388671875,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.03645833333333333,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(8, 0.5625, 0.9999000009054699, 0.5, 1.0)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.75, 0.9999000030004, 0.5, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(7, 0.75, 0.9999000024620531, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(8, 0.5, 0.999900002775149, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(6, 0.125, 0.9999000035712861, 0.0, 0.5)"
+   ],
+   [
+    "p8",
+    "diag",
+    "(7, 0.5, 0.9999000024620531, 0.0, 1.0)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121, 0.0, 0.25)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(6, 0.03125, 0.9999000036710098, 0.0, 0.25)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(10, 0.5, 0.9999000013693032, 0.0, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(7, 0.54296875, 0.9999000015957265, 0.25, 0.75)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(8, 0.75, 0.9999000013649417, 0.5, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(10, 0.16666666666666666, 0.9999000009512312, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(3, 0.625, 0.9999000017739788, 0.5, 0.75)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(5, 0.8333333333333333, 0.9999000035717146, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(8, 0.5, 0.9999000012225493, 0.0, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.5625, 0.9999000009054699, 0.5, 0.75)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 1,
+  "backend": "kernel-default",
+  "seconds": 2.099,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.443,
+   "ms_per_query": 22.15,
+   "peak_rss_mb": 108.2,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.8,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.0677734375,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.3388671875,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0625
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(8, 0.5625, 0.9999000009054699)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.75, 0.9999000030004)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p4",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(6, 0.125, 0.9999000035712861)"
+   ],
+   [
+    "p8",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(3, 0.1875, 0.9999000018519121)"
+   ],
+   [
+    "p10",
+    "pred",
+    "(6, 0.03125, 0.9999000036710098)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(7, 0.54296875, 0.9999000015957265)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(3, 0.625, 0.9999000017739788)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(5, 0.5625, 0.9999000009054699)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 1,
+  "backend": "independent",
+  "seconds": 1.671,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 111.6,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.2,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.15,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.1875
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 1,
+  "backend": "oracle",
+  "seconds": 1.681,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 1,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 115.0,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 2,
+  "backend": "kernel-interval",
+  "seconds": 2.347,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 211,
+   "setup_seconds": 0.0,
+   "seconds": 0.526,
+   "ms_per_query": 26.3,
+   "peak_rss_mb": 118.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.8,
+   "sound": 1.0,
+   "width_excess": 0.2375,
+   "distance": 0.078125,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.8125,
+     "distance": 0.390625,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.09375,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(6, 0.03125, 0.9999000036710098, 0.0, 0.25)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(6, 0.875, 0.9999000035712861, 0.5, 1.0)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(9, 0.53125, 0.9999000015630013, 0.25, 1.0)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.0, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(6, 0.78125, 0.9999000008156544, 0.75, 1.0)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(8, 0.5, 0.9999000002480443, 0.0, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.6875, 0.9999000024620531, 0.5, 1.0)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(7, 0.5, 0.9999000024620531, 0.0, 1.0)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(10, 0.5, 0.9999000017309073, 0.0, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(6, 0.125, 0.9999000035712861, 0.0, 0.5)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(8, 0.5, 0.9999000033896812, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(10, 0.16666666666666666, 0.9999000009512312, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(5, 0.5, 0.9999000035717146, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(10, 0.8333333333333333, 0.9999000014766777, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(5, 0.8333333333333333, 0.9999000018519121, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(10, 0.5, 0.9999000041301181, 0.0, 1.0)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(5, 0.5625, 0.9999000009054699, 0.5, 0.75)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 2,
+  "backend": "kernel-default",
+  "seconds": 2.914,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 211,
+   "setup_seconds": 0.0,
+   "seconds": 0.419,
+   "ms_per_query": 20.95,
+   "peak_rss_mb": 121.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.8,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.090625,
+   "overcommitted": 0.1,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.453125,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.125
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "pred",
+    "(6, 0.03125, 0.9999000036710098)"
+   ],
+   [
+    "p2",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(6, 0.875, 0.9999000035712861)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(9, 0.53125, 0.9999000015630013)"
+   ],
+   [
+    "p5",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p6",
+    "pred",
+    "(6, 0.78125, 0.9999000008156544)"
+   ],
+   [
+    "p7",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(6, 0.6875, 0.9999000024620531)"
+   ],
+   [
+    "p9",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p11",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(6, 0.125, 0.9999000035712861)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p14",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p16",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p19",
+    "pred",
+    "(5, 0.5625, 0.9999000009054699)"
+   ],
+   [
+    "p20",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 2,
+  "backend": "independent",
+  "seconds": 1.72,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 211,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 125.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.2,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.1,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.125
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 2,
+  "backend": "oracle",
+  "seconds": 1.679,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 2,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 211,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 128.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 4,
+     "answered": 4,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 16,
+     "answered": 16,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 3,
+  "backend": "kernel-interval",
+  "seconds": 2.161,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-interval",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.456,
+   "ms_per_query": 22.8,
+   "peak_rss_mb": 132.1,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.9,
+   "sound": 1.0,
+   "width_excess": 0.15833333333333335,
+   "distance": 0.0396484375,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 2,
+     "answered": 2,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 1.0,
+     "width_excess": 0.75,
+     "distance": 0.396484375,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 18,
+     "answered": 18,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0925925925925926,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(8, 0.8333333333333333, 0.9999000036710098, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(5, 0.8333333333333333, 0.9999000018519121, 0.6666666666666666, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(6, 0.390625, 0.9999000009803416, 0.25, 0.5)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(8, 0.5625, 0.9999000009054699, 0.5, 1.0)"
+   ],
+   [
+    "p5",
+    "pred",
+    "(6, 0.78125, 0.9999000008156544, 0.75, 1.0)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(8, 0.5, 0.9999000033896812, 0.0, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(7, 0.54296875, 0.9999000015957265, 0.25, 0.75)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(6, 0.609375, 0.9999000009803416, 0.5, 0.75)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(8, 0.5, 0.999900002775149, 0.3333333333333333, 0.6666666666666666)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.875, 0.9999000035717146, 0.75, 1.0)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(8, 0.5, 0.9999000002480443, 0.0, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(6, 0.125, 0.9999000035712861, 0.0, 0.5)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(7, 0.5, 0.9999000024620531, 0.0, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(6, 0.5625, 0.9999000009054699, 0.5, 0.75)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(8, 0.16666666666666666, 0.9999000002558948, 0.0, 0.3333333333333333)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(7, 0.5, 0.9999000024620531, 0.0, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(8, 0.5, 0.9999000017737788, 0.0, 1.0)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(8, 0.5, 0.9999000003875306, 0.0, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 3,
+  "backend": "kernel-default",
+  "seconds": 2.043,
+  "summary": {
+   "type": "run-summary",
+   "backend": "kernel-default",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.454,
+   "ms_per_query": 22.7,
+   "peak_rss_mb": 135.4,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 0.9,
+   "sound": 0.0,
+   "width_excess": 0.0,
+   "distance": 0.0396484375,
+   "overcommitted": 0.05,
+   "kinds": {
+    "closed": {
+     "keys": 2,
+     "answered": 2,
+     "coverage": 1.0,
+     "admissible": 0.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.396484375,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 18,
+     "answered": 18,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.05555555555555555
+    }
+   }
+  },
+  "log": [
+   [
+    "p1",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p2",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ],
+   [
+    "p3",
+    "pred",
+    "(6, 0.390625, 0.9999000009803416)"
+   ],
+   [
+    "p4",
+    "pred",
+    "(8, 0.5625, 0.9999000009054699)"
+   ],
+   [
+    "p5",
+    "pred",
+    "(6, 0.78125, 0.9999000008156544)"
+   ],
+   [
+    "p6",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p7",
+    "pred",
+    "(7, 0.54296875, 0.9999000015957265)"
+   ],
+   [
+    "p8",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p9",
+    "pred",
+    "(6, 0.609375, 0.9999000009803416)"
+   ],
+   [
+    "p10",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p11",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p12",
+    "pred",
+    "(3, 0.875, 0.9999000035717146)"
+   ],
+   [
+    "p13",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p14",
+    "pred",
+    "(6, 0.125, 0.9999000035712861)"
+   ],
+   [
+    "p15",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p16",
+    "pred",
+    "(6, 0.5625, 0.9999000009054699)"
+   ],
+   [
+    "p17",
+    "diag",
+    "(0, 0.25, 1.0)"
+   ],
+   [
+    "p18",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p19",
+    "diag",
+    "(0, 0.5, 1.0)"
+   ],
+   [
+    "p20",
+    "diag",
+    "(0, 0.75, 1.0)"
+   ]
+  ]
+ },
+ {
+  "size": "l",
+  "seed": 3,
+  "backend": "independent",
+  "seconds": 2.028,
+  "summary": {
+   "type": "run-summary",
+   "backend": "independent",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 138.8,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 0.1,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.15,
+   "kinds": {
+    "closed": {
+     "keys": 2,
+     "answered": 2,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 18,
+     "answered": 18,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 0.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.16666666666666666
+    }
+   }
+  },
+  "log": []
+ },
+ {
+  "size": "l",
+  "seed": 3,
+  "backend": "oracle",
+  "seconds": 2.583,
+  "summary": {
+   "type": "run-summary",
+   "backend": "oracle",
+   "stage": "probe",
+   "family": "unknown-dependence",
+   "size": "l",
+   "seed": 3,
+   "rounds": 20,
+   "budget": null,
+   "steps_per_query": 4.0,
+   "statements": 210,
+   "setup_seconds": 0.0,
+   "seconds": 0.0,
+   "ms_per_query": 0.0,
+   "peak_rss_mb": 142.3,
+   "keys": 20,
+   "answered": 20,
+   "coverage": 1.0,
+   "admissible": 1.0,
+   "sound": 1.0,
+   "width_excess": 0.0,
+   "distance": 0.0,
+   "overcommitted": 0.0,
+   "kinds": {
+    "closed": {
+     "keys": 2,
+     "answered": 2,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    },
+    "open": {
+     "keys": 18,
+     "answered": 18,
+     "coverage": 1.0,
+     "admissible": 1.0,
+     "sound": 1.0,
+     "width_excess": 0.0,
+     "distance": 0.0,
+     "overcommitted": 0.0
+    }
+   }
+  },
+  "log": []
+ }
+]

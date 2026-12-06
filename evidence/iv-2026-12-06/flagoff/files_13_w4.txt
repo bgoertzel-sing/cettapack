@@ -1,0 +1,14 @@
+9dc014bb16f96d58 scratch/s0img/examples/deductionrevision.metta
+9ff994d2f28658ad scratch/s0img/examples/flyingraven.metta
+50afae5338ed4669 scratch/s0img/examples/raveninduction.metta
+abc9afe7c6706e7c scratch/s0img/examples/base_rate_acceptance_game_pettachainer.metta
+b8cd2f0854cbc455 scratch/s0img/examples/direct.metta
+593b3d39cc2d7102 scratch/s0img/examples/existential_residual.metta
+f81b5ca6b66ff4b5 scratch/s0img/examples/machine_failure_inversion.metta
+a9d5da9b5d489d46 scratch/s0img/examples/raveninduction_implication_pettachainer.metta
+11806e2b43a398f5 scratch/s0img/examples/smokes.metta
+a841819ede1aae80 scratch/s0img/examples/stationops_fold_inverse.metta
+37a4f204a2013d39 scratch/s0img/examples/toothbrush.metta
+8fca85cd00b7430e scratch/s1-popos-run/s0_w3_benchgen.metta
+7274d4a470012eb8 scratch/s0img/examples/s0_w2_wmtm.metta
+45a0711ab32ba365 scratch/s1-popos-run/s1_w4.metta
