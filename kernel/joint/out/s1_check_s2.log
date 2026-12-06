@@ -1,0 +1,24 @@
+RANDOM models=200 plans=400 worst_abs=3.331e-16 worst_logz_rel=8.438e-15 fails=0 -> PASS
+INCREMENTAL edits=3600 worst=0.000e+00 dirty_ops=36131 of 104454 plan ops re-run (34.6%) fails=0 -> PASS
+SUITE explaining_away s seed 1 hidden=5 maxclique=3 work=150 max|JT-suite|=1.110e-16 -> PASS
+SUITE explaining_away s seed 2 hidden=5 maxclique=3 work=150 max|JT-suite|=0.000e+00 -> PASS
+SUITE explaining_away m seed 1 hidden=13 maxclique=5 work=958 max|JT-suite|=1.554e-15 -> PASS
+SUITE explaining_away m seed 2 hidden=12 maxclique=5 work=742 max|JT-suite|=1.110e-16 -> PASS
+SUITE explaining_away l seed 1 hidden=17 maxclique=5 work=990 max|JT-suite|=2.220e-16 -> PASS
+SUITE explaining_away l seed 2 hidden=16 maxclique=5 work=654 max|JT-suite|=4.607e-15 -> PASS
+SUITE treewidth w3 seed 1 hidden=26 maxclique=4 work=1042 max|JT-suite|=1.110e-16 -> PASS
+SUITE treewidth w3 seed 2 hidden=26 maxclique=4 work=1042 max|JT-suite|=1.110e-16 -> PASS
+SUITE treewidth w6 seed 1 hidden=125 maxclique=7 work=11606 max|JT-suite|=1.110e-16 -> PASS
+SUITE treewidth w6 seed 2 hidden=125 maxclique=7 work=11606 max|JT-suite|=2.220e-16 -> PASS
+SUITE treewidth w10 seed 1 hidden=369 maxclique=13 work=396534 max|JT-suite|=2.331e-15 -> PASS
+SUITE treewidth w10 seed 2 hidden=369 maxclique=13 work=396534 max|JT-suite|=7.772e-16 -> PASS
+DEVICE models from fixtures/device_gen.py
+DEVICE M=1 hidden=3 ops=8 work=84 maxclique=2 max|JT-rational|=1.110e-16 |dlogP(E)|=4.441e-16 printed_digits=True -> PASS
+DEVICE M=3 hidden=5 ops=13 work=398 maxclique=3 max|JT-rational|=1.110e-16 |dlogP(E)|=8.882e-16 printed_digits=True -> PASS
+DEVICE M=10 hidden=12 ops=20 work=846 maxclique=3 max|JT-rational|=2.220e-16 |dlogP(E)|=3.553e-15 printed_digits=True -> PASS
+DEVICE M=11 hidden=13 ops=21 work=910 maxclique=3 max|JT-rational|=2.220e-16 |dlogP(E)|=1.776e-15 printed_digits=True -> PASS
+DEVICE M=100 hidden=102 ops=120 work=4282 maxclique=3 max|JT-rational|=1.110e-16 |dlogP(E)|=1.421e-14 printed_digits=True -> PASS
+DEVICE M=1000 hidden=1002 ops=1103 work=37454 maxclique=3 max|JT-rational|=1.388e-17 |dlogP(E)|=2.274e-13 printed_digits=True -> PASS
+LOGSCALE device M=100 fan=4096 max|JT-rational|=1.110e-16 -> PASS
+LOGSCALE device M=1000 fan=4096 max|JT-rational|=1.388e-17 -> PASS
+S1 CHECK -> PASS
