@@ -178,11 +178,18 @@ def atoms_flat(t):
             yield from atoms_flat(x)
 
 
+# The flat one-case fact form, "(: id (pred arg case) (STV s c))", with single
+# spaces and no parentheses inside a field.  A line it matches splits into
+# exactly the tokens the per-line test in _index_add accepts; any other line
+# takes the per-line path, so the index is the same either way.
+_FLAT_LINE = re.compile(r"^(?:\(: ([^\s()]+) \(([^\s()]+) ([^\s()]+) ([^\s()]+)\) \(STV ([^\s()]+) ([^\s()]+)\)\)|.*)$", re.M)
+
+
 class _CaseIndex:
-    __slots__ = ("version", "src", "n", "last", "text", "ids", "lines", "items", "other", "sig", "open", "bad")
+    __slots__ = ("version", "n", "last", "text", "ids", "lines", "items", "other", "sig", "open", "bad")
 
     def __init__(self, version):
-        self.version, self.src, self.n, self.last, self.text = version, None, 0, None, []
+        self.version, self.n, self.last, self.text = version, 0, None, []
         self.ids, self.lines, self.items, self.other = set(), {}, {}, []
         self.sig, self.open, self.bad = {}, set(), set()
 
@@ -668,16 +675,22 @@ class Kernel:
         for the rule-set version and updated incrementally: a list that only
         grew since the last ask (the same list object, or an equal prefix) adds
         just its new lines; anything else rebuilds the index.  Position order
-        is the text order, so the lines handed to the S2 path are unchanged."""
+        is the text order, so the lines handed to the S2 path are unchanged.
+
+        The reuse test compares the whole indexed prefix with the kernel's own
+        copy of the lines (ix.text), never object identity: an edit in place,
+        a removal or a reorder rebuilds.  Equal strings that are the same
+        objects compare by pointer, so an unchanged list costs one pass."""
         ix = self.cidx.get(case)
         n = len(case_facts)
         if ix is not None and ix.version == self.version:
-            if case_facts is ix.src and n == ix.n and (n == 0 or case_facts[-1] is ix.last):
+            m = ix.n
+            if n == m and case_facts == ix.text:
                 self.n["index_hits"] += 1
                 return ix
-            if n >= ix.n and (ix.n == 0 or case_facts[ix.n - 1] == ix.last) and case_facts[:ix.n] == ix.text:
+            if n > m and (m == 0 or case_facts[m - 1] == ix.last) and case_facts[:m] == ix.text:
                 self.n["index_appends"] += 1
-                self._index_add(ix, case_facts, ix.n, rel, case)
+                self._index_add(ix, case_facts, m, rel, case)
                 return ix
         ix = _CaseIndex(self.version)
         self.n["index_builds"] += 1
@@ -691,8 +704,39 @@ class Kernel:
         loc, relget, shp, cp = self._local, rel.get, self._shape, case + ")"
         ids, lines, items, other = ix.ids, ix.lines, ix.items, ix.other
         touched = set()
+        flat = self._flat_tokens(case_facts, start)
         for pos in range(start, len(case_facts)):
             line = case_facts[pos]
+            if flat is not None:
+                g = flat[pos - start]
+                if g[0] and g[3] == case:                   # the flat form, tokens from the block regex
+                    if g[0] in ids:
+                        continue                          # C4: one report id gives one factor (the first)
+                    ids.add(g[0])
+                    k = (g[1], g[2])
+                    c = relget(k, k)
+                    lc = lines.get(c)
+                    if lc is None:
+                        lines[c] = [(pos, line)]
+                    else:
+                        lc.append((pos, line))
+                    sv, cv = g[4], g[5]
+                    if not (cv == "1" or float(cv) >= 1.0):
+                        continue                          # soft: a strictly positive factor
+                    if sv == "1" or sv == "0":
+                        v = int(sv)
+                    else:
+                        f = float(sv)
+                        if f not in (0.0, 1.0):
+                            continue                      # soft
+                        v = int(f)
+                    it = items.get(c)
+                    if it is None:
+                        items[c] = [((loc.get(k, 0), v), line)]
+                    else:
+                        it.append(((loc.get(k, 0), v), line))
+                    touched.add(c)
+                    continue
             p = line.split()
             n = len(p)
             if n > 1 and p[0] == "(:":
@@ -728,9 +772,40 @@ class Kernel:
             it = items[c]
             ix.sig[c] = (shp.get(c, "free"), (it[0][0],) if len(it) == 1 else tuple(sorted(x[0] for x in it)))
             ix.bad.discard(c); ix.open.add(c)
-        ix.src, ix.n = case_facts, len(case_facts)
+        ix.n = len(case_facts)
         ix.last = case_facts[-1] if case_facts else None
-        ix.text = list(case_facts)
+        if start == 0:
+            ix.text = list(case_facts)
+        else:
+            ix.text.extend(case_facts[start:])
+
+    @staticmethod
+    def _flat_tokens(case_facts, start):
+        """Tokens of case_facts[start:] from one regex pass over the joined
+        block: per line (id, pred, arg, case, s, c), or all "" when the line
+        is not in the flat form.  None when a line holds a newline (the
+        matches would not line up with the lines): the per-line path then."""
+        if len(case_facts) - start < 2:
+            return None
+        g = _FLAT_LINE.findall("\n".join(case_facts[start:] if start else case_facts))
+        return g if len(g) == len(case_facts) - start else None
+
+    def observe(self, case, lines):
+        """S5 fixes: index a case's fact lines when they arrive.  The kernel
+        keeps its own copy, so ask(None, queries, case) then answers from it
+        without a reuse test on the query path.  A later observe of the same
+        case with more lines adds them; anything else rebuilds.  Returns the
+        number of lines indexed for the case."""
+        rel = self._relevance() if self.relevance else None
+        if rel is None:
+            ix = _CaseIndex(self.version)
+            ix.text, ix.n = list(lines), len(lines)
+            self.cidx[case] = ix
+        else:
+            t0 = time.perf_counter()
+            self._case_index(case, lines, rel)
+            self.t["observe"] += time.perf_counter() - t0
+        return len(lines)
 
     def _possible(self, lines, case):
         """Is the evidence of one query-free template component possible?
@@ -757,6 +832,11 @@ class Kernel:
         queries = [parse(q) if isinstance(q, str) else tuple(q) for q in queries]
         if case is None:
             case = queries[0][-1]
+        if case_facts is None:                           # S5 fixes: the lines given to observe(case, ...)
+            ox = self.cidx.get(case)
+            if ox is None:
+                raise KeyError("ask(None, ...): case %r was not observed" % (case,))
+            case_facts = ox.text
         rel = self._relevance() if (self.relevance and queries) else None
         if rel is None:
             return self._ask_core(case_facts, queries, case)
@@ -765,7 +845,9 @@ class Kernel:
         for q in queries:
             k = q[:-1]
             qc.add(rel.get(k, k))
-        ix = self._case_index(case, case_facts, rel)
+        ix = self.cidx.get(case)
+        if ix is None or ix.version != self.version or case_facts is not ix.text:
+            ix = self._case_index(case, case_facts, rel)
         # the query's components' lines and the lines outside the flat form, in text order
         groups = [g for g in [ix.other] + [ix.lines.get(c) for c in qc] if g]
         if not groups:
