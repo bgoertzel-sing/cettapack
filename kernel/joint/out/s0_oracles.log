@@ -1,0 +1,201 @@
+seed 1001 h=4 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1002 h=16 d_float=9.99e-16 d_cutset=0.00e+00 0.2s
+seed 1003 h=18 d_float=2.22e-15 d_cutset=0.00e+00 0.8s
+seed 1004 h=16 d_float=1.55e-15 d_cutset=0.00e+00 0.2s
+seed 1005 h=18 d_float=3.11e-15 d_cutset=0.00e+00 0.8s
+seed 1006 h=14 d_float=9.99e-16 d_cutset=0.00e+00 0.1s
+seed 1007 h=4 d_float=0.00e+00 d_cutset=0.00e+00 0.0s
+seed 1008 h=17 d_float=2.33e-15 d_cutset=0.00e+00 0.5s
+seed 1009 h=8 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1010 h=10 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1011 h=14 d_float=2.44e-15 d_cutset=0.00e+00 0.1s
+seed 1012 h=13 d_float=2.22e-15 d_cutset=0.00e+00 0.1s
+seed 1013 h=18 d_float=4.55e-15 d_cutset=0.00e+00 1.9s
+seed 1014 h=3 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1015 h=6 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1016 h=14 d_float=6.66e-16 d_cutset=0.00e+00 0.5s
+seed 1017 h=18 d_float=1.11e-15 d_cutset=0.00e+00 d_owner=7.77e-16 2.5s
+seed 1018 h=15 d_float=8.88e-16 d_cutset=0.00e+00 0.1s
+seed 1019 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1020 h=6 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1021 h=8 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1022 h=7 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1023 h=18 d_float=4.33e-15 d_cutset=0.00e+00 0.8s
+seed 1024 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1025 h=9 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1026 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1027 h=3 d_float=1.11e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.0s
+seed 1028 h=17 d_float=7.88e-15 d_cutset=0.00e+00 0.7s
+seed 1029 h=12 d_float=6.11e-16 d_cutset=0.00e+00 0.1s
+seed 1030 h=4 d_float=1.11e-16 d_cutset=0.00e+00 d_owner=1.11e-16 0.0s
+seed 1031 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1032 h=15 d_float=6.11e-16 d_cutset=0.00e+00 0.1s
+seed 1033 h=9 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1034 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1035 h=17 d_float=3.77e-15 d_cutset=0.00e+00 0.4s
+seed 1036 h=16 d_float=9.99e-16 d_cutset=0.00e+00 0.2s
+seed 1037 h=5 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1038 h=6 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1039 h=8 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1040 h=12 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1041 h=17 d_float=2.44e-15 d_cutset=0.00e+00 d_owner=6.66e-16 0.9s
+seed 1042 h=10 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1043 h=14 d_float=1.89e-15 d_cutset=0.00e+00 0.3s
+seed 1044 h=10 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1045 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1046 h=17 d_float=5.55e-16 d_cutset=0.00e+00 1.3s
+seed 1047 h=5 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1048 h=11 d_float=1.44e-15 d_cutset=0.00e+00 0.0s
+seed 1049 h=17 d_float=7.55e-15 d_cutset=0.00e+00 1.1s
+seed 1050 h=13 d_float=5.55e-16 d_cutset=0.00e+00 0.1s
+seed 1051 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1052 h=7 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=6.11e-16 0.0s
+seed 1053 h=14 d_float=3.33e-16 d_cutset=0.00e+00 0.1s
+seed 1054 h=6 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1055 h=5 d_float=5.55e-17 d_cutset=0.00e+00 0.0s
+seed 1056 h=6 d_float=1.11e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1057 h=8 d_float=9.99e-16 d_cutset=0.00e+00 0.0s
+seed 1058 h=12 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1059 h=4 d_float=1.11e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1060 h=10 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1061 h=13 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1062 h=6 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1063 h=9 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1064 h=10 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.0s
+seed 1065 h=6 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1066 h=17 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=4.44e-16 1.0s
+seed 1067 h=3 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=1.11e-16 0.0s
+seed 1068 h=16 d_float=1.33e-15 d_cutset=0.00e+00 0.2s
+seed 1069 h=14 d_float=1.22e-15 d_cutset=0.00e+00 0.1s
+seed 1070 h=14 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.1s
+seed 1071 h=6 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1072 h=18 d_float=7.44e-15 d_cutset=0.00e+00 1.1s
+seed 1073 h=13 d_float=5.55e-16 d_cutset=0.00e+00 0.1s
+seed 1074 h=15 d_float=1.67e-15 d_cutset=0.00e+00 0.1s
+seed 1075 h=16 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=7.77e-16 0.9s
+seed 1076 h=14 d_float=1.11e-15 d_cutset=0.00e+00 d_owner=5.55e-16 0.2s
+seed 1077 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1078 h=6 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1079 h=18 d_float=1.84e-14 d_cutset=0.00e+00 7.0s
+seed 1080 h=18 d_float=2.55e-15 d_cutset=0.00e+00 d_owner=7.77e-16 2.0s
+seed 1081 h=18 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=4.44e-16 1.5s
+seed 1082 h=9 d_float=4.44e-16 d_cutset=0.00e+00 0.0s
+seed 1083 h=9 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1084 h=4 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1085 h=12 d_float=1.33e-15 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1086 h=15 d_float=2.22e-16 d_cutset=0.00e+00 0.1s
+seed 1087 h=9 d_float=4.44e-16 d_cutset=0.00e+00 0.0s
+seed 1088 h=18 d_float=2.00e-15 d_cutset=0.00e+00 d_owner=2.66e-15 1.5s
+seed 1089 h=13 d_float=1.11e-15 d_cutset=0.00e+00 0.0s
+seed 1090 h=17 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=3.33e-16 1.9s
+seed 1091 h=14 d_float=2.44e-15 d_cutset=0.00e+00 0.1s
+seed 1092 h=18 d_float=4.39e-15 d_cutset=0.00e+00 2.4s
+seed 1093 h=13 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1094 h=14 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=3.89e-16 0.1s
+seed 1095 h=9 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1096 h=16 d_float=7.77e-16 d_cutset=0.00e+00 0.2s
+seed 1097 h=6 d_float=1.67e-16 d_cutset=0.00e+00 0.0s
+seed 1098 h=8 d_float=5.55e-16 d_cutset=0.00e+00 d_owner=1.25e-16 0.0s
+seed 1099 h=15 d_float=4.44e-16 d_cutset=0.00e+00 0.1s
+seed 1100 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1101 h=14 d_float=1.22e-15 d_cutset=0.00e+00 0.1s
+seed 1102 h=14 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.1s
+seed 1103 h=15 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.2s
+seed 1104 h=11 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1105 h=3 d_float=1.11e-16 d_cutset=0.00e+00 d_owner=1.39e-16 0.0s
+seed 1106 h=17 d_float=4.77e-15 d_cutset=0.00e+00 0.5s
+seed 1107 h=7 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1108 h=10 d_float=5.55e-16 d_cutset=0.00e+00 d_owner=1.55e-15 0.0s
+seed 1109 h=15 d_float=1.89e-15 d_cutset=0.00e+00 0.9s
+seed 1110 h=18 d_float=7.88e-15 d_cutset=0.00e+00 4.7s
+seed 1111 h=9 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1112 h=12 d_float=1.89e-15 d_cutset=0.00e+00 d_owner=8.88e-16 0.0s
+seed 1113 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1114 h=11 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1115 h=11 d_float=1.67e-16 d_cutset=0.00e+00 0.0s
+seed 1116 h=16 d_float=5.55e-16 d_cutset=0.00e+00 0.2s
+seed 1117 h=17 d_float=5.11e-15 d_cutset=0.00e+00 0.6s
+seed 1118 h=10 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1119 h=4 d_float=5.55e-17 d_cutset=0.00e+00 0.0s
+seed 1120 h=6 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1121 h=10 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1122 h=17 d_float=3.44e-15 d_cutset=0.00e+00 0.5s
+seed 1123 h=11 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.0s
+seed 1124 h=4 d_float=2.78e-17 d_cutset=0.00e+00 d_owner=5.55e-17 0.0s
+seed 1125 h=7 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1126 h=11 d_float=5.55e-16 d_cutset=0.00e+00 0.0s
+seed 1127 h=18 d_float=2.22e-15 d_cutset=0.00e+00 1.1s
+seed 1128 h=5 d_float=5.55e-17 d_cutset=0.00e+00 0.0s
+seed 1129 h=18 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=7.77e-16 1.7s
+seed 1130 h=14 d_float=8.88e-16 d_cutset=0.00e+00 0.1s
+seed 1131 h=3 d_float=0.00e+00 d_cutset=0.00e+00 0.0s
+seed 1132 h=8 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.0s
+seed 1133 h=16 d_float=8.88e-16 d_cutset=0.00e+00 0.2s
+seed 1134 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1135 h=17 d_float=5.77e-15 d_cutset=0.00e+00 0.4s
+seed 1136 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1137 h=15 d_float=7.77e-16 d_cutset=0.00e+00 0.1s
+seed 1138 h=12 d_float=5.55e-16 d_cutset=0.00e+00 0.0s
+seed 1139 h=6 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=1.11e-16 0.0s
+seed 1140 h=14 d_float=1.11e-15 d_cutset=0.00e+00 0.1s
+seed 1141 h=15 d_float=1.22e-15 d_cutset=0.00e+00 d_owner=3.89e-16 0.2s
+seed 1142 h=5 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1143 h=9 d_float=3.89e-16 d_cutset=0.00e+00 0.0s
+seed 1144 h=18 d_float=4.88e-15 d_cutset=0.00e+00 d_owner=8.88e-16 4.5s
+seed 1145 h=9 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1146 h=17 d_float=5.55e-16 d_cutset=0.00e+00 1.9s
+seed 1147 h=7 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1148 h=17 d_float=1.33e-15 d_cutset=0.00e+00 0.5s
+seed 1149 h=10 d_float=3.33e-16 d_cutset=0.00e+00 d_owner=7.77e-16 0.0s
+seed 1150 h=7 d_float=1.39e-17 d_cutset=0.00e+00 0.0s
+seed 1151 h=7 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1152 h=5 d_float=8.67e-19 d_cutset=0.00e+00 0.0s
+seed 1153 h=5 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1154 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1155 h=9 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=5.55e-16 0.0s
+seed 1156 h=6 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1157 h=15 d_float=5.55e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.2s
+seed 1158 h=12 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1159 h=9 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1160 h=17 d_float=8.22e-15 d_cutset=0.00e+00 d_owner=1.55e-15 2.4s
+seed 1161 h=14 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.1s
+seed 1162 h=18 d_float=8.55e-15 d_cutset=0.00e+00 10.5s
+seed 1163 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1164 h=8 d_float=2.78e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1165 h=7 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=2.78e-16 0.0s
+seed 1166 h=4 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1167 h=10 d_float=3.33e-16 d_cutset=0.00e+00 0.0s
+seed 1168 h=6 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1169 h=3 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1170 h=4 d_float=5.55e-17 d_cutset=0.00e+00 0.0s
+seed 1171 h=15 d_float=5.55e-16 d_cutset=0.00e+00 d_owner=4.44e-16 0.6s
+seed 1172 h=18 d_float=3.22e-15 d_cutset=0.00e+00 1.6s
+seed 1173 h=16 d_float=3.66e-15 d_cutset=0.00e+00 0.2s
+seed 1174 h=10 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1175 h=16 d_float=4.44e-16 d_cutset=0.00e+00 0.4s
+seed 1176 h=10 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=6.66e-16 0.0s
+seed 1177 h=15 d_float=3.89e-15 d_cutset=0.00e+00 0.1s
+seed 1178 h=18 d_float=6.66e-16 d_cutset=0.00e+00 d_owner=6.66e-16 3.7s
+seed 1179 h=4 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1180 h=15 d_float=8.88e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.2s
+seed 1181 h=14 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=8.88e-16 0.1s
+seed 1182 h=10 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1183 h=14 d_float=4.11e-15 d_cutset=0.00e+00 0.1s
+seed 1184 h=8 d_float=1.11e-16 d_cutset=0.00e+00 0.0s
+seed 1185 h=11 d_float=1.78e-15 d_cutset=0.00e+00 0.0s
+seed 1186 h=11 d_float=2.22e-15 d_cutset=0.00e+00 d_owner=3.89e-16 0.8s
+seed 1187 h=13 d_float=9.99e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.3s
+seed 1188 h=5 d_float=3.47e-18 d_cutset=0.00e+00 0.0s
+seed 1189 h=13 d_float=2.22e-16 d_cutset=0.00e+00 0.2s
+seed 1190 h=17 d_float=4.77e-15 d_cutset=0.00e+00 1.2s
+seed 1191 h=16 d_float=6.66e-16 d_cutset=0.00e+00 0.2s
+seed 1192 h=12 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1193 h=12 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=2.22e-16 0.0s
+seed 1194 h=13 d_float=1.44e-15 d_cutset=0.00e+00 0.0s
+seed 1195 h=12 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1196 h=8 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1197 h=10 d_float=4.44e-16 d_cutset=0.00e+00 d_owner=3.33e-16 0.0s
+seed 1198 h=13 d_float=2.22e-16 d_cutset=0.00e+00 d_owner=1.11e-16 0.1s
+seed 1199 h=5 d_float=2.22e-16 d_cutset=0.00e+00 0.0s
+seed 1200 h=12 d_float=7.77e-16 d_cutset=0.00e+00 d_owner=8.88e-16 0.0s
+S0 SUMMARY models=200 owner_variants=63 worst={"float_vs_exact": 1.84297022087776e-14, "cutset_vs_exact": 0.0, "owner_float_vs_exact": 2.6645352591003757e-15} exact_identical=True -> PASS
