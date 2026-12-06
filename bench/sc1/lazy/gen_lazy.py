@@ -7,8 +7,14 @@ and    OUT_PREFIX.lazy.metta  (compileadds deferred into sidecar groups OUT_PREF
        has no answer, imports the groups that precede it and are not yet imported, then runs the chainer).
 Native answers come from the per-query snapshot map (<kb>@q<N>), so the kernel never depends on chainer
 ingest; the chainer sees exactly the compileadds that precede the query, as in the plain program."""
-import sys, os, re
+import sys, os, re, json
 HERE=os.path.dirname(os.path.abspath(__file__))
+# p2c (t-2026-12-06-cettapack-sc-p2c-live): (1) a statement inside a quoted proof-fact string is escaped (a string
+# literal such as "Rex" made the replay file unreadable); (2) an open query is no longer always kept on the chainer:
+# the capture run records the in-process kernel's answers next to the chainer's (pln-capq), and mk_replay.py serves
+# the query natively only if the bound atoms are equal, in order. CETTAPACK_P2C=0 restores main 1217669's output.
+P2C=os.environ.get('CETTAPACK_P2C','1')!='0'
+def qs_(s): return s.replace('\\','\\\\').replace('"','\\"') if P2C else s
 sys.path.insert(0, os.path.join(HERE,'..','..','s2','eq','timing'))
 ex,dag,mp,p2o,outp=sys.argv[1:6]
 src=open(ex).read()
@@ -74,7 +80,7 @@ QI={int(l.split()[1]):l.split()[2] for l in open(mp) if l.startswith('Q ') and l
 MK=set(QI.values())
 snap=any('@q' in v for v in QI.values())
 if snap:
-    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[qi],cv(b),b,p) for qi,(b,p) in zip(PQ,PA)]
+    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[qi],qs_(cv(b)),b,p) for qi,(b,p) in zip(PQ,PA)]
 else:
     # v3.2 (review 2): proof facts are keyed by KB even without snapshots. Keyed by statement only, a
     # file with two KBs proving the same statement got both KBs' proofs (machine_failure_inversion).
@@ -82,7 +88,7 @@ else:
     for qi,(b,p) in zip(PQ,PA):
         k=QI.get(qi)
         if k is None or (k,b,p) in seen: continue
-        seen.add((k,b,p)); PF.append('(pln-proof-k %s "%s" %s %s)'%(k,cv(b),b,p))
+        seen.add((k,b,p)); PF.append('(pln-proof-k %s "%s" %s %s)'%(k,qs_(cv(b)),b,p))
 # deny list (S2 bench/s2/inproc/search_dep*.txt, lines '<example> <statement>'): statements with
 # search-dependent base rates are never answered natively; their proof facts are dropped, so the native join
 # returns nothing and the query falls back (as in S2 ordfix gen_t3_wrap_ord.py).
@@ -96,7 +102,7 @@ for df in ('search_dep.txt','search_dep_s2.txt'):
 if os.environ.get('GEN_LAZY_DENY'):
     DEN|=set(l.strip() for l in open(os.environ['GEN_LAZY_DENY']) if l.strip())
 def denied(line):
-    return any(line.startswith('(pln-proof "%s"'%d) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(d),line) for d in DEN)
+    return any(line.startswith('(pln-proof "%s"'%qs_(d)) or re.match(r'\(pln-proof-k \S+ "%s"'%re.escape(qs_(d)),line) for d in DEN)
 nPF=len(PF); PF=[l for l in PF if not denied(l)]
 print('denied',len(DEN),'proof facts dropped',nPF-len(PF),'kept',len(PF),file=sys.stderr)
 W=open(os.path.join(HERE,'..','..','s2','inproc','pln_wrap2.metta')).read().strip()
@@ -138,7 +144,7 @@ open(outp+'.lazy.metta','w').write('\n'.join(lazy)+'\n')
 # original (query N KB PAT). The kernel is loaded lazily on the first query, so no extra printed line.
 # Deferred compileadd directives are listed in PREFIX.route.static (their printed results are what the gate
 # still needs; see RESULTS.md).
-route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0
+route=[];rgroups=[];rcur=[];rloaded=False;rq=0;tmpl=[];cap=[];J=0;OPENQ=[]
 NOPEN=[0]
 def is_open(st):
     # open = a variable outside every (Implication ..)/(BiImplication ..) subterm. A rule statement's variables are
@@ -167,7 +173,7 @@ for f in tops(src):
             hd=[pre[0],W,LZ,'(= (pln-load-args) ("%s" "%s"))'%(os.path.abspath(dag),os.path.abspath(mp))]
             route.extend(hd); tmpl.extend(hd); rloaded=True
         rflush()
-        out=[];outc=[];last=0
+        out=[];outc=[];last=0;outx=[];capx=[];lastc=0
         for m in re.finditer(r'\(query\s+(\d+)\s+(\S+)\s+\(:\s+(\$\S+)\s+',f):
             e=term_end(f,m.start()); N,kb=m.group(1),m.group(2)
             st=queries(f[m.start():e])[0][2]
@@ -176,21 +182,44 @@ for f in tops(src):
             ps=' '.join('("%s" %d)'%(p,n) for p,n in rgroups)
             # p2a (iii), p1a review 3 finding 4: an open query (a variable in the statement) stays on the chainer.
             # The kernel can return an incomplete stream for it (SP_RESULTS hnone: 2 of 4 answers).
+            if OPENRULE and is_open(st) and P2C and not DEFQ:
+                # p2c open-query gate: route.metta keeps pln-qo; the replay template gets a placeholder that mk_replay.py
+                # resolves to pln-qi (kernel bound atoms = chainer's, in order, checked on the capture run) or pln-qo
+                QX=len(OPENQ)
+                OPENQ.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
+                              'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'qo':'(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
+                out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps))
+                outx.append(f[last:m.start()]); outx.append('(pln-qx %d)'%QX)
+                capx.append(f[lastc:m.start()]); capx.append('(pln-capq %d %s %s (collapse %s))'%(QX,nk,st,f[m.start():e])); lastc=e
+                last=e; NOPEN[0]+=1; continue
             if OPENRULE and is_open(st): out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)); last=e; NOPEN[0]+=1; continue
             out.append(f[last:m.start()]); out.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
+            outx.append(f[last:m.start()]); outx.append('(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps))
             outc.append(f[last:m.start()]); outc.append('(pln-qi %s %s %s %s %s ())'%(N,kb,nk,pat,st)); last=e
-        out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out)); tmpl.append(route[-1])
-        cap.append(f)   # capture = the chainer-only program: queries stay as written
+        out.append(f[last:]); outc.append(f[last:]); route.append(''.join(out))
+        if P2C and capx:
+            outx.append(f[last:]); tmpl.append(''.join(outx)); capx.append(f[lastc:]); cap.append(''.join(capx))
+        else:
+            tmpl.append(route[-1])
+            cap.append(f)   # capture = the chainer-only program: queries stay as written
     else:
         if is_cadd(f) and not DEFQ:
             rcur.append(f); tmpl.append('!(pln-replay %d)'%J); cap.append('!(pln-cap %d (collapse %s))'%(J,f[1:])); J+=1
         else: route.append(f); tmpl.append(f); cap.append(f)
 rflush()
-print('open queries kept on the chainer: %d'%NOPEN[0],file=sys.stderr)
+print('open queries kept on the chainer: %d'%NOPEN[0],file=sys.stderr) if not (P2C and OPENQ) else print('open queries: %d (%d checked against the chainer on capture, rest kept on the chainer)'%(NOPEN[0],len(OPENQ)),file=sys.stderr)
 # capture file (cold, also the gate reference): the chainer-only program, except that each static compileadd
 # prints its results as one tagged line (cap J (r1 r2 ...)). Expanding every tagged line into its elements
 # must give the plain program's stdout byte for byte (checked per workload by run_gate.sh).
 cap.insert(0,'(= (pln-cap $j $rs) (cap $j $rs))')
+if P2C and OPENQ:
+    # p2c: the capture run loads the in-process kernel (same DAG/map as the replay) and prints, for each open query,
+    # one line (capq QX KERNEL-LIST CHAINER-ANSWERS) before returning the chainer's answers unchanged, in order.
+    # mk_replay.py removes these lines from the expanded capture and compares the two lists.
+    CQ=open(os.path.join(HERE,'pln_capq.metta')).read().strip().replace('@DAG@',os.path.abspath(dag)).replace('@MAP@',os.path.abspath(mp))
+    cap.insert(1,CQ)
+    open(outp+'.openq.json','w').write(json.dumps(OPENQ,indent=0)+'\n')
+elif P2C and os.path.exists(outp+'.openq.json'): os.remove(outp+'.openq.json')
 tmpl.insert(0,';;REPLAY_DEFS')   # replay directives precede the first query, so their definitions go first
 open(outp+'.replay.tmpl','w').write('\n'.join(tmpl)+'\n')
 open(outp+'.capture.metta','w').write('\n'.join(cap)+'\n')

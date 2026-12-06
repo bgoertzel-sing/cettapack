@@ -714,10 +714,10 @@ index 00000000..ebf86ec9
 +  for(int i=0;i<IX.nL;i++) free(IX.L[i].a); free(IX.L); pmap_clear(&IX.m1); pmap_clear(&IX.m2); memset(&IX,0,sizeof IX);
 +}
 diff --git a/src/cettapack_pln.c b/src/cettapack_pln.c
-index bf6c5493..04504698 100644
+index 48dc0533..736c071b 100644
 --- a/src/cettapack_pln.c
 +++ b/src/cettapack_pln.c
-@@ -70,6 +70,23 @@ int cpln_load(const char *dag_path, const char *map_path){
+@@ -75,6 +75,23 @@ int cpln_load(const char *dag_path, const char *map_path){
    if(r<0){ cpln_free(); return r; }
    f=fopen(map_path,"r"); if(!f){ cpln_free(); return -2; } load_map(f); fclose(f);
    return nq; }
