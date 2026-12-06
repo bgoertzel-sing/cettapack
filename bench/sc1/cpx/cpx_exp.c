@@ -455,7 +455,7 @@ static void ground_base(int kb, DM *D0, Rule **rules, int nrules){
   for(int i=0;i<D.keys.n;i++) oset_add(&atoms,D.keys.a[i]);
   PMap seen_mp={0}, seen_inv={0}, seen_proj={0}; OSet prev={0};
   for(int it=0;it<30;it++){
-    int ch=0, npool=atoms.n; int *pool=XM((npool+1)*sizeof(int)); memcpy(pool,atoms.a,npool*sizeof(int));
+    int ch=0, npool=atoms.n; int *pool=XM((npool+1)*sizeof(int)); if(npool) memcpy(pool,atoms.a,npool*sizeof(int));
     OSet delta={0}; for(int i=0;i<npool;i++) if(!oset_has(&prev,pool[i])) oset_add(&delta,pool[i]);
     oset_free(&prev); for(int i=0;i<npool;i++) oset_add(&prev,pool[i]);
     ix_build(pool,npool); k=&KB[kb];
@@ -475,7 +475,7 @@ static void ground_base(int kb, DM *D0, Rule **rules, int nrules){
         if(L) for(int i=0;i<L->n;i++) if(rule_mine(&L->d[i],r)){ oi=i; break; }
         int dk=r->kind==K_KEX?DK_KEX:DK_ERES;
         if(oi<0){ Der *d=der_push(dm_at(&D,h)); d->kind=dk; d->r=r; d->gb=gb; oset_add(&atoms,h); ch=1; }
-        else { Der *o=&L->d[oi]; int same=o->gb.n==gb.n && !memcmp(o->gb.a,gb.a,gb.n*sizeof(int));
+        else { Der *o=&L->d[oi]; int same=o->gb.n==gb.n && (!gb.n || !memcmp(o->gb.a,gb.a,gb.n*sizeof(int)));
           if(!same){ int w=0; for(int i=0;i<L->n;i++){ if(rule_mine(&L->d[i],r)) continue; L->d[w++]=L->d[i]; } L->n=w;
             Der *d=der_push(L); d->kind=dk; d->r=r; d->gb=gb; ch=1; }
           else XF(gb.a); }
@@ -597,7 +597,7 @@ static void fold_joins(const T *body, int nb, const Bind *b, int kb, IVec *gb, I
   for(int j=0;j<n;j++){ T a=cs[j]; Bind nb2=*b; if(match(p,a,&nb2)){ ivec_push(gb,a); fold_joins(body+1,nb-1,&nb2,kb,gb,els,ec); gb->n--; } }
 }
 static void eval_folds(int kb, Rule **FR, int nFR, Outs *res){
-  KBs *k=&KB[kb]; int np=k->at.n; int *pool=XM((np+1)*sizeof(int)); memcpy(pool,k->at.a,np*sizeof(int)); ix_build(pool,np);
+  KBs *k=&KB[kb]; int np=k->at.n; int *pool=XM((np+1)*sizeof(int)); if(np) memcpy(pool,k->at.a,np*sizeof(int)); ix_build(pool,np);
   memset(res,0,sizeof *res);
   for(int i=0;i<nFR;i++){ ECtx ec={res,FR[i]}; IVec gb={0}, els={0}; Bind b0; b0.n=0; fold_joins(FR[i]->parts,FR[i]->np,&b0,kb,&gb,&els,&ec); XF(gb.a); XF(els.a); }
   /* pool stays alive until the next ix_build (IX points into it) */
@@ -606,7 +606,7 @@ static int scmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(c
 static char **outs_key(Outs *o){
   char **ks=XM((o->n+1)*sizeof(char*)); Buf b={0};
   for(int i=0;i<o->n;i++){ b.n=0; buf_put(&b,"",0); cpx_S(&b,o->a[i].h); buf_put(&b,"\x01",1); buf_puts(&b,cpx_name(o->a[i].r->nm)); buf_put(&b,"\x01",1); cpx_S(&b,o->a[i].gbt); ks[i]=XS(b.p); }
-  buf_free(&b); qsort(ks,o->n,sizeof(char*),scmp); return ks;
+  buf_free(&b); if(o->n) qsort(ks,o->n,sizeof(char*),scmp); return ks;
 }
 static int outs_same(Outs *a, Outs *b){
   if(a->n!=b->n) return 0; char **x=outs_key(a), **y=outs_key(b); int eq=1;
@@ -626,7 +626,7 @@ static int fold_feeds(int kb, Rule **BR, int nBR, const IVec *heads, OSet *An){
       if((r->kind==K_ONE||r->kind==K_OR)&&unify_any(r->head,h)) return 1; }
     if(is_or_head(h)) return 1; }
   if(!nw.n) return 0;
-  int np=An->n+nw.n; int *pool=XM((np+1)*sizeof(int)); memcpy(pool,An->a,An->n*sizeof(int)); memcpy(pool+An->n,nw.a,nw.n*sizeof(int));
+  int np=An->n+nw.n; int *pool=XM((np+1)*sizeof(int)); if(An->n) memcpy(pool,An->a,An->n*sizeof(int)); memcpy(pool+An->n,nw.a,nw.n*sizeof(int));
   OSet delta={0}; for(int i=0;i<nw.n;i++) oset_add(&delta,nw.a[i]);
   for(int i=0;i<nw.n;i++) if(is_or_head(nw.a[i])) return 1;
   for(int i=0;i<An->n;i++){ T o=An->a[i]; if(is_or_head(o)&&cpx_len(o)==3&&(oset_has(&delta,cpx_at(o,1))||oset_has(&delta,cpx_at(o,2)))) return 1; }
@@ -766,7 +766,7 @@ static int icmp(const void *x, const void *y){ int a=*(const int*)x, b=*(const i
 static Ev ev_union(const Ev *xs, int k){
   int tot=0; for(int i=0;i<k;i++) tot+=xs[i].n; Ev r={XM((tot+1)*sizeof(int)),0};
   for(int i=0;i<k;i++) for(int j=0;j<xs[i].n;j++) r.a[r.n++]=xs[i].a[j];
-  qsort(r.a,r.n,sizeof(int),icmp);
+  if(r.n) qsort(r.a,r.n,sizeof(int),icmp);
   int w=0; for(int i=0;i<r.n;i++) if(!w||r.a[w-1]!=r.a[i]) r.a[w++]=r.a[i]; r.n=w; return r;
 }
 static Ev ev_u2(Ev a, Ev b){ Ev two[2]={a,b}; return ev_union(two,2); }
@@ -1248,7 +1248,7 @@ static void query(int qi){
   } else {
     IVec pool={0}; if(P5) p5_atoms(kb,&pool); else for(int i=0;i<KB[kb].at.n;i++) ivec_push(&pool,KB[kb].at.a[i]);
     int n=pool.n; TS *ts=XM((n+1)*sizeof(TS)); for(int i=0;i<n;i++){ Buf s1={0}; buf_put(&s1,"",0); cpx_S(&s1,pool.a[i]); ts[i].t=pool.a[i]; ts[i].s=s1.p; }
-    qsort(ts,n,sizeof(TS),tscmp); int got=0;
+    if(n) qsort(ts,n,sizeof(TS),tscmp); int got=0;
     for(int i=0;i<n;i++) if(match0(pat,ts[i].t)){ got=1; int x=node(kb,ts[i].t); if(x>=0) ivec_push(&QANS,x); }
     if(!got&&!cpx_hasv(pat)){ int x=node(kb,pat); if(x>=0) ivec_push(&QANS,x); }
   }
@@ -1286,6 +1286,10 @@ static void state_zero(void){
   gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB);
 }
 static int uscmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(char*const*)y); }
+/* memory budget (C only; export_kb3.py has none): an export whose state exceeds CPX_MAX_MB (default 4096, 0 = none)
+   stops with CPX_MEMORY_LIMIT on err, an empty DAG and return -1 (the caller falls back). On the p2c corpus only
+   test_backward_open_query_results reaches it (its grounding grows exponentially; the Python export times out). */
+static void xoom(void){ mb0(); mbs("CPX_MEMORY_LIMIT"); crashed=2; longjmp(CRASH,1); }
 /* ---- entry: program text -> dag, map, err (stderr lines). Caller's Bufs are plain malloc. ---- */
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   int otrack=cpx_track; cpx_track=1; state_zero(); cpx_term_reset(); int ret=0;
@@ -1293,9 +1297,12 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   P5_MAXC=envi("K3_P5_MAXC",4096); P5_MAXM=envi("K3_P5_MAXM",7); P57_BMIN=envi("K3_P57_BMIN",6); P57_BPER=envi("K3_P57_BPER",2);
   P9_MAX=envi("K3_P9_MAX",64); P9_BMIN=envi("K3_P9_BMIN",100); P9_BPER=envi("K3_P9_BPER",4); P9_DP=envi("K3_P9_DP",200000);
   Buf qs={0}, qm={0}; char t[64];
+  cpx_xlimit=(size_t)envi("CPX_MAX_MB",4096)<<20; cpx_xoom=xoom;
   if(setjmp(CRASH)){
-    /* a Refuse outside any handler: export_kb3.py dies with a traceback (no dag); here an empty export + a message */
-    cpx_track=0; buf_puts(dag,"N 0\n\n"); buf_puts(map,"\n"); buf_puts(err,"CPX_UNCAUGHT_REFUSE "); buf_puts(err,MB.p?MB.p:""); buf_puts(err,"\n");
+    /* a Refuse outside any handler (export_kb3.py dies with a traceback, no dag) or the memory budget: an empty
+       export + a message */
+    cpx_xoom=NULL; cpx_track=0; buf_puts(dag,"N 0\n\n"); buf_puts(map,"\n");
+    if(crashed==2) buf_puts(err,"CPX_MEMORY_LIMIT\n"); else { buf_puts(err,"CPX_UNCAUGHT_REFUSE "); buf_puts(err,MB.p?MB.p:""); buf_puts(err,"\n"); }
     ret=-1; goto done;
   }
   syms(); T *top; int ntop=cpx_parse(text,&top); load_program(top,ntop); free(top);
@@ -1308,7 +1315,7 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
     snprintf(t,sizeof t,"Q %d ",qi); buf_puts(&qm,t); { Buf kb_={0}; buf_puts(&qm,kbstr(tests[qi].kbname,&kb_)); buf_free(&kb_); }
     buf_puts(&qm," "); cpx_S(&qm,tests[qi].pat); buf_puts(&qm," exp "); buf_puts(&qm,tests[qi].exp); buf_puts(&qm,"\n");
   }
-  qsort(uns,nuns,sizeof(char*),uscmp);
+  if(nuns) qsort(uns,nuns,sizeof(char*),uscmp);
   cpx_track=0;
   snprintf(t,sizeof t,"N %d\n",nout); buf_puts(dag,t); if(OUT.n) buf_put(dag,OUT.p,OUT.n); if(qs.n) buf_put(dag,qs.p,qs.n); if(!OUT.n&&!qs.n) buf_puts(dag,"\n");
   for(int i=0;i<nout;i++){ buf_puts(map,mpl[i]); buf_puts(map,"\n"); } if(qm.n) buf_put(map,qm.p,qm.n); if(!nout&&!qm.n) buf_puts(map,"\n");
@@ -1317,6 +1324,6 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   ret=nout;
   done:
   if(!dag->p) buf_put(dag,"",0); if(!map->p) buf_put(map,"",0); if(!err->p) buf_put(err,"",0);
-  cpx_track=1; cpx_xrelease(); state_zero(); cpx_term_reset(); cpx_track=otrack;
+  cpx_xoom=NULL; cpx_xlimit=0; cpx_track=1; cpx_xrelease(); state_zero(); cpx_term_reset(); cpx_track=otrack;
   return ret;
 }

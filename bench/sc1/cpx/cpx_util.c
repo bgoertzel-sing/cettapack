@@ -3,7 +3,9 @@
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
-static size_t hi(uint64_t x, size_t cap){ x*=0x9e3779b97f4a7c15ULL; return (size_t)(x>>17)&(cap-1); }
+/* p2c: full 64-bit mix (the old (x*K)>>17 ignored the high word of a PMap key (a<<32|b) for tables < 2^15 slots, so
+   every key with the same b probed one chain: pmap_get/put were 92% of a w4 export) */
+static size_t hi(uint64_t x, size_t cap){ x^=x>>31; x*=0x7fb5d329728ea185ULL; x^=x>>27; x*=0x81dadef4bc2dd44dULL; x^=x>>33; return (size_t)x&(cap-1); }
 static void imap_grow(IMap *m){
   size_t nc=m->cap?m->cap*2:64; int *k=cpx_xmalloc(nc*sizeof(int)), *v=cpx_xmalloc(nc*sizeof(int)); memset(k,0xff,nc*sizeof(int));
   for(size_t i=0;i<m->cap;i++) if(m->k[i]>=0){ size_t j=hi(m->k[i],nc); while(k[j]>=0) j=(j+1)&(nc-1); k[j]=m->k[i]; v[j]=m->v[i]; }

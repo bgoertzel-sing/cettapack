@@ -16,6 +16,9 @@ int cpx_hasv(T t);
    (the exporter's per-export state, including what a refusal unwinds past); with cpx_track clear they are plain
    malloc/realloc/free. A block must be freed or reallocated in the mode it was allocated in. */
 extern int cpx_track;
+/* memory budget (p2c): with cpx_xlimit > 0, when live tracked bytes + the term store exceed it, cpx_xoom() is called
+   once (it is cleared first; the exporter's handler longjmps out of the export) */
+extern size_t cpx_xlimit; extern void (*cpx_xoom)(void);
 void *cpx_xmalloc(size_t n);
 void *cpx_xrealloc(void *p, size_t n);
 void cpx_xfree(void *p);
