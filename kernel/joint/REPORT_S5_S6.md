@@ -28,7 +28,7 @@ Branch hive/t-2026-12-06-cettapack-jsg-s5-s6 = abc5fca (S3) + merge of e1310fd (
 - d56c0b5: S6 unit tests in tests/test_jsg.py. A second lane of this session made this commit, then yielded. It also checked that the elimination order, plan stats and answers are byte-identical to the S3 tree on 304 models in 2 configurations;
 - c8e4be0: S5 per-case index, version slots, dirty-op value edits, slot map; s56_check.py edits/device;
 - 3fe6be8: S4 route (bounds_route.py), Bounded in the adapter, factor-id bound checks, tests/test_s56.py, suite runs;
-- a65947f (branch head): this report and the logs in out/s56/ (hash of the commit that adds this file).
+- 02668f8 onward: this report, the logs in out/s56/ and report-only edits (the branch head hash is given in the hive result).
 
 Changed paths are only under kernel/joint/. kernel/joint_bounds/ is used unchanged; its build/ is a local make.
 
