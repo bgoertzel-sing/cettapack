@@ -4,7 +4,7 @@ Supersedes: t-2026-12-06-cettapack-jsg-s5-s6
 
 ## Summary
 
-The order asked for three things: make the joint kernel's per-case index sound when a caller edits its fact list in place, index facts when they arrive instead of on the first query, and give the w20 decline time including the Python hand-off. All three are done and no answer changed. On the reviewer's kind of probe, 1,000 random models with one fact line replaced in place, the S5+S6 code gives 415 stale answers and the fixed code gives 0, both through `ask(list)` and through the new `observe` + `ask(None)`. The 56 suite runs give byte-identical beliefs. 1,000 random edit sequences still equal a full replan, and so do 1,000 more each with the list edited in place and through `observe`.
+The order asked for three things: make the joint kernel's per-case index sound when a caller edits its fact list in place, index facts when they arrive instead of on the first query, and give the w20 decline time including the Python hand-off. All three are done and no answer changed. On the reviewer's kind of probe, 1,000 random models with one fact line replaced in place, the S5+S6 code gives a stale answer in 415 models and the fixed code in none, both through `ask(list)` and through the new `observe` + `ask(None)`. The 56 suite runs give byte-identical beliefs. 1,000 random edit sequences still equal a full replan, and so do 1,000 more each with the list edited in place and through `observe`.
 
 Speed, lures l (1,201 fact lines per case), µs per query, median of 20 rounds: a cold query falls from 3,611 to 242 through the adapter's new path. The index build and the zero-mass checks for components with no query now run in `observe` when the facts arrive (about 3.4–3.7 ms per case, off the query path). A warm query costs 41–45 before, depending on how the list is handed in. After, it costs 31 through the adapter's path and 30–43 through `ask(list)`. The sound check itself costs 1.4 µs per ask on the same strings and 10 µs on re-rendered ones. The w20 grid is declined in 0.70 ms of planner time, 1.57 ms with the Python hand-off. One finding against my own S5 proposal: the compiled block regex is no faster than `str.split`. Filing each line in Python costs about 1.7 ms per case and is now the slowest step. My proposed replacement is to hand `observe` the suite's structured evidence instead of text. Nothing is waiting on a decision.
 
@@ -25,12 +25,12 @@ Changed paths are only under kernel/joint/. Not pushed (the deploy key is read-o
 
 The probe (tests/test_s5f.py `inplace_probe`) does what the review describes. It asks, then replaces one hard fact line in place with `facts[i] = ...`, flipping its value. Half the time it also reassigns the last line to its own text. Then it asks again with the same list object on the same kernel and compares with a fresh kernel. Every model in the probe has a line to flip.
 
-| code | models | stale, `ask(list)` | stale, `observe` + `ask(None)` |
+| code | models | models with a stale answer, `ask(list)` | same, `observe` + `ask(None)` |
 |---|---|---|---|
 | S5+S6 (f5452ae) | 1,000 | **415** | (no observe) |
 | this branch | 1,000 | **0** | **0** |
 
-(out/s5f/inplace_probe.log. The unit tests run 200 models per path. The S5+S6 code gives 93 stale on those 200; the review's own probe saw 107 of 168.) Further tests: an equal copy of the list is a hit; a reverse or a removal rebuilds; `ask(None)` on an unobserved case raises; `observe` survives a later tell.
+(out/s5f/inplace_probe.log. The unit tests run 200 models per path. The S5+S6 code is stale in 93 of those 200; the review's own probe counted 107 stale answers among 168 applicable models.) Further tests: an equal copy of the list is a hit; a reverse or a removal rebuilds; `ask(None)` on an unobserved case raises; `observe` survives a later tell.
 
 Edit sequences (s56_check.py edits): 1,000 sequences with a new list per edit, worst |inc - full| = 0, PASS (out/s5f/edits.log). Then 3,000: 1,000 per mode (new list / one list edited in place / `observe` + `ask(None)`), 89,210 answers, worst 0, 0 fails, PASS (out/s5f/edits_modes.log, run again after d7851dc with the same output).
 
