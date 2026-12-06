@@ -42,7 +42,9 @@ def pool(i):
     return ['(marginal-proj %s %s)'%(j,src) for j in t[2:2+k]]
 def P(i,ctx):
     op,ch=N[i]; nm=T.get(i,('?',None))[0]
-    if ch is None: return '(?%s %s)'%(op,nm)
+    if ch is None:
+        if P2C: BAD[0]='op %s (%s) has no proof form'%(op,nm)
+        return '(?%s %s)'%(op,nm)
     if P2C and op=='L' and nm.startswith('cpu fold'):
         # FoldAll premise: (foldall-proof E1 .. En); the chainer meets the elements in the reverse of the exporter's
         # (KB) order (test.metta dogsInHouseRule); an element of an And pattern is the conjunction of its conjuncts' proofs
@@ -58,16 +60,16 @@ def P(i,ctx):
     if P2C and op=='X':
         pl=pool(i)
         if pl is not None: return '(conjunction %s)'%' '.join(pl)
-        # overlap (X): the kernel keeps the first child with the highest confidence, and the chainer's goal-level merge
-        # prints that proof; two children with that confidence: which one prints is search-dependent, no native proof
-        tv=[EV[NEG[0]](x) for x in ch]; m=max(t[1] for t in tv); w=[j for j,t in enumerate(tv) if t[1]==m]
-        if len(w)>1: TIE[0]=True
-        return P(ch[w[0]],ctx)
+        # an overlap node (X, max confidence over sources that share evidence) stays unrendered, as before p2c: the kernel's
+        # choice does not follow the chainer's goal-level merge in general (on the suite, every query that would print
+        # through an X is TV-diff or kept on the chainer, e.g. best_first_runtime, lifting_merge), so no native proof
+        BAD[0]='overlap node (X) has no proof form'; return '(?X %s)'%nm
     if op=='L': return '(ctx proof %d)'%ctx if nm in('hyp','hyppos','hypneg') else nm
     if op=='C':
         if nm.startswith('mii '): return '(by (inheritance-implication %s) (ctx proof %d))'%(nm[4:],ctx)
         if nm.startswith('by ii:'): return '(by (inheritance-implication %s) %s)'%(nm[6:],P(ch[0],ctx))
         if nm.startswith('by '): return '(%s %s)'%(nm,P(ch[0],ctx))
+        if P2C: BAD[0]='C label %s has no proof form'%nm
         return '(?C %s)'%nm
     c=[P(x,ctx) for x in ch]
     if op=='G': return '(negated %s)'%c[0]
@@ -101,11 +103,12 @@ def P(i,ctx):
         pre=cc[0] if len(cc)==2 else '(conjunction %s)'%' '.join(cc[:-1])
         return '((inheritance-rule-lift %s) %s %s)'%(nm[5:],pre,cc[-1])
     if op=='M': return '(%s %s)'%(nm,c[0])
+    if P2C: BAD[0]='op %s has no proof form'%op
     return '(?%s)'%op
 def isimpl(s): return bool(s) and s.startswith('(Implication ')
 k=0
 for qi,roots in Q:
-    TIE[0]=False
+    TIE[0]=False; BAD[0]=None
     if P2C and roots and not (len(roots)==2 and isimpl(QS.get(qi))) and not hasC(roots[0]):
         # p2c: one proof per root (an open query has one root per answer; before p2c two roots always printed as a
         # total-implication pair, and roots after the first were dropped)
@@ -128,4 +131,5 @@ for qi,roots in Q:
     ns=T.get(roots[0],(None,None))[1]
     st=ns if (ns and 'HYP*' not in ns) else QS.get(qi)
     if TIE[0]: sys.stderr.write('TIE %d %s: merge/revision operands with equal confidence, order is search-dependent; no native proof\n'%(qi,st)); continue
+    if P2C and BAD[0]: sys.stderr.write('NOPROOF %d %s: %s; no native proof\n'%(qi,st,BAD[0])); continue
     print('Q',qi,st,pr)
