@@ -30,6 +30,9 @@ def match(p,g,b):
 def sub(x,b): return b.get(x,x) if isv(x) else (tuple(sub(y,b) for y in x) if isinstance(x,tuple) else x)
 def stv(t): return (float(t[1]),float(t[2]))
 top=[T(x) for x in parse(tok(open(sys.argv[1]).read())) if isinstance(x,list)]
+# Opt-in interval contract (per pack): the form (cettapack-contract interval-andor) switches And/Or folds and rule MP to
+# the interval ops I/J/N of tvi3.h. Absent (default): op letters A/B/M, output byte-identical to the bit-exact path.
+IV=any(f==('cettapack-contract','interval-andor') for f in top); OPA,OPB,OPM=('I','J','N') if IV else ('A','B','M')
 KB={}; tests=[]; unsup=set()
 def K(kb): return KB.setdefault(kb,{'facts':{},'rules':[],'br':[]})
 for f in top:
@@ -208,7 +211,7 @@ def node(kb,a):
     if a in F: nm,s,c=F[a]; src.append(new('L @ %r %r'%(s,c),set() if nm.startswith('hyp') else {nm},nm))
     if a not in F and isinstance(a,tuple) and a[0] in ('And','Or') and len(a)>2:
         ch=[node(kb,x) for x in a[1:]]
-        if None not in ch: src.append(new('%s @ %d %s'%('A' if a[0]=='And' else 'B',len(ch),' '.join(map(str,ch))),U(ch),'connective'))
+        if None not in ch: src.append(new('%s @ %d %s'%(OPA if a[0]=='And' else OPB,len(ch),' '.join(map(str,ch))),U(ch),'connective'))
     for d in der[kb].get(a,[]):
         kind,r,gb,ga=d
         ch=[node(kb,g) for g in gb]
@@ -237,13 +240,13 @@ def node(kb,a):
         if kind=='proj': src.append(new('P @ %d %d'%(ch[0],ch[1]),e,'proj %d'%r)); continue
         if kind=='ex': x=new('O @ %d %s'%(len(ch),' '.join(map(str,ch))),e,'or-fold')
         elif len(ch)==1: x=ch[0]
-        else: x=new('%s @ %d %s'%('A' if r['kind']=='and' else 'B',len(ch),' '.join(map(str,ch))),e,r['kind'])
+        else: x=new('%s @ %d %s'%(OPA if r['kind']=='and' else OPB,len(ch),' '.join(map(str,ch))),e,r['kind'])
         if kind=='inv':
             ba,bb=br(kb,ga),br(kb,gb[0])
             wl='inverted %s with %s %s'%(r['nm'],br_prov(kb,ga),br_prov(kb,gb[0]))
             if r['ctv']: P,N=r['ctv']; src.append(new('V @ %d %r %r %r %r %r %r %r %r'%((x,)+ba+bb+P+N),e,wl))
             else: src.append(new('W @ %d %r %r %r %r %r %r'%((x,)+ba+bb+r['stv']),e,wl))
-        elif r['ctv']: P,N=r['ctv']; src.append(new('M @ %d %r %r %r %r'%((x,)+P+N),e,'by '+r['nm']))
+        elif r['ctv']: P,N=r['ctv']; src.append(new(OPM+' @ %d %r %r %r %r'%((x,)+P+N),e,'by '+r['nm']))
         else:
             ba,bb=br(kb,ga),br(kb,a)
             if bb is None: bb=(0.0,0.0)
