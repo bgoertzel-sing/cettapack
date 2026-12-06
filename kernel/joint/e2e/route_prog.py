@@ -32,6 +32,12 @@ budget = None
 rules = []
 
 
+def is_rule(s):
+    """(: name (Implication A C) tv): the tier's rule form, ground or a template over $vars."""
+    p = s.split(None, 2)
+    return len(p) == 3 and p[0] == "(:" and p[2].startswith("(Implication ")
+
+
 def stmt(ln):
     assert ln.startswith(ADD) and ln.endswith(")"), ln
     return ln[len(ADD):-1]
@@ -56,8 +62,10 @@ for ln in lines[1:]:
     if ln.startswith(ADD):
         flush_queries()
         s = stmt(ln)
-        if not rules_done and "$" in s:
-            rules.append(s); file_pending([s]); continue
+        if is_rule(s):                           # by shape, not by '$': unknown-dependence rules are ground
+            if not rules_done:
+                rules.append(s); file_pending([s]); continue
+            out.append("!(jsg-rules (%s))" % s); file_pending([s]); continue   # a late rule: its own call
         if not rules_done:                       # the rules go to the tier in one call
             out.append("!(jsg-rules (%s))" % " ".join(rules))
         rules_done = True

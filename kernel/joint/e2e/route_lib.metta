@@ -10,6 +10,7 @@
    (let $_ (callPredicate (Predicate (jsg_ask $case $keys $r)))
         (collapse (jsg-answer (superpose $r) $budget))))
 (= (jsg-answer (answer $k $route $p) $b) (answer $k $route $p))
+(= (jsg-answer (answer $k $route $p $lo $hi) $b) (answer $k $route $p $lo $hi))   ; bounded: point + sound interval
 (= (jsg-answer (decline $k $why) $b) (jsg-fallback $k $why $b))
 
 ; DECLINE fallback: compile the deferred statements filed so far, then ask the chainer

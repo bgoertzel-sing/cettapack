@@ -98,6 +98,9 @@ class Replay:
             p = r.get("%s %s %s" % tuple(key))
             if p is None:
                 self.missing += 1
+            elif isinstance(p, list):             # bounded route: [p, lo, hi] -> the suite's Bounded
+                from supplynet.game import Bounded
+                out[key] = Bounded(*p)
             else:
                 out[key] = p
         return out

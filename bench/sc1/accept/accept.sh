@@ -34,11 +34,16 @@ for n in "$@"; do
   if [ "${JSG:-0}" = 1 ]; then
     if python3 $JSGE/route_prog.py $X/$n.metta $X/acc_$n.jsg.metta ${JSG_CHAINER:+--chainer} > $OUT/o/$n.jsg.log 2>&1; then
       echo "ROUTE $n jsg" | tee -a $OUT/log.txt
-      r=1; while [ $r -le $RUNS ]; do set -- $(jrun $n.jsg.r$r $X/acc_$n.jsg.metta)
-        echo "$n jsg r$r rc=$1 ms=$2 lines=$(wc -l < $OUT/o/$n.jsg.r$r.out) $(grep -h '^(tier-stats' $OUT/o/$n.jsg.r$r.out | tail -1)" | tee -a $OUT/log.txt; r=$((r+1)); done
-      continue
-    fi
+      jfail=0; r=1; while [ $r -le $RUNS ]; do set -- $(jrun $n.jsg.r$r $X/acc_$n.jsg.metta)
+        echo "$n jsg r$r rc=$1 ms=$2 lines=$(wc -l < $OUT/o/$n.jsg.r$r.out) $(grep -h '^(tier-stats' $OUT/o/$n.jsg.r$r.out | tail -1)" | tee -a $OUT/log.txt
+        # a routed run that fails (rc!=0, e.g. a py_call exception), prints no tier-stats, or prints an empty round
+        # (no answer matched) has no trustworthy answers: fall back to the 1a path, tagged jsg-fail
+        if [ "$1" != 0 ] || ! grep -q '^(tier-stats' $OUT/o/$n.jsg.r$r.out || grep -q '^()$' $OUT/o/$n.jsg.r$r.out; then jfail=1; break; fi; r=$((r+1)); done
+      [ $jfail = 0 ] && continue
+      echo "ROUTE $n jsg-fail rc=$1 why=$(grep -v '^$' $OUT/o/$n.jsg.r$r.err | tail -1 | tr ' ' '_' | cut -c1-80) -> 1a path" | tee -a $OUT/log.txt
+    else
     echo "ROUTE $n jsg-decline why=$(tail -1 $OUT/o/$n.jsg.log | tr ' ' '_' | cut -c1-80)" | tee -a $OUT/log.txt
+    fi
   fi
   # ---- cold ledger (once): signature MISS (python exporter), HIT, in-process C export, proofs, gen, capture
   s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); t_miss=$(ms $s)

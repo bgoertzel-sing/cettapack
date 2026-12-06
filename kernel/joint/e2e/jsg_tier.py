@@ -4,7 +4,7 @@ A MeTTa atom arrives as nested python lists (symbols as str, numbers as int/floa
 arrives as the string "$_vN" (jsg_route.pl names them). ``render`` gives the statement text
 the kernel reads. ``ask`` answers a round's keys with a route tag per key:
     (answer <key> jsg <p>)        the joint tier's point answer
-    (answer <key> bounded <p>)    S4 bounded route (point inside a sound interval)
+    (answer <key> bounded <p> <lo> <hi>)  S4 bounded route (point inside the sound interval [lo, hi])
     (decline <key> <why>)         the tier declines; the routed program sends the key to the chainer
 """
 import os
@@ -72,7 +72,7 @@ def ask(case, keys):
         if a[0] == "point":
             out.append(["answer", k, "jsg", float(a[1])]); STATS["jsg"] += 1
         elif a[0] == "bounded":
-            out.append(["answer", k, "bounded", float(a[1])]); STATS["bounded"] += 1
+            out.append(["answer", k, "bounded", float(a[1]), float(a[2]), float(a[3])]); STATS["bounded"] += 1
         else:
             out.append(["decline", k, str(a[1]) if len(a) > 1 else str(a[0])]); STATS["decline"] += 1
     STATS["keys"] += len(keys); STATS["tier_s"] += time.perf_counter() - t0

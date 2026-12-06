@@ -12,13 +12,16 @@ import sys
 from collections import Counter
 
 out, qmap, dst = sys.argv[1:4]
-ANS = re.compile(r"\(answer \((\S+) (\S+) (\S+)\) (jsg|bounded) ([-0-9.e]+)\)")
+ANS = re.compile(r"\(answer \((\S+) (\S+) (\S+)\) (jsg|bounded) ([-0-9.e]+)(?: ([-0-9.e]+) ([-0-9.e]+))?\)")
 CH = re.compile(r"\(answer \((\S+) (\S+) (\S+)\) chainer (\S+) (.*?)\)\)?$")
 STV = re.compile(r"\(STV ([-0-9.e]+) ([-0-9.e]+)\)")
 bel, routes = {}, Counter()
 for ln in open(out):
     for m in ANS.finditer(ln):
-        bel["%s %s %s" % m.group(1, 2, 3)] = float(m.group(5)); routes[m.group(4)] += 1
+        v = float(m.group(5))
+        if m.group(6) is not None:                # bounded: keep the sound interval, the suite scores it
+            v = [v, float(m.group(6)), float(m.group(7))]
+        bel["%s %s %s" % m.group(1, 2, 3)] = v; routes[m.group(4)] += 1
     if " chainer " in ln:
         for part in ln.split("(answer ")[1:]:
             m = re.match(r"\((\S+) (\S+) (\S+)\) chainer", part)
