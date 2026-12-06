@@ -1,0 +1,1 @@
+{"run": "late-evidence_m_s1", "learned_error": 1.2792992712265874e-17, "coverage": 1.0, "keys": 40, "routes": {"jsg": 40, "keys": 40, "answered": 40}, "rc": [0, 0, 0], "wall_ms": [435, 393, 517], "tier": "(tier-stats bounded=0 decline=0 jsg=40 keys=40 observed=240 rules=30 tier_s=0.04798 told=7040)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}

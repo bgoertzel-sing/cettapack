@@ -22,9 +22,24 @@ crun() { # crun TAG FILE -> rc ms into $OUT/o/TAG.{out,err}, line to ledger
   s=$(now); (cd $IMG && CETTA_PETTA_SEARCH_MACHINE=1 timeout $TMO ./cetta --lang petta --profile extended --space-engine native $2 > $OUT/o/$1.out 2> $OUT/o/$1.err); rc=$?
   echo "$rc $(ms $s)"; }
 CO=$(grep -v '^#' $ROOT/bench/s2/inproc/chainer_only.txt)
+# jsg-integrate (opt-in, JSG=1): joint tier first (kernel/joint/e2e). route_prog.py accepts only a recorded
+# ChainerGame program; any other file DECLINEs here (counted, reason logged) and takes the 1a path below unchanged.
+# Same cetta binary ($KERN); jrun adds the janus python env. JSG unset: none of this runs.
+JSGE=${JSGE:-$ROOT/kernel/joint/e2e}; JPYLIB=${JPYLIB:-/hive/protomega2/work/tmp/integ/janus_t/pylib}; JPYHOME=${JPYHOME:-/hive/protomega2/work/toolchain/masterenv}
+jrun() { s=$(now); (cd $IMG && env -u PYTHONPATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$JPYLIB PYTHONHOME=$JPYHOME timeout $TMO ./cetta --lang petta --profile extended --space-engine native $2 > $OUT/o/$1.out 2> $OUT/o/$1.err); rc=$?
+  echo "$rc $(ms $s)"; }
 echo "# accept.sh $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut -d' ' -f1-3 /proc/loadavg) RUNS=$RUNS cetta=$(sha256sum $KERN | cut -c1-16)" | tee -a $OUT/log.txt
 for n in "$@"; do
   co=0; for c in $CO; do [ $c = $n ] && co=1; done
+  if [ "${JSG:-0}" = 1 ]; then
+    if python3 $JSGE/route_prog.py $X/$n.metta $X/acc_$n.jsg.metta ${JSG_CHAINER:+--chainer} > $OUT/o/$n.jsg.log 2>&1; then
+      echo "ROUTE $n jsg" | tee -a $OUT/log.txt
+      r=1; while [ $r -le $RUNS ]; do set -- $(jrun $n.jsg.r$r $X/acc_$n.jsg.metta)
+        echo "$n jsg r$r rc=$1 ms=$2 lines=$(wc -l < $OUT/o/$n.jsg.r$r.out) $(grep -h '^(tier-stats' $OUT/o/$n.jsg.r$r.out | tail -1)" | tee -a $OUT/log.txt; r=$((r+1)); done
+      continue
+    fi
+    echo "ROUTE $n jsg-decline why=$(tail -1 $OUT/o/$n.jsg.log | tr ' ' '_' | cut -c1-80)" | tee -a $OUT/log.txt
+  fi
   # ---- cold ledger (once): signature MISS (python exporter), HIT, in-process C export, proofs, gen, capture
   s=$(now); r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); t_miss=$(ms $s)
   set -- $r; [ "$1" = MISS ] || echo "WARN $n first lookup was $1"; DAG=$3; MAP=$4; exp_ms=$5
