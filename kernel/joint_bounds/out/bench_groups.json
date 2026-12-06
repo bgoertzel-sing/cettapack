@@ -1,0 +1,114 @@
+{
+ "random LP": {
+  "C solve us": [
+   300,
+   1.83,
+   24.905
+  ],
+  "C solve+cert us": [
+   290,
+   7.7,
+   65.727
+  ],
+  "rational LP us": [
+   300,
+   14478.941,
+   364294.21
+  ],
+  "py re-check us": [
+   300,
+   1825.677,
+   138995.462
+  ]
+ },
+ "random vertex": {
+  "C solve us": [
+   200,
+   0.143,
+   41.591
+  ],
+  "rational vertex us": [
+   200,
+   780.7,
+   431143.733
+  ]
+ },
+ "suite unidentified-stated": {
+  "C solve us": [
+   242,
+   0.042,
+   0.08
+  ],
+  "rational vertex us": [
+   242,
+   63.055,
+   268.331
+  ]
+ },
+ "suite unknown-dependence l": {
+  "C solve us": [
+   40,
+   8.43,
+   13.541
+  ],
+  "C solve+cert us": [
+   40,
+   18.703,
+   24.024
+  ],
+  "rational LP us": [
+   40,
+   93587.7,
+   136634.347
+  ],
+  "py re-check us": [
+   40,
+   3932.589,
+   4358.794
+  ]
+ },
+ "suite unknown-dependence m": {
+  "C solve us": [
+   40,
+   1.077,
+   1.984
+  ],
+  "C solve+cert us": [
+   40,
+   4.251,
+   5.294
+  ],
+  "rational LP us": [
+   40,
+   10550.471,
+   18706.5
+  ],
+  "py re-check us": [
+   40,
+   1080.512,
+   1269.601
+  ]
+ },
+ "suite unknown-dependence s": {
+  "C solve us": [
+   40,
+   0.436,
+   0.751
+  ],
+  "C solve+cert us": [
+   40,
+   2.004,
+   2.316
+  ],
+  "rational LP us": [
+   40,
+   3877.63,
+   5249.657
+  ],
+  "py re-check us": [
+   40,
+   601.121,
+   815.691
+  ]
+ }
+}

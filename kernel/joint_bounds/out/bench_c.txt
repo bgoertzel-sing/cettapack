@@ -1,0 +1,865 @@
+0 L 2.176 certified 17.768
+1 L 0.317 certified 1.828
+2 L 2.938 certified 13.984
+3 L 0.809 certified 3.694
+4 L 9.332 certified 19.764
+5 L 6.254 certified 16.463
+6 L 1.123 certified 4.278
+7 L 1.229 certified 6.021
+8 L 4.980 certified 17.952
+9 L 11.528 certified 22.232
+10 L 6.140 certified 14.610
+11 L 6.307 certified 29.094
+12 L 2.208 certified 7.482
+13 L 0.769 certified 3.590
+14 L 0.383 certified 2.015
+15 L 1.310 certified 4.464
+16 L 13.058 certified 38.464
+17 L 0.395 certified 1.992
+18 L 0.279 certified 1.784
+19 L 0.539 certified 2.086
+20 L 0.543 certified 2.140
+21 L 0.397 certified 1.964
+22 L 2.896 certified 10.613
+23 L 3.247 certified 9.097
+24 L 3.130 certified 8.934
+25 L 0.383 certified 1.939
+26 L 4.940 certified 13.385
+27 L 0.300 certified 1.768
+28 L 19.170 certified 51.601
+29 L 7.137 certified 18.310
+30 L 0.294 certified 0.983
+31 L 0.176 certified 0.926
+32 L 24.905 certified 43.409
+33 L 20.349 certified 52.808
+34 L 6.586 certified 25.612
+35 L 1.203 certified 4.338
+36 L 7.971 certified 18.387
+37 L 6.722 certified 15.593
+38 L 0.457 certified 2.014
+39 L 3.923 certified 9.779
+40 L 3.676 certified 9.528
+41 L 0.202 certified 0.899
+42 L 0.371 certified 1.854
+43 L 7.223 certified 19.625
+44 L 1.609 certified 4.818
+45 L 0.278 certified 1.753
+46 L 0.953 certified 4.068
+47 L 6.611 certified 17.076
+48 L 0.640 certified 5.192
+49 L 2.632 certified 8.401
+50 L 0.316 certified 1.881
+51 L 1.636 certified 6.705
+52 L 11.321 certified 30.290
+53 L 0.471 certified 2.032
+54 L 0.329 certified 1.813
+55 L 14.676 certified 39.832
+56 L 0.167 certified 0.832
+57 L 11.484 certified 26.005
+58 L 1.261 certified 6.051
+59 L 1.270 certified 4.410
+60 L 4.798 certified 10.590
+61 L 7.185 certified 17.668
+62 L 2.691 certified 11.483
+63 L 3.318 certified 9.195
+64 L 5.055 certified 17.145
+65 L 0.869 certified 7.974
+66 L 0.202 certified 0.880
+67 L 4.631 certified 13.368
+68 L 0.316 certified 1.813
+69 L 0.507 certified 3.234
+70 L 1.858 certified 6.972
+71 L 0.335 certified 1.826
+72 L 2.758 infeasible 0.000
+73 L 8.133 certified 18.559
+74 L 8.281 certified 25.844
+75 L 2.685 certified 10.610
+76 L 1.101 certified 4.244
+77 L 0.795 certified 2.418
+78 L 1.259 certified 8.831
+79 L 1.084 certified 4.256
+80 L 12.817 certified 27.376
+81 L 0.627 certified 3.560
+82 L 5.475 certified 17.827
+83 L 1.492 certified 4.635
+84 L 2.081 certified 12.807
+85 L 0.238 certified 0.935
+86 L 1.562 certified 8.948
+87 L 3.139 certified 11.834
+88 L 0.197 certified 0.888
+89 L 0.495 certified 2.051
+90 L 0.634 certified 3.387
+91 L 3.798 certified 12.597
+92 L 2.847 certified 8.606
+93 L 17.583 certified 36.714
+94 L 14.664 certified 33.864
+95 L 3.626 certified 11.455
+96 L 1.216 certified 5.973
+97 L 2.119 certified 7.329
+98 L 3.639 certified 9.530
+99 L 1.802 certified 12.586
+100 L 9.740 certified 20.377
+101 L 0.644 certified 2.195
+102 L 4.147 certified 10.009
+103 L 0.173 certified 0.877
+104 L 12.178 certified 22.787
+105 L 3.141 certified 9.022
+106 L 0.449 certified 2.005
+107 L 0.811 certified 5.535
+108 L 3.062 infeasible 0.000
+109 L 4.580 certified 10.792
+110 L 0.520 certified 2.088
+111 L 3.665 certified 9.555
+112 L 0.282 certified 1.775
+113 L 0.388 certified 1.956
+114 L 1.782 certified 9.626
+115 L 16.377 infeasible 0.000
+116 L 0.899 certified 3.793
+117 L 0.902 certified 5.731
+118 L 1.394 certified 4.538
+119 L 9.301 certified 19.758
+120 L 0.275 certified 1.755
+121 L 11.835 infeasible 0.000
+122 L 0.196 certified 0.900
+123 L 1.258 certified 6.454
+124 L 1.290 certified 6.072
+125 L 9.922 certified 20.373
+126 L 0.230 certified 0.937
+127 L 0.418 certified 1.997
+128 L 8.551 certified 19.116
+129 L 14.355 certified 47.097
+130 L 1.266 certified 4.395
+131 L 2.131 certified 7.948
+132 L 2.077 certified 7.897
+133 L 3.106 certified 8.934
+134 L 1.611 certified 9.512
+135 L 11.250 certified 21.924
+136 L 0.219 certified 0.915
+137 L 0.554 certified 2.114
+138 L 0.217 certified 0.884
+139 L 0.166 certified 0.839
+140 L 9.808 certified 24.070
+141 L 7.475 certified 17.932
+142 L 0.449 certified 1.990
+143 L 7.093 certified 23.940
+144 L 3.690 certified 12.526
+145 L 0.817 certified 3.769
+146 L 13.049 certified 32.500
+147 L 5.436 certified 17.718
+148 L 0.221 certified 0.930
+149 L 2.511 certified 10.256
+150 L 5.433 certified 22.208
+151 L 1.770 certified 7.502
+152 L 7.008 certified 19.377
+153 L 0.600 certified 3.554
+154 L 12.179 certified 22.789
+155 L 3.513 certified 9.356
+156 L 9.694 certified 20.196
+157 L 0.655 certified 2.302
+158 L 4.944 certified 10.848
+159 L 0.167 certified 0.844
+160 L 22.600 certified 54.789
+161 L 0.303 certified 1.841
+162 L 10.331 certified 20.954
+163 L 0.194 certified 0.914
+164 L 0.185 certified 0.888
+165 L 0.609 certified 2.184
+166 L 0.390 certified 1.964
+167 L 0.371 certified 3.114
+168 L 0.763 certified 3.887
+169 L 2.729 certified 18.334
+170 L 8.386 certified 19.024
+171 L 2.206 infeasible 0.000
+172 L 1.024 certified 4.186
+173 L 0.173 certified 0.850
+174 L 2.349 certified 8.229
+175 L 0.219 certified 0.907
+176 L 0.900 certified 3.820
+177 L 0.201 certified 0.909
+178 L 1.098 certified 5.866
+179 L 0.255 infeasible 0.000
+180 L 8.755 certified 19.197
+181 L 5.430 certified 14.169
+182 L 0.174 certified 0.885
+183 L 2.186 certified 10.064
+184 L 0.237 certified 0.934
+185 L 1.628 certified 4.805
+186 L 1.057 certified 4.220
+187 L 0.419 certified 1.976
+188 L 1.916 infeasible 0.000
+189 L 0.196 certified 0.898
+190 L 5.743 certified 16.053
+191 L 3.427 certified 11.284
+192 L 12.107 certified 22.689
+193 L 10.452 certified 29.909
+194 L 17.358 certified 36.498
+195 L 24.663 certified 51.301
+196 L 10.879 certified 21.488
+197 L 0.235 certified 0.972
+198 L 1.679 certified 6.861
+199 L 0.229 certified 0.912
+200 L 0.202 infeasible 0.000
+201 L 3.100 certified 8.981
+202 L 0.162 certified 0.873
+203 L 4.151 certified 21.069
+204 L 2.562 certified 8.444
+205 L 0.202 certified 0.907
+206 L 20.221 infeasible 0.000
+207 L 1.566 certified 6.668
+208 L 8.539 certified 19.036
+209 L 5.117 certified 22.290
+210 L 7.968 certified 22.464
+211 L 3.347 certified 9.417
+212 L 0.541 certified 2.112
+213 L 19.427 certified 44.713
+214 L 0.170 certified 0.868
+215 L 1.250 certified 6.002
+216 L 2.183 certified 7.289
+217 L 4.002 certified 15.291
+218 L 2.780 certified 14.239
+219 L 0.395 certified 1.976
+220 L 0.309 certified 1.868
+221 L 0.420 certified 3.187
+222 L 2.840 certified 10.779
+223 L 0.260 certified 0.975
+224 L 0.564 certified 2.116
+225 L 3.008 certified 8.803
+226 L 3.381 certified 9.271
+227 L 0.381 certified 1.936
+228 L 12.286 certified 22.958
+229 L 0.891 certified 3.751
+230 L 0.543 certified 3.324
+231 L 2.283 certified 10.038
+232 L 0.388 certified 1.956
+233 L 0.753 certified 3.872
+234 L 1.053 certified 4.257
+235 L 1.889 certified 7.027
+236 L 24.297 certified 65.727
+237 L 0.934 certified 4.077
+238 L 0.635 certified 5.372
+239 L 13.946 certified 33.411
+240 L 7.920 certified 18.336
+241 L 1.379 certified 4.532
+242 L 14.140 certified 24.934
+243 L 2.561 certified 8.488
+244 L 1.752 certified 12.572
+245 L 0.253 certified 1.741
+246 L 4.101 certified 9.999
+247 L 2.761 certified 8.548
+248 L 1.691 certified 4.852
+249 L 3.855 certified 9.731
+250 L 3.462 certified 9.336
+251 L 7.848 certified 18.462
+252 L 5.809 certified 16.274
+253 L 1.482 certified 4.639
+254 L 0.445 certified 1.919
+255 L 5.318 certified 13.961
+256 L 2.174 certified 13.389
+257 L 0.204 certified 0.906
+258 L 0.253 certified 0.952
+259 L 0.804 certified 5.570
+260 L 6.924 certified 24.032
+261 L 0.706 certified 3.818
+262 L 3.813 certified 9.714
+263 L 6.529 certified 25.607
+264 L 3.512 certified 9.431
+265 L 0.428 certified 3.198
+266 L 0.510 certified 2.075
+267 L 9.636 certified 20.121
+268 L 0.386 certified 1.895
+269 L 1.930 certified 9.450
+270 L 3.063 certified 8.828
+271 L 4.519 certified 10.415
+272 L 0.378 certified 1.939
+273 L 1.518 certified 8.881
+274 L 0.484 certified 3.319
+275 L 5.379 certified 16.750
+276 L 0.290 certified 1.735
+277 L 3.893 certified 15.289
+278 L 4.156 certified 10.043
+279 L 0.853 certified 4.006
+280 L 0.096 infeasible 0.000
+281 L 0.565 certified 5.133
+282 L 0.247 certified 0.951
+283 L 0.173 certified 0.869
+284 L 9.654 certified 20.161
+285 L 4.352 certified 12.615
+286 L 9.014 certified 19.521
+287 L 3.396 certified 14.708
+288 L 1.189 certified 4.317
+289 L 5.549 certified 15.983
+290 L 3.544 certified 9.505
+291 L 0.500 certified 2.051
+292 L 7.338 certified 24.279
+293 L 0.434 certified 2.007
+294 L 2.013 certified 5.207
+295 L 0.229 certified 0.923
+296 L 11.037 certified 21.552
+297 L 0.303 certified 1.862
+298 L 1.688 certified 4.904
+299 L 8.759 certified 19.237
+300 V 2.777
+301 V 0.143
+302 V 0.034
+303 V 0.046
+304 V 0.058
+305 V 0.232
+306 V 2.992
+307 V 0.228
+308 V 0.027
+309 V 29.530
+310 V 0.065
+311 V 0.475
+312 V 37.883
+313 V 0.036
+314 V 0.145
+315 V 0.044
+316 V 2.735
+317 V 18.379
+318 V 0.052
+319 V 0.133
+320 V 0.051
+321 V 0.134
+322 V 1.977
+323 V 0.166
+324 V 0.122
+325 V 0.024
+326 V 0.037
+327 V 0.778
+328 V 9.477
+329 V 5.306
+330 V 2.126
+331 V 0.085
+332 V 0.171
+333 V 0.036
+334 V 0.045
+335 V 0.058
+336 V 0.051
+337 V 0.062
+338 V 0.103
+339 V 0.391
+340 V 0.643
+341 V 0.045
+342 V 0.306
+343 V 0.130
+344 V 0.090
+345 V 19.686
+346 V 0.414
+347 V 0.246
+348 V 0.689
+349 V 0.821
+350 V 0.754
+351 V 0.253
+352 V 0.057
+353 V 0.252
+354 V 0.062
+355 V 9.447
+356 V 0.125
+357 V 0.045
+358 V 0.035
+359 V 0.079
+360 V 1.934
+361 V 4.932
+362 V 0.060
+363 V 0.027
+364 V 0.432
+365 V 0.058
+366 V 0.042
+367 V 0.135
+368 V 0.091
+369 V 0.027
+370 V 0.717
+371 V 0.056
+372 V 0.056
+373 V 0.089
+374 V 0.080
+375 V 19.241
+376 V 0.743
+377 V 0.035
+378 V 0.045
+379 V 0.136
+380 V 1.364
+381 V 0.081
+382 V 21.786
+383 V 0.186
+384 V 0.041
+385 V 0.437
+386 V 0.710
+387 V 0.171
+388 V 0.178
+389 V 0.511
+390 V 0.145
+391 V 0.142
+392 V 0.096
+393 V 0.163
+394 V 0.083
+395 V 0.070
+396 V 0.087
+397 V 2.548
+398 V 0.046
+399 V 0.140
+400 V 1.315
+401 V 0.698
+402 V 0.046
+403 V 0.027
+404 V 0.035
+405 V 0.228
+406 V 2.620
+407 V 7.340
+408 V 0.117
+409 V 0.085
+410 V 0.059
+411 V 0.249
+412 V 1.624
+413 V 0.746
+414 V 0.694
+415 V 0.053
+416 V 0.139
+417 V 0.064
+418 V 1.910
+419 V 0.035
+420 V 2.302
+421 V 0.155
+422 V 0.255
+423 V 0.721
+424 V 0.436
+425 V 0.078
+426 V 0.087
+427 V 1.060
+428 V 5.538
+429 V 0.027
+430 V 0.090
+431 V 2.550
+432 V 0.854
+433 V 0.036
+434 V 0.045
+435 V 1.320
+436 V 1.552
+437 V 0.073
+438 V 0.422
+439 V 0.035
+440 V 0.036
+441 V 0.104
+442 V 0.858
+443 V 0.440
+444 V 0.122
+445 V 0.166
+446 V 4.783
+447 V 0.088
+448 V 0.082
+449 V 0.079
+450 V 0.045
+451 V 0.054
+452 V 0.037
+453 V 0.227
+454 V 21.553
+455 V 5.390
+456 V 0.035
+457 V 0.056
+458 V 0.481
+459 V 0.151
+460 V 0.849
+461 V 41.591
+462 V 0.036
+463 V 0.254
+464 V 0.104
+465 V 0.028
+466 V 0.230
+467 V 0.060
+468 V 0.144
+469 V 0.056
+470 V 20.801
+471 V 0.027
+472 V 0.825
+473 V 0.034
+474 V 0.064
+475 V 0.396
+476 V 0.062
+477 V 1.295
+478 V 4.841
+479 V 0.203
+480 V 38.281
+481 V 5.984
+482 V 0.342
+483 V 18.092
+484 V 0.102
+485 V 0.028
+486 V 0.103
+487 V 0.060
+488 V 0.056
+489 V 3.455
+490 V 0.158
+491 V 37.536
+492 V 0.059
+493 V 36.376
+494 V 0.867
+495 V 4.793
+496 V 3.747
+497 V 0.237
+498 V 0.087
+499 V 0.134
+500 L 0.499 certified 2.060
+501 L 0.384 certified 1.979
+502 L 0.591 certified 2.156
+503 L 0.397 certified 1.963
+504 L 0.516 certified 2.080
+505 L 0.338 certified 1.889
+506 L 0.383 certified 1.941
+507 L 0.704 certified 2.253
+508 L 0.362 certified 1.935
+509 L 0.498 certified 2.082
+510 L 0.600 certified 2.197
+511 L 0.433 certified 1.999
+512 L 0.641 certified 2.200
+513 L 0.387 certified 1.954
+514 L 0.322 certified 1.900
+515 L 0.440 certified 2.014
+516 L 0.388 certified 1.970
+517 L 0.545 certified 2.108
+518 L 0.431 certified 2.002
+519 L 0.439 certified 2.019
+520 L 0.478 certified 2.079
+521 L 0.585 certified 2.174
+522 L 0.540 certified 2.093
+523 L 0.482 certified 2.231
+524 L 0.405 certified 1.965
+525 L 0.656 certified 2.237
+526 L 0.429 certified 2.006
+527 L 0.488 certified 2.050
+528 L 0.751 certified 2.316
+529 L 0.630 certified 2.241
+530 L 0.424 certified 1.999
+531 L 0.381 certified 1.987
+532 L 0.327 certified 1.922
+533 L 0.321 certified 1.894
+534 L 0.392 certified 1.956
+535 L 0.396 certified 1.960
+536 L 0.517 certified 2.105
+537 L 0.410 certified 1.973
+538 L 0.440 certified 2.000
+539 L 0.398 certified 1.982
+540 L 0.813 certified 3.967
+541 L 0.942 certified 4.101
+542 L 1.539 certified 4.731
+543 L 0.819 certified 3.952
+544 L 1.249 certified 4.393
+545 L 1.054 certified 4.248
+546 L 1.018 certified 4.172
+547 L 1.403 certified 4.634
+548 L 1.074 certified 4.293
+549 L 0.986 certified 4.153
+550 L 1.661 certified 4.816
+551 L 1.088 certified 4.216
+552 L 0.787 certified 3.957
+553 L 1.155 certified 4.273
+554 L 1.041 certified 4.238
+555 L 1.010 certified 4.197
+556 L 1.984 certified 5.294
+557 L 0.978 certified 4.121
+558 L 1.535 certified 4.746
+559 L 1.133 certified 4.286
+560 L 0.985 certified 4.136
+561 L 1.494 certified 4.675
+562 L 0.697 certified 3.846
+563 L 1.077 certified 4.146
+564 L 1.932 certified 5.123
+565 L 1.259 certified 4.366
+566 L 1.134 certified 4.269
+567 L 1.090 certified 4.257
+568 L 1.688 certified 4.837
+569 L 1.601 certified 4.794
+570 L 1.096 certified 4.253
+571 L 1.050 certified 4.169
+572 L 1.044 certified 4.195
+573 L 1.029 certified 4.290
+574 L 0.809 certified 4.055
+575 L 0.731 certified 3.887
+576 L 1.012 certified 4.156
+577 L 1.077 certified 4.223
+578 L 1.128 certified 4.292
+579 L 1.138 certified 4.253
+580 L 6.531 certified 17.086
+581 L 9.391 certified 20.857
+582 L 11.763 certified 22.025
+583 L 10.254 certified 20.924
+584 L 5.006 certified 15.394
+585 L 7.186 certified 17.227
+586 L 9.168 certified 19.626
+587 L 8.490 certified 18.674
+588 L 6.959 certified 17.411
+589 L 6.116 certified 16.565
+590 L 11.036 certified 21.547
+591 L 6.267 certified 16.742
+592 L 9.954 certified 20.442
+593 L 6.786 certified 17.359
+594 L 9.966 certified 20.049
+595 L 10.279 certified 20.960
+596 L 5.876 certified 16.395
+597 L 7.872 certified 18.175
+598 L 9.544 certified 19.918
+599 L 8.050 certified 18.448
+600 L 6.166 certified 16.676
+601 L 11.696 certified 22.092
+602 L 6.522 certified 16.768
+603 L 12.560 certified 22.880
+604 L 5.861 certified 16.135
+605 L 8.888 certified 19.651
+606 L 13.541 certified 24.024
+607 L 9.268 certified 19.726
+608 L 5.826 certified 16.255
+609 L 6.479 certified 17.124
+610 L 8.369 certified 18.732
+611 L 9.162 certified 19.700
+612 L 9.674 certified 20.407
+613 L 9.741 certified 19.980
+614 L 10.288 certified 20.844
+615 L 8.014 certified 18.305
+616 L 7.006 certified 17.561
+617 L 6.353 certified 16.810
+618 L 7.968 certified 18.381
+619 L 10.525 certified 20.823
+620 V 0.041
+621 V 0.042
+622 V 0.042
+623 V 0.041
+624 V 0.041
+625 V 0.043
+626 V 0.042
+627 V 0.042
+628 V 0.041
+629 V 0.042
+630 V 0.042
+631 V 0.041
+632 V 0.041
+633 V 0.041
+634 V 0.042
+635 V 0.042
+636 V 0.041
+637 V 0.041
+638 V 0.041
+639 V 0.041
+640 V 0.041
+641 V 0.041
+642 V 0.041
+643 V 0.041
+644 V 0.041
+645 V 0.041
+646 V 0.041
+647 V 0.041
+648 V 0.041
+649 V 0.042
+650 V 0.041
+651 V 0.042
+652 V 0.042
+653 V 0.041
+654 V 0.041
+655 V 0.042
+656 V 0.042
+657 V 0.041
+658 V 0.041
+659 V 0.041
+660 V 0.041
+661 V 0.041
+662 V 0.042
+663 V 0.041
+664 V 0.042
+665 V 0.042
+666 V 0.041
+667 V 0.041
+668 V 0.042
+669 V 0.041
+670 V 0.041
+671 V 0.041
+672 V 0.041
+673 V 0.041
+674 V 0.042
+675 V 0.041
+676 V 0.041
+677 V 0.042
+678 V 0.041
+679 V 0.041
+680 V 0.041
+681 V 0.041
+682 V 0.042
+683 V 0.042
+684 V 0.042
+685 V 0.041
+686 V 0.041
+687 V 0.041
+688 V 0.041
+689 V 0.043
+690 V 0.041
+691 V 0.041
+692 V 0.041
+693 V 0.042
+694 V 0.042
+695 V 0.042
+696 V 0.041
+697 V 0.042
+698 V 0.041
+699 V 0.041
+700 V 0.041
+701 V 0.043
+702 V 0.041
+703 V 0.042
+704 V 0.041
+705 V 0.042
+706 V 0.042
+707 V 0.042
+708 V 0.043
+709 V 0.043
+710 V 0.042
+711 V 0.042
+712 V 0.042
+713 V 0.042
+714 V 0.042
+715 V 0.042
+716 V 0.041
+717 V 0.042
+718 V 0.041
+719 V 0.042
+720 V 0.041
+721 V 0.042
+722 V 0.041
+723 V 0.042
+724 V 0.042
+725 V 0.041
+726 V 0.042
+727 V 0.042
+728 V 0.042
+729 V 0.041
+730 V 0.041
+731 V 0.041
+732 V 0.042
+733 V 0.041
+734 V 0.041
+735 V 0.042
+736 V 0.042
+737 V 0.041
+738 V 0.042
+739 V 0.043
+740 V 0.042
+741 V 0.042
+742 V 0.043
+743 V 0.042
+744 V 0.042
+745 V 0.042
+746 V 0.042
+747 V 0.042
+748 V 0.042
+749 V 0.042
+750 V 0.042
+751 V 0.042
+752 V 0.042
+753 V 0.044
+754 V 0.042
+755 V 0.042
+756 V 0.042
+757 V 0.042
+758 V 0.043
+759 V 0.043
+760 V 0.042
+761 V 0.043
+762 V 0.042
+763 V 0.045
+764 V 0.041
+765 V 0.042
+766 V 0.042
+767 V 0.042
+768 V 0.041
+769 V 0.041
+770 V 0.041
+771 V 0.042
+772 V 0.042
+773 V 0.041
+774 V 0.042
+775 V 0.042
+776 V 0.042
+777 V 0.042
+778 V 0.041
+779 V 0.041
+780 V 0.042
+781 V 0.042
+782 V 0.042
+783 V 0.041
+784 V 0.042
+785 V 0.042
+786 V 0.042
+787 V 0.042
+788 V 0.041
+789 V 0.042
+790 V 0.041
+791 V 0.042
+792 V 0.042
+793 V 0.042
+794 V 0.042
+795 V 0.042
+796 V 0.041
+797 V 0.042
+798 V 0.041
+799 V 0.042
+800 V 0.042
+801 V 0.073
+802 V 0.073
+803 V 0.077
+804 V 0.078
+805 V 0.073
+806 V 0.072
+807 V 0.078
+808 V 0.077
+809 V 0.077
+810 V 0.078
+811 V 0.080
+812 V 0.069
+813 V 0.043
+814 V 0.041
+815 V 0.042
+816 V 0.042
+817 V 0.042
+818 V 0.044
+819 V 0.043
+820 V 0.042
+821 V 0.043
+822 V 0.043
+823 V 0.042
+824 V 0.044
+825 V 0.041
+826 V 0.041
+827 V 0.041
+828 V 0.042
+829 V 0.041
+830 V 0.042
+831 V 0.042
+832 V 0.041
+833 V 0.041
+834 V 0.041
+835 V 0.042
+836 V 0.042
+837 V 0.041
+838 V 0.041
+839 V 0.042
+840 V 0.042
+841 V 0.042
+842 V 0.042
+843 V 0.042
+844 V 0.042
+845 V 0.042
+846 V 0.041
+847 V 0.041
+848 V 0.042
+849 V 0.042
+850 V 0.043
+851 V 0.041
+852 V 0.042
+853 V 0.043
+854 V 0.041
+855 V 0.041
+856 V 0.042
+857 V 0.041
+858 V 0.041
+859 V 0.074
+860 V 0.077
+861 V 0.077
+LP cases 420 per-query median 1.526 us max 24.905 us
+LP+CERT cases 410 per-query median 5.333 us max 65.727 us
+VERTEX cases 442 per-query median 0.042 us max 41.591 us
