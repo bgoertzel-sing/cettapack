@@ -39,7 +39,7 @@ def run_case(c):
 
 
 def main(paths):
-    agg = {"cases": 0, "queries": 0, "fail": 0, "status_mismatch": 0, "worst_gap": 0.0, "narrower": 0,
+    agg = {"cases": 0, "queries": 0, "fail": 0, "status_mismatch": 0, "worst_gap": 0.0, "worst_gap_lp": 0.0, "worst_gap_vertex": 0.0, "narrower": 0,
            "raw_worst_gap": 0.0, "raw_narrower": 0, "recheck_ends": 0, "recheck_failed": 0, "infeasible": 0,
            "evidence_zero": 0, "overcommit": 0, "suite_queries": 0, "suite_unsound": 0,
            "suite_worst_excess": 0.0, "oracle_vs_suite_exact_mismatch": 0, "oracle_vs_suite_float_worst": 0.0, "independent_unsound": 0, "C_infeasible_flag_mismatch": 0}
@@ -69,6 +69,8 @@ def main(paths):
                 gap = max(float(abs(F(lo) - L)), float(abs(F(hi) - U)))
                 rgap = max(float(abs(F(rlo) - L)), float(abs(F(rhi) - U)))
                 agg["worst_gap"] = max(agg["worst_gap"], gap)
+                kk = "worst_gap_" + c["kind"]
+                agg[kk] = max(agg[kk], gap)
                 agg["raw_worst_gap"] = max(agg["raw_worst_gap"], rgap)
                 narrow = F(lo) > L or F(hi) < U
                 agg["narrower"] += narrow

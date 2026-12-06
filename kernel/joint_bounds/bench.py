@@ -52,6 +52,7 @@ def timed(fn, reps=1):
 def main(outdir, paths):
     os.makedirs(outdir, exist_ok=True)
     rows = {"rational_lp": [], "recheck": [], "rational_vertex": []}
+    per = open(os.path.join(outdir, "py_cases.jsonl"), "w")
     with open(os.path.join(outdir, "cases.txt"), "w") as f:
         for path in paths:
             for line in open(path):
@@ -65,12 +66,16 @@ def main(outdir, paths):
                         rows["rational_lp"].append(t)
                     st, lay, res = jb.lp(W, cons, ev, c["queries"])
                     for q, r in zip(c["queries"], res):
-                        _, t = timed(lambda: recheck.certify(W, cons, ev, q, lay, r))
-                        rows["recheck"].append(t)
+                        _, t2 = timed(lambda: recheck.certify(W, cons, ev, q, lay, r))
+                        rows["recheck"].append(t2)
+                    per.write(json.dumps({"id": c["id"], "kind": "lp", "rational_lp_us": 1e6 * t, "py_recheck_us": 1e6 * t2,
+                                          "worlds": W, "constraints": len(cons), "pivots": res[0]["pivots"]}) + "\n")
                 else:
                     f.write(dump_vertex(c) + "\n")
                     _, t = timed(lambda: vertex_exact.bounds(c, interior=0))
                     rows["rational_vertex"].append(t / len(c["queries"]))
+                    per.write(json.dumps({"id": c["id"], "kind": "vertex", "rational_vertex_us": 1e6 * t / len(c["queries"]),
+                                          "worlds": 1 << c["n"], "K": len(c["branches"])}) + "\n")
     summary = {k: {"n": len(v), "median_us": round(1e6 * statistics.median(v), 1), "max_us": round(1e6 * max(v), 1)}
                for k, v in rows.items() if v}
     print(json.dumps(summary))
