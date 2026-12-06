@@ -4,7 +4,7 @@ The order asked how many of the 91 suite ids that are TV-exact in the exporter a
 
 Of the 41 ids not served, 18 are in files the router keeps on the chainer for cost, because the replay is not faster than the capture. 18 are in five files whose replay printed something the plain program does not. In base_rate_cache, query_materialize, forward_backward_compose and or_inversion, a query answered natively skips a side effect that a later chainer query depends on. forward_incremental_base_rates fails its own assertion on the chainer. The remaining 5 are as follows. Two are in deductionrevision, which has no proof facts, so no native answer is possible. Two are constant-proof queries, which are kept on the chainer by design. One is refused by the closed-query check because its proof form differs. The slowest step is now the cold capture run, about one full chainer run per program version (59.8 s of 76 s of cold time on the 40 files). I propose replacing it by serving the first run's output from the capture itself. Started from cettapack main 1217669 (P2B merged).
 
-Branch hive/t-2026-12-06-cettapack-sc-p2c-live, head given in the push line below. Evidence: evidence/p2c-2026-12-06/ (README.md). Design: docs/p2c-live-router.md.
+Branch hive/t-2026-12-06-cettapack-sc-p2c-live. The evidence commit is d037a4b, and a later commit adds only this push note. origin/main is an ancestor. I could not push the branch: this host has no GitHub credentials, and git push failed with "could not read Username". The order says no push is needed, so the branch is committed locally in wt/p2c. Evidence: evidence/p2c-2026-12-06/ (README.md). Design: docs/p2c-live-router.md.
 
 ## What changed (commits on the branch, oldest first)
 
