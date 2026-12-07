@@ -11,13 +11,28 @@ The DAG file (kb.dag), the map (kb.map) and the registry are read as data, to bi
 
 usage: p3a_replay.py CERT [--dag F] [--map F] [--registry F] [--override F] [--tvlib F] [--decl F] [--manifest F]
                           [--entry DIR] [--replay F] [--served-out F] [--use closed|open] [--json]
+                          [--coverage replay|all] [--refs served,chainer|none]
        --entry DIR = --dag DIR/kb.dag --map DIR/kb.map --decl DIR/decl.json --manifest DIR/manifest.json
+P3B (t-2026-12-07-cettapack-sc-p3b-cert-coverage-fixtures):
+  coverage   the certificate must hold a record for every DAG root of every query the pack serves natively. The list of
+             those queries is read here, from the residual replay file itself (--replay; its hash is the certificate's
+             residual): every (pln-qi STEPS KB NK PAT STMT PS) and (pln-qi-eff RQ G LAST EFFS STEPS KB NK PAT STMT PS) call
+             in it, parsed by this file's own s-expression reader, bound to a DAG query through kb.map (NK and STMT).
+             --coverage all (packs served without a router replay: w1/w3/w4, brag) requires every query of kb.dag.
+             The full context needs one of the two (--coverage replay is the default when --replay is given);
+             without either the verdict is CONTEXT_MISSING. A query absent from the certificate -> COVERAGE_MISSING.
+  references every non-empty certified answer must carry both references, 'served' (what the router printed from the
+             kernel) and 'chainer' (the chainer's value); a missing one is REFERENCE_MISSING, not a skipped comparison.
+             --refs none disables this for diagnostics only (never in the router or an acceptance run).
+  --empty-proofs skip (diagnostic, for packs the router does not serve natively, e.g. w2): an empty child of X or R (an
+             inversion found inconsistent) is no proof and is skipped, and an inconsistent V/W inversion needs no premise
+             value. Default: reject (EMPTY_CHILD), as in P3A; the router never passes this option.
 prints a verdict line:
        P3A_REPLAY ACCEPT answers=N nodes=M ms=T            exit 0
        P3A_REPLAY REJECT reason=CODE where=... detail=...  exit 1     (the first failing check; checks run in a fixed order)
 reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMATCH RESIDUAL_MISMATCH METRIC_INVALID
               RULE_ID_MISMATCH SCOPE_VIOLATION DAG_MISMATCH FOLD_ORDER SIDE_CONDITION_MISSING SIDE_CONDITION_FALSE
-              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH CONTEXT_MISSING
+              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH CONTEXT_MISSING COVERAGE_MISSING REFERENCE_MISSING
 --standalone: recompute from the certificate alone (no DAG, registry or dependency files): TVs, side conditions and the
        P9/KB order rules are checked; rule IDs, scopes against the registry, dependency hashes and the DAG binding of
        DAG-ordered folds are not. The router and every acceptance run use the full context.
@@ -25,6 +40,7 @@ reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMA
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import time
@@ -291,7 +307,7 @@ def required_side(op):
     return req
 
 
-def evaluate(node, val):
+def evaluate(node, val, skip_empty=False):
     """node: the certified record; val: child id -> (tv or None for empty). Returns (tv or None, side facts)."""
     op, ch, p = node['op'], node['ch'], [fx(x) for x in node['p']]
     kids = [val[child] for child in ch]
@@ -301,6 +317,25 @@ def evaluate(node, val):
     if op in ('G', 'J'):
         if kids[0] is None:
             return None, side
+    elif skip_empty and op in ('X', 'R'):
+        # p3b (--empty-proofs skip, diagnostic for non-native packs such as w2; the router keeps the default, reject):
+        # X and R fold over the proofs of one atom; an empty child (an inversion found inconsistent) is no proof
+        # (CTVInversionFormula gives (empty), so the rule produces nothing): it is skipped; no proof at all = empty
+        kids = [k for k in kids if k is not None]
+        if not kids:
+            return None, side
+    elif skip_empty and op in ('V', 'W') and kids[0] is None:
+        # p3b: the inversion's consistency depends only on its constants; if it is inconsistent the node is empty and the
+        # premise is never used (CTVInversionFormula -> (empty) before modus ponens), so an empty premise is not an error
+        rate_a, rate_b = (p[0], p[1]), (p[2], p[3])
+        implication = implication_ctv(rate_a, rate_b, (p[4], p[5]))[0] if op == 'W' else ((p[4], p[5]), (p[6], p[7]))
+        inv, facts = ctv_inversion(rate_a, rate_b, implication)
+        if inv is not None:
+            raise Reject('EMPTY_CHILD', 'node %s' % node['id'], 'op %s: consistent inversion over an empty premise' % op)
+        side.update(facts)
+        if op == 'W':
+            side['hneg.a_full'] = implication_ctv(rate_a, rate_b, (p[4], p[5]))[1]
+        return None, side
     elif op != 'L' and any(k is None for k in kids):
         raise Reject('EMPTY_CHILD', 'node %s' % node['id'],
                      'op %s has an empty child: the reference semantics gives no value for it' % op)
@@ -328,7 +363,7 @@ def evaluate(node, val):
             steps.append(z)
         side['rev.zero_count_step'] = steps
         return acc, side
-    if op == 'X':
+    if op == 'X':                                    # max.choice: the position among the non-empty children
         best, choice = kids[0], 0
         for j, k in enumerate(kids[1:], 1):
             if k[1] > best[1]:
@@ -522,6 +557,12 @@ def phase(name, t):
 
 def check(cert, ctx):
     tp = time.perf_counter()
+    refs = ctx.get('refs', 'served,chainer')
+    if isinstance(refs, str):
+        refs = () if refs == 'none' or ctx.get('standalone') else tuple(x for x in refs.split(',') if x)
+    if any(x not in ('served', 'chainer') for x in refs):
+        raise Reject('SCHEMA_INVALID', 'argv', 'unknown reference kind in %r' % (refs,))
+    ctx['refs'] = refs
     if not ctx.get('standalone'):
         for key in ('dag', 'map', 'registry', 'tvlib'):
             if not ctx.get(key):
@@ -684,6 +725,10 @@ def check(cert, ctx):
                 fold_order_rule(n, byid, 'q%s node %s' % (a['qi'], n['id']))
 
     tp = phase('dag_order', tp)
+    # 7b. coverage (P3B): the native queries come from the replay file (or every DAG query), never from the certificate
+    if not ctx.get('standalone'):
+        coverage(cert, ctx)
+    tp = phase('coverage', tp)
     # 8 + 9. recompute every node in the certified order from the leaves: side conditions (present, and equal to the
     #    recomputed branch), then the value (bit-exact against the certified witness), then the answer
     nn = 0
@@ -702,7 +747,7 @@ def check(cert, ctx):
             for name in req:
                 if name not in side:
                     raise Reject('SIDE_CONDITION_MISSING', '%s node %s' % (where, n['id']), '%s (op %s)' % (name, n['op']))
-            tv, got = evaluate(n, val)
+            tv, got = evaluate(n, val, ctx.get('empty_proofs') == 'skip')
             for name in req:
                 if name in got and got[name] != side[name]:
                     raise Reject('SIDE_CONDITION_FALSE', '%s node %s' % (where, n['id']), '%s certified %r, recomputed %r' % (name, side[name], got[name]))
@@ -726,6 +771,8 @@ def check(cert, ctx):
                 raise Reject('TV_MISMATCH', where, 'answer recomputed %s, certified %s' % (show(root), a['tv']))
             for src in ('served', 'chainer'):
                 ref = a.get(src)
+                if ref is None and src in ctx.get('refs', ()):
+                    raise Reject('REFERENCE_MISSING', where, 'no %s reference: the comparison is required, not optional' % src)
                 if ref and not tv_same(root, (fx(ref['tv'][0]), fx(ref['tv'][1]))):
                     raise Reject('TV_MISMATCH', where, '%s value (%s) %s != recomputed %s' % (src, ref.get('src'), ref['tv'], show(root)))
         flags = a['query_roots']
@@ -747,6 +794,121 @@ def check(cert, ctx):
                 raise Reject('ANSWER_LIST_MISMATCH', 'answer q%s' % a['qi'], 'root %s emptiness flag differs from its record' % r)
     phase('recompute', tp)
     return nn
+
+
+# ---------------------------------------------------------------- coverage (P3B): which queries the pack serves natively
+# TOKEN: a comment, a string, a parenthesis or an atom. CALL_START: a comment, a string, or the parenthesis that opens a
+# native call; comments and strings are matched whole, so that a call written inside one is never taken for a call
+TOKEN, CALL_START = (re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\(|\)|[^\s()";]+'),
+                     re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\((?=(?:pln-qi|pln-qi-eff)[\s()])'))
+
+
+def sexp_at(text, pos):
+    """the s-expression that starts at text[pos] == '(' (a list of atoms and lists; strings kept as atoms)"""
+    stack = [[]]
+    for m in TOKEN.finditer(text, pos):
+        t = m.group(0)
+        if t[0] == ';':
+            continue
+        if t == '(':
+            stack.append([])
+        elif t == ')':
+            if len(stack) < 2:
+                raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ) in the replay file at %d' % m.start())
+            done = stack.pop()
+            stack[-1].append(done)
+            if len(stack) == 1:
+                return done
+        else:
+            stack[-1].append(t)
+    raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ( in the replay file at %d' % pos)
+
+
+def sexp_read(text):
+    """the first form of a text (a kb.map statement), as a one-element list"""
+    for m in TOKEN.finditer(text):
+        t = m.group(0)
+        if t[0] == ';':
+            continue
+        if t == ')':
+            raise Reject('COVERAGE_MISSING', 'map', 'unbalanced ) in a statement')
+        return [sexp_at(text, m.start()) if t == '(' else t]
+    return ['']
+
+
+def sexp_show(form):
+    """canonical text of a parsed form: atoms as read, one space between the elements of a list"""
+    if isinstance(form, str):
+        return form
+    parts = []
+    for element in form:
+        parts.append(sexp_show(element))
+    return '(%s)' % ' '.join(parts)
+
+
+# argument positions of NK and STMT in the two native call forms of the router's replay programs
+NATIVE_CALLS = {'pln-qi': (7, 3, 5), 'pln-qi-eff': (11, 7, 9)}
+
+
+def native_calls(text):
+    """every (pln-qi ..) / (pln-qi-eff ..) call in the replay text with a concrete NK (the definitions of these functions
+    have the variable $nk there), outside comments and strings; a call nested in another form counts too"""
+    out = []
+    for m in CALL_START.finditer(text):
+        if m.group(0) != '(':
+            continue
+        x = sexp_at(text, m.start())
+        size, at_nk, at_stmt = NATIVE_CALLS[x[0]]
+        if len(x) != size:
+            raise Reject('COVERAGE_MISSING', 'replay', '%s call with %d fields: %s' % (x[0], len(x), sexp_show(x)[:120]))
+        nk, stmt = x[at_nk], x[at_stmt]
+        if isinstance(nk, str) and nk.startswith('$'):
+            continue
+        out.append((x[0], nk, sexp_show(stmt)))
+    return out
+
+
+def coverage(cert, ctx):
+    """every root of every natively served query has a certified record (the records themselves are checked above)"""
+    mode = ctx.get('coverage') or ('replay' if ctx.get('replay') else None)
+    if mode not in ('replay', 'all'):
+        raise Reject('CONTEXT_MISSING', 'coverage', 'the full context needs --replay (or --coverage all): which queries are native')
+    dag, dq = parse_dag(ctx['dag'])
+    _labels, mq = parse_map(ctx['map'])
+    if mode == 'all':
+        required = sorted(dq)
+    else:
+        if not ctx.get('replay') or not os.path.exists(ctx['replay']):
+            raise Reject('CONTEXT_MISSING', 'replay', '--coverage replay needs the replay file')
+        if pack_residual(cert) != file_sha(ctx['replay']):
+            raise Reject('RESIDUAL_MISMATCH', 'replay', 'coverage is read from a replay file the certificate does not bind')
+        with open(ctx['replay'], errors='replace') as f:
+            calls = native_calls(f.read())
+        by_nk = {}
+        for qi, (nk, stmt) in mq.items():
+            by_nk.setdefault(nk, []).append((qi, stmt))
+        required = []
+        for head, nk, stmt in calls:
+            hits = by_nk.get(nk, [])
+            if not hits:
+                raise Reject('COVERAGE_MISSING', 'replay %s' % nk, 'served natively (%s) but the pack has no such query' % head)
+            match = [qi for qi, st in hits if sexp_show(sexp_read(st)[0]) == stmt]
+            if len(match) != 1:
+                raise Reject('COVERAGE_MISSING', 'replay %s' % nk, 'statement %s does not bind one pack query' % stmt[:80])
+            required.append(match[0])
+    have = {(a['qi'], a['root']) for a in cert['answers']}
+    for qi in sorted(set(required)):
+        if qi not in dq:
+            raise Reject('COVERAGE_MISSING', 'q%s' % qi, 'a native query with no DAG query line')
+        for root in dq[qi]:
+            if (qi, root) not in have:
+                raise Reject('COVERAGE_MISSING', 'q%s root %s' % (qi, root),
+                             'the pack serves this query natively (%s) and the certificate has no record for it' % mode)
+    ctx['covered'] = len(set(required))
+
+
+def pack_residual(cert):
+    return (cert.get('pack', {}).get('residual') or {}).get('replay')
 
 
 def fold_order_rule(n, byid, where):
@@ -802,10 +964,20 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    line, rc = run(argv)
+    print(line)
+    return rc
+
+
+def run(argv):
+    """one check, as the command line gives it: (the verdict line, the exit code). The long-lived checker
+    (p3b_checkd.py) calls exactly this per request; nothing is kept between calls but the imported code."""
+    PHASES.clear()
     path = argv[1]
     ctx = {}
     keys = {'--dag': 'dag', '--map': 'map', '--registry': 'registry', '--override': 'override', '--tvlib': 'tvlib',
-            '--decl': 'decl', '--manifest': 'manifest', '--replay': 'replay', '--served-out': 'served_out', '--use': 'use'}
+            '--decl': 'decl', '--manifest': 'manifest', '--replay': 'replay', '--served-out': 'served_out', '--use': 'use',
+            '--coverage': 'coverage', '--refs': 'refs', '--empty-proofs': 'empty_proofs'}
     as_json = False
     i = 2
     while i < len(argv):
@@ -819,8 +991,7 @@ def main(argv):
             i += 1
             continue
         if i + 1 >= len(argv) or (k not in keys and k != '--entry'):
-            print('P3A_REPLAY REJECT reason=SCHEMA_INVALID where=argv detail=bad_option_%s' % k)
-            return 2
+            return 'P3A_REPLAY REJECT reason=SCHEMA_INVALID where=argv detail=bad_option_%s' % k, 2
         if k == '--entry':
             for key, fn in (('dag', 'kb.dag'), ('map', 'kb.map'), ('decl', 'decl.json'), ('manifest', 'manifest.json')):
                 ctx[key] = os.path.join(argv[i + 1], fn)
@@ -837,8 +1008,8 @@ def main(argv):
         if os.environ.get('P3A_PROFILE'):   # phase times (ms) to stderr: load = read + parse the JSON, check = the rest
             sys.stderr.write('P3A_PROFILE replay load_ms=%.2f %s\n' % ((t1 - t0) * 1000.0, ' '.join('%s_ms=%.2f' % kv for kv in PHASES.items())))
         v = 'ACCEPT_STANDALONE' if ctx.get('standalone') else 'ACCEPT'   # standalone is never an acceptance (exit 3)
-        out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2)}
-        line = 'P3A_REPLAY %s answers=%d nodes=%d ms=%.1f' % (v, out['answers'], nn, ms)
+        out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2), 'covered': ctx.get('covered', -1)}
+        line = 'P3A_REPLAY %s answers=%d nodes=%d covered=%d ms=%.1f' % (v, out['answers'], nn, out['covered'], ms)
         rc = 3 if ctx.get('standalone') else 0
     except Reject as e:
         ms = (time.perf_counter() - t0) * 1000.0
@@ -850,8 +1021,7 @@ def main(argv):
         out = {'verdict': 'REJECT', 'reason': 'SCHEMA_INVALID', 'where': 'parse', 'detail': repr(e), 'ms': round(ms, 2)}
         line = 'P3A_REPLAY REJECT reason=SCHEMA_INVALID where=parse detail=%s ms=%.1f' % (repr(e).replace(' ', '_')[:200], ms)
         rc = 1
-    print(json.dumps(out, sort_keys=True) if as_json else line)
-    return rc
+    return (json.dumps(out, sort_keys=True) if as_json else line), rc
 
 
 if __name__ == '__main__':

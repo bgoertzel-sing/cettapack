@@ -1,0 +1,53 @@
+seed	pack	drop	expected	verdict
+review_0	e2e_direct	review: e2e_direct query 0 (1 records dropped)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_8 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.3
+review_1	e2e_existential_residual	review: e2e_existential_residual query 1 (1 records dropped)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q1_root_9 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.8
+review_2	e2e_direct	review: every answer of e2e_direct (3 records dropped)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_8 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.9
+own_00_one	e2e_machine_failure_inversion	drop q1 (1 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q1_root_12 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.4
+own_01_last	e2e_query_materialize	drop q2 (1 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q2_root_7 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.0
+own_02_all	e2e_existential_residual	drop q0,1,2,3,4 (5 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_1 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.2
+own_03_binder	e2e_machine_failure_inversion	drop q2 (1 records), binder removed and signature re-hashed	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q2_root_18 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.4
+own_04_dup	e2e_idealized_confidence	drop q0 (1 records), record count kept by repeating another query	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_3 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.0
+own_05_one	e2e_query_adds	drop q3 (1 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q3_root_7 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.2
+own_06_eff	e2e_foldall_merged_outputs	drop q0 (1 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_3 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.7
+own_07_binder_all	e2e_raveninduction_implication_pettachainer	drop q0 (2 records), binders removed and signature re-hashed	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_5 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.7
+own_08_two	e2e_query_materialize	drop q1,0 (2 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_2 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.8
+own_09_first	e2e_base_rate_cache	drop q0 (1 records)	REJECT COVERAGE_MISSING	P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_7 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.5
+null	e2e_base_rate_cache	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=3 nodes=18 covered=3 ms=1.9
+null	e2e_best_first_runtime	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=1.3
+null	e2e_deductionrevision	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=0.9
+null	e2e_direct	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=3 nodes=29 covered=3 ms=1.6
+null	e2e_direct_compound_fact	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=1 covered=1 ms=0.7
+null	e2e_evidence_semantics	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=0.6
+null	e2e_existential_residual	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=5 nodes=46 covered=5 ms=2.3
+null	e2e_experimental_toothbrush_member	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=15 covered=1 ms=1.3
+null	e2e_explicit_exists	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=6 covered=2 ms=1.9
+null	e2e_foldall_merged_outputs	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=4 covered=1 ms=0.9
+null	e2e_forward_backward_compose	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=7 covered=2 ms=2.1
+null	e2e_frontier_pooling	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=5 nodes=16 covered=5 ms=1.7
+null	e2e_idealized_confidence	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=9 covered=2 ms=1.1
+null	e2e_implication_inversion	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=8 covered=1 ms=1.1
+null	e2e_implication_premise	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=4 covered=2 ms=1.4
+null	e2e_inheritance_aggregate_cycle	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=3 covered=1 ms=0.9
+null	e2e_lifting_merge	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=5 covered=1 ms=1.3
+null	e2e_logic_config	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=4 nodes=9 covered=4 ms=1.7
+null	e2e_machine_failure_inversion	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=4 nodes=22 covered=4 ms=1.7
+null	e2e_math	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=4 covered=1 ms=1.0
+null	e2e_member_compat	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=1 covered=1 ms=0.8
+null	e2e_merged_subgoal_rule_application	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=7 covered=1 ms=1.1
+null	e2e_module_boundaries	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=1 covered=1 ms=0.7
+null	e2e_nary_conjuction	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=4 covered=1 ms=0.8
+null	e2e_negated_evidence_merge	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=2 covered=1 ms=0.9
+null	e2e_negated_facts	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=0.6
+null	e2e_numeric_pattern_dist	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=0.8
+null	e2e_or_inversion_conditioned_merge	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=3 covered=1 ms=1.0
+null	e2e_py_acceptance_s10_t2	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=36 covered=1 ms=2.2
+null	e2e_py_acceptance_s10_t3	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=36 covered=1 ms=2.2
+null	e2e_query_adds	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=5 nodes=14 covered=5 ms=1.4
+null	e2e_query_compute_in_compound	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=10 covered=1 ms=1.2
+null	e2e_query_materialize	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=3 nodes=8 covered=3 ms=1.2
+null	e2e_raveninduction	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=6 covered=1 ms=1.1
+null	e2e_raveninduction_implication_pettachainer	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=2 nodes=12 covered=1 ms=1.3
+null	e2e_smokes	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=8 covered=1 ms=1.2
+null	e2e_test	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=4 nodes=10 covered=4 ms=1.7
+null	e2e_toothbrush	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=16 covered=1 ms=1.3
+null	e2e_var_head	unmodified	ACCEPT	P3A_REPLAY ACCEPT answers=1 nodes=2 covered=1 ms=0.9

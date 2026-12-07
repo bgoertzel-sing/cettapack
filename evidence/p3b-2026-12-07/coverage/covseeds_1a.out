@@ -1,0 +1,13 @@
+COVSEED_1A direct drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_8 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.3
+COVSEED_1A direct drop all q[0, 1, 2] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_8 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.9
+COVSEED_1A existential_residual drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_1 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.9
+COVSEED_1A existential_residual drop all q[0, 1, 2, 3, 4] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_1 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.2
+COVSEED_1A machine_failure_inversion drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_5 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.3
+COVSEED_1A machine_failure_inversion drop all q[0, 1, 2, 3] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_5 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=1.0
+COVSEED_1A raveninduction drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_5 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.7
+COVSEED_1A raveninduction_implication_pettachainer drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_5 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.8
+COVSEED_1A s0_w3_benchgen drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_52 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=15.8
+COVSEED_1A s0_w3_benchgen drop all q[0, 1, 2] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_52 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=14.0
+COVSEED_1A smokes drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_7 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.8
+COVSEED_1A toothbrush drop one q[0] | P3A_REPLAY REJECT reason=COVERAGE_MISSING where=q0_root_15 detail=the_pack_serves_this_query_natively_(replay)_and_the_certificate_has_no_record_for_it ms=0.8
+COVSEED_1A_VERDICT seeds=12 rejected_coverage=12

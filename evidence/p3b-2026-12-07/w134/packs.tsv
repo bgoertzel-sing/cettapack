@@ -1,0 +1,10 @@
+workload	example	emit	replay	emit_ms	replay_ms	certified_answers
+w1	deductionrevision	P3A_EMIT ok answers=3 nodes=18 empty_roots=0 ms=1.9	P3A_REPLAY ACCEPT answers=3 nodes=18 covered=2 ms=1.1	24	25	3
+w1	direct	P3A_EMIT ok answers=3 nodes=29 empty_roots=0 ms=2.0	P3A_REPLAY ACCEPT answers=3 nodes=29 covered=3 ms=1.4	26	26	3
+w1	machine_failure_inversion	P3A_EMIT ok answers=4 nodes=22 empty_roots=0 ms=2.1	P3A_REPLAY ACCEPT answers=4 nodes=22 covered=4 ms=1.4	27	27	4
+w1	raveninduction	P3A_EMIT ok answers=1 nodes=6 empty_roots=0 ms=1.3	P3A_REPLAY ACCEPT answers=1 nodes=6 covered=1 ms=0.8	25	24	1
+w1	raveninduction_implication_pettachainer	P3A_EMIT ok answers=2 nodes=12 empty_roots=0 ms=1.8	P3A_REPLAY ACCEPT answers=2 nodes=12 covered=1 ms=1.0	31	27	2
+w1	smokes	P3A_EMIT ok answers=1 nodes=8 empty_roots=0 ms=1.6	P3A_REPLAY ACCEPT answers=1 nodes=8 covered=1 ms=0.9	26	26	1
+w1	toothbrush	P3A_EMIT ok answers=1 nodes=16 empty_roots=0 ms=1.9	P3A_REPLAY ACCEPT answers=1 nodes=16 covered=1 ms=1.1	28	27	1
+w3	s0_w3_benchgen	P3A_EMIT ok answers=3 nodes=159 empty_roots=0 ms=4.7	P3A_REPLAY ACCEPT answers=3 nodes=159 covered=3 ms=5.1	30	30	3
+w4	s1_w4	P3A_EMIT ok answers=20 nodes=3220 empty_roots=0 ms=66.9	P3A_REPLAY ACCEPT answers=20 nodes=3220 covered=20 ms=74.4	94	101	20

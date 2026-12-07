@@ -1,0 +1,6 @@
+true
+(: smokesAnna (Inheritance Anna (IntSet smokes)) (STV 1.0 0.9))
+(: smokesEdward (Inheritance Edward (IntSet smokes)) (STV 1.0 0.9))
+(: (by friendSmokingRule (conjunction friendAnnaBob smokesAnna)) (Inheritance Bob (IntSet smokes)) (STV 0.4 0.8999997299393606))
+(: (by friendSmokingRule (conjunction friendAnnaFrank smokesAnna)) (Inheritance Frank (IntSet smokes)) (STV 0.4 0.8999997299393606))
+(partial 1 2)

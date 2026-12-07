@@ -1,0 +1,3 @@
+(fx ancilla clean exact-vs-rewrite (1 0 0 0) (1 0 0 0) 1)
+(fx ancilla dirty exact-vs-rewrite (1 0 0 1) (1 1 0 0) 2)
+(fx ancilla dirty-involution exact-vs-rewrite (1 1 0 0) (1 1 0 0) 2)

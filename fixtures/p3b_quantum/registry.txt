@@ -1,0 +1,15 @@
+# P3B quantum soundness fixtures: the rule registry of the rewrites the fixtures use, in P2H's registry format
+# (bench/sc1/contracts/registry.txt; read by p2h_decl.py's load_registry/derive). A fixture's residual is written as a
+# DAG in P2H's line format whose "ops" are these rewrites; p2h_decl.derive gives the pack declaration (contract, weight,
+# scope = meet of its rules, obs) and p2h_decl.covers is the load check, exactly as for a PLN pack.
+version p3b-quantum-registry-1
+default contract ordered-stream
+default weight counting
+rule gate * gate any exact gate application over integer amplitudes (a pure function of the input state)
+rule path-merge * signed-sum any the coherent sum of the paths that end in one basis state
+rule measure * measurement closed a measurement inside this program: the classical record is this program's
+rule anc-drop * clean-ancilla closed drop CX(a -> d) when the ancilla a is |0>: holds only where this program prepares a
+rule cxcx * involution any CX;CX = I on every state
+rule marg * product-of-marginals observation:marginals replace a joint state by the product of its marginals: equal only under the marginal readout
+rule phase-drop * global-phase observation:readout drop U = ZXZX (= -I): equal only up to a global phase, i.e. for a readout of this register
+rule minus-i * exact-identity any ZXZX = -I exactly (the phase kept)

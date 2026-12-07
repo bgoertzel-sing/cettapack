@@ -1,0 +1,2 @@
+(Inheritance Anna (IntSet smokes))
+(Inheritance Edward (IntSet smokes))

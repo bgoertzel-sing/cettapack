@@ -1,0 +1,17 @@
+chain start 2026-12-07T19:54:53Z head=3fe68a5 dirty=0 load=1.82 2.07 2.16
+pilot2 rc=0 19:56:14
+pre-suite load=2.60 2.30 2.24
+suite rep1 rc=0 20:13:20
+suite_x snapshot 724 files
+pre-1a load=2.92 3.02 2.85
+1a rc=0 20:32:09
+acc_x snapshot 220 files
+flagsoff same rc=0 20:32:54
+flagsoff maint rc=0 20:33:39
+p2h fixtures rc=0 20:34:02
+quantum fixtures rc=0 QFIX_VERDICT PASS cases=13 pass=13 checks_disabled=False
+quantum fixtures, checks disabled rc=1 QFIX_VERDICT FAIL cases=13 pass=7 checks_disabled=True
+partial-stream fixture rc=0 20:34:48
+joint_bounds rc=0
+joint rc=0
+CHAIN_DONE

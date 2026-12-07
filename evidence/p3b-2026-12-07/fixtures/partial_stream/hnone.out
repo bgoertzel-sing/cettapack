@@ -1,0 +1,3 @@
+true
+(: smokesAnna (Inheritance Anna (IntSet smokes)) (STV 1.0 0.9))
+(: smokesEdward (Inheritance Edward (IntSet smokes)) (STV 1.0 0.9))

@@ -1,0 +1,11 @@
+seed	pack	answer	dropped	verdict
+0	e2e_machine_failure_inversion	q2/0	served	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q2/0 detail=no_served_reference:_the_comparison_is_required,_not_optional ms=1.7
+1	e2e_query_adds	q0/0	chainer	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/0 detail=no_chainer_reference:_the_comparison_is_required,_not_optional ms=1.3
+2	e2e_query_compute_in_compound	q0/1	served	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/1 detail=no_served_reference:_the_comparison_is_required,_not_optional ms=1.1
+3	direct	q2/0	chainer	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q2/0 detail=no_chainer_reference:_the_comparison_is_required,_not_optional ms=1.7
+4	e2e_machine_failure_inversion	q1/0	served	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q1/0 detail=no_served_reference:_the_comparison_is_required,_not_optional ms=1.6
+5	raveninduction_implication_pettachainer	q0/1	chainer	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/1 detail=no_chainer_reference:_the_comparison_is_required,_not_optional ms=1.3
+6	raveninduction_implication_pettachainer	q0/1	served	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/1 detail=no_served_reference:_the_comparison_is_required,_not_optional ms=1.2
+7	machine_failure_inversion	q3/0	chainer	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q3/0 detail=no_chainer_reference:_the_comparison_is_required,_not_optional ms=1.7
+8	e2e_nary_conjuction	q0/0	served	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/0 detail=no_served_reference:_the_comparison_is_required,_not_optional ms=0.8
+9	e2e_direct	q0/0	chainer	P3A_REPLAY REJECT reason=REFERENCE_MISSING where=answer_q0/0 detail=no_chainer_reference:_the_comparison_is_required,_not_optional ms=1.5

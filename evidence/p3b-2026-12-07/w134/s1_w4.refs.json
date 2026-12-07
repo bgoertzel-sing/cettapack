@@ -1,0 +1,142 @@
+{
+ "0": [
+  [
+   1.0,
+   0.01594584762828262,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "1": [
+  [
+   1.0,
+   0.017349392211970783,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "2": [
+  [
+   1.0,
+   0.016238599126478567,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "3": [
+  [
+   1.0,
+   0.017220524664201455,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "4": [
+  [
+   1.0,
+   0.015252538128915076,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "5": [
+  [
+   1.0,
+   0.016002642370763345,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "6": [
+  [
+   1.0,
+   0.015889218975202176,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "7": [
+  [
+   1.0,
+   0.01489603559182505,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "8": [
+  [
+   1.0,
+   0.017340653918561107,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "9": [
+  [
+   1.0,
+   0.015866963237616716,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "10": [
+  [
+   1.0,
+   0.01594584762828262,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "11": [
+  [
+   1.0,
+   0.017349392211970783,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "12": [
+  [
+   1.0,
+   0.016238599126478567,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "13": [
+  [
+   1.0,
+   0.017220524664201455,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "14": [
+  [
+   1.0,
+   0.015252538128915076,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "15": [
+  [
+   1.0,
+   0.016002642370763345,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "16": [
+  [
+   1.0,
+   0.015889218975202176,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "17": [
+  [
+   1.0,
+   0.01489603559182505,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "18": [
+  [
+   1.0,
+   0.017340653918561107,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ],
+ "19": [
+  [
+   1.0,
+   0.015866963237616716,
+   "S1 kernel2 answers, bit-exact to the chainer in S1 3/3 (evidence/s1-2026-12-01/w4k_r3/kernel/r1/w4.out)"
+  ]
+ ]
+}

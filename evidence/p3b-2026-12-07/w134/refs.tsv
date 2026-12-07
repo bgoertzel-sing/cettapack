@@ -1,0 +1,10 @@
+example	nonempty_answers	served	chainer	coverage_replay
+deductionrevision	3	3	3	P3A_REPLAY ACCEPT answers=3 nodes=18 covered=2 ms=1.1
+direct	3	3	3	P3A_REPLAY ACCEPT answers=3 nodes=29 covered=3 ms=1.4
+machine_failure_inversion	4	4	4	P3A_REPLAY ACCEPT answers=4 nodes=22 covered=4 ms=1.4
+raveninduction	1	1	1	P3A_REPLAY ACCEPT answers=1 nodes=6 covered=1 ms=0.8
+raveninduction_implication_pettachainer	2	2	2	P3A_REPLAY ACCEPT answers=2 nodes=12 covered=1 ms=1.0
+smokes	1	1	1	P3A_REPLAY ACCEPT answers=1 nodes=8 covered=1 ms=0.9
+toothbrush	1	1	1	P3A_REPLAY ACCEPT answers=1 nodes=16 covered=1 ms=1.1
+s0_w3_benchgen	3	3	3	P3A_REPLAY ACCEPT answers=3 nodes=159 covered=3 ms=5.1
+s1_w4	20	20	20	P3A_REPLAY ACCEPT answers=20 nodes=3220 covered=20 ms=74.4

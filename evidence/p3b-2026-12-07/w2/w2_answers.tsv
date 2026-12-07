@@ -1,0 +1,15 @@
+qi	statement	kernel value	empty nodes in sub-DAG	verdict (standalone, skip)	where	detail	kernel at that node
+0	(Inheritance e_nested c_tower)	0.999957 0.015075	3	ACCEPT			
+1	(Inheritance e_savings c_soil)	0.663975 0.0813587	7	EMPTY_CHILD	node 39	op W: consistent inversion over an empty premise	kernel computed op W = (0.0, 1e-06) over empty child(ren) [38]
+2	(Inheritance e_item c_noisy)	0.717551 0.884614	2	ACCEPT			
+3	(Inheritance e_percent c_noisy)	0.717551 0.884718	2	ACCEPT			
+4	(Inheritance e_resets c_tower)	0.99996 0.0183305	4	ACCEPT			
+5	(Inheritance e_turning c_tower)	0.999963 0.0181138	4	EMPTY_CHILD	node 179	op M has an empty child: the reference semantics gives no value for it	kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [178]
+6	(Inheritance e_with c_fermentation)	0.999977 0.0258889	5	EMPTY_CHILD	node 212	op C has an empty child: the reference semantics gives no value for it	kernel computed op C = (0.9999340572919901, 0.00737727608540829) over empty child(ren) [211]
+7	(Inheritance e_similar c_tower)	0.999956 0.0154464	4	EMPTY_CHILD	node 247	op M has an empty child: the reference semantics gives no value for it	kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [246]
+8	(Inheritance e_equatorial c_noisy)	0.717553 0.885257	2	ACCEPT			
+9	(Inheritance e_kestrels c_tower)	0.999992 0.0801738	4	EMPTY_CHILD	node 315	op M has an empty child: the reference semantics gives no value for it	kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [314]
+10	(Inheritance e_nested c_carbon)	0.64951 0.0589291	6	EMPTY_CHILD	node 349	op C has an empty child: the reference semantics gives no value for it	kernel computed op C = (0.9998032390024698, 0.0036887623477468924) over empty child(ren) [348]
+11	(Inheritance e_savings c_panel)	0.449976 0.0544782	7	EMPTY_CHILD	node 380	op W: consistent inversion over an empty premise	kernel computed op W = (0.0, 1e-06) over empty child(ren) [379]
+12	(Inheritance e_item c_five)	0.709161 0.0737646	5	EMPTY_CHILD	node 414	op W: consistent inversion over an empty premise	kernel computed op W = (0.0, 1e-06) over empty child(ren) [413]
+13	(Inheritance e_percent c_telescope)	0.999803 0.00368876	7	SIDE_CONDITION_MISSING	answer q13/0 node 453	max.choice (op X)	kernel computed op X = (0.0, 0.0) over empty child(ren) [449, 452]

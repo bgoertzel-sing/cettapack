@@ -81,6 +81,12 @@ RB=${P2G_REBUILD:-1}; GI=${P2G_GENINC:-1}; [ $P2F = 1 ] || { RB=0; GI=0; }
 PH=${P2H_CONTRACT:-1}; [ $P2F = 1 ] || PH=0; REG=$ROOT/bench/sc1/contracts/registry.txt   # p2h
 P3=${P3A_CERT:-1}; [ $P2F = 1 ] || P3=0; CERTD=$ROOT/bench/sc1/cert   # p3a
 [ $P3 = 1 ] && [ ! -x "${P3A_TCERT:-}" ] && { echo 'P3A_CERT=1 needs P3A_TCERT (the t_cert witness binary)' >&2; exit 2; }
+# p3b: the long-lived checker (bench/sc1/cert/p3b_checkd.py; two processes, the checker and the emitter, each started once).
+# P3B_CHECKD=0: a fresh Python process per emit and per replay, as in P3A. P3B_CHECKD_DIR: daemons a runner started for many
+# invocations (e2e_run.sh calls this script once per program); otherwise this invocation starts its own and stops them at exit.
+CKD=${P3B_CHECKD:-1}; [ $P3 = 1 ] || CKD=0; CKDIR=""
+if [ $CKD = 1 ]; then if [ -n "${P3B_CHECKD_DIR:-}" ] && [ -f $P3B_CHECKD_DIR/replay/ready ] && [ -f $P3B_CHECKD_DIR/emit/ready ]; then CKDIR=$P3B_CHECKD_DIR
+  else CKDIR=$OUT/checkd; sh $CERTD/p3b_checkd.sh start $CKDIR > $OUT/checkd.start 2>&1; trap 'sh $CERTD/p3b_checkd.sh stop $CKDIR > /dev/null 2>&1' EXIT; fi; fi
 [ $PH = 1 ] && KEYOPT="$KEYOPT --decl $REG --require ordered-stream --use closed"
 now() { date +%s%N; }
 ms() { echo $(( ($(now)-$1)/1000000 )); }
@@ -114,15 +120,22 @@ p3a_cert() { # p3a: emit cert.json into the cache entry (p3a_emit.py, kernel wit
   # the replay file (residual) and the printed output. 0 = ACCEPT. Logs P3A_CERT (and P3A_CERT_REJECT reason) to the vlog.
   K=$CCACHE/$(cat $OUT/o/$n.key); CAPF=$OUT/o/$n.capture.out
   if [ -f $OUT/o/$n.rbmode ]; then CAPF=$OUT/o/$n.synth.out; grep -q "^REBUILD $n result=ok" $OUT/o/$n.vlog 2>/dev/null && CAPF=$OUT/o/$n.rcap.out; fi
-  s=$(now); pe=$(nice -n 19 python3 $CERTD/p3a_emit.py --tcert $P3A_TCERT --registry $REG --override $X/$n.decl --tvlib $TV --entry $K --program $X/$n.metta --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out --capture $CAPF --qprefix $X/acc_$n --name $n --answers native --out $K/cert.json 2>&1 | tail -1); per=0; te=$(ms $s)
+  s=$(now); pe=$(ckd_call emit $n --tcert $P3A_TCERT --registry $REG --override $X/$n.decl --tvlib $TV --entry $K --program $X/$n.metta --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out --capture $CAPF --qprefix $X/acc_$n --name $n --answers native --out $K/cert.json); per=0; te=$(ms $s)
   inlist $n "${P3A_FORCE_BADCERT:-}" && echo "FORCED_BADCERT $n $(python3 $CERTD/p3a_corrupt.py $K/cert.json)" >> $OUT/o/$n.vlog   # test only
-  s=$(now); pr=$(nice -n 19 python3 $CERTD/p3a_replay.py $K/cert.json --entry $K --registry $REG --override $X/$n.decl --tvlib $TV --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out 2>&1 | tail -1); tr=$(ms $s); prr=1; case "$pr" in "P3A_REPLAY ACCEPT "*) prr=0;; esac
+  s=$(now); pr=$(ckd_call replay $n $K/cert.json --entry $K --registry $REG --override $X/$n.decl --tvlib $TV --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out); tr=$(ms $s); prr=1; case "$pr" in "P3A_REPLAY ACCEPT "*) prr=0;; esac
   cp $K/cert.json $OUT/o/$n.cert.json 2>/dev/null
   case "$pe" in "P3A_EMIT ok"*) ;; *) per=1;; esac
   echo "P3A_CERT $n emit=$([ $per = 0 ] && echo ok || echo FAIL) replay=$(echo "$pr" | cut -d' ' -f2) emit_wall_ms=$te replay_wall_ms=$tr | $pe | $pr" >> $OUT/o/$n.vlog
   if [ $per = 0 ] && [ $prr = 0 ]; then return 0; fi
   if [ $per != 0 ]; then echo "emit failed: $pe" > $OUT/o/$n.p3a.why; else echo "$pr" | sed 's/^P3A_REPLAY //' > $OUT/o/$n.p3a.why; fi
   echo "P3A_CERT_REJECT $n $(cat $OUT/o/$n.p3a.why)" >> $OUT/o/$n.vlog; return 1; }
+ckd_call() { # p3b: ckd_call MODE TAG ARGS.. -> the line p3a_emit.py / p3a_replay.py would print, plus ' via=checkd' (the
+  # long-lived process answered) or ' via=process' (no daemon: a fresh process, as in P3A). TAG names the request FIFO.
+  m=$1; t=$2; shift 2
+  if [ -n "$CKDIR" ] && [ -f $CKDIR/$m/pid ]; then read -r cpid < $CKDIR/$m/pid
+    if kill -0 $cpid 2>/dev/null; then rq=$CKDIR/$m/rq.$t; rp=$CKDIR/$m/rp.$t; [ -p $rp ] || mkfifo $rp; printf '%s\n' "$@" > $rq
+      printf '%s %s\n' $rq $rp > $CKDIR/$m/req.fifo; out=; IFS= read -r out < $rp; [ -n "$out" ] && { echo "$out via=checkd"; return 0; }; fi; fi
+  if [ $m = replay ]; then echo "$(nice -n 19 python3 $CERTD/p3a_replay.py "$@" 2>&1 | tail -1) via=process"; else echo "$(nice -n 19 python3 $CERTD/p3a_emit.py "$@" 2>&1 | tail -1) via=process"; fi; }
 rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the rebuilt capture's replay replaces the synthesized one
   if [ "$(cat $OUT/o/$n.rbmode)" = rebuild ]; then i=0; while [ ! -f $OUT/o/$n.rcap.rcms ] && [ $i -lt $(( (TMO + 120) * 50 )) ]; do sleep 0.02; i=$((i+1)); done
     set -- $(cat $OUT/o/$n.rcap.rcms 2>/dev/null || echo "- -"); rrc=$1; rms=$2; why=""; mkrc=-

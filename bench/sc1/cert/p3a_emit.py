@@ -102,8 +102,8 @@ def scope_meet(xs):
     return 'any' if all(x == 'any' for x in xs) else 'unknown'
 
 
-def run_tcert(tcert, dag, mp):
-    out = subprocess.run([tcert, dag, mp], capture_output=True, text=True)
+def run_tcert(tcert, dag, mp, every=False):
+    out = subprocess.run([tcert, dag, mp] + (['--all'] if every else []), capture_output=True, text=True)
     if out.returncode != 0: raise SystemExit('t_cert rc=%d %s' % (out.returncode, out.stdout[-300:] + out.stderr[-300:]))
     W, R = {}, {}
     for line in out.stdout.split('\n'):
@@ -149,16 +149,17 @@ def fact_order(program):
     return idx
 
 
-def side_of(n, W, i):
+def side_of(n, W, i, skip_empty=False):
     """side conditions, derived from the kernel's own values (comparisons only): the branches the node relied on"""
     op, ch, p = n['op'], n['ch'], [float.fromhex(x) for x in n['p']]
     s = {}
     if op != 'L': s['children.nonempty'] = [not W[c]['empty'] for c in ch]
     cs = [W[c]['c'] for c in ch]
+    if skip_empty and op in ('X', 'R'): cs = [W[c]['c'] for c in ch if not W[c]['empty']]   # p3b --empty-proofs skip: empty children are no proofs
     if op in ('A', 'B'): s['fold.zero_conf_step'] = [any(x <= 0.0 for x in cs[:j + 1]) for j in range(1, len(ch))]
     if op == 'O': s['fold.zero_conf_step'] = [any(x <= 0.0 for x in cs[:j + 1]) for j in range(len(ch))]
-    if op == 'R': s['rev.zero_count_step'] = [all(x <= 0.0 for x in cs[:j + 1]) for j in range(1, len(ch))]
-    if op == 'X':
+    if op == 'R': s['rev.zero_count_step'] = [all(x <= 0.0 for x in cs[:j + 1]) for j in range(1, len(cs))]
+    if op == 'X' and cs:
         b, k = cs[0], 0
         for j in range(1, len(cs)):
             if cs[j] > b: b, k = cs[j], j
@@ -258,7 +259,7 @@ def emit(a):
     lab, qmap = read_map(a['map'])
     rules, freg = read_registry(a['registry'])
     t1 = time.time()
-    W, R = run_tcert(a['tcert'], a['dag'], a['map'])
+    W, R = run_tcert(a['tcert'], a['dag'], a['map'], every=a.get('tcert_all') == '1')   # p3b: --tcert-all 1 = a witness for every node
     t_tcert = (time.time() - t1) * 1000
     # the KB order of facts is needed only for P9 fold members; scanning the program is the emitter's slowest step
     # (0.99 s of 1.07 s on w4, which has no P9 fold), so it is done only for a pack with an F node
@@ -288,7 +289,7 @@ def emit(a):
     def rec(i):
         n = nodes[i]; w = W[i]
         r = dict(id=i, op=n['op'], ch=list(n['ch']), p=list(n['p']), tv=[w['s'].hex(), w['c'].hex()], empty=w['empty'],
-                 label_class=info[i]['cls'], rule_id=info[i]['rule_id'], scope=info[i]['scope'], side=side_of(n, W, i))
+                 label_class=info[i]['cls'], rule_id=info[i]['rule_id'], scope=info[i]['scope'], side=side_of(n, W, i, a.get('empty_proofs') == 'skip'))
         if n['op'] == 'F':
             f = freg.get('op:F', {}); mem = []
             for c in n['ch']:
@@ -342,6 +343,9 @@ def emit(a):
                     ans['served'] = dict(src='capture kernel list (CeTTa print, shortest round-trip)', tv=[c['kernel'][j][0].hex(), c['kernel'][j][1].hex()])
                 if c.get('decision') == 'SERVE' and len(c['chainer']) == len([x for x in roots if not x['empty']]) and j < len(c['chainer']):
                     ans['chainer'] = dict(src='capture chainer answers (the router served this query natively)', tv=[c['chainer'][j][0].hex(), c['chainer'][j][1].hex()])
+            if a.get('served_witness') and 'served' not in ans and not r['empty']:
+                # p3b: a pack served without a router capture (w1/w3/w4, brag): the in-process kernel's own answer list
+                ans['served'] = dict(src='in-process kernel answer list (t_cert, cettapack_pln answers)', tv=[r['s'].hex(), r['c'].hex()])
             if a.get('refs') and qi in a['refs'] and not r['empty']:
                 rs = a['refs'][qi]
                 if j < len(rs): ans['chainer'] = dict(src=rs[j][2], tv=[float(rs[j][0]).hex(), float(rs[j][1]).hex()])
@@ -379,6 +383,9 @@ def parse_args(argv):
         a[k[2:].replace('-', '_')] = argv[i + 1]; i += 2
     for k in ('tcert', 'registry', 'tvlib', 'out'):
         if k not in a: raise SystemExit('missing --%s' % k)
+    if a.get('refs'):   # p3b: --refs FILE = JSON {qi: [[s, c, src], ...]}, the chainer's values per query, in answer order
+        a['refs'] = {int(k): v for k, v in json.load(open(a['refs'])).items()}
+    if a.get('served_witness') in ('0', None): a.pop('served_witness', None)
     return a
 
 

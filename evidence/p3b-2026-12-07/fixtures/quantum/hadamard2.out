@@ -1,0 +1,4 @@
+(fx hadamard2 coherent paths ((1 0) (1 1) (1 0) (-1 1)))
+(fx hadamard2 coherent prob (4 0) 4)
+(fx hadamard2 measured configs ((0 0 1) (0 1 1) (1 0 1) (1 1 1)))
+(fx hadamard2 measured prob (2 2) 4)
