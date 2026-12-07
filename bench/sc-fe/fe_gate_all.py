@@ -4,7 +4,7 @@ first answer (the chainer kernel runs the fast replay file), then the background
 FE_NOGATE=1: fast route + first answer only (w4: one gate is a ~1300 s chainer run). FE_EVICT=1: cold memo per rebuild. FE_PRESEEDED=1: the memo is already seeded from the base capture.
 usage: fe_gate_all.py VERDICTS RECDIR MEMO LEDGER OUT.jsonl [WORKLOAD ...]
 Base memo seed per workload: BASECAP_DIR/<w>.capture.out (1a whole-file capture of the unedited base)."""
-import sys, os, json, time, subprocess
+import sys, os, json, time, subprocess, shutil
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sc-inc'))
 import edits
 from capdiff import IMG, wait_load
@@ -50,5 +50,8 @@ for r in rows:
          R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
          if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
+    keep = os.path.splitext(out)[0] + '.keep'   # sc-fe-followups Do 3: the gate's whole-file capture, kept for the per-query check
+    if os.environ.get('FE_KEEP', '1') == '1' and os.path.exists(pref + '.capout'):
+        os.makedirs(keep, exist_ok=True); shutil.copyfile(pref + '.capout', os.path.join(keep, '%s_e%d.capout' % (w, i)))
     for f in os.listdir(edits.X):
         if f.startswith('sci_fe_%s_e%d.' % (w, i)): os.remove(os.path.join(edits.X, f))
