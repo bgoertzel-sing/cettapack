@@ -342,6 +342,9 @@ def emit(a):
                     ans['served'] = dict(src='capture kernel list (CeTTa print, shortest round-trip)', tv=[c['kernel'][j][0].hex(), c['kernel'][j][1].hex()])
                 if c.get('decision') == 'SERVE' and len(c['chainer']) == len([x for x in roots if not x['empty']]) and j < len(c['chainer']):
                     ans['chainer'] = dict(src='capture chainer answers (the router served this query natively)', tv=[c['chainer'][j][0].hex(), c['chainer'][j][1].hex()])
+            if a.get('served_witness') and 'served' not in ans and not r['empty']:
+                # p3b: a pack served without a router capture (w1/w3/w4, brag): the in-process kernel's own answer list
+                ans['served'] = dict(src='in-process kernel answer list (t_cert, cettapack_pln answers)', tv=[r['s'].hex(), r['c'].hex()])
             if a.get('refs') and qi in a['refs'] and not r['empty']:
                 rs = a['refs'][qi]
                 if j < len(rs): ans['chainer'] = dict(src=rs[j][2], tv=[float(rs[j][0]).hex(), float(rs[j][1]).hex()])
@@ -379,6 +382,9 @@ def parse_args(argv):
         a[k[2:].replace('-', '_')] = argv[i + 1]; i += 2
     for k in ('tcert', 'registry', 'tvlib', 'out'):
         if k not in a: raise SystemExit('missing --%s' % k)
+    if a.get('refs'):   # p3b: --refs FILE = JSON {qi: [[s, c, src], ...]}, the chainer's values per query, in answer order
+        a['refs'] = {int(k): v for k, v in json.load(open(a['refs'])).items()}
+    if a.get('served_witness') in ('0', None): a.pop('served_witness', None)
     return a
 
 
