@@ -18,6 +18,7 @@ import re,sys
 from functools import lru_cache
 sys.setrecursionlimit(100000)
 dag,mpf,cho=sys.argv[1:4]; QI=int(sys.argv[4]) if len(sys.argv)>4 else 0
+WIT=sys.argv[5] if len(sys.argv)>5 else None   # --witness: write the DAG restricted to the chainer's proof (first answer)
 def tok(s): return re.findall(r'\(|\)|[^\s()]+',s)
 def parse(ts):
     st=[[]]
@@ -97,6 +98,40 @@ def M(i,t):
     if op in 'AB': return isinstance(t,tuple) and len(t)==len(ch)+1 and t[0]=='conjunction' and all(M(c,x) for c,x in zip(ch,t[1:]))
     if op=='O': return isinstance(t,tuple) and len(t)==len(ch)+1 and t[0]=='disjunction' and all(M(c,x) for c,x in zip(ch,t[1:]))
     return False
+CHOICE={}; CONFLICT=[]
+def witness(i,t):
+    """record, for every choice node on the matched path, the alternatives the chainer's proof takes (M(i,t) holds)"""
+    op,ch=N[i]; nm=LAB.get(i,'?')
+    if op in 'XR':
+        A=alts(i); ts=flat_merge(t); pick=[]
+        if len(ts)==1: pick=[next(a for a in A if M(a,t))]
+        else:
+            used=[]
+            def assign(k):
+                if k==len(ts): return True
+                for a in A:
+                    if a in used or not M(a,ts[k]): continue
+                    used.append(a)
+                    if assign(k+1): return True
+                    used.pop()
+                return False
+            assign(0); pick=list(used)
+        if i in CHOICE and CHOICE[i]!=pick: CONFLICT.append(i)
+        CHOICE.setdefault(i,pick)
+        for a,x in zip(pick,ts if len(ts)>1 else [t]): witness(a,x)
+        return
+    if op=='L': return
+    if op in 'CM' and nm.startswith('mii '): return
+    if op in 'CMWVUG': witness(ch[0],t[-1] if op!='G' else t[1]); return
+    if op in 'ABO':
+        for c,x in zip(ch,t[1:]): witness(c,x)
+def write_witness(path):
+    with open(dag) as f, open(path,'w') as g:
+        for l in f:
+            p=l.split()
+            if p and p[0] in 'XR' and len(p)>1 and p[1].isdigit() and int(p[1]) in CHOICE:
+                c=CHOICE[int(p[1])]; l='%s %s %d %s'%('X' if len(c)==1 else 'R',p[1],len(c),' '.join(map(str,c)))+chr(10)
+            g.write(l)
 def first_miss(i,t):
     """a short witness: the deepest chainer subterm along the matched spine that no alternative explains"""
     return S(t)[:240]
@@ -129,4 +164,10 @@ for r in res:
     else:
         LOOSE[0]=True; ok2,_=judge(); LOOSE[0]=False
         v='CONTAINED-SKELETON (base-rate proofs differ) %s'%why if ok2 else 'MISSING %s'%why
+    if WIT and v.startswith('CONTAINED') and r is res[0]:
+        LOOSE[0]=v!='CONTAINED'; M.cache_clear()
+        if len(roots)==1 and pr[0]=='inheritance-implication-fold': witness(roots[0],pr[1][1]); witness(roots[0],pr[1][2])
+        elif len(roots)==2: witness(roots[0],pr[1]); witness(roots[1],pr[2])
+        else: witness(next(x for x in roots if M(x,pr)),pr)
+        LOOSE[0]=False; write_witness(WIT); v+=' witness=%s conflicts=%d'%(WIT,len(CONFLICT))
     print(v, S(st), tvs, 'proofchars=%d'%len(S(pr)))
