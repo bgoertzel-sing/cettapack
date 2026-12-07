@@ -252,8 +252,12 @@ def emit(a):
     nodes, qs, qorder = read_dag(a['dag'])
     lab, qmap = read_map(a['map'])
     rules, freg = read_registry(a['registry'])
+    t1 = time.time()
     W, R = run_tcert(a['tcert'], a['dag'], a['map'])
-    forder = fact_order(a.get('program'))
+    t_tcert = (time.time() - t1) * 1000
+    # the KB order of facts is needed only for P9 fold members; scanning the program is the emitter's slowest step
+    # (0.99 s of 1.07 s on w4, which has no P9 fold), so it is done only for a pack with an F node
+    forder = fact_order(a.get('program')) if any(n['op'] == 'F' for n in nodes.values()) else {}
     # per node: rule, scope (registry), label class
     info = {}
     for i, n in nodes.items():
@@ -354,8 +358,11 @@ def emit(a):
                 deps=deps, tvlib_ref='PeTTaChainer tv_formulas.metta sha256 %s' % deps['tv_formulas.metta'],
                 answers_hash=H([x['self'] for x in answers]))
     cert = dict(cert=CERT_VERSION, pack=pack, answers=answers)
+    t2 = time.time()
     cert['self'] = H(cert)
     with open(a['out'], 'w') as f: f.write(canon(cert) + '\n')
+    if os.environ.get('P3A_PROFILE'):   # phase times (ms) to stderr; answers' self hashes are inside 'build'
+        sys.stderr.write('P3A_PROFILE emit tcert_ms=%.2f build_ms=%.2f write_hash_ms=%.2f\n' % (t_tcert, (t2 - t0) * 1000 - t_tcert, (time.time() - t2) * 1000))
     return 'P3A_EMIT ok answers=%d nodes=%d empty_roots=%d ms=%.1f' % (len(answers), nn, emp, (time.time() - t0) * 1000)
 
 

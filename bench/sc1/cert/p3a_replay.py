@@ -516,7 +516,16 @@ def aw(a):
     return 'answer q%s/%s' % (a['qi'], a['j'])
 
 
+PHASES = {}
+
+
+def phase(name, t):
+    PHASES[name] = PHASES.get(name, 0.0) + (time.time() - t) * 1000.0
+    return time.time()
+
+
 def check(cert, ctx):
+    tp = time.time()
     if not ctx.get('standalone'):
         for key in ('dag', 'map', 'registry', 'tvlib'):
             if not ctx.get(key):
@@ -542,6 +551,7 @@ def check(cert, ctx):
     if h(without(cert, 'self')) != cert['self']:
         raise Reject('SELF_HASH_MISMATCH', 'cert', 'certificate hash differs')
 
+    tp = phase('selfhash', tp)
     # 2. signature: static parameters and dynamic binders, bound into every answer
     sig = pack['signature']
     need(sig, ('static', 'dyn', 'sig', 'binders'), 'signature')
@@ -576,6 +586,7 @@ def check(cert, ctx):
         if ctx.get(key) and res.get(name) is not None and res[name] != file_sha(ctx[key]):
             raise Reject('RESIDUAL_MISMATCH', name, 'residual hash differs from the file')
 
+    tp = phase('sig_deps', tp)
     # 4. metric and error bound: exact packs carry eps = 0 under bit-exact float64
     if pack['metric'] != EXACT_METRIC or pack['eps'] != 0:
         raise Reject('METRIC_INVALID', 'pack', 'metric %r eps %r: only exact (eps 0) certificates are defined' % (pack['metric'], pack['eps']))
@@ -638,6 +649,7 @@ def check(cert, ctx):
             if a['scope'] != 'any':
                 raise Reject('SCOPE_VIOLATION', aw(a), 'open reuse needs scope any, the answer is %s' % a['scope'])
 
+    tp = phase('rules_scope', tp)
     # 7. binding to the pack's DAG and fold order: every DAG node of the certificate equals its kb.dag line (op,
     #    constants) and its children are the DAG's children in the DAG's order (the order of every fold is part of the
     #    witness); folds with an order rule (P9, KB order) are also checked against it from the certified data alone
@@ -675,6 +687,7 @@ def check(cert, ctx):
             if n.get('fold'):
                 fold_order_rule(n, byid, 'q%s node %s' % (a['qi'], n['id']))
 
+    tp = phase('dag_order', tp)
     # 8 + 9. recompute every node in the certified order from the leaves: side conditions (present, and equal to the
     #    recomputed branch), then the value (bit-exact against the certified witness), then the answer
     nn = 0
@@ -736,6 +749,7 @@ def check(cert, ctx):
                 raise Reject('ANSWER_LIST_MISMATCH', 'answer q%s' % a['qi'], 'root %s has no certified record' % r)
             if bool(b['empty']) != bool(e):
                 raise Reject('ANSWER_LIST_MISMATCH', 'answer q%s' % a['qi'], 'root %s emptiness flag differs from its record' % r)
+    phase('recompute', tp)
     return nn
 
 
@@ -821,8 +835,11 @@ def main(argv):
     try:
         with open(path) as f:
             cert = json.load(f)
+        t1 = time.time()
         nn = check(cert, ctx)
         ms = (time.time() - t0) * 1000.0
+        if os.environ.get('P3A_PROFILE'):   # phase times (ms) to stderr: load = read + parse the JSON, check = the rest
+            sys.stderr.write('P3A_PROFILE replay load_ms=%.2f %s\n' % ((t1 - t0) * 1000.0, ' '.join('%s_ms=%.2f' % kv for kv in PHASES.items())))
         v = 'ACCEPT_STANDALONE' if ctx.get('standalone') else 'ACCEPT'   # standalone is never an acceptance (exit 3)
         out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2)}
         line = 'P3A_REPLAY %s answers=%d nodes=%d ms=%.1f' % (v, out['answers'], nn, ms)
