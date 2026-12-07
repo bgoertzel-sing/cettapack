@@ -1,0 +1,2 @@
+mkdir -p build && cc -O2 -Wall -Wextra -std=c11 -fPIC -shared -o build/libjsg.so jsg.c -lm
+mkdir -p build && cc -O2 -Wall -Wextra -std=c11 -fPIC -o build/jsg_bench jsg_bench.c jsg.c -lm

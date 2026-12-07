@@ -1,0 +1,9 @@
+05:16:57 base s0_w3_benchgen head=e6e3f97 dirty=0 load=3.50
+05:18:07 e0 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=68370 verify_state=EQ
+05:19:17 e1 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=67813 verify_state=EQ
+05:20:27 e2 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=68369 verify_state=EQ
+05:21:35 e3 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=67281 verify_state=EQ
+05:22:44 e4 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=66655 verify_state=EQ
+05:24:11 e19 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=85011 verify_state=EQ
+05:25:32 e20 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=79538 verify_state=EQ
+05:25:32 DONE

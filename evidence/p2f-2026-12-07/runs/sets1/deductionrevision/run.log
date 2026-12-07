@@ -1,0 +1,9 @@
+04:24:44 base deductionrevision head=7ced786 dirty=1 load=3.56
+04:24:47 base rc=0 cold_wall_ms=2691 verify=EQ LINEAGE deductionrevision ok forms=8 queries=2 flags=ok 1;merge 1; ms=104
+04:24:49 e0 p2e rc=0 COLD deductionrevision chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.71 cexport_inner_ms=0.33 proofs_ms=27 gen_ms=61 capture_ms=1812 capture_rc=1 mkreplay_ms=62 mkreplay_rc=1 plain_cold_ms=1840 plain_cold_rc=1 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=2009 fg_cpu_ms=1940 bg_cpu_ms=1830 verify_done_ms=2009 verify_state=REFUSED harness_bgwait_ms=0
+04:24:51 e0 p2f rc=0  p2f=no p2f_why=not_covered:tv_at_merge cold_wall_ms=1900 verify_state=REFUSED
+04:24:53 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=1494 verify_state=EQ
+04:24:55 e9 p2e rc=0 COLD deductionrevision chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.14 proofs_ms=15 gen_ms=36 capture_ms=1469 capture_rc=1 mkreplay_ms=65 mkreplay_rc=1 plain_cold_ms=1414 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1630 fg_cpu_ms=1560 bg_cpu_ms=1400 verify_done_ms=1646 verify_state=REFUSED harness_bgwait_ms=12
+04:24:58 e16 p2e rc=0 COLD deductionrevision chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.17 proofs_ms=17 gen_ms=34 capture_ms=2334 capture_rc=1 mkreplay_ms=64 mkreplay_rc=1 plain_cold_ms=2355 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=2491 fg_cpu_ms=2409 bg_cpu_ms=2330 verify_done_ms=2503 verify_state=REFUSED harness_bgwait_ms=7
+04:25:01 e16 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=2438 verify_state=EQ
+04:25:01 DONE

@@ -1,0 +1,4 @@
+05:15:57 base smokes head=e6e3f97 dirty=0 load=3.05
+05:16:21 e19 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=23211 verify_state=EQ
+05:16:44 e20 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=22181 verify_state=EQ
+05:16:44 DONE

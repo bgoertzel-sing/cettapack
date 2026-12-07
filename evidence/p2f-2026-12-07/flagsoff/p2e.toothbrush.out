@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T06:08:54Z host=pop-os nproc=8 load=3.32 3.10 3.15 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=e6e3f97 dirty=0
+COLDGATE toothbrush struct=OK plain=NA printed=capture
+PENDINGPROBE toothbrush verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY toothbrush result=EQ bytes=12619 rc=0 put=PUT
+COLD toothbrush chainer_only=0 verify=bg key_miss_ms=178 key_sig_inner_ms=176.31 cexport_inner_ms=0.15 proofs_ms=17 gen_ms=36 capture_ms=1304 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1254 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1594 fg_cpu_ms=1520 bg_cpu_ms=1240 verify_done_ms=1622 verify_state=EQ harness_bgwait_ms=24
+EXPORTCMP toothbrush c_vs_py=EQ
+FINAL toothbrush state=cold_only verify=EQ
+ACCEPT_DONE

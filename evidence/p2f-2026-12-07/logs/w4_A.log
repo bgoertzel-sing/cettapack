@@ -1,0 +1,9 @@
+06:35:08 base s1_w4 head=e6e3f97 dirty=0 load=2.81
+07:10:48 e9 p2e rc=0 COLD s1_w4 chainer_only=0 verify=bg key_miss_ms=5437 key_sig_inner_ms=148.59 cexport_inner_ms=5237.53 proofs_ms=69 gen_ms=9233 capture_ms=2068521 capture_rc=0 mkreplay_ms=3127 mkreplay_rc=0 plain_cold_ms=1648355 plain_cold_rc=0 plain_wait_ms=0 gate_ms=57 put_ms=bg cold_wall_ms=2091095 fg_cpu_ms=2086580 bg_cpu_ms=1643690 verify_done_ms=2091504 verify_state=EQ harness_bgwait_ms=218
+07:32:20 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=24562 verify_state=EQ
+07:32:20 DONE
+07:32:20 base s1_w4 head=e6e3f97 dirty=0 load=4.89
+07:53:27 e10 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=28559 verify_state=EQ
+08:14:53 e16 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=30059 verify_state=EQ
+08:34:08 e17 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=22137 verify_state=EQ
+08:34:08 DONE

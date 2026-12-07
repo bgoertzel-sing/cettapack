@@ -1,0 +1,4 @@
+05:25:32 base existential_residual head=e6e3f97 dirty=0 load=4.19
+05:25:34 base rc=0 cold_wall_ms=1952 verify=EQ LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=106
+05:25:49 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=207 verify_state=MISMATCH
+05:25:49 DONE

@@ -1,0 +1,5 @@
+FLAGSOFF_NORM direct files=7 raw_differing_lines=4 SAME
+FLAGSOFF_NORM smokes files=6 raw_differing_lines=4 SAME
+FLAGSOFF_NORM machine_failure_inversion files=6 raw_differing_lines=4 SAME
+FLAGSOFF_NORM toothbrush files=6 raw_differing_lines=4 SAME
+FLAGSOFF_CMP_DONE

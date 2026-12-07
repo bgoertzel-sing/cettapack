@@ -1,0 +1,11 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:09:47Z host=pop-os nproc=8 load=3.03 2.79 2.47 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=0
+COLDGATE existential_residual struct=OK plain=NA printed=p2f_replay replay_rc=0
+PENDINGPROBE existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+!!! VERIFY_MISMATCH existential_residual: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer
+VERIFY existential_residual result=DIFF rc=0/0 first_line=14 DROPPED replay+key KEEP until next version
+VERIFY_MISMATCH existential_residual printed cold output != plain; replay and key DROPPED; KEEP existential_residual until its next version
+!!! VERIFY_MISMATCH existential_residual printed cold output != plain; replay and key DROPPED; KEEP existential_residual until its next version
+COLD existential_residual chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=23 answer_run_ms=708 answer_rc=0 synth={"ok":true,"forms":10,"hit":9,"tvpatch":1,"compile":0,"compile_ms":0,"queries":5,"q_carried":5,"q_unmatched":0,"q_native_unchecked":0,"w_carried":3,"w_carried_prefix":0,"w_dropped":2,"w_none":0,"ms":2} key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.24 proofs_ms=16 gen_ms=32 capture_ms=0 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1312 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=825 fg_cpu_ms=740 bg_cpu_ms=1300 verify_done_ms=1330 verify_state=MISMATCH harness_bgwait_ms=498
+EXPORTCMP existential_residual c_vs_py=DIFF_DAG DIFF_MAP
+FINAL existential_residual state=cold_only verify=MISMATCH
+ACCEPT_DONE

@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T04:11:15Z host=pop-os nproc=8 load=3.72 3.10 2.62 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE machine_failure_inversion struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP machine_failure_inversion after cold (cold gate)
+PENDINGPROBE machine_failure_inversion verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY machine_failure_inversion result=NA (structural check failed; plain output printed)
+COLD machine_failure_inversion chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.63 cexport_inner_ms=0.15 proofs_ms=17 gen_ms=36 capture_ms=215 capture_rc=1 mkreplay_ms=62 mkreplay_rc=1 plain_cold_ms=237 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=373 fg_cpu_ms=310 bg_cpu_ms=229 verify_done_ms=385 verify_state=REFUSED harness_bgwait_ms=8
+EXPORTCMP machine_failure_inversion c_vs_py=EQ
+FINAL machine_failure_inversion state=cold_only verify=REFUSED
+ACCEPT_DONE

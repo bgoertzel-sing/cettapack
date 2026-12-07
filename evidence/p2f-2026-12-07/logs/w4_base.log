@@ -1,0 +1,3 @@
+06:08:58 base s1_w4 head=e6e3f97 dirty=0 load=3.37
+06:35:08 base rc=0 cold_wall_ms=1524592 verify=EQ LINEAGE s1_w4 ok forms=39920 queries=20 flags=ok 1;merge 0; ms=4861
+06:35:08 DONE

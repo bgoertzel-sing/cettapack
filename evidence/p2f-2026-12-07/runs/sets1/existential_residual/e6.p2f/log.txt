@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:10:07Z host=pop-os nproc=8 load=3.25 2.85 2.50 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=0
+COLDGATE existential_residual struct=OK plain=NA printed=capture
+PENDINGPROBE existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY existential_residual result=EQ bytes=3763 rc=0 put=PUT
+LINEAGE existential_residual ok forms=11 queries=5 flags=ok 1;merge 0; ms=103
+COLD existential_residual chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_fact_6 fe_ms=1 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.67 cexport_inner_ms=0.26 proofs_ms=18 gen_ms=38 capture_ms=1369 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1451 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1489 fg_cpu_ms=1400 bg_cpu_ms=1440 verify_done_ms=1629 verify_state=EQ harness_bgwait_ms=131
+EXPORTCMP existential_residual c_vs_py=EQ
+FINAL existential_residual state=cold_only verify=EQ
+ACCEPT_DONE

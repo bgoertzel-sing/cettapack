@@ -1,0 +1,9 @@
+04:25:34 base stationops_fold_inverse head=7ced786 dirty=1 load=3.54
+04:25:35 base rc=0 cold_wall_ms=807 verify=EQ LINEAGE stationops_fold_inverse ok forms=7 queries=3 flags=ok 1;merge 0; ms=102
+04:25:36 e0 p2e rc=0 COLD stationops_fold_inverse chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.04 proofs_ms=15 gen_ms=32 capture_ms=554 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=521 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=657 fg_cpu_ms=590 bg_cpu_ms=510 verify_done_ms=681 verify_state=EQ harness_bgwait_ms=19
+04:25:37 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=658 verify_state=EQ
+04:25:38 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=302 verify_state=EQ
+04:25:38 e9 p2e rc=0 COLD stationops_fold_inverse chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.03 proofs_ms=16 gen_ms=31 capture_ms=197 capture_rc=1 mkreplay_ms=67 mkreplay_rc=1 plain_cold_ms=180 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=353 fg_cpu_ms=280 bg_cpu_ms=170 verify_done_ms=370 verify_state=REFUSED harness_bgwait_ms=12
+04:25:39 e16 p2e rc=0 COLD stationops_fold_inverse chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.03 proofs_ms=16 gen_ms=33 capture_ms=260 capture_rc=1 mkreplay_ms=67 mkreplay_rc=1 plain_cold_ms=237 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=418 fg_cpu_ms=350 bg_cpu_ms=220 verify_done_ms=426 verify_state=REFUSED harness_bgwait_ms=3
+04:25:40 e16 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=378 verify_state=EQ
+04:25:40 DONE

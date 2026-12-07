@@ -1,0 +1,7 @@
+05:15:28 base existential_residual head=e6e3f97 dirty=0 load=2.75
+05:15:30 e0 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1554 verify_state=EQ
+05:15:32 e1 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1556 verify_state=EQ
+05:15:34 e2 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1561 verify_state=EQ
+05:15:36 e3 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1531 verify_state=EQ
+05:15:38 e4 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1584 verify_state=EQ
+05:15:38 DONE

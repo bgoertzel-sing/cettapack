@@ -1,0 +1,29 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T05:26:03Z host=pop-os nproc=8 load=3.73 3.88 3.94 RUNS=2 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=e6e3f97 dirty=0
+FORCED_MISMATCH smokes p2f synth {"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"queries":1,"q_carried":1,"q_unmatched":0,"q_native_unchecked":0,"w_carried":1,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"inject
+COLDGATE smokes struct=OK plain=NA printed=p2f_replay replay_rc=1
+PENDINGPROBE smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY smokes result=EQ bytes=1088 rc=1 put=PUT
+LINEAGE smokes ok forms=9 queries=1 flags=ok 1;merge 1; ms=108
+COLD smokes chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=25 answer_run_ms=82 answer_rc=1 synth={"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"queries":1,"q_carried":1,"q_unmatched":0,"q_native_unchecked":0,"w_carried":1,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"injected":"digitincap0","ms":2} key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.24 proofs_ms=16 gen_ms=33 capture_ms=0 capture_rc=1 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=8728 plain_cold_rc=1 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=215 fg_cpu_ms=150 bg_cpu_ms=8709 verify_done_ms=8871 verify_state=EQ harness_bgwait_ms=8647
+EXPORTCMP smokes c_vs_py=EQ
+PROBE smokes i=0 order=plain,replay plain_ms=8904 replay_ms=74 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe0 MORE n=1 median=118.720 lcb=115.744 ucb=121.696 from=probation why=n<nmin
+PROBE smokes i=1 order=replay,plain plain_ms=9326 replay_ms=74 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe1 MORE n=2 median=121.533 lcb=114.140 ucb=128.926 from=probation why=n<nmin
+PROBE smokes i=2 order=plain,replay plain_ms=9098 replay_ms=76 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe2 ROUTE n=3 median=118.720 lcb=113.766 ucb=123.674 from=probation why=lcb>=1+H
+smokes plain r1 rc=1 ms=9213 sig_ms=0 lines=1 sigst=-
+smokes replay r1 rc=1 ms=76 sig_ms=2 lines=1 sigst=HIT
+smokes route r1 rc=1 ms=71 sig_ms=0 lines=1 sigst=-
+smokes skel r1 rc=0 ms=71 sig_ms=0 lines=33 sigst=-
+smokes load r1 rc=0 ms=72 sig_ms=0 lines=34 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=EQ
+KEEP smokes after r1 (gate/key: gate=PASS capexp=DIFF sigst=HIT)
+smokes load r2 rc=0 ms=74 sig_ms=0 lines=34 sigst=-
+smokes skel r2 rc=0 ms=70 sig_ms=0 lines=33 sigst=-
+smokes route r2 rc=1 ms=73 sig_ms=0 lines=1 sigst=-
+smokes replay r2 rc=1 ms=8906 sig_ms=0 lines=1 sigst=KEEP keep_us=12
+smokes plain r2 rc=1 ms=9092 sig_ms=0 lines=1 sigst=-
+GATE smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=EQ
+FINAL smokes state=chainer verify=EQ
+ACCEPT_DONE

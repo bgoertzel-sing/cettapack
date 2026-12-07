@@ -1,0 +1,1 @@
+{"ok": false, "forms": 3957, "hit": 3957, "tvpatch": 0, "compile": 0, "compile_ms": 0, "queries": 4, "q_carried": 3, "q_unmatched": 1, "q_native_unchecked": 0, "w_carried": 3, "w_carried_prefix": 3, "w_dropped": 0, "w_none": 0, "why": "guard:added_or_changed_query", "ms": 845}
