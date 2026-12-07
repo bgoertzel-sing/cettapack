@@ -9,7 +9,8 @@ Packs enumerated (a real walk, nothing listed by hand):
 PLN entry checks (any failure -> the entry is listed and the census fails):
   manifest "p2h" block with contract, weight, scope, scope_by, obs, decl_sha; decl.json present, sha == decl_sha;
   decl contract/weight valid; every rule entry and fold has a scope; every fold has order and order_src; the rule counts
-  cover every DAG node; one p9-fold record per F node, with its children in DAG order; key component "decl" ==
+  cover every DAG node; one p9-fold record per F node, with its children in DAG order; a counting pack lists each answer
+  node once per query (Q lines); key component "decl" ==
   decl_inputs; and decl.json == the independent re-derivation (p2h_decl.derive) from kb.dag/kb.map + registry + override.
 M1 checks: x_cettapack.p2h with contract, weight, scope, rules (each with scope), folds.
 usage: p2h_census.py --registry R [--m1 PACKSDIR] [--tsv OUT] ROOT...      exit 0 iff 100% pass
@@ -50,6 +51,13 @@ def check_pln(e, reg):
     for p, f in zip(F, pf):
         if [int(x) for x in p[3:3 + int(p[2])]] != f.get('children'): bad.append('fold #%s children differ from the DAG' % p[1])
     if m.get('components', {}).get('decl') != d.get('decl_inputs'): bad.append('key component decl != decl_inputs')
+    # counting domain: the native join (pln-join-k against the snapshot-keyed proof-fact index) multiplies a duplicated
+    # kernel answer (d copies print d*d times; fixture M), so a counting pack must list each answer node once per query
+    for l in dag:
+        t = l.split()
+        if len(t) >= 3 and t[0] == 'Q':
+            a = t[3:3 + int(t[2])]
+            if len(set(a)) != len(a) and d.get('weight') == 'counting': bad.append('Q %s lists an answer node twice (counting pack)' % t[1])
     prog = m.get('program') or m.get('example') or ''
     ovr = (prog[:-6] if prog.endswith('.metta') else prog) + '.decl'
     # the override is read as it is now; an entry whose override changed since would differ in decl_inputs, reported above
