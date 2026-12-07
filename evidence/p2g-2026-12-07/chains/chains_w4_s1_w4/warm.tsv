@@ -1,0 +1,8 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+s1_w4	v1	p2e	capture_replay	3219	3380,3057,3219	rc=000 out_vs_plain=EQ sha=9807c4b50c2c5cd5 nsha=f64d3274d5e079de
+s1_w4	v1	p2g	put_replay	4357	4357,4525,3673	rc=000 out_vs_plain=EQ sha=fc36f53afef410c1 nsha=f64d3274d5e079de
+s1_w4	v1	p2g	synth_replay	3923	3923,2931,4504	rc=000 out_vs_plain=EQ sha=fc36f53afef410c1 nsha=f64d3274d5e079de
+s1_w4	v2	p2g	put_replay	3962	4522,3962,3290	rc=000 out_vs_plain=EQ sha=10d3a439758c2ae0 nsha=e89fd7c8d20b6280
+s1_w4	v2	p2g	synth_replay	3026	3026,2875,3110	rc=000 out_vs_plain=EQ sha=10d3a439758c2ae0 nsha=e89fd7c8d20b6280
+s1_w4	v3	p2g	put_replay	2853	2877,2851,2853	rc=000 out_vs_plain=EQ sha=5b15e3c30ae65db2 nsha=5ead4e4726364cd9
+s1_w4	v3	p2g	synth_replay	2916	2854,3085,2916	rc=000 out_vs_plain=EQ sha=5b15e3c30ae65db2 nsha=5ead4e4726364cd9

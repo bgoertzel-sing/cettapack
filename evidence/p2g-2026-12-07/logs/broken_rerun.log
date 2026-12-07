@@ -1,0 +1,73 @@
+15:03:20 rerun broken b3 p2e rc=0 cold_wall_ms=348 verify_state=REFUSED 
+15:03:21 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=314 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:21 rerun broken b9 p2e rc=0 cold_wall_ms=401 verify_state=REFUSED 
+15:03:22 rerun broken b9 p2g rc=0 p2f=yes cold_wall_ms=360 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:23 rerun broken b3 p2e rc=0 cold_wall_ms=341 verify_state=REFUSED 
+15:03:24 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=318 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:25 rerun broken b9 p2e rc=0 cold_wall_ms=393 verify_state=REFUSED 
+15:03:26 rerun broken b9 p2g rc=0 p2f=yes cold_wall_ms=380 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:27 rerun broken b3 p2e rc=0 cold_wall_ms=595 verify_state=REFUSED 
+15:03:28 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=276 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:29 rerun broken b4 p2e rc=0 cold_wall_ms=538 verify_state=REFUSED 
+15:03:30 rerun broken b4 p2g rc=0 p2f=yes cold_wall_ms=413 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:31 rerun broken b3 p2e rc=0 cold_wall_ms=588 verify_state=REFUSED 
+15:03:33 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=305 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:33 rerun broken b4 p2e rc=0 cold_wall_ms=430 verify_state=REFUSED 
+15:03:35 rerun broken b4 p2g rc=0 p2f=yes cold_wall_ms=394 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:03:46 rerun broken b3 p2e rc=0 cold_wall_ms=10727 verify_state=REFUSED 
+15:03:57 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=256 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:04:10 rerun broken b5 p2e rc=0 cold_wall_ms=11864 verify_state=REFUSED 
+15:04:21 rerun broken b5 p2g rc=0 p2f=yes cold_wall_ms=241 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:04:31 rerun broken b3 p2e rc=0 cold_wall_ms=10361 verify_state=REFUSED 
+15:04:43 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=235 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:04:55 rerun broken b5 p2e rc=0 cold_wall_ms=11640 verify_state=REFUSED 
+15:05:07 rerun broken b5 p2g rc=0 p2f=yes cold_wall_ms=233 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:08 rerun broken b19 p2e rc=0 cold_wall_ms=560 verify_state=REFUSED 
+15:05:10 rerun broken b19 p2g rc=0 p2f=yes cold_wall_ms=531 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:11 rerun broken b23 p2e rc=0 cold_wall_ms=1204 verify_state=REFUSED 
+15:05:13 rerun broken b23 p2g rc=0 p2f=yes cold_wall_ms=886 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:14 rerun broken b19 p2e rc=0 cold_wall_ms=679 verify_state=REFUSED 
+15:05:16 rerun broken b19 p2g rc=0 p2f=yes cold_wall_ms=510 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:17 rerun broken b23 p2e rc=0 cold_wall_ms=834 verify_state=REFUSED 
+15:05:19 rerun broken b23 p2g rc=0 p2f=yes cold_wall_ms=715 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:20 rerun broken b12 p2e rc=0 cold_wall_ms=779 verify_state=REFUSED 
+15:05:21 rerun broken b12 p2g rc=0 p2f=yes cold_wall_ms=519 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:22 rerun broken b3 p2e rc=0 cold_wall_ms=378 verify_state=REFUSED 
+15:05:23 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=349 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:24 rerun broken b12 p2e rc=0 cold_wall_ms=717 verify_state=REFUSED 
+15:05:26 rerun broken b12 p2g rc=0 p2f=yes cold_wall_ms=592 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:27 rerun broken b3 p2e rc=0 cold_wall_ms=359 verify_state=REFUSED 
+15:05:28 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=344 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:30 rerun broken b4 p2e rc=0 cold_wall_ms=1961 verify_state=REFUSED 
+15:05:34 rerun broken b4 p2g rc=0 p2f=yes cold_wall_ms=1886 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:36 rerun broken b5 p2e rc=0 cold_wall_ms=1883 verify_state=REFUSED 
+15:05:41 rerun broken b5 p2g rc=0 p2f=yes cold_wall_ms=1831 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:43 rerun broken b4 p2e rc=0 cold_wall_ms=2023 verify_state=REFUSED 
+15:05:47 rerun broken b4 p2g rc=0 p2f=yes cold_wall_ms=1792 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:49 rerun broken b5 p2e rc=0 cold_wall_ms=2060 verify_state=REFUSED 
+15:05:54 rerun broken b5 p2g rc=0 p2f=yes cold_wall_ms=1847 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:55 rerun broken b7 p2e rc=0 cold_wall_ms=727 verify_state=REFUSED 
+15:05:57 rerun broken b7 p2g rc=0 p2f=yes cold_wall_ms=740 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:58 rerun broken b8 p2e rc=0 cold_wall_ms=693 verify_state=REFUSED 
+15:05:59 rerun broken b8 p2g rc=0 p2f=yes cold_wall_ms=726 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:00 rerun broken b7 p2e rc=0 cold_wall_ms=753 verify_state=REFUSED 
+15:06:02 rerun broken b7 p2g rc=0 p2f=yes cold_wall_ms=705 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:03 rerun broken b8 p2e rc=0 cold_wall_ms=755 verify_state=REFUSED 
+15:06:05 rerun broken b8 p2g rc=0 p2f=yes cold_wall_ms=722 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:07 rerun broken b3 p2e rc=0 cold_wall_ms=1607 verify_state=REFUSED 
+15:06:11 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=1655 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:13 rerun broken b1 p2e rc=0 cold_wall_ms=1840 verify_state=REFUSED 
+15:06:17 rerun broken b1 p2g rc=0 p2f=yes cold_wall_ms=1691 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:19 rerun broken b3 p2e rc=0 cold_wall_ms=1497 verify_state=REFUSED 
+15:06:22 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=1475 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:24 rerun broken b1 p2e rc=0 cold_wall_ms=1668 verify_state=REFUSED 
+15:06:27 rerun broken b1 p2g rc=0 p2f=yes cold_wall_ms=1602 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:31 rerun broken b3 p2e rc=0 cold_wall_ms=3525 verify_state=REFUSED 
+15:06:39 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=3505 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:39 rerun broken b1 p2e rc=0 cold_wall_ms=508 verify_state=REFUSED 
+15:06:41 rerun broken b1 p2g rc=0 p2f=yes cold_wall_ms=497 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:45 rerun broken b3 p2e rc=0 cold_wall_ms=3941 verify_state=REFUSED 
+15:06:52 rerun broken b3 p2g rc=0 p2f=yes cold_wall_ms=3554 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:53 rerun broken b1 p2e rc=0 cold_wall_ms=522 verify_state=REFUSED 
+15:06:55 rerun broken b1 p2g rc=0 p2f=yes cold_wall_ms=750 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+BROKEN_RERUN_DONE

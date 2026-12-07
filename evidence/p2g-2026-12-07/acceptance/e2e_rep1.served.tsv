@@ -1,0 +1,172 @@
+base_rate_cache#4	P9	exact	no	run-time fallback marker (guard/proof fact missing or partial stream)
+base_rate_cache#6	P9	exact	no	run-time fallback marker (guard/proof fact missing or partial stream)
+base_rate_cache#9	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+base_rate_cache#13	base	exact	no	run-time fallback marker (guard/proof fact missing or partial stream)
+base_rate_cache#30	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+base_rate_cache#36	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+best_first_runtime#8	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#9	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#10	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#11	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#12	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#13	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#18	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#19	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#25	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#26	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#31	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#32	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#33	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#41	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#42	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+best_first_runtime#43	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.882 lcb=0.811 ucb=0.953 from=probation why=ucb<1+H
+deductionrevision#5	base	exact	no	file kept on chainer: no native answer possible
+deductionrevision#10	base	exact	no	file kept on chainer: no native answer possible
+direct#8	base	exact	yes	native
+direct#9	base	exact	yes	native
+direct#10	base	exact	yes	native
+direct_compound_fact#2	base	exact	yes	native
+evidence_semantics#11	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.003 lcb=0.837 ucb=1.168 from=probation why=undecided_at_nmax
+existential_residual#10	base	exact	yes	native
+existential_residual#12	base	exact	yes	native
+existential_residual#13	base	exact	yes	native
+existential_residual#17	base	exact	yes	native
+existential_residual#18	base	exact	yes	native
+experimental_toothbrush_member#27	base	exact	yes	native
+explicit_exists#4	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#10	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#11	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#14	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#15	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#20	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#23	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#28	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#29	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#42	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#43	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#44	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#47	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+explicit_exists#48	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.128 lcb=0.968 ucb=1.287 from=probation why=undecided_at_nmax
+foldall_merged_outputs#4	base	exact	yes	native
+forward_backward_compose#6	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#7	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#8	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#12	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#14	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#16	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#22	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#23	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#24	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#25	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#29	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#42	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#47	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#54	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_backward_compose#55	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=3 median=0.937 lcb=0.859 ucb=1.015 from=probation why=ucb<1+H
+forward_incremental_base_rates#11	P9	exact	no	cold gate failed, plain output printed and file kept on chainer: COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=NA printed=plain plain_from=background_run
+forward_incremental_base_rates#55	P9	exact	no	cold gate failed, plain output printed and file kept on chainer: COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=NA printed=plain plain_from=background_run
+forward_incremental_base_rates#76	P9	exact	no	cold gate failed, plain output printed and file kept on chainer: COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=NA printed=plain plain_from=background_run
+forward_incremental_base_rates#84	base	exact	no	cold gate failed, plain output printed and file kept on chainer: COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=NA printed=plain plain_from=background_run
+frontier_pooling#2	P5	exact	yes	native
+frontier_pooling#3	P5	exact	yes	native
+frontier_pooling#5	P5	exact	yes	native
+frontier_pooling#7	P5	exact	yes	native
+frontier_pooling#10	P5	kempty	no	open query kept on chainer: no kernel answer [tied by statement]
+frontier_pooling#13	P5	exact	yes	native
+idealized_confidence#15	base	exact	yes	native
+idealized_confidence#16	base	exact	yes	native
+implication_inversion#4	P9	exact	yes	native
+implication_premise#3	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#4	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#5	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#6	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#8	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#9	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#13	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#14	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#16	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#17	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#20	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#23	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#24	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#25	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#28	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#29	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+implication_premise#36	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.956 lcb=0.761 ucb=1.151 from=probation why=undecided_at_nmax
+inheritance_aggregate_cycle#4	base	exact	yes	native
+lifting_merge#4	base	diff	no	closed query refused on capture: kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1) [tied by statement]
+lifting_merge#8	base	diff	no	closed query refused on capture: kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1) [tied by statement]
+lifting_merge#14	base	diff	no	closed query refused on capture: kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1) [tied by statement]
+lifting_merge#19	base	exact	yes	native
+lifting_merge#24	base	diff	no	closed query refused on capture: kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1) [tied by statement]
+lifting_merge#30	base	diff	no	closed query refused on capture: kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1) [tied by statement]
+logic_config#6	base	cempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+logic_config#8	P5	exact	yes	native
+logic_config#10	P5	exact	yes	native
+logic_config#14	P5	exact	yes	native
+logic_config#17	base	exact	yes	native
+logic_config#20	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+logic_config#26	base	cempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+logic_config#31	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+logic_config#36	base	cempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+machine_failure_inversion#6	base	exact	yes	native
+machine_failure_inversion#7	base	exact	yes	native
+machine_failure_inversion#15	base	exact	yes	native
+machine_failure_inversion#16	base	exact	yes	native
+math#6	base	kempty	no	constant proof term: kept on chainer (pln-qraw) [tied by statement]
+math#7	base	exact	no	constant proof term: kept on chainer (pln-qraw) [tied by statement]
+math#8	base	exact	yes	native
+member_compat#3	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.172 lcb=0.962 ucb=1.383 from=probation why=undecided_at_nmax
+member_compat#4	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.172 lcb=0.962 ucb=1.383 from=probation why=undecided_at_nmax
+member_compat#8	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.172 lcb=0.962 ucb=1.383 from=probation why=undecided_at_nmax
+member_compat#13	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.172 lcb=0.962 ucb=1.383 from=probation why=undecided_at_nmax
+member_compat#17	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.172 lcb=0.962 ucb=1.383 from=probation why=undecided_at_nmax
+merged_subgoal_rule_application#6	base	exact	yes	native
+merged_subgoal_rule_application#7	base	cempty	no	constant proof term: kept on chainer (pln-qraw) [tied by statement]
+module_boundaries#6	base	exact	yes	native
+nary_conjuction#4	P5	exact	yes	native
+negated_evidence_merge#6	base	diff	no	closed query refused on capture: TV differs [tied by statement]
+negated_evidence_merge#9	base	exact	yes	native
+negated_evidence_merge#12	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+negated_facts#2	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=4 median=0.703 lcb=0.518 ucb=0.889 from=probation why=ucb<1+H
+negated_facts#3	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=4 median=0.703 lcb=0.518 ucb=0.889 from=probation why=ucb<1+H
+negated_facts#5	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=4 median=0.703 lcb=0.518 ucb=0.889 from=probation why=ucb<1+H
+negated_facts#6	base	cempty	no	file kept on chainer: cost gate (cost): KEEP n=4 median=0.703 lcb=0.518 ucb=0.889 from=probation why=ucb<1+H
+numeric_pattern_dist#16	P7	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=0.950 lcb=0.797 ucb=1.103 from=probation why=undecided_at_nmax
+or_inversion_conditioned_merge#10	base	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.302 lcb=0.963 ucb=1.640 from=probation why=undecided_at_nmax
+or_inversion_conditioned_merge#11	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.302 lcb=0.963 ucb=1.640 from=probation why=undecided_at_nmax
+or_inversion_conditioned_merge#12	base	diff	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.302 lcb=0.963 ucb=1.640 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#80	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#81	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#82	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#83	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#84	base	kempty	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t2#85	P9	exact	no	file kept on chainer: cost gate (cost): KEEP n=9 median=1.154 lcb=0.987 ucb=1.321 from=probation why=undecided_at_nmax
+py_acceptance_s10_t3#80	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+py_acceptance_s10_t3#81	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+py_acceptance_s10_t3#82	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+py_acceptance_s10_t3#83	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+py_acceptance_s10_t3#84	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+py_acceptance_s10_t3#85	P9	exact	yes	native
+query_adds#3	base	exact	yes	native
+query_adds#4	base	exact	yes	native
+query_adds#5	P5	exact	yes	native
+query_adds#9	P5	exact	yes	native
+query_adds#13	P5	exact	yes	native
+query_compute_in_compound#5	P5+P7	exact	yes	native
+query_compute_in_compound#8	P5	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+query_materialize#4	base	exact	yes	native
+query_materialize#10	base	exact	yes	native
+query_materialize#11	base	exact	yes	native
+raveninduction#6	base	exact	yes	native
+raveninduction_implication_pettachainer#9	base	exact	yes	native
+smokes#11	base	exact	yes	native
+test#23	P7	exact	yes	native
+test#25	P7	exact	yes	native
+test#33	P7	exact	yes	native
+test#35	P7	exact	yes	native
+test#37	P7	exact	no	constant proof term: kept on chainer (pln-qraw) [tied by statement]
+toothbrush#27	base	exact	yes	native
+var_head#4	base	kempty	no	closed query refused on capture: kernel has no answer [tied by statement]
+var_head#5	base	kempty	no	open query kept on chainer: no kernel answer [tied by statement]
+var_head#8	base	exact	yes	native

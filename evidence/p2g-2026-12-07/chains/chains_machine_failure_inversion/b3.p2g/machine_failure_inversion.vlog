@@ -1,0 +1,4 @@
+REBUILD machine_failure_inversion result=fail why=mk_replay_rc=1 capture_rc=1 capture_ms=210 capture_cpu_ms=200 capw_lines=2 synth_capw_lines=3
+PUTREPLAY machine_failure_inversion src=synth sha=9bda43872cccab74 synth_sha=9bda43872cccab74
+VERIFY machine_failure_inversion result=EQ bytes=215 rc=1 put=PUT
+LINEAGE machine_failure_inversion ok forms=9 queries=4 flags=ok 1;merge 0; ms=111

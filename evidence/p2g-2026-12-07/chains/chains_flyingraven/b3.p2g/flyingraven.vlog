@@ -1,0 +1,4 @@
+REBUILD flyingraven result=fail why=mk_replay_rc=1 capture_rc=1 capture_ms=3214 capture_cpu_ms=3200 capw_lines=9 synth_capw_lines=0
+PUTREPLAY flyingraven src=synth sha=db27f6d31fc38f66 synth_sha=db27f6d31fc38f66
+VERIFY flyingraven result=EQ bytes=1362 rc=1 put=PUT
+LINEAGE flyingraven ok forms=5 queries=3 flags=ok 1;merge 1; ms=105

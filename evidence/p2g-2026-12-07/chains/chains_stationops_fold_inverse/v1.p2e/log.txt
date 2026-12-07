@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T11:48:03Z host=pop-os nproc=8 load=5.51 5.41 5.09 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE stationops_fold_inverse struct=OK plain=NA printed=capture
+PENDINGPROBE stationops_fold_inverse verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY stationops_fold_inverse result=EQ bytes=2220 rc=0 put=PUT
+COLD stationops_fold_inverse chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.86 cexport_inner_ms=0.04 proofs_ms=30 gen_ms=62 capture_ms=994 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=831 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=1155 fg_cpu_ms=1070 bg_cpu_ms=810 verify_done_ms=1186 verify_state=EQ harness_bgwait_ms=26
+EXPORTCMP stationops_fold_inverse c_vs_py=EQ
+FINAL stationops_fold_inverse state=cold_only verify=EQ
+ACCEPT_DONE

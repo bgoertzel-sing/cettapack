@@ -1,0 +1,4 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+stationops_fold_inverse	v1	p2e	capture_replay	764	764,553,765	rc=000 out_vs_plain=EQ sha=e599e668b69102d8 nsha=f01211f1aade1a77
+stationops_fold_inverse	v1	p2g	put_replay	574	553,576,574	rc=000 out_vs_plain=EQ sha=7b5fb3945901e527 nsha=f01211f1aade1a77
+stationops_fold_inverse	v1	p2g	synth_replay	564	564,556,869	rc=000 out_vs_plain=EQ sha=7b5fb3945901e527 nsha=f01211f1aade1a77

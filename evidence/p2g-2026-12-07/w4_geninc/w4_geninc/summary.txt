@@ -1,0 +1,2 @@
+p2f=yes synth_ms=7243 answer_run_ms=5035 key_miss_ms=5281 gen_ms=10729 mkreplay_ms=3402 cold_wall_ms=36768 verify_state=EQ gen_inc=  (gi0)
+p2f=yes synth_ms=8951 answer_run_ms=6052 key_miss_ms=5990 gen_ms=1061 mkreplay_ms=4175 cold_wall_ms=32197 verify_state=EQ gen_inc=inc  (gi1)

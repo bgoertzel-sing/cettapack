@@ -1,0 +1,4 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+base_rate_acceptance_game_pettachainer	v1	p2e	capture_replay	6058	6295,5909,6058	rc=000 out_vs_plain=EQ sha=fb6213b83755dba5 nsha=fb6213b83755dba5
+base_rate_acceptance_game_pettachainer	v1	p2g	put_replay	5845	5816,6135,5845	rc=000 out_vs_plain=EQ sha=fb6213b83755dba5 nsha=fb6213b83755dba5
+base_rate_acceptance_game_pettachainer	v1	p2g	synth_replay	5712	5712,6019,5671	rc=000 out_vs_plain=EQ sha=fb6213b83755dba5 nsha=fb6213b83755dba5

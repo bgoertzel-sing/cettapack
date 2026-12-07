@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:52:17Z host=pop-os nproc=8 load=6.03 5.70 5.29 RUNS=0 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE raveninduction struct=OK plain=NA printed=capture
+PENDINGPROBE raveninduction verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY raveninduction result=EQ bytes=11146 rc=0 put=PUT
+LINEAGE raveninduction ok forms=4 queries=1 flags=ok 1;merge 1; ms=196
+COLD raveninduction chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=290 key_sig_inner_ms=285.59 cexport_inner_ms=0.21 proofs_ms=28 gen_ms=88 capture_ms=3750 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=4732 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=4224 fg_cpu_ms=4120 bg_cpu_ms=4710 verify_done_ms=4989 verify_state=EQ harness_bgwait_ms=757 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full
+EXPORTCMP raveninduction c_vs_py=EQ
+FINAL raveninduction state=cold_only verify=EQ
+ACCEPT_DONE

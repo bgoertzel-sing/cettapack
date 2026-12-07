@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:48:41Z host=pop-os nproc=8 load=5.51 5.42 5.11 RUNS=0 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE smokes struct=OK plain=NA printed=capture
+PENDINGPROBE smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY smokes result=EQ bytes=22841 rc=0 put=PUT
+LINEAGE smokes ok forms=10 queries=1 flags=ok 1;merge 1; ms=127
+COLD smokes chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=284 key_sig_inner_ms=280.83 cexport_inner_ms=0.45 proofs_ms=28 gen_ms=85 capture_ms=17745 capture_rc=0 mkreplay_ms=28 mkreplay_rc=0 plain_cold_ms=20296 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=18220 fg_cpu_ms=18130 bg_cpu_ms=20209 verify_done_ms=20460 verify_state=EQ harness_bgwait_ms=2232 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full
+EXPORTCMP smokes c_vs_py=EQ
+FINAL smokes state=cold_only verify=EQ
+ACCEPT_DONE

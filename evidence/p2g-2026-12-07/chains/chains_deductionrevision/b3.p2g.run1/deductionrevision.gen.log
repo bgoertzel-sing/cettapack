@@ -1,0 +1,7 @@
+queries 2 groups 2 deferred 7 snapshot True
+denied 0 proof facts dropped 0 kept 1
+query in a definition: no
+open queries kept on the chainer: 0
+p2d: deferred compileadds inline (no import!): yes (7)
+p2d: 0 directives ingest the deferred compileadds first; 2 routed queries instrumented for writes
+GENINC mode=inc forms=10 reused_prefix=3 reused_suffix=7 rescanned=0 graph=memo ms=20

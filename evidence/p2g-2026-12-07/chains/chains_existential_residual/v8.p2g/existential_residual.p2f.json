@@ -1,0 +1,1 @@
+{"ok": true, "forms": 2, "hit": 2, "tvpatch": 0, "compile": 0, "compile_ms": 0, "deleted_names": 1, "q_dep_dropped": 2, "queries": 5, "q_carried": 3, "q_unmatched": 0, "q_native_unchecked": 0, "w_carried": 3, "w_carried_prefix": 0, "w_dropped": 0, "w_none": 0, "dep_dropped": "capqc1,capqc3", "ms": 1}

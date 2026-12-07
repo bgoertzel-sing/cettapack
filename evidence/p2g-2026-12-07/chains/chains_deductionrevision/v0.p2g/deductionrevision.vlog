@@ -1,0 +1,2 @@
+VERIFY deductionrevision result=EQ bytes=14467 rc=0 put=PUT
+LINEAGE deductionrevision ok forms=8 queries=2 flags=ok 1;merge 1; ms=209

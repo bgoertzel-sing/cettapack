@@ -1,0 +1,6 @@
+10:52:26 chain base_rate_acceptance_game_pettachainer K=14 head=fe739e4 dirty=0 RUNS_AFTER=3 WORKCHECK=1 load=2.88
+10:52:33 v0 base cold_wall_ms=6508 verify=EQ LINEAGE base_rate_acceptance_game_pettachainer ok forms=0 queries=0 flags=ok 1;merge 0; ms=111
+10:52:39 v1 deleted=19 (form 19) tries=1
+10:53:04 v1 p2e rc=0 COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.57 cexport_inner_ms=0.26 proofs_ms=16 gen_ms=28 capture_ms=6262 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=6512 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=6366 fg_cpu_ms=6310 bg_cpu_ms=6500 verify_done_ms=6526 verify_state=EQ harness_bgwait_ms=156  FINAL base_rate_acceptance_game_pettachainer state=cold_only verify=EQ
+10:55:20 v1 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=6359 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=5784 p2g_put_src=rebuild FINAL base_rate_acceptance_game_pettachainer state=chainer verify=EQ
+10:55:26 v2 deleted=19,66 (form 66) tries=2

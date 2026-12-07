@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T10:59:44Z host=pop-os nproc=8 load=2.62 2.80 2.72 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=5a62703 dirty=0
+COLDGATE existential_residual struct=OK plain=NA printed=capture
+PENDINGPROBE existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY existential_residual result=EQ bytes=1380 rc=0 put=PUT
+COLD existential_residual chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.12 proofs_ms=16 gen_ms=33 capture_ms=461 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=425 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=566 fg_cpu_ms=500 bg_cpu_ms=410 verify_done_ms=584 verify_state=EQ harness_bgwait_ms=14
+EXPORTCMP existential_residual c_vs_py=EQ
+FINAL existential_residual state=cold_only verify=EQ
+ACCEPT_DONE

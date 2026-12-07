@@ -1,0 +1,4 @@
+REBUILD toothbrush result=fail why=capture_rc=1 capture_rc=1 capture_ms=682 capture_cpu_ms=670 capw_lines=9 synth_capw_lines=0
+PUTREPLAY toothbrush src=synth sha=cd0265d2382ec1c6 synth_sha=cd0265d2382ec1c6
+VERIFY toothbrush result=EQ bytes=775 rc=1 put=PUT
+LINEAGE toothbrush ok forms=10 queries=1 flags=ok 1;merge 0; ms=119

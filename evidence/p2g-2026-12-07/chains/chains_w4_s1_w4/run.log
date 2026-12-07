@@ -1,0 +1,10 @@
+11:09:16 chain s1_w4 K=3 head=5a62703 dirty=2 RUNS_AFTER=0 WORKCHECK=0 load=2.85
+11:39:38 v0 base cold_wall_ms=1770331 verify=EQ LINEAGE s1_w4 ok forms=39920 queries=20 flags=ok 1;merge 0; ms=4710
+11:39:40 v1 deleted=20582 (form 20582) tries=1
+12:11:16 v1 p2e rc=0 COLD s1_w4 chainer_only=0 verify=bg key_miss_ms=3212 key_sig_inner_ms=98.14 cexport_inner_ms=3068.88 proofs_ms=42 gen_ms=6466 capture_ms=1813317 capture_rc=0 mkreplay_ms=2390 mkreplay_rc=0 plain_cold_ms=1499162 plain_cold_rc=0 plain_wait_ms=0 gate_ms=56 put_ms=bg cold_wall_ms=1828707 fg_cpu_ms=1825330 bg_cpu_ms=1495840 verify_done_ms=1829017 verify_state=EQ harness_bgwait_ms=179  FINAL s1_w4 state=cold_only verify=EQ
+12:42:45 v1 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=21858 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=1775756 p2g_put_src=rebuild FINAL s1_w4 state=cold_only verify=EQ
+12:42:48 v2 deleted=20582,25364 (form 25364) tries=1
+13:14:31 v2 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=23555 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=1785677 p2g_put_src=rebuild FINAL s1_w4 state=cold_only verify=EQ
+13:14:34 v3 deleted=20582,25364,33242 (form 33242) tries=1
+13:46:07 v3 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=19483 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=1792065 p2g_put_src=rebuild FINAL s1_w4 state=cold_only verify=EQ
+13:46:07 DONE

@@ -1,0 +1,4 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+base_rate_acceptance_game_pettachainer	v1	19	fact	covered	0	6108	working
+base_rate_acceptance_game_pettachainer	v2	2	fact	covered	1	380	broken
+base_rate_acceptance_game_pettachainer	v2	66	fact	covered	0	5668	working

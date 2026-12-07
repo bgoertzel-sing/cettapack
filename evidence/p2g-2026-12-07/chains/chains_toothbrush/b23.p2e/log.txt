@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T15:05:16Z host=pop-os nproc=8 load=3.96 3.53 3.38 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cc9b650 dirty=0
+COLDGATE toothbrush struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP toothbrush after cold (cold gate)
+PENDINGPROBE toothbrush verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY toothbrush result=NA (structural check failed; plain output printed)
+COLD toothbrush chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.06 proofs_ms=16 gen_ms=37 capture_ms=664 capture_rc=1 mkreplay_ms=72 mkreplay_rc=1 plain_cold_ms=639 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=834 fg_cpu_ms=770 bg_cpu_ms=630 verify_done_ms=849 verify_state=REFUSED harness_bgwait_ms=10
+EXPORTCMP toothbrush c_vs_py=EQ
+FINAL toothbrush state=cold_only verify=REFUSED
+ACCEPT_DONE

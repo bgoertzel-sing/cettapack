@@ -1,0 +1,2 @@
+VERIFY stationops_fold_inverse result=EQ bytes=2289 rc=0 put=PUT
+LINEAGE stationops_fold_inverse ok forms=7 queries=3 flags=ok 1;merge 0; ms=207

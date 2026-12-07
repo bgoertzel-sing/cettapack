@@ -1,0 +1,39 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T12:57:32Z host=pop-os nproc=8 load=6.18 6.04 5.63 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=bd6c4d4 dirty=0
+COLDGATE s0_w3_benchgen struct=OK plain=NA printed=p2f_replay replay_rc=0
+PENDINGPROBE s0_w3_benchgen verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY s0_w3_benchgen SAME files=10
+REBUILD s0_w3_benchgen result=ok capture_rc=0 capture_ms=80983 capture_cpu_ms=80890 capw_lines=6 synth_capw_lines=2
+PUTREPLAY s0_w3_benchgen src=rebuild sha=3039555130d9e7eb synth_sha=88a861493e8f3050
+VERIFY s0_w3_benchgen result=EQ bytes=1529408 rc=0 put=PUT
+LINEAGE s0_w3_benchgen ok forms=3953 queries=3 flags=ok 1;merge 0; ms=833
+COLD s0_w3_benchgen chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=4 synth_ms=785 answer_run_ms=78070 answer_rc=0 synth={"ok":true,"forms":3953,"hit":3953,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":0,"queries":3,"q_carried":3,"q_unmatched":0,"q_native_unchecked":0,"w_carried":1,"w_carried_prefix":0,"w_dropped":2,"w_none":0,"ms":747} key_miss_ms=93 key_sig_inner_ms=14.99 cexport_inner_ms=74.23 proofs_ms=30 gen_ms=110 capture_ms=0 capture_rc=0 mkreplay_ms=478 mkreplay_rc=0 plain_cold_ms=78926 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=80208 fg_cpu_ms=79900 bg_cpu_ms=78140 verify_done_ms=162990 verify_state=EQ harness_bgwait_ms=82754 p2g_rebuild=ok p2g_rebuild_ms=80983 p2g_put_src=rebuild p2g_capexp=eq_printed gen_inc=inc geninc_identity=SAME
+EXPORTCMP s0_w3_benchgen c_vs_py=EQ
+PROBE s0_w3_benchgen i=0 order=plain,replay plain_ms=72339 replay_ms=321 key_ms=20 sigst=HIT gate=PASS
+COSTDEC s0_w3_benchgen after=probe0 MORE n=1 median=212.138 lcb=206.820 ucb=217.455 from=probation why=n<nmin
+PROBE s0_w3_benchgen i=1 order=replay,plain plain_ms=71282 replay_ms=318 key_ms=20 sigst=HIT gate=PASS
+COSTDEC s0_w3_benchgen after=probe1 MORE n=2 median=211.516 lcb=207.767 ucb=215.265 from=probation why=n<nmin
+PROBE s0_w3_benchgen i=2 order=plain,replay plain_ms=83061 replay_ms=323 key_ms=20 sigst=HIT gate=PASS
+COSTDEC s0_w3_benchgen after=probe2 ROUTE n=3 median=212.138 lcb=186.517 ucb=237.758 from=probation why=lcb>=1+H
+s0_w3_benchgen plain r1 rc=0 ms=71628 sig_ms=0 lines=5196 sigst=-
+s0_w3_benchgen replay r1 rc=0 ms=585 sig_ms=36 lines=5196 sigst=HIT
+s0_w3_benchgen route r1 rc=0 ms=148 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen skel r1 rc=0 ms=580 sig_ms=0 lines=5195 sigst=-
+s0_w3_benchgen load r1 rc=0 ms=605 sig_ms=0 lines=5196 sigst=-
+GATE s0_w3_benchgen r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC s0_w3_benchgen after=r1 ROUTE n=4 median=211.516 lcb=142.430 ucb=280.601 from=route why=median>=1_stay
+s0_w3_benchgen load r2 rc=0 ms=436 sig_ms=0 lines=5196 sigst=-
+s0_w3_benchgen skel r2 rc=0 ms=452 sig_ms=0 lines=5195 sigst=-
+s0_w3_benchgen route r2 rc=0 ms=143 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen replay r2 rc=0 ms=368 sig_ms=31 lines=5196 sigst=HIT
+s0_w3_benchgen plain r2 rc=0 ms=71848 sig_ms=0 lines=5196 sigst=-
+GATE s0_w3_benchgen r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC s0_w3_benchgen after=r2 ROUTE n=5 median=210.893 lcb=156.850 ucb=264.937 from=route why=median>=1_stay
+s0_w3_benchgen plain r3 rc=0 ms=69252 sig_ms=0 lines=5196 sigst=-
+s0_w3_benchgen replay r3 rc=0 ms=339 sig_ms=21 lines=5196 sigst=HIT
+s0_w3_benchgen route r3 rc=0 ms=83 sig_ms=0 lines=4 sigst=-
+s0_w3_benchgen skel r3 rc=0 ms=312 sig_ms=0 lines=5195 sigst=-
+s0_w3_benchgen load r3 rc=0 ms=326 sig_ms=0 lines=5196 sigst=-
+GATE s0_w3_benchgen r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC s0_w3_benchgen after=r3 ROUTE n=6 median=201.630 lcb=157.504 ucb=245.757 from=route why=median>=1_stay
+FINAL s0_w3_benchgen state=routed verify=EQ
+ACCEPT_DONE

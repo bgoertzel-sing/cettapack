@@ -1,0 +1,5 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+raveninduction_implication_pettachainer	v1	7	rule	covered	1	968	broken
+raveninduction_implication_pettachainer	v1	8	rule	covered	1	926	broken
+raveninduction_implication_pettachainer	v1	6	rule	covered	1	987	broken
+raveninduction_implication_pettachainer	v1	5	rule	covered	1	1035	broken

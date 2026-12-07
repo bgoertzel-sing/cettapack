@@ -1,0 +1,2 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+s0_w3_benchgen	v1	p2e	capture_replay	379	336,379,530	rc=000 out_vs_plain=EQ sha=5b92bbc9ae3e95e5 nsha=7c6653b27aa72155

@@ -1,0 +1,11 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+smokes	v1	3	fact	covered	1	11972	broken
+smokes	v1	5	fact	covered	1	12008	broken
+smokes	v1	2	rule	covered	1	532	broken
+smokes	v1	6	fact	covered	1	10274	broken
+smokes	v1	4	fact	covered	1	10962	broken
+smokes	v1	10	fact	covered	1	13613	broken
+smokes	v1	1	rule	covered	1	1533	broken
+smokes	v1	8	fact	covered	1	11675	broken
+smokes	v1	7	fact	covered	1	12069	broken
+smokes	v1	9	fact	covered	1	11655	broken

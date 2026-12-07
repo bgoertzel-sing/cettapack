@@ -1,0 +1,4 @@
+REBUILD base_rate_acceptance_game_pettachainer result=ok capture_rc=0 capture_ms=7472 capture_cpu_ms=7450 capw_lines=0 synth_capw_lines=0
+PUTREPLAY base_rate_acceptance_game_pettachainer src=rebuild sha=b467a74f3df7d4f9 synth_sha=b467a74f3df7d4f9
+VERIFY base_rate_acceptance_game_pettachainer result=EQ bytes=16570 rc=0 put=PUT
+LINEAGE base_rate_acceptance_game_pettachainer ok forms=0 queries=0 flags=ok 1;merge 0; ms=124

@@ -1,0 +1,11 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+existential_residual	v1	2	rule	covered	0	444	working
+existential_residual	v2	8	rule	covered	0	466	working
+existential_residual	v3	6	fact	covered	0	390	working
+existential_residual	v4	15	fact	covered	0	376	working
+existential_residual	v5	1	fact	covered	0	374	working
+existential_residual	v6	4	fact	covered	0	273	working
+existential_residual	v7	5	fact	covered	0	242	working
+existential_residual	v8	7	rule	covered	0	126	working
+existential_residual	v9	3	fact	covered	0	108	working
+existential_residual	v10	14	fact	covered	0	99	working

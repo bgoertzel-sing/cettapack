@@ -1,0 +1,38 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T15:07:10Z host=pop-os nproc=8 load=3.73 3.56 3.40 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cc9b650 dirty=0
+COLDGATE smokes struct=OK plain=NA printed=p2f_replay replay_rc=1
+PENDINGPROBE smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+REBUILD smokes result=fail why=mk_replay_rc=1 capture_rc=1 capture_ms=13266 capture_cpu_ms=13250 capw_lines=9 synth_capw_lines=9
+PUTREPLAY smokes src=synth sha=97d3952cd49e18e9 synth_sha=97d3952cd49e18e9
+VERIFY smokes result=EQ bytes=923 rc=1 put=PUT
+LINEAGE smokes ok forms=9 queries=1 flags=ok 1;merge 1; ms=114
+COLD smokes chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=25 answer_run_ms=82 answer_rc=1 synth={"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":0,"queries":1,"q_carried":1,"q_unmatched":0,"q_native_unchecked":0,"w_carried":1,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"ms":2} key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.25 proofs_ms=17 gen_ms=48 capture_ms=0 capture_rc=1 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=12898 plain_cold_rc=1 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=232 fg_cpu_ms=160 bg_cpu_ms=12889 verify_done_ms=13729 verify_state=EQ harness_bgwait_ms=13485 p2g_rebuild=fail p2g_rebuild_ms=13266 p2g_put_src=synth p2g_capexp=eq_printed gen_inc=inc
+EXPORTCMP smokes c_vs_py=EQ
+PROBE smokes i=0 order=plain,replay plain_ms=11351 replay_ms=85 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe0 MORE n=1 median=131.988 lcb=128.680 ucb=135.297 from=probation why=n<nmin
+PROBE smokes i=1 order=replay,plain plain_ms=11523 replay_ms=96 key_ms=2 sigst=HIT gate=PASS
+COSTDEC smokes after=probe1 MORE n=2 median=124.785 lcb=105.856 ucb=143.714 from=probation why=n<nmin
+PROBE smokes i=2 order=plain,replay plain_ms=11511 replay_ms=71 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe2 ROUTE n=3 median=131.988 lcb=100.871 ucb=163.105 from=probation why=lcb>=1+H
+smokes plain r1 rc=1 ms=11932 sig_ms=0 lines=1 sigst=-
+smokes replay r1 rc=1 ms=72 sig_ms=2 lines=1 sigst=HIT
+smokes route r1 rc=1 ms=70 sig_ms=0 lines=1 sigst=-
+smokes skel r1 rc=0 ms=71 sig_ms=0 lines=33 sigst=-
+smokes load r1 rc=0 ms=70 sig_ms=0 lines=34 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC smokes after=r1 ROUTE n=4 median=145.932 lcb=118.752 ucb=173.112 from=route why=median>=1_stay
+smokes load r2 rc=0 ms=72 sig_ms=0 lines=34 sigst=-
+smokes skel r2 rc=0 ms=68 sig_ms=0 lines=33 sigst=-
+smokes route r2 rc=1 ms=68 sig_ms=0 lines=1 sigst=-
+smokes replay r2 rc=1 ms=74 sig_ms=1 lines=1 sigst=HIT
+smokes plain r2 rc=1 ms=11777 sig_ms=0 lines=1 sigst=-
+GATE smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC smokes after=r2 ROUTE n=5 median=157.027 lcb=134.965 ucb=179.089 from=route why=median>=1_stay
+smokes plain r3 rc=1 ms=11696 sig_ms=0 lines=1 sigst=-
+smokes replay r3 rc=1 ms=83 sig_ms=1 lines=1 sigst=HIT
+smokes route r3 rc=1 ms=75 sig_ms=0 lines=1 sigst=-
+smokes skel r3 rc=0 ms=73 sig_ms=0 lines=33 sigst=-
+smokes load r3 rc=0 ms=76 sig_ms=0 lines=34 sigst=-
+GATE smokes r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC smokes after=r3 ROUTE n=6 median=148.132 lcb=129.279 ucb=166.986 from=route why=median>=1_stay
+FINAL smokes state=routed verify=EQ
+ACCEPT_DONE

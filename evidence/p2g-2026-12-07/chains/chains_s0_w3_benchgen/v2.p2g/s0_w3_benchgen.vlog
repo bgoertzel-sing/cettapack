@@ -1,0 +1,4 @@
+REBUILD s0_w3_benchgen result=ok capture_rc=0 capture_ms=94191 capture_cpu_ms=93390 capw_lines=6 synth_capw_lines=2
+PUTREPLAY s0_w3_benchgen src=rebuild sha=b7b1757bf091c228 synth_sha=47ed7a8226768e6b
+VERIFY s0_w3_benchgen result=EQ bytes=1529622 rc=0 put=PUT
+LINEAGE s0_w3_benchgen ok forms=3955 queries=3 flags=ok 1;merge 0; ms=616

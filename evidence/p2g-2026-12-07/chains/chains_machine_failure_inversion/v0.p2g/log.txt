@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:52:01Z host=pop-os nproc=8 load=6.02 5.68 5.27 RUNS=0 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE machine_failure_inversion struct=OK plain=NA printed=capture
+PENDINGPROBE machine_failure_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY machine_failure_inversion result=EQ bytes=7304 rc=0 put=PUT
+LINEAGE machine_failure_inversion ok forms=10 queries=4 flags=ok 1;merge 0; ms=168
+COLD machine_failure_inversion chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=201 key_sig_inner_ms=198.44 cexport_inner_ms=0.18 proofs_ms=19 gen_ms=55 capture_ms=1487 capture_rc=0 mkreplay_ms=30 mkreplay_rc=0 plain_cold_ms=1578 plain_cold_rc=0 plain_wait_ms=0 gate_ms=29 put_ms=bg cold_wall_ms=1858 fg_cpu_ms=1790 bg_cpu_ms=1560 verify_done_ms=2099 verify_state=EQ harness_bgwait_ms=228 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full
+EXPORTCMP machine_failure_inversion c_vs_py=EQ
+FINAL machine_failure_inversion state=cold_only verify=EQ
+ACCEPT_DONE

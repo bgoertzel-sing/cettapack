@@ -1,0 +1,3 @@
+PUTREPLAY s0_w3_benchgen src=synth sha=bdbc2d35161cfa7a synth_sha=bdbc2d35161cfa7a
+VERIFY s0_w3_benchgen result=EQ bytes=1529727 rc=0 put=PUT
+LINEAGE s0_w3_benchgen ok forms=3956 queries=3 flags=ok 1;merge 0; ms=483

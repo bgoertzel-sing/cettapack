@@ -1,0 +1,4 @@
+REBUILD direct result=fail why=capture_rc=1 capture_rc=1 capture_ms=328 capture_cpu_ms=319 capw_lines=1 synth_capw_lines=0
+PUTREPLAY direct src=synth sha=8c3d5b6f73680af7 synth_sha=8c3d5b6f73680af7
+VERIFY direct result=EQ bytes=337 rc=1 put=PUT
+LINEAGE direct ok forms=6 queries=3 flags=ok 1;merge 1; ms=115

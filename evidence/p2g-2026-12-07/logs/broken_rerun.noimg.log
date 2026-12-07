@@ -1,0 +1,109 @@
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b3.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b3.p2g/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b9.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b9.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b9 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b9.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/stationops_fold_inverse/b9.p2g/log.txt: No such file or directory
+14:46:17 rerun broken b9 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b3.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b3.p2g/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b4.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b4.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b4 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b4.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/direct/b4.p2g/log.txt: No such file or directory
+14:46:17 rerun broken b4 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b3.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b3.p2g/log.txt: No such file or directory
+14:46:17 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b5.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b5.p2e/log.txt: No such file or directory
+14:46:17 rerun broken b5 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b5.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/smokes/b5.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b5 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b19.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b19.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b19 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b19.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b19.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b19 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b23.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b23.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b23 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b23.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/toothbrush/b23.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b23 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b12.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b12.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b12 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b12.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b12.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b12 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b3.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/machine_failure_inversion/b3.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b4.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b4.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b4 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b4.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b4.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b4 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b5.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b5.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b5 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b5.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction/b5.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b5 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b7.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b7.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b7 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b7.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b7.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b7 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b8.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b8.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b8 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b8.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/raveninduction_implication_pettachainer/b8.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b8 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b3.p2e/log.txt: No such file or directory
+14:46:18 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b3.p2g/log.txt: No such file or directory
+14:46:18 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b1.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b1.p2e/log.txt: No such file or directory
+14:46:19 rerun broken b1 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b1.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/deductionrevision/b1.p2g/log.txt: No such file or directory
+14:46:19 rerun broken b1 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b3.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b3.p2e/log.txt: No such file or directory
+14:46:19 rerun broken b3 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b3.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b3.p2g/log.txt: No such file or directory
+14:46:19 rerun broken b3 p2g rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b1.p2e.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b1.p2e/log.txt: No such file or directory
+14:46:19 rerun broken b1 p2e rc=2 
+mv: cannot stat '/home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b1.p2g.state/log.txt': No such file or directory
+grep: /home/openclaw/research-agent/projects/cettapack/scratch/p2g/chains/flyingraven/b1.p2g/log.txt: No such file or directory
+14:46:19 rerun broken b1 p2g rc=2 
+BROKEN_RERUN_DONE

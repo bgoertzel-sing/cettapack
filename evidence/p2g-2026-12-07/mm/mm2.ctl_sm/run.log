@@ -1,0 +1,4 @@
+14:40:22 base smokes head=cc9b650 dirty=0 load=2.79
+14:40:38 base rc=0 cold_wall_ms=15675 verify=EQ LINEAGE smokes ok forms=10 queries=1 flags=ok 1;merge 1; ms=107
+14:44:52 e10 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=12369 verify_state=EQ
+14:44:52 DONE

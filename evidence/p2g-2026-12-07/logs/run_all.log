@@ -1,0 +1,23 @@
+10:59:21 start head=5a62703 dirty=0 load=2.59
+11:00:48 chain existential_residual rc=0 11:00:48 DONE
+11:47:58 chain base_rate_acceptance_game_pettachainer rc=0 11:47:58 DONE
+11:48:30 chain stationops_fold_inverse rc=0 11:48:30 DONE
+11:48:41 chain direct rc=0 11:48:41 DONE
+11:51:42 chain smokes rc=0 11:51:42 DONE
+11:52:01 chain toothbrush rc=0 11:52:01 DONE
+11:52:16 chain machine_failure_inversion rc=0 11:52:16 DONE
+11:52:49 chain raveninduction rc=0 11:52:49 DONE
+11:53:05 chain raveninduction_implication_pettachainer rc=0 11:53:05 DONE
+11:53:48 chain deductionrevision rc=0 11:53:48 DONE
+11:54:34 chain flyingraven rc=0 11:54:34 DONE
+12:07:58 run_all stopped during w3 v1 (DEPDROP compound-name bug, fixed in bd6c4d4); restarted for w3, mm, acc
+12:07:58 start head=bd6c4d4 dirty=0 load=3.98
+13:27:17 chain w3 rc=0
+13:46:50 chain w3 rebuild=0 rc=0
+13:56:30 mm rc=0 MM_DONE
+14:20:01 suite rc=0 All 40 files (kept files run the chainer): chainer 71038 ms, router 40909 ms -> 1.74x
+14:38:55 acc rc=0 ACC_CHAIN_DONE
+14:39:40 flagsoff rc=0 5 SAME
+14:39:41 joint_bounds rc=0 OK
+14:39:56 joint rc=0 OK
+14:39:56 RUN_ALL_DONE

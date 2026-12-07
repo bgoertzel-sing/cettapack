@@ -1,0 +1,280 @@
+PENDINGPROBE e2e_base_rate_cache verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_base_rate_cache SAME files=15
+COLD e2e_base_rate_cache chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=193 key_sig_inner_ms=190.36 cexport_inner_ms=0.22 proofs_ms=18 gen_ms=361 capture_ms=2592 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=2525 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=3234 fg_cpu_ms=3129 bg_cpu_ms=2500 verify_done_ms=3416 verify_state=EQ harness_bgwait_ms=171 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_base_rate_cache r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_base_rate_cache r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_base_rate_cache r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_base_rate_cache state=routed verify=EQ
+PENDINGPROBE e2e_best_first_runtime verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_best_first_runtime SAME files=14
+COLD e2e_best_first_runtime chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=0.92 cexport_inner_ms=0.59 proofs_ms=30 gen_ms=91 capture_ms=2564 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=2312 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=2765 fg_cpu_ms=2689 bg_cpu_ms=2300 verify_done_ms=2952 verify_state=EQ harness_bgwait_ms=178 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_best_first_runtime r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_best_first_runtime r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_best_first_runtime r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_best_first_runtime state=chainer verify=EQ
+PENDINGPROBE e2e_deductionrevision verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_deductionrevision SAME files=11
+COLD e2e_deductionrevision chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.87 cexport_inner_ms=0.20 proofs_ms=19 gen_ms=57 capture_ms=2873 capture_rc=0 mkreplay_ms=38 mkreplay_rc=0 plain_cold_ms=4280 plain_cold_rc=0 plain_wait_ms=0 gate_ms=29 put_ms=bg cold_wall_ms=3059 fg_cpu_ms=2979 bg_cpu_ms=4270 verify_done_ms=4583 verify_state=EQ harness_bgwait_ms=1510 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_deductionrevision r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_deductionrevision r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_deductionrevision r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_deductionrevision state=chainer verify=EQ
+PENDINGPROBE e2e_direct verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_direct SAME files=11
+COLD e2e_direct chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.56 cexport_inner_ms=0.15 proofs_ms=19 gen_ms=56 capture_ms=864 capture_rc=0 mkreplay_ms=27 mkreplay_rc=0 plain_cold_ms=787 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=1014 fg_cpu_ms=960 bg_cpu_ms=780 verify_done_ms=1190 verify_state=EQ harness_bgwait_ms=166 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_direct r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_direct r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_direct r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_direct state=routed verify=EQ
+PENDINGPROBE e2e_direct_compound_fact verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_direct_compound_fact SAME files=10
+COLD e2e_direct_compound_fact chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.82 cexport_inner_ms=0.06 proofs_ms=17 gen_ms=52 capture_ms=121 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=169 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=255 fg_cpu_ms=180 bg_cpu_ms=150 verify_done_ms=421 verify_state=EQ harness_bgwait_ms=154 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_direct_compound_fact r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_direct_compound_fact r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_direct_compound_fact r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_direct_compound_fact state=routed verify=EQ
+PENDINGPROBE e2e_evidence_semantics verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_evidence_semantics SAME files=11
+COLD e2e_evidence_semantics chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.79 cexport_inner_ms=0.10 proofs_ms=26 gen_ms=85 capture_ms=1388 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1720 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1568 fg_cpu_ms=1470 bg_cpu_ms=1710 verify_done_ms=1995 verify_state=EQ harness_bgwait_ms=419 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_evidence_semantics r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_evidence_semantics r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_evidence_semantics r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_evidence_semantics state=chainer verify=EQ
+PENDINGPROBE e2e_existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_existential_residual SAME files=11
+COLD e2e_existential_residual chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.91 cexport_inner_ms=0.26 proofs_ms=19 gen_ms=56 capture_ms=1655 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=2270 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=1809 fg_cpu_ms=1720 bg_cpu_ms=2250 verify_done_ms=2432 verify_state=EQ harness_bgwait_ms=614 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_existential_residual r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_existential_residual r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_existential_residual r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_existential_residual state=routed verify=EQ
+PENDINGPROBE e2e_experimental_toothbrush_member verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_experimental_toothbrush_member SAME files=10
+COLD e2e_experimental_toothbrush_member chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.89 cexport_inner_ms=0.16 proofs_ms=18 gen_ms=55 capture_ms=750 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1067 plain_cold_rc=0 plain_wait_ms=0 gate_ms=20 put_ms=bg cold_wall_ms=894 fg_cpu_ms=820 bg_cpu_ms=1050 verify_done_ms=1249 verify_state=EQ harness_bgwait_ms=346 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_experimental_toothbrush_member r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_experimental_toothbrush_member r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_experimental_toothbrush_member r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_experimental_toothbrush_member state=routed verify=EQ
+PENDINGPROBE e2e_explicit_exists verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_explicit_exists SAME files=19
+COLD e2e_explicit_exists chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.75 cexport_inner_ms=0.60 proofs_ms=26 gen_ms=93 capture_ms=4667 capture_rc=0 mkreplay_ms=27 mkreplay_rc=0 plain_cold_ms=3954 plain_cold_rc=0 plain_wait_ms=0 gate_ms=27 put_ms=bg cold_wall_ms=4891 fg_cpu_ms=4769 bg_cpu_ms=3780 verify_done_ms=5112 verify_state=EQ harness_bgwait_ms=212 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_explicit_exists r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_explicit_exists r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_explicit_exists r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_explicit_exists state=chainer verify=EQ
+PENDINGPROBE e2e_foldall_merged_outputs verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_foldall_merged_outputs SAME files=11
+COLD e2e_foldall_merged_outputs chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.89 cexport_inner_ms=0.10 proofs_ms=29 gen_ms=84 capture_ms=884 capture_rc=0 mkreplay_ms=30 mkreplay_rc=0 plain_cold_ms=766 plain_cold_rc=0 plain_wait_ms=0 gate_ms=28 put_ms=bg cold_wall_ms=1093 fg_cpu_ms=1000 bg_cpu_ms=750 verify_done_ms=1392 verify_state=EQ harness_bgwait_ms=285 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_foldall_merged_outputs r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_foldall_merged_outputs r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_foldall_merged_outputs r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_foldall_merged_outputs state=routed verify=EQ
+PENDINGPROBE e2e_forward_backward_compose verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_forward_backward_compose SAME files=20
+COLD e2e_forward_backward_compose chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=1.10 cexport_inner_ms=0.72 proofs_ms=29 gen_ms=98 capture_ms=3544 capture_rc=0 mkreplay_ms=44 mkreplay_rc=0 plain_cold_ms=3678 plain_cold_rc=0 plain_wait_ms=0 gate_ms=28 put_ms=bg cold_wall_ms=3800 fg_cpu_ms=3679 bg_cpu_ms=3610 verify_done_ms=4006 verify_state=EQ harness_bgwait_ms=191 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_forward_backward_compose r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_forward_backward_compose r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_forward_backward_compose r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_forward_backward_compose state=chainer verify=EQ
+PENDINGPROBE e2e_forward_incremental_base_rates verify_state_before=REFUSED sigst=KEEP verify_state_after=REFUSED served=chainer violation=no
+GENINC_IDENTITY e2e_forward_incremental_base_rates SAME files=22
+COLD e2e_forward_incremental_base_rates chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.94 cexport_inner_ms=0.34 proofs_ms=18 gen_ms=69 capture_ms=906 capture_rc=1 mkreplay_ms=77 mkreplay_rc=1 plain_cold_ms=965 plain_cold_rc=1 plain_wait_ms=1 gate_ms=29 put_ms=bg cold_wall_ms=1225 fg_cpu_ms=1110 bg_cpu_ms=860 verify_done_ms=1228 verify_state=REFUSED harness_bgwait_ms=3 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=none gen_inc=full geninc_identity=SAME
+GATE e2e_forward_incremental_base_rates r1 replay_vs_plain=PASS capture_expanded_vs_plain=- cold_printed_vs_plain=EQ
+GATE e2e_forward_incremental_base_rates r2 replay_vs_plain=PASS capture_expanded_vs_plain=- cold_printed_vs_plain=EQ
+GATE e2e_forward_incremental_base_rates r3 replay_vs_plain=PASS capture_expanded_vs_plain=- cold_printed_vs_plain=EQ
+FINAL e2e_forward_incremental_base_rates state=chainer verify=REFUSED
+PENDINGPROBE e2e_frontier_pooling verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_frontier_pooling SAME files=14
+COLD e2e_frontier_pooling chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=10 key_sig_inner_ms=1.58 cexport_inner_ms=0.27 proofs_ms=29 gen_ms=92 capture_ms=2340 capture_rc=0 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=2418 plain_cold_rc=0 plain_wait_ms=0 gate_ms=30 put_ms=bg cold_wall_ms=2565 fg_cpu_ms=2329 bg_cpu_ms=2200 verify_done_ms=2892 verify_state=EQ harness_bgwait_ms=315 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_frontier_pooling r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_frontier_pooling r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_frontier_pooling r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_frontier_pooling state=routed verify=EQ
+PENDINGPROBE e2e_idealized_confidence verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_idealized_confidence SAME files=10
+COLD e2e_idealized_confidence chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=1.00 cexport_inner_ms=0.17 proofs_ms=26 gen_ms=87 capture_ms=1119 capture_rc=0 mkreplay_ms=29 mkreplay_rc=0 plain_cold_ms=1038 plain_cold_rc=0 plain_wait_ms=0 gate_ms=26 put_ms=bg cold_wall_ms=1328 fg_cpu_ms=1230 bg_cpu_ms=1020 verify_done_ms=1643 verify_state=EQ harness_bgwait_ms=303 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_idealized_confidence r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_idealized_confidence r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_idealized_confidence r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_idealized_confidence state=routed verify=EQ
+PENDINGPROBE e2e_implication_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_implication_inversion SAME files=10
+COLD e2e_implication_inversion chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.66 cexport_inner_ms=0.11 proofs_ms=19 gen_ms=88 capture_ms=699 capture_rc=0 mkreplay_ms=30 mkreplay_rc=0 plain_cold_ms=631 plain_cold_rc=0 plain_wait_ms=0 gate_ms=29 put_ms=bg cold_wall_ms=903 fg_cpu_ms=830 bg_cpu_ms=620 verify_done_ms=1192 verify_state=EQ harness_bgwait_ms=275 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_implication_inversion r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_implication_inversion r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_implication_inversion r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_implication_inversion state=routed verify=EQ
+PENDINGPROBE e2e_implication_premise verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_implication_premise SAME files=17
+COLD e2e_implication_premise chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.66 cexport_inner_ms=0.25 proofs_ms=19 gen_ms=61 capture_ms=2610 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=2547 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=2762 fg_cpu_ms=2679 bg_cpu_ms=2530 verify_done_ms=2994 verify_state=EQ harness_bgwait_ms=224 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_implication_premise r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_implication_premise r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_implication_premise r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_implication_premise state=chainer verify=EQ
+PENDINGPROBE e2e_inheritance_aggregate_cycle verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_inheritance_aggregate_cycle SAME files=10
+COLD e2e_inheritance_aggregate_cycle chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.70 cexport_inner_ms=0.11 proofs_ms=18 gen_ms=55 capture_ms=1209 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1766 plain_cold_rc=0 plain_wait_ms=0 gate_ms=27 put_ms=bg cold_wall_ms=1359 fg_cpu_ms=1270 bg_cpu_ms=1750 verify_done_ms=2067 verify_state=EQ harness_bgwait_ms=696 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_inheritance_aggregate_cycle r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_inheritance_aggregate_cycle r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_inheritance_aggregate_cycle r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_inheritance_aggregate_cycle state=routed verify=EQ
+PENDINGPROBE e2e_lifting_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_lifting_merge SAME files=15
+COLD e2e_lifting_merge chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.89 cexport_inner_ms=0.38 proofs_ms=19 gen_ms=59 capture_ms=2579 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=2965 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=2731 fg_cpu_ms=2659 bg_cpu_ms=2949 verify_done_ms=3143 verify_state=EQ harness_bgwait_ms=403 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_lifting_merge r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_lifting_merge r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_lifting_merge r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_lifting_merge state=routed verify=EQ
+PENDINGPROBE e2e_logic_config verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_logic_config SAME files=20
+COLD e2e_logic_config chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.55 cexport_inner_ms=0.12 proofs_ms=26 gen_ms=93 capture_ms=1210 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=866 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=1401 fg_cpu_ms=1320 bg_cpu_ms=830 verify_done_ms=1582 verify_state=EQ harness_bgwait_ms=171 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_logic_config r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_logic_config r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_logic_config r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_logic_config state=routed verify=EQ
+PENDINGPROBE e2e_machine_failure_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_machine_failure_inversion SAME files=11
+COLD e2e_machine_failure_inversion chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.90 cexport_inner_ms=0.29 proofs_ms=26 gen_ms=89 capture_ms=1574 capture_rc=0 mkreplay_ms=33 mkreplay_rc=0 plain_cold_ms=1734 plain_cold_rc=0 plain_wait_ms=0 gate_ms=27 put_ms=bg cold_wall_ms=1793 fg_cpu_ms=1700 bg_cpu_ms=1700 verify_done_ms=1981 verify_state=EQ harness_bgwait_ms=178 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_machine_failure_inversion r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_machine_failure_inversion r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_machine_failure_inversion r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_machine_failure_inversion state=routed verify=EQ
+PENDINGPROBE e2e_math verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_math SAME files=10
+COLD e2e_math chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=0.98 cexport_inner_ms=0.14 proofs_ms=27 gen_ms=87 capture_ms=1553 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1676 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=1738 fg_cpu_ms=1650 bg_cpu_ms=1670 verify_done_ms=1908 verify_state=EQ harness_bgwait_ms=161 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_math r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_math r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_math r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_math state=routed verify=EQ
+PENDINGPROBE e2e_member_compat verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_member_compat SAME files=13
+COLD e2e_member_compat chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=0.94 cexport_inner_ms=0.17 proofs_ms=26 gen_ms=84 capture_ms=1413 capture_rc=0 mkreplay_ms=37 mkreplay_rc=0 plain_cold_ms=1334 plain_cold_rc=0 plain_wait_ms=0 gate_ms=26 put_ms=bg cold_wall_ms=1629 fg_cpu_ms=1530 bg_cpu_ms=1320 verify_done_ms=1921 verify_state=EQ harness_bgwait_ms=279 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_member_compat r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_member_compat r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_member_compat r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_member_compat state=chainer verify=EQ
+PENDINGPROBE e2e_merged_subgoal_rule_application verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_merged_subgoal_rule_application SAME files=10
+COLD e2e_merged_subgoal_rule_application chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=4 key_sig_inner_ms=1.01 cexport_inner_ms=0.18 proofs_ms=30 gen_ms=93 capture_ms=1290 capture_rc=0 mkreplay_ms=34 mkreplay_rc=0 plain_cold_ms=1145 plain_cold_rc=0 plain_wait_ms=0 gate_ms=30 put_ms=bg cold_wall_ms=1521 fg_cpu_ms=1390 bg_cpu_ms=1130 verify_done_ms=1817 verify_state=EQ harness_bgwait_ms=283 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_merged_subgoal_rule_application r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_merged_subgoal_rule_application r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_merged_subgoal_rule_application r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_merged_subgoal_rule_application state=routed verify=EQ
+PENDINGPROBE e2e_module_boundaries verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_module_boundaries SAME files=10
+COLD e2e_module_boundaries chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.87 cexport_inner_ms=0.06 proofs_ms=28 gen_ms=87 capture_ms=205 capture_rc=0 mkreplay_ms=29 mkreplay_rc=0 plain_cold_ms=199 plain_cold_rc=0 plain_wait_ms=0 gate_ms=30 put_ms=bg cold_wall_ms=418 fg_cpu_ms=340 bg_cpu_ms=190 verify_done_ms=723 verify_state=EQ harness_bgwait_ms=293 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_module_boundaries r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_module_boundaries r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_module_boundaries r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_module_boundaries state=routed verify=EQ
+PENDINGPROBE e2e_nary_conjuction verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_nary_conjuction SAME files=10
+COLD e2e_nary_conjuction chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.67 cexport_inner_ms=0.05 proofs_ms=19 gen_ms=60 capture_ms=302 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=361 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=449 fg_cpu_ms=370 bg_cpu_ms=339 verify_done_ms=637 verify_state=EQ harness_bgwait_ms=180 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_nary_conjuction r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_nary_conjuction r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_nary_conjuction r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_nary_conjuction state=routed verify=EQ
+PENDINGPROBE e2e_negated_evidence_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_negated_evidence_merge SAME files=12
+COLD e2e_negated_evidence_merge chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.72 cexport_inner_ms=0.09 proofs_ms=22 gen_ms=57 capture_ms=536 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=808 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=685 fg_cpu_ms=610 bg_cpu_ms=790 verify_done_ms=1100 verify_state=EQ harness_bgwait_ms=408 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_negated_evidence_merge r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_negated_evidence_merge r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_negated_evidence_merge r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_negated_evidence_merge state=routed verify=EQ
+PENDINGPROBE e2e_negated_facts verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_negated_facts SAME files=11
+COLD e2e_negated_facts chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.78 cexport_inner_ms=0.10 proofs_ms=27 gen_ms=88 capture_ms=789 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=1031 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=975 fg_cpu_ms=890 bg_cpu_ms=1020 verify_done_ms=1200 verify_state=EQ harness_bgwait_ms=217 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_negated_facts r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_negated_facts r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_negated_facts r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_negated_facts state=chainer verify=EQ
+PENDINGPROBE e2e_numeric_pattern_dist verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_numeric_pattern_dist SAME files=10
+COLD e2e_numeric_pattern_dist chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.86 cexport_inner_ms=0.14 proofs_ms=18 gen_ms=52 capture_ms=473 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=712 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=609 fg_cpu_ms=540 bg_cpu_ms=700 verify_done_ms=897 verify_state=EQ harness_bgwait_ms=279 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_numeric_pattern_dist r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_numeric_pattern_dist r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_numeric_pattern_dist r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_numeric_pattern_dist state=chainer verify=EQ
+PENDINGPROBE e2e_or_inversion_conditioned_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_or_inversion_conditioned_merge SAME files=10
+COLD e2e_or_inversion_conditioned_merge chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.58 cexport_inner_ms=0.17 proofs_ms=29 gen_ms=92 capture_ms=2772 capture_rc=0 mkreplay_ms=34 mkreplay_rc=0 plain_cold_ms=1942 plain_cold_rc=0 plain_wait_ms=0 gate_ms=30 put_ms=bg cold_wall_ms=3000 fg_cpu_ms=2909 bg_cpu_ms=1930 verify_done_ms=3296 verify_state=EQ harness_bgwait_ms=282 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_or_inversion_conditioned_merge r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_or_inversion_conditioned_merge r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_or_inversion_conditioned_merge r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_or_inversion_conditioned_merge state=chainer verify=EQ
+PENDINGPROBE e2e_py_acceptance_s10_t2 verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_py_acceptance_s10_t2 SAME files=10
+COLD e2e_py_acceptance_s10_t2 chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=7 key_sig_inner_ms=1.00 cexport_inner_ms=3.08 proofs_ms=29 gen_ms=85 capture_ms=11437 capture_rc=0 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=10625 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=11634 fg_cpu_ms=11540 bg_cpu_ms=10600 verify_done_ms=11832 verify_state=EQ harness_bgwait_ms=189 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_py_acceptance_s10_t2 r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_py_acceptance_s10_t2 r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_py_acceptance_s10_t2 r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_py_acceptance_s10_t2 state=chainer verify=EQ
+PENDINGPROBE e2e_py_acceptance_s10_t3 verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_py_acceptance_s10_t3 SAME files=10
+COLD e2e_py_acceptance_s10_t3 chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=5 key_sig_inner_ms=0.82 cexport_inner_ms=2.02 proofs_ms=18 gen_ms=54 capture_ms=6823 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=6974 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=6970 fg_cpu_ms=6890 bg_cpu_ms=6960 verify_done_ms=7144 verify_state=EQ harness_bgwait_ms=167 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_py_acceptance_s10_t3 r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_py_acceptance_s10_t3 r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_py_acceptance_s10_t3 r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_py_acceptance_s10_t3 state=routed verify=EQ
+PENDINGPROBE e2e_query_adds verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_query_adds SAME files=12
+COLD e2e_query_adds chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.09 proofs_ms=17 gen_ms=50 capture_ms=505 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=456 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=635 fg_cpu_ms=550 bg_cpu_ms=440 verify_done_ms=792 verify_state=EQ harness_bgwait_ms=149 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_query_adds r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_adds r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_adds r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_query_adds state=routed verify=EQ
+PENDINGPROBE e2e_query_compute_in_compound verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_query_compute_in_compound SAME files=12
+COLD e2e_query_compute_in_compound chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.07 proofs_ms=20 gen_ms=58 capture_ms=1015 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1016 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1158 fg_cpu_ms=1070 bg_cpu_ms=1000 verify_done_ms=1317 verify_state=EQ harness_bgwait_ms=151 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_query_compute_in_compound r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_compute_in_compound r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_compute_in_compound r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_query_compute_in_compound state=routed verify=EQ
+PENDINGPROBE e2e_query_materialize verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_query_materialize SAME files=10
+COLD e2e_query_materialize chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.08 proofs_ms=16 gen_ms=51 capture_ms=384 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=368 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=513 fg_cpu_ms=440 bg_cpu_ms=360 verify_done_ms=705 verify_state=EQ harness_bgwait_ms=184 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_query_materialize r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_materialize r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_query_materialize r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_query_materialize state=routed verify=EQ
+PENDINGPROBE e2e_raveninduction verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_raveninduction SAME files=10
+COLD e2e_raveninduction chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.12 proofs_ms=16 gen_ms=46 capture_ms=2954 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=2917 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=3077 fg_cpu_ms=2999 bg_cpu_ms=2909 verify_done_ms=3244 verify_state=EQ harness_bgwait_ms=159 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_raveninduction r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_raveninduction r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_raveninduction r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_raveninduction state=routed verify=EQ
+PENDINGPROBE e2e_raveninduction_implication_pettachainer verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_raveninduction_implication_pettachainer SAME files=10
+COLD e2e_raveninduction_implication_pettachainer chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.11 proofs_ms=18 gen_ms=50 capture_ms=878 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=896 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1010 fg_cpu_ms=930 bg_cpu_ms=890 verify_done_ms=1178 verify_state=EQ harness_bgwait_ms=160 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_raveninduction_implication_pettachainer r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_raveninduction_implication_pettachainer r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_raveninduction_implication_pettachainer r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_raveninduction_implication_pettachainer state=routed verify=EQ
+PENDINGPROBE e2e_smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_smokes SAME files=10
+COLD e2e_smokes chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.28 proofs_ms=16 gen_ms=50 capture_ms=14496 capture_rc=0 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=14256 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=14635 fg_cpu_ms=14570 bg_cpu_ms=14209 verify_done_ms=14790 verify_state=EQ harness_bgwait_ms=148 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_smokes r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_smokes state=routed verify=EQ
+PENDINGPROBE e2e_test verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_test SAME files=17
+COLD e2e_test chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.57 cexport_inner_ms=0.36 proofs_ms=16 gen_ms=54 capture_ms=839 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=812 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=978 fg_cpu_ms=910 bg_cpu_ms=800 verify_done_ms=1145 verify_state=EQ harness_bgwait_ms=156 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_test r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_test r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_test r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_test state=routed verify=EQ
+PENDINGPROBE e2e_toothbrush verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_toothbrush SAME files=10
+COLD e2e_toothbrush chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=50 capture_ms=1298 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1298 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1425 fg_cpu_ms=1340 bg_cpu_ms=1290 verify_done_ms=1598 verify_state=EQ harness_bgwait_ms=165 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_toothbrush r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_toothbrush r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_toothbrush r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_toothbrush state=routed verify=EQ
+PENDINGPROBE e2e_var_head verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY e2e_var_head SAME files=12
+COLD e2e_var_head chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.09 proofs_ms=17 gen_ms=52 capture_ms=841 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=810 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=968 fg_cpu_ms=900 bg_cpu_ms=800 verify_done_ms=1124 verify_state=EQ harness_bgwait_ms=148 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full geninc_identity=SAME
+GATE e2e_var_head r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_var_head r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+GATE e2e_var_head r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL e2e_var_head state=routed verify=EQ

@@ -1,0 +1,4 @@
+REBUILD s1_w4 result=ok capture_rc=0 capture_ms=1775756 capture_cpu_ms=1772280 capw_lines=20 synth_capw_lines=20
+PUTREPLAY s1_w4 src=rebuild sha=fc36f53afef410c1 synth_sha=fc36f53afef410c1
+VERIFY s1_w4 result=EQ bytes=15638306 rc=0 put=PUT
+LINEAGE s1_w4 ok forms=39919 queries=20 flags=ok 1;merge 0; ms=5014

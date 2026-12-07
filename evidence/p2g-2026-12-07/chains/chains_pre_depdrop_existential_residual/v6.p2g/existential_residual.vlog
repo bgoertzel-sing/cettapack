@@ -1,0 +1,2 @@
+REBUILD existential_residual result=killed (verification DIFF)
+VERIFY existential_residual result=DIFF rc=0/0 first_line=7 DROPPED replay+key KEEP until next version

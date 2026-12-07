@@ -1,0 +1,4 @@
+REBUILD existential_residual result=ok capture_rc=0 capture_ms=140 capture_cpu_ms=130 capw_lines=5 synth_capw_lines=5
+PUTREPLAY existential_residual src=rebuild sha=fb5db8f2c44816e2 synth_sha=fb5db8f2c44816e2
+VERIFY existential_residual result=EQ bytes=242 rc=0 put=PUT
+LINEAGE existential_residual ok forms=0 queries=5 flags=ok 1;merge 0; ms=114

@@ -1,0 +1,12 @@
+COLD
+existential_residual
+chainer_only=0
+verify=bg
+p2f=no
+p2f_why=off
+answer_rc=-
+synth=-
+capture_rc=0
+mkreplay_rc=0
+plain_cold_rc=0
+verify_state=EQ

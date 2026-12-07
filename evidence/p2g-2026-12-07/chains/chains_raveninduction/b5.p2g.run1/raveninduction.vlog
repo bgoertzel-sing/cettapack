@@ -1,0 +1,4 @@
+REBUILD raveninduction result=fail why=capture_rc=1 capture_rc=1 capture_ms=2384 capture_cpu_ms=2370 capw_lines=9 synth_capw_lines=0
+PUTREPLAY raveninduction src=synth sha=1e4f3c1cb119c35b synth_sha=1e4f3c1cb119c35b
+VERIFY raveninduction result=EQ bytes=1386 rc=1 put=PUT
+LINEAGE raveninduction ok forms=3 queries=1 flags=ok 1;merge 1; ms=231

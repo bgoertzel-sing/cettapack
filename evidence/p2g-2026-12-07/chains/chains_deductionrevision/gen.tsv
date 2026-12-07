@@ -1,0 +1,9 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+deductionrevision	v1	3	fact	covered	1	2238	broken
+deductionrevision	v1	1	fact	covered	1	1717	broken
+deductionrevision	v1	2	fact	covered	1	2041	broken
+deductionrevision	v1	9	rule	covered	1	3680	broken
+deductionrevision	v1	7	rule	covered	1	3904	broken
+deductionrevision	v1	8	rule	covered	1	3956	broken
+deductionrevision	v1	6	rule	covered	1	2816	broken
+deductionrevision	v1	4	fact	covered	1	1985	broken
