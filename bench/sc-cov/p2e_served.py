@@ -131,8 +131,7 @@ for n in NAMES:
                 if k is not None: file_reason += ' (first differing output line %d: replay %r, plain %r)' % (k + 1, (b[k] if k < len(b) else '<end>')[:160], (a[k] if k < len(a) else '<end>')[:160])
             except OSError: pass
     elif any(l.startswith('KEEP %s after cold' % n) for l in log): file_reason = 'cold gate failed, plain output printed and file kept on chainer: ' + next((l for l in log if l.startswith('COLDGATE %s ' % n)), '')
-    elif not hit1: file_reason = 'file key not HIT'
-    elif keep:
+    elif keep or not hit1:
         # which accept.sh keep rule fired (same order of checks as accept.sh)
         cold = next((l for l in log if l.startswith('COLD %s ' % n)), '')
         cap = re.search(r'capture_ms=(\d+)', cold); rp = re.search(r' ms=(\d+) sig_ms=(\d+)', sig1[-1]) if sig1 else None
@@ -148,6 +147,7 @@ for n in NAMES:
         elif 'before probation' in kl: file_reason = 'file kept on chainer: ' + kl.split('(', 1)[1].rstrip(')')
         elif 'cost' in kl: file_reason = 'file kept on chainer: cost gate (%s): %s' % (kl.split('(', 1)[1].rstrip(')'), ' '.join(cd.split()[3:]))
         elif kl: file_reason = 'file kept on chainer: ' + kl
+        elif not hit1: file_reason = 'file key not HIT'
         elif re.search(r'kept 0( |$)|queries 0( |$)', gl, re.M): file_reason = 'file kept on chainer after r1: no native answer possible (no proof facts or no queries)'
         elif cm and int(cm.group(4)) >= int(cm.group(3)):
             file_reason = 'file kept on chainer after r1: cost (replay+key %s ms >= %s ms = min(capture %s, plain r1 %s))' % (cm.group(4), cm.group(3), cm.group(1), cm.group(2))
@@ -164,7 +164,13 @@ for n in NAMES:
                 elif k == 'pln-qi-eff': a = args(f, i, 9); rq.append(('qi', a[5], a[6], a[8]))   # p2d: (pln-qi-eff RQ G LAST EFFS STEPS KB NK PAT STMT PS), writer served natively, effect replayed
                 elif k == 'pln-qi-full-fallback': a = args(f, i, 4); rq.append(('qc', a[1], None, a[3]))
                 elif k == 'pln-qo': a = args(f, i, 4); rq.append(('qo', a[1], None, a[3]))
-                else: a = args(f, i, 3); rq.append(('qraw', a[1], None, None))
+                else:
+                    # p2e: (pln-qraw STEPS KB (: PROOF STMT TV) ...): keep the statement so the query can be tied to its id
+                    a = args(f, i, 3); pt = a[2]; st_ = None
+                    if pt.startswith('(:'):
+                        try: st_ = args(pt[1:-1], 1, 3)[2]
+                        except Exception: st_ = None
+                    rq.append(('qraw', a[1], None, st_))
     # proto2 / openq reasons
     p2e = open(os.path.join(OUT, 'o', n + '.proto2.err')).read() if os.path.exists(os.path.join(OUT, 'o', n + '.proto2.err')) else ''
     oq = {}
