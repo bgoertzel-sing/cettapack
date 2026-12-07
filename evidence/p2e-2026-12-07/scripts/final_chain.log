@@ -1,0 +1,9 @@
+02:21:34 start head=27f5950 dirty=0
+02:38:19 rep1 rc=0 kernel-exact ids: 91; live-served natively: 55
+02:55:04 rep2 rc=0 kernel-exact ids: 91; live-served natively: 55
+03:11:06 rep3 rc=0 kernel-exact ids: 91; live-served natively: 55
+03:29:21 acc_chain rc=0 ACC_CHAIN_DONE
+03:33:42 genid rc=0 suite: 56 SAME, 2 other; 1a: 13 SAME, 0 other
+03:33:43 joint_bounds rc=0 OK
+03:33:58 joint rc=0 OK
+03:33:58 FINAL_CHAIN_DONE

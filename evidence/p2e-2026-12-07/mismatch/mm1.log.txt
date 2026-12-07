@@ -1,0 +1,86 @@
+FORCED_MISMATCH e2e_direct capture line 3 col 171: 0 -> 1
+COLDGATE e2e_direct struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_direct verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY e2e_direct result=DIFF rc=0/0 first_line=1 DROPPED replay+key KEEP until next version
+VERIFY_MISMATCH e2e_direct printed cold output != plain; replay and key DROPPED; KEEP e2e_direct until its next version
+COLD e2e_direct chainer_only=0 verify=bg key_miss_ms=168 key_sig_inner_ms=165.74 cexport_inner_ms=0.11 proofs_ms=16 gen_ms=32 capture_ms=625 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=622 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=906 fg_cpu_ms=810 bg_cpu_ms=610 verify_done_ms=932 verify_state=MISMATCH harness_bgwait_ms=22
+EXPORTCMP e2e_direct c_vs_py=DIFF_DAG DIFF_MAP
+e2e_direct plain r1 rc=0 ms=633 sig_ms=0 lines=18 sigst=-
+e2e_direct replay r1 rc=0 ms=643 sig_ms=0 lines=18 sigst=KEEP keep_us=11
+e2e_direct route r1 rc=0 ms=646 sig_ms=0 lines=18 sigst=-
+e2e_direct skel r1 rc=0 ms=582 sig_ms=0 lines=18 sigst=-
+e2e_direct load r1 rc=0 ms=589 sig_ms=0 lines=18 sigst=-
+GATE e2e_direct r1 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+e2e_direct load r2 rc=0 ms=635 sig_ms=0 lines=18 sigst=-
+e2e_direct skel r2 rc=0 ms=620 sig_ms=0 lines=18 sigst=-
+e2e_direct route r2 rc=0 ms=629 sig_ms=0 lines=18 sigst=-
+e2e_direct replay r2 rc=0 ms=563 sig_ms=0 lines=18 sigst=KEEP keep_us=6
+e2e_direct plain r2 rc=0 ms=572 sig_ms=0 lines=18 sigst=-
+GATE e2e_direct r2 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+FINAL e2e_direct state=chainer verify=MISMATCH
+FORCED_MISMATCH e2e_smokes capture line 11 col 148: 0 -> 1
+COLDGATE e2e_smokes struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY e2e_smokes result=DIFF rc=0/0 first_line=1 DROPPED replay+key KEEP until next version
+VERIFY_MISMATCH e2e_smokes printed cold output != plain; replay and key DROPPED; KEEP e2e_smokes until its next version
+COLD e2e_smokes chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.27 proofs_ms=16 gen_ms=33 capture_ms=13219 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=13100 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=13350 fg_cpu_ms=13269 bg_cpu_ms=13080 verify_done_ms=13367 verify_state=MISMATCH harness_bgwait_ms=13
+EXPORTCMP e2e_smokes c_vs_py=DIFF_DAG DIFF_MAP
+e2e_smokes plain r1 rc=0 ms=12176 sig_ms=0 lines=39 sigst=-
+e2e_smokes replay r1 rc=0 ms=12354 sig_ms=0 lines=39 sigst=KEEP keep_us=6
+e2e_smokes route r1 rc=0 ms=12850 sig_ms=0 lines=39 sigst=-
+e2e_smokes skel r1 rc=0 ms=11954 sig_ms=0 lines=39 sigst=-
+e2e_smokes load r1 rc=0 ms=12137 sig_ms=0 lines=39 sigst=-
+GATE e2e_smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+e2e_smokes load r2 rc=0 ms=12099 sig_ms=0 lines=39 sigst=-
+e2e_smokes skel r2 rc=0 ms=12405 sig_ms=0 lines=39 sigst=-
+e2e_smokes route r2 rc=0 ms=12896 sig_ms=0 lines=39 sigst=-
+e2e_smokes replay r2 rc=0 ms=12211 sig_ms=0 lines=39 sigst=KEEP keep_us=6
+e2e_smokes plain r2 rc=0 ms=11989 sig_ms=0 lines=39 sigst=-
+GATE e2e_smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+FINAL e2e_smokes state=chainer verify=MISMATCH
+FORCED_MISMATCH e2e_base_rate_cache capture line 4 col 93: 0 -> 1
+COLDGATE e2e_base_rate_cache struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_base_rate_cache verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY e2e_base_rate_cache result=DIFF rc=0/0 first_line=1 DROPPED replay+key KEEP until next version
+VERIFY_MISMATCH e2e_base_rate_cache printed cold output != plain; replay and key DROPPED; KEEP e2e_base_rate_cache until its next version
+COLD e2e_base_rate_cache chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.20 proofs_ms=16 gen_ms=36 capture_ms=1679 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1854 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1807 fg_cpu_ms=1740 bg_cpu_ms=1840 verify_done_ms=1873 verify_state=MISMATCH harness_bgwait_ms=63
+EXPORTCMP e2e_base_rate_cache c_vs_py=DIFF_DAG DIFF_MAP
+e2e_base_rate_cache plain r1 rc=0 ms=1521 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache replay r1 rc=0 ms=1397 sig_ms=0 lines=58 sigst=KEEP keep_us=6
+e2e_base_rate_cache route r1 rc=0 ms=1532 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache skel r1 rc=0 ms=1511 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache load r1 rc=0 ms=1458 sig_ms=0 lines=58 sigst=-
+GATE e2e_base_rate_cache r1 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+e2e_base_rate_cache load r2 rc=0 ms=1530 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache skel r2 rc=0 ms=1427 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache route r2 rc=0 ms=1420 sig_ms=0 lines=58 sigst=-
+e2e_base_rate_cache replay r2 rc=0 ms=1410 sig_ms=0 lines=58 sigst=KEEP keep_us=6
+e2e_base_rate_cache plain r2 rc=0 ms=1469 sig_ms=0 lines=58 sigst=-
+GATE e2e_base_rate_cache r2 replay_vs_plain=PASS capture_expanded_vs_plain=DIFF cold_printed_vs_plain=DIFF
+FINAL e2e_base_rate_cache state=chainer verify=MISMATCH
+COLDGATE e2e_query_adds struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_query_adds verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY e2e_query_adds result=EQ bytes=2539 rc=0 put=PUT
+COLD e2e_query_adds chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.47 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=31 capture_ms=465 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=426 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=568 fg_cpu_ms=510 bg_cpu_ms=410 verify_done_ms=585 verify_state=EQ harness_bgwait_ms=12
+EXPORTCMP e2e_query_adds c_vs_py=EQ
+PROBE e2e_query_adds i=0 order=plain,replay plain_ms=406 replay_ms=74 key_ms=1 sigst=HIT gate=PASS
+COSTDEC e2e_query_adds after=probe0 MORE n=1 median=5.413 lcb=5.278 ucb=5.549 from=probation why=n<nmin
+PROBE e2e_query_adds i=1 order=replay,plain plain_ms=400 replay_ms=75 key_ms=1 sigst=HIT gate=PASS
+COSTDEC e2e_query_adds after=probe1 MORE n=2 median=5.338 lcb=5.141 ucb=5.536 from=probation why=n<nmin
+PROBE e2e_query_adds i=2 order=plain,replay plain_ms=406 replay_ms=77 key_ms=1 sigst=HIT gate=PASS
+COSTDEC e2e_query_adds after=probe2 ROUTE n=3 median=5.263 lcb=5.108 ucb=5.419 from=probation why=lcb>=1
+e2e_query_adds plain r1 rc=0 ms=369 sig_ms=0 lines=27 sigst=-
+e2e_query_adds replay r1 rc=0 ms=72 sig_ms=1 lines=27 sigst=HIT
+e2e_query_adds route r1 rc=0 ms=72 sig_ms=0 lines=11 sigst=-
+e2e_query_adds skel r1 rc=0 ms=69 sig_ms=0 lines=17 sigst=-
+e2e_query_adds load r1 rc=0 ms=68 sig_ms=0 lines=18 sigst=-
+GATE e2e_query_adds r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC e2e_query_adds after=r1 ROUTE n=4 median=5.234 lcb=5.041 ucb=5.428 from=route why=median>=1_stay
+e2e_query_adds load r2 rc=0 ms=68 sig_ms=0 lines=18 sigst=-
+e2e_query_adds skel r2 rc=0 ms=68 sig_ms=0 lines=17 sigst=-
+e2e_query_adds route r2 rc=0 ms=69 sig_ms=0 lines=11 sigst=-
+e2e_query_adds replay r2 rc=0 ms=70 sig_ms=1 lines=27 sigst=HIT
+e2e_query_adds plain r2 rc=0 ms=406 sig_ms=0 lines=27 sigst=-
+GATE e2e_query_adds r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC e2e_query_adds after=r2 ROUTE n=5 median=5.263 lcb=4.981 ucb=5.545 from=route why=median>=1_stay
+FINAL e2e_query_adds state=routed verify=EQ

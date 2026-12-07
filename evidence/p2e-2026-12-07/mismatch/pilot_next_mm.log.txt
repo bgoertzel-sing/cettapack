@@ -1,0 +1,9 @@
+FORCED_MISMATCH e2e_query_adds capture line 3 col 19: 1 -> 2
+COLDGATE e2e_query_adds struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_query_adds verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_query_adds served=chainer ms=390 verify=MISMATCH
+VERIFY e2e_query_adds result=DIFF rc=0/0 first_line=1 DROPPED replay+key KEEP until next version
+VERIFY_MISMATCH e2e_query_adds printed cold output != plain; replay and key DROPPED; KEEP e2e_query_adds until its next version
+COLD e2e_query_adds chainer_only=0 verify=next key_miss_ms=173 key_sig_inner_ms=171.20 cexport_inner_ms=0.08 proofs_ms=16 gen_ms=33 capture_ms=463 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=390 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=752 fg_cpu_ms=670 bg_cpu_ms=0 verify_done_ms=- verify_state=MISMATCH harness_bgwait_ms=0
+EXPORTCMP e2e_query_adds c_vs_py=DIFF_DAG DIFF_MAP
+FINAL e2e_query_adds state=cold_only verify=MISMATCH

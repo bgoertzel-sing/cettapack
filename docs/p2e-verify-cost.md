@@ -41,16 +41,20 @@ served alternately by the chainer and the verified replay; the harness runs them
 rounds measure the decided state.
 
 - m = median of the ratios, se = 1.2533 s / sqrt(n), s = max(1.4826 MAD, sample stdev, 0.01 m).
-- probation: route when m - 2 se >= 1.00; keep when m + 2 se < 1.00; otherwise take another pair (3 to 9 pairs); still
+- probation: route when m - 2 se >= 1 + H; keep when m + 2 se < 1 + H; otherwise take another pair (3 to 9 pairs); still
   undecided after 9: keep.
 - routed: every timed round adds a sample; the file leaves (KEEP) when the median of all its samples falls below 1.00x
   (the no-regression rule).
 - kept: stays on the chainer until the program's next version.
 
-Every threshold is the break-even ratio 1.00. Entering needs the median to clear 1.00 by two standard errors, which shrink
-as samples are added; leaving needs only the median under 1.00. That gap is the hysteresis. Nothing was widened: P2D's single-sample rule
-compared one replay + key time with min(capture, plain). p2e_stability.py replays P2D's rule and a 3-sample median
-without the band on the same probes, to show which part gives the stability.
+H = 0.05 is the measured noise of one paired sample: the median robust CV of the paired ratios over every file of two full
+repeats was 0.047 (evidence noise.txt). Entering needs the confidence bound above 1 + H; leaving needs only the median under
+break-even. That gap is the hysteresis; the exit and no-regression bar is the break-even point 1.00.
+
+Rule v1 had no band (enter on m - 2 se >= 1.00). In two full repeats it routed explicit_exists and
+forward_backward_compose, whose true ratios are 1.02 to 1.04, in one repeat and kept them in the other: more samples alone do not
+separate a 2 to 4% gain from 5% noise with 9 pairs. v1's runs are kept as evidence (e2e_v1_*), and p2e_stability.py
+replays P2D's single-sample rule and a 3-sample median without a band on the same probes.
 
 ## 3. Counter alignment (p2e_served.py)
 

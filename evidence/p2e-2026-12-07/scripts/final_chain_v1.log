@@ -1,0 +1,6 @@
+01:39:54 start head=ff781c1 dirty=0
+01:57:07 rep1 rc=0 kernel-exact ids: 91; live-served natively: 55
+01:58:29 par rc=0
+02:00:51 next rc=0
+02:17:56 rep2 rc=0 kernel-exact ids: 91; live-served natively: 58
+02:21:07 KILLED during rep3 (cost rule v1: explicit_exists and forward_backward_compose flipped between rep1 and rep2); restarting with rule v2

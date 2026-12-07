@@ -1,0 +1,280 @@
+COLDGATE e2e_base_rate_cache struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_base_rate_cache verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_base_rate_cache served=chainer ms=1436 verify=EQ
+VERIFY e2e_base_rate_cache result=EQ bytes=5409 rc=0 put=PUT
+COLD e2e_base_rate_cache chainer_only=0 verify=next key_miss_ms=177 key_sig_inner_ms=175.12 cexport_inner_ms=0.20 proofs_ms=17 gen_ms=34 capture_ms=1606 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1436 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1893 fg_cpu_ms=1800 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_base_rate_cache c_vs_py=EQ
+FINAL e2e_base_rate_cache state=cold_only verify=EQ
+COLDGATE e2e_best_first_runtime struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_best_first_runtime verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_best_first_runtime served=chainer ms=1198 verify=EQ
+VERIFY e2e_best_first_runtime result=EQ bytes=12719 rc=0 put=PUT
+COLD e2e_best_first_runtime chainer_only=0 verify=next key_miss_ms=3 key_sig_inner_ms=0.56 cexport_inner_ms=0.32 proofs_ms=16 gen_ms=35 capture_ms=1389 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1198 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1505 fg_cpu_ms=1440 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_best_first_runtime c_vs_py=EQ
+FINAL e2e_best_first_runtime state=cold_only verify=EQ
+COLDGATE e2e_deductionrevision struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_deductionrevision verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_deductionrevision served=chainer ms=2342 verify=EQ
+VERIFY e2e_deductionrevision result=EQ bytes=14467 rc=0 put=PUT
+COLD e2e_deductionrevision chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.18 proofs_ms=15 gen_ms=31 capture_ms=2548 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=2342 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=2657 fg_cpu_ms=2579 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_deductionrevision c_vs_py=EQ
+FINAL e2e_deductionrevision state=cold_only verify=EQ
+COLDGATE e2e_direct struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_direct verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_direct served=chainer ms=726 verify=EQ
+VERIFY e2e_direct result=EQ bytes=3845 rc=0 put=PUT
+COLD e2e_direct chainer_only=0 verify=next key_miss_ms=3 key_sig_inner_ms=0.53 cexport_inner_ms=0.14 proofs_ms=17 gen_ms=34 capture_ms=713 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=726 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=827 fg_cpu_ms=750 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_direct c_vs_py=EQ
+FINAL e2e_direct state=cold_only verify=EQ
+COLDGATE e2e_direct_compound_fact struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_direct_compound_fact verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_direct_compound_fact served=chainer ms=122 verify=EQ
+VERIFY e2e_direct_compound_fact result=EQ bytes=166 rc=0 put=PUT
+COLD e2e_direct_compound_fact chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.05 proofs_ms=17 gen_ms=37 capture_ms=141 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=122 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=264 fg_cpu_ms=190 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_direct_compound_fact c_vs_py=EQ
+FINAL e2e_direct_compound_fact state=cold_only verify=EQ
+COLDGATE e2e_evidence_semantics struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_evidence_semantics verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_evidence_semantics served=chainer ms=1073 verify=EQ
+VERIFY e2e_evidence_semantics result=EQ bytes=4655 rc=0 put=PUT
+COLD e2e_evidence_semantics chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.07 proofs_ms=19 gen_ms=41 capture_ms=1043 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1073 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1162 fg_cpu_ms=1090 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_evidence_semantics c_vs_py=EQ
+FINAL e2e_evidence_semantics state=cold_only verify=EQ
+COLDGATE e2e_existential_residual struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_existential_residual served=chainer ms=1341 verify=EQ
+VERIFY e2e_existential_residual result=EQ bytes=3690 rc=0 put=PUT
+COLD e2e_existential_residual chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.23 proofs_ms=16 gen_ms=33 capture_ms=1378 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1341 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1487 fg_cpu_ms=1420 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_existential_residual c_vs_py=EQ
+FINAL e2e_existential_residual state=cold_only verify=EQ
+COLDGATE e2e_experimental_toothbrush_member struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_experimental_toothbrush_member verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_experimental_toothbrush_member served=chainer ms=679 verify=EQ
+VERIFY e2e_experimental_toothbrush_member result=EQ bytes=7342 rc=0 put=PUT
+COLD e2e_experimental_toothbrush_member chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.14 proofs_ms=15 gen_ms=33 capture_ms=695 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=679 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=803 fg_cpu_ms=730 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_experimental_toothbrush_member c_vs_py=EQ
+FINAL e2e_experimental_toothbrush_member state=cold_only verify=EQ
+COLDGATE e2e_explicit_exists struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_explicit_exists verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_explicit_exists served=chainer ms=2655 verify=EQ
+VERIFY e2e_explicit_exists result=EQ bytes=15039 rc=0 put=PUT
+COLD e2e_explicit_exists chainer_only=0 verify=next key_miss_ms=3 key_sig_inner_ms=0.61 cexport_inner_ms=0.36 proofs_ms=16 gen_ms=40 capture_ms=3461 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=2655 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=3586 fg_cpu_ms=3519 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_explicit_exists c_vs_py=EQ
+FINAL e2e_explicit_exists state=cold_only verify=EQ
+COLDGATE e2e_foldall_merged_outputs struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_foldall_merged_outputs verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_foldall_merged_outputs served=chainer ms=445 verify=EQ
+VERIFY e2e_foldall_merged_outputs result=EQ bytes=1344 rc=0 put=PUT
+COLD e2e_foldall_merged_outputs chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.06 proofs_ms=16 gen_ms=31 capture_ms=459 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=445 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=563 fg_cpu_ms=490 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_foldall_merged_outputs c_vs_py=EQ
+FINAL e2e_foldall_merged_outputs state=cold_only verify=EQ
+COLDGATE e2e_forward_backward_compose struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_forward_backward_compose verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_forward_backward_compose served=chainer ms=1943 verify=EQ
+VERIFY e2e_forward_backward_compose result=EQ bytes=16411 rc=0 put=PUT
+COLD e2e_forward_backward_compose chainer_only=0 verify=next key_miss_ms=4 key_sig_inner_ms=0.58 cexport_inner_ms=0.37 proofs_ms=17 gen_ms=39 capture_ms=2115 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=1943 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=2241 fg_cpu_ms=2169 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_forward_backward_compose c_vs_py=EQ
+FINAL e2e_forward_backward_compose state=cold_only verify=EQ
+COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=NA printed=plain plain_from=second_run
+KEEP e2e_forward_incremental_base_rates after cold (cold gate)
+PENDINGPROBE e2e_forward_incremental_base_rates verify_state_before=REFUSED sigst=KEEP verify_state_after=REFUSED served=chainer violation=no
+VERIFY e2e_forward_incremental_base_rates result=NA (structural check failed; plain output printed)
+COLD e2e_forward_incremental_base_rates chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.62 cexport_inner_ms=0.29 proofs_ms=16 gen_ms=48 capture_ms=526 capture_rc=1 mkreplay_ms=70 mkreplay_rc=1 plain_cold_ms=587 plain_cold_rc=1 plain_wait_ms=587 gate_ms=18 put_ms=bg cold_wall_ms=1350 fg_cpu_ms=1270 bg_cpu_ms=0 verify_done_ms=- verify_state=REFUSED harness_bgwait_ms=0
+EXPORTCMP e2e_forward_incremental_base_rates c_vs_py=EQ
+FINAL e2e_forward_incremental_base_rates state=cold_only verify=REFUSED
+COLDGATE e2e_frontier_pooling struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_frontier_pooling verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_frontier_pooling served=chainer ms=1349 verify=EQ
+VERIFY e2e_frontier_pooling result=EQ bytes=9527 rc=0 put=PUT
+COLD e2e_frontier_pooling chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=34 capture_ms=1300 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1349 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1413 fg_cpu_ms=1350 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_frontier_pooling c_vs_py=EQ
+FINAL e2e_frontier_pooling state=cold_only verify=EQ
+COLDGATE e2e_idealized_confidence struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_idealized_confidence verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_idealized_confidence served=chainer ms=666 verify=EQ
+VERIFY e2e_idealized_confidence result=EQ bytes=2526 rc=0 put=PUT
+COLD e2e_idealized_confidence chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=36 capture_ms=713 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=666 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=830 fg_cpu_ms=740 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_idealized_confidence c_vs_py=EQ
+FINAL e2e_idealized_confidence state=cold_only verify=EQ
+COLDGATE e2e_implication_inversion struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_implication_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_implication_inversion served=chainer ms=387 verify=EQ
+VERIFY e2e_implication_inversion result=EQ bytes=1054 rc=0 put=PUT
+COLD e2e_implication_inversion chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=33 capture_ms=478 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=387 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=588 fg_cpu_ms=520 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_implication_inversion c_vs_py=EQ
+FINAL e2e_implication_inversion state=cold_only verify=EQ
+COLDGATE e2e_implication_premise struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_implication_premise verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_implication_premise served=chainer ms=1427 verify=EQ
+VERIFY e2e_implication_premise result=EQ bytes=8758 rc=0 put=PUT
+COLD e2e_implication_premise chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.58 cexport_inner_ms=0.24 proofs_ms=17 gen_ms=37 capture_ms=1596 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1427 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1714 fg_cpu_ms=1630 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_implication_premise c_vs_py=EQ
+FINAL e2e_implication_premise state=cold_only verify=EQ
+COLDGATE e2e_inheritance_aggregate_cycle struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_inheritance_aggregate_cycle verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_inheritance_aggregate_cycle served=chainer ms=1149 verify=EQ
+VERIFY e2e_inheritance_aggregate_cycle result=EQ bytes=6080 rc=0 put=PUT
+COLD e2e_inheritance_aggregate_cycle chainer_only=0 verify=next key_miss_ms=12 key_sig_inner_ms=10.54 cexport_inner_ms=0.10 proofs_ms=15 gen_ms=31 capture_ms=1174 capture_rc=0 mkreplay_ms=31 mkreplay_rc=0 plain_cold_ms=1149 plain_cold_rc=0 plain_wait_ms=0 gate_ms=28 put_ms=bg cold_wall_ms=1324 fg_cpu_ms=1240 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_inheritance_aggregate_cycle c_vs_py=EQ
+FINAL e2e_inheritance_aggregate_cycle state=cold_only verify=EQ
+COLDGATE e2e_lifting_merge struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_lifting_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_lifting_merge served=chainer ms=1654 verify=EQ
+VERIFY e2e_lifting_merge result=EQ bytes=9507 rc=0 put=PUT
+COLD e2e_lifting_merge chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.18 proofs_ms=15 gen_ms=31 capture_ms=1793 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1654 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1903 fg_cpu_ms=1840 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_lifting_merge c_vs_py=EQ
+FINAL e2e_lifting_merge state=cold_only verify=EQ
+COLDGATE e2e_logic_config struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_logic_config verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_logic_config served=chainer ms=723 verify=EQ
+VERIFY e2e_logic_config result=EQ bytes=4696 rc=0 put=PUT
+COLD e2e_logic_config chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.60 cexport_inner_ms=0.18 proofs_ms=16 gen_ms=36 capture_ms=774 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=723 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=888 fg_cpu_ms=820 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_logic_config c_vs_py=EQ
+FINAL e2e_logic_config state=cold_only verify=EQ
+COLDGATE e2e_machine_failure_inversion struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_machine_failure_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_machine_failure_inversion served=chainer ms=934 verify=EQ
+VERIFY e2e_machine_failure_inversion result=EQ bytes=7304 rc=0 put=PUT
+COLD e2e_machine_failure_inversion chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.15 proofs_ms=15 gen_ms=32 capture_ms=898 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=934 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=1003 fg_cpu_ms=940 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_machine_failure_inversion c_vs_py=EQ
+FINAL e2e_machine_failure_inversion state=cold_only verify=EQ
+COLDGATE e2e_math struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_math verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_math served=chainer ms=821 verify=EQ
+VERIFY e2e_math result=EQ bytes=1266 rc=0 put=PUT
+COLD e2e_math chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.07 proofs_ms=16 gen_ms=31 capture_ms=835 capture_rc=0 mkreplay_ms=16 mkreplay_rc=0 plain_cold_ms=821 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=935 fg_cpu_ms=860 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_math c_vs_py=EQ
+FINAL e2e_math state=cold_only verify=EQ
+COLDGATE e2e_member_compat struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_member_compat verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_member_compat served=chainer ms=666 verify=EQ
+VERIFY e2e_member_compat result=EQ bytes=6083 rc=0 put=PUT
+COLD e2e_member_compat chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.55 cexport_inner_ms=0.11 proofs_ms=16 gen_ms=35 capture_ms=718 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=666 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=831 fg_cpu_ms=760 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_member_compat c_vs_py=EQ
+FINAL e2e_member_compat state=cold_only verify=EQ
+COLDGATE e2e_merged_subgoal_rule_application struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_merged_subgoal_rule_application verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_merged_subgoal_rule_application served=chainer ms=648 verify=EQ
+VERIFY e2e_merged_subgoal_rule_application result=EQ bytes=2017 rc=0 put=PUT
+COLD e2e_merged_subgoal_rule_application chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=33 capture_ms=703 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=648 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=809 fg_cpu_ms=740 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_merged_subgoal_rule_application c_vs_py=EQ
+FINAL e2e_merged_subgoal_rule_application state=cold_only verify=EQ
+COLDGATE e2e_module_boundaries struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_module_boundaries verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_module_boundaries served=chainer ms=93 verify=EQ
+VERIFY e2e_module_boundaries result=EQ bytes=317 rc=0 put=PUT
+COLD e2e_module_boundaries chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.46 cexport_inner_ms=0.04 proofs_ms=16 gen_ms=31 capture_ms=100 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=93 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=203 fg_cpu_ms=140 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_module_boundaries c_vs_py=EQ
+FINAL e2e_module_boundaries state=cold_only verify=EQ
+COLDGATE e2e_nary_conjuction struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_nary_conjuction verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_nary_conjuction served=chainer ms=174 verify=EQ
+VERIFY e2e_nary_conjuction result=EQ bytes=263 rc=0 put=PUT
+COLD e2e_nary_conjuction chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.47 cexport_inner_ms=0.04 proofs_ms=16 gen_ms=31 capture_ms=177 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=174 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=279 fg_cpu_ms=190 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_nary_conjuction c_vs_py=EQ
+FINAL e2e_nary_conjuction state=cold_only verify=EQ
+COLDGATE e2e_negated_evidence_merge struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_negated_evidence_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_negated_evidence_merge served=chainer ms=424 verify=EQ
+VERIFY e2e_negated_evidence_merge result=EQ bytes=2759 rc=0 put=PUT
+COLD e2e_negated_evidence_merge chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.08 proofs_ms=16 gen_ms=33 capture_ms=444 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=424 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=551 fg_cpu_ms=470 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_negated_evidence_merge c_vs_py=EQ
+FINAL e2e_negated_evidence_merge state=cold_only verify=EQ
+COLDGATE e2e_negated_facts struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_negated_facts verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_negated_facts served=chainer ms=551 verify=EQ
+VERIFY e2e_negated_facts result=EQ bytes=1477 rc=0 put=PUT
+COLD e2e_negated_facts chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.08 proofs_ms=16 gen_ms=34 capture_ms=584 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=551 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=695 fg_cpu_ms=620 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_negated_facts c_vs_py=EQ
+FINAL e2e_negated_facts state=cold_only verify=EQ
+COLDGATE e2e_numeric_pattern_dist struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_numeric_pattern_dist verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_numeric_pattern_dist served=chainer ms=391 verify=EQ
+VERIFY e2e_numeric_pattern_dist result=EQ bytes=2891 rc=0 put=PUT
+COLD e2e_numeric_pattern_dist chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.12 proofs_ms=15 gen_ms=34 capture_ms=432 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=391 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=540 fg_cpu_ms=470 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_numeric_pattern_dist c_vs_py=EQ
+FINAL e2e_numeric_pattern_dist state=cold_only verify=EQ
+COLDGATE e2e_or_inversion_conditioned_merge struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_or_inversion_conditioned_merge verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_or_inversion_conditioned_merge served=chainer ms=1711 verify=EQ
+VERIFY e2e_or_inversion_conditioned_merge result=EQ bytes=4794 rc=0 put=PUT
+COLD e2e_or_inversion_conditioned_merge chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.11 proofs_ms=15 gen_ms=31 capture_ms=1608 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1711 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1715 fg_cpu_ms=1630 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_or_inversion_conditioned_merge c_vs_py=EQ
+FINAL e2e_or_inversion_conditioned_merge state=cold_only verify=EQ
+COLDGATE e2e_py_acceptance_s10_t2 struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_py_acceptance_s10_t2 verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_py_acceptance_s10_t2 served=chainer ms=5683 verify=EQ
+VERIFY e2e_py_acceptance_s10_t2 result=EQ bytes=19906 rc=0 put=PUT
+COLD e2e_py_acceptance_s10_t2 chainer_only=0 verify=next key_miss_ms=4 key_sig_inner_ms=0.57 cexport_inner_ms=1.72 proofs_ms=16 gen_ms=37 capture_ms=6669 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=5683 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=6787 fg_cpu_ms=6700 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_py_acceptance_s10_t2 c_vs_py=EQ
+FINAL e2e_py_acceptance_s10_t2 state=cold_only verify=EQ
+COLDGATE e2e_py_acceptance_s10_t3 struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_py_acceptance_s10_t3 verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_py_acceptance_s10_t3 served=chainer ms=6366 verify=EQ
+VERIFY e2e_py_acceptance_s10_t3 result=EQ bytes=19906 rc=0 put=PUT
+COLD e2e_py_acceptance_s10_t3 chainer_only=0 verify=next key_miss_ms=5 key_sig_inner_ms=0.58 cexport_inner_ms=2.55 proofs_ms=18 gen_ms=38 capture_ms=6031 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=6366 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=6155 fg_cpu_ms=6080 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_py_acceptance_s10_t3 c_vs_py=EQ
+FINAL e2e_py_acceptance_s10_t3 state=cold_only verify=EQ
+COLDGATE e2e_query_adds struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_query_adds verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_query_adds served=chainer ms=423 verify=EQ
+VERIFY e2e_query_adds result=EQ bytes=2539 rc=0 put=PUT
+COLD e2e_query_adds chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.10 proofs_ms=17 gen_ms=35 capture_ms=439 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=423 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=547 fg_cpu_ms=480 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_adds c_vs_py=EQ
+FINAL e2e_query_adds state=cold_only verify=EQ
+COLDGATE e2e_query_compute_in_compound struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_query_compute_in_compound verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_query_compute_in_compound served=chainer ms=963 verify=EQ
+VERIFY e2e_query_compute_in_compound result=EQ bytes=1158 rc=0 put=PUT
+COLD e2e_query_compute_in_compound chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.06 proofs_ms=15 gen_ms=32 capture_ms=957 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=963 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1064 fg_cpu_ms=990 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_compute_in_compound c_vs_py=EQ
+FINAL e2e_query_compute_in_compound state=cold_only verify=EQ
+COLDGATE e2e_query_materialize struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_query_materialize verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_query_materialize served=chainer ms=353 verify=EQ
+VERIFY e2e_query_materialize result=EQ bytes=2102 rc=0 put=PUT
+COLD e2e_query_materialize chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.10 proofs_ms=17 gen_ms=35 capture_ms=384 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=353 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=496 fg_cpu_ms=430 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_materialize c_vs_py=EQ
+FINAL e2e_query_materialize state=cold_only verify=EQ
+COLDGATE e2e_raveninduction struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_raveninduction verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_raveninduction served=chainer ms=2530 verify=EQ
+VERIFY e2e_raveninduction result=EQ bytes=11146 rc=0 put=PUT
+COLD e2e_raveninduction chainer_only=0 verify=next key_miss_ms=3 key_sig_inner_ms=0.86 cexport_inner_ms=0.24 proofs_ms=23 gen_ms=36 capture_ms=3138 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=2530 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=3268 fg_cpu_ms=3209 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_raveninduction c_vs_py=EQ
+FINAL e2e_raveninduction state=cold_only verify=EQ
+COLDGATE e2e_raveninduction_implication_pettachainer struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_raveninduction_implication_pettachainer verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_raveninduction_implication_pettachainer served=chainer ms=850 verify=EQ
+VERIFY e2e_raveninduction_implication_pettachainer result=EQ bytes=5561 rc=0 put=PUT
+COLD e2e_raveninduction_implication_pettachainer chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.10 proofs_ms=15 gen_ms=30 capture_ms=867 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=850 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=970 fg_cpu_ms=900 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_raveninduction_implication_pettachainer c_vs_py=EQ
+FINAL e2e_raveninduction_implication_pettachainer state=cold_only verify=EQ
+COLDGATE e2e_smokes struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_smokes served=chainer ms=12962 verify=EQ
+VERIFY e2e_smokes result=EQ bytes=22841 rc=0 put=PUT
+COLD e2e_smokes chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.26 proofs_ms=16 gen_ms=32 capture_ms=12741 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=12962 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=12854 fg_cpu_ms=12779 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_smokes c_vs_py=EQ
+FINAL e2e_smokes state=cold_only verify=EQ
+COLDGATE e2e_test struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_test verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_test served=chainer ms=894 verify=EQ
+VERIFY e2e_test result=EQ bytes=5742 rc=0 put=PUT
+COLD e2e_test chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.60 cexport_inner_ms=0.39 proofs_ms=17 gen_ms=39 capture_ms=732 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=894 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=853 fg_cpu_ms=790 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_test c_vs_py=EQ
+FINAL e2e_test state=cold_only verify=EQ
+COLDGATE e2e_toothbrush struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_toothbrush verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_toothbrush served=chainer ms=1071 verify=EQ
+VERIFY e2e_toothbrush result=EQ bytes=12619 rc=0 put=PUT
+COLD e2e_toothbrush chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.59 cexport_inner_ms=0.19 proofs_ms=21 gen_ms=47 capture_ms=1158 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1071 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=1289 fg_cpu_ms=1220 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_toothbrush c_vs_py=EQ
+FINAL e2e_toothbrush state=cold_only verify=EQ
+COLDGATE e2e_var_head struct=OK plain=NA printed=capture
+PENDINGPROBE e2e_var_head verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+NEXTREQ e2e_var_head served=chainer ms=782 verify=EQ
+VERIFY e2e_var_head result=EQ bytes=2500 rc=0 put=PUT
+COLD e2e_var_head chainer_only=0 verify=next key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=33 capture_ms=796 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=782 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=902 fg_cpu_ms=830 bg_cpu_ms=0 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_var_head c_vs_py=EQ
+FINAL e2e_var_head state=cold_only verify=EQ
