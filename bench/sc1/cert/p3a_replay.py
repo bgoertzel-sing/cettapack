@@ -24,6 +24,9 @@ P3B (t-2026-12-07-cettapack-sc-p3b-cert-coverage-fixtures):
   references every non-empty certified answer must carry both references, 'served' (what the router printed from the
              kernel) and 'chainer' (the chainer's value); a missing one is REFERENCE_MISSING, not a skipped comparison.
              --refs none disables this for diagnostics only (never in the router or an acceptance run).
+  --empty-proofs skip (diagnostic, for packs the router does not serve natively, e.g. w2): an empty child of X or R (an
+             inversion found inconsistent) is no proof and is skipped, and an inconsistent V/W inversion needs no premise
+             value. Default: reject (EMPTY_CHILD), as in P3A; the router never passes this option.
 prints a verdict line:
        P3A_REPLAY ACCEPT answers=N nodes=M ms=T            exit 0
        P3A_REPLAY REJECT reason=CODE where=... detail=...  exit 1     (the first failing check; checks run in a fixed order)
@@ -37,6 +40,7 @@ reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMA
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import time
@@ -303,7 +307,7 @@ def required_side(op):
     return req
 
 
-def evaluate(node, val):
+def evaluate(node, val, skip_empty=False):
     """node: the certified record; val: child id -> (tv or None for empty). Returns (tv or None, side facts)."""
     op, ch, p = node['op'], node['ch'], [fx(x) for x in node['p']]
     kids = [val[child] for child in ch]
@@ -313,6 +317,25 @@ def evaluate(node, val):
     if op in ('G', 'J'):
         if kids[0] is None:
             return None, side
+    elif skip_empty and op in ('X', 'R'):
+        # p3b (--empty-proofs skip, diagnostic for non-native packs such as w2; the router keeps the default, reject):
+        # X and R fold over the proofs of one atom; an empty child (an inversion found inconsistent) is no proof
+        # (CTVInversionFormula gives (empty), so the rule produces nothing): it is skipped; no proof at all = empty
+        kids = [k for k in kids if k is not None]
+        if not kids:
+            return None, side
+    elif skip_empty and op in ('V', 'W') and kids[0] is None:
+        # p3b: the inversion's consistency depends only on its constants; if it is inconsistent the node is empty and the
+        # premise is never used (CTVInversionFormula -> (empty) before modus ponens), so an empty premise is not an error
+        rate_a, rate_b = (p[0], p[1]), (p[2], p[3])
+        implication = implication_ctv(rate_a, rate_b, (p[4], p[5]))[0] if op == 'W' else ((p[4], p[5]), (p[6], p[7]))
+        inv, facts = ctv_inversion(rate_a, rate_b, implication)
+        if inv is not None:
+            raise Reject('EMPTY_CHILD', 'node %s' % node['id'], 'op %s: consistent inversion over an empty premise' % op)
+        side.update(facts)
+        if op == 'W':
+            side['hneg.a_full'] = implication_ctv(rate_a, rate_b, (p[4], p[5]))[1]
+        return None, side
     elif op != 'L' and any(k is None for k in kids):
         raise Reject('EMPTY_CHILD', 'node %s' % node['id'],
                      'op %s has an empty child: the reference semantics gives no value for it' % op)
@@ -340,7 +363,7 @@ def evaluate(node, val):
             steps.append(z)
         side['rev.zero_count_step'] = steps
         return acc, side
-    if op == 'X':
+    if op == 'X':                                    # max.choice: the position among the non-empty children
         best, choice = kids[0], 0
         for j, k in enumerate(kids[1:], 1):
             if k[1] > best[1]:
@@ -724,7 +747,7 @@ def check(cert, ctx):
             for name in req:
                 if name not in side:
                     raise Reject('SIDE_CONDITION_MISSING', '%s node %s' % (where, n['id']), '%s (op %s)' % (name, n['op']))
-            tv, got = evaluate(n, val)
+            tv, got = evaluate(n, val, ctx.get('empty_proofs') == 'skip')
             for name in req:
                 if name in got and got[name] != side[name]:
                     raise Reject('SIDE_CONDITION_FALSE', '%s node %s' % (where, n['id']), '%s certified %r, recomputed %r' % (name, side[name], got[name]))
@@ -774,41 +797,43 @@ def check(cert, ctx):
 
 
 # ---------------------------------------------------------------- coverage (P3B): which queries the pack serves natively
-def sexp_read(text):
-    """the replay file's top-level forms: lists of atoms (str) and lists; ';' comments, '"..."' strings kept as atoms"""
-    forms, stack, i, n = [], [[]], 0, len(text)
-    while i < n:
-        ch = text[i]
-        if ch in ' \t\r\n':
-            i += 1
-        elif ch == ';':
-            j = text.find('\n', i)
-            i = n if j < 0 else j + 1
-        elif ch == '(':
+TOKEN = re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\(|\)|[^\s()";]+')
+# a comment, a string, or the head of a native call; comments and strings are matched whole so that a call inside one is
+# never taken for a call
+CALL_START = re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\((?=(?:pln-qi|pln-qi-eff)[\s()])')
+
+
+def sexp_at(text, pos):
+    """the s-expression that starts at text[pos] == '(' (a list of atoms and lists; strings kept as atoms)"""
+    stack = [[]]
+    for m in TOKEN.finditer(text, pos):
+        t = m.group(0)
+        if t[0] == ';':
+            continue
+        if t == '(':
             stack.append([])
-            i += 1
-        elif ch == ')':
+        elif t == ')':
             if len(stack) < 2:
-                raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ) in the replay file at %d' % i)
+                raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ) in the replay file at %d' % m.start())
             done = stack.pop()
             stack[-1].append(done)
-            i += 1
-        elif ch == '"':
-            j = i + 1
-            while j < n and text[j] != '"':
-                j += 2 if text[j] == '\\' else 1
-            stack[-1].append(text[i:j + 1])
-            i = j + 1
+            if len(stack) == 1:
+                return done
         else:
-            j = i
-            while j < n and text[j] not in ' \t\r\n()";':
-                j += 1
-            stack[-1].append(text[i:j])
-            i = j
-    if len(stack) != 1:
-        raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ( in the replay file')
-    forms = stack[0]
-    return forms
+            stack[-1].append(t)
+    raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ( in the replay file at %d' % pos)
+
+
+def sexp_read(text):
+    """the first form of a text (a kb.map statement), as a one-element list"""
+    for m in TOKEN.finditer(text):
+        t = m.group(0)
+        if t[0] == ';':
+            continue
+        if t == ')':
+            raise Reject('COVERAGE_MISSING', 'map', 'unbalanced ) in a statement')
+        return [sexp_at(text, m.start()) if t == '(' else t]
+    return ['']
 
 
 def sexp_show(x):
@@ -819,22 +844,21 @@ def sexp_show(x):
 NATIVE_CALLS = {'pln-qi': (7, 3, 5), 'pln-qi-eff': (11, 7, 9)}
 
 
-def native_calls(forms):
-    """every (pln-qi ..) / (pln-qi-eff ..) call with a concrete NK (definitions have the variable $nk there)"""
-    out, todo = [], list(forms)
-    while todo:
-        x = todo.pop()
-        if not isinstance(x, list):
+def native_calls(text):
+    """every (pln-qi ..) / (pln-qi-eff ..) call in the replay text with a concrete NK (the definitions of these functions
+    have the variable $nk there), outside comments and strings; a call nested in another form counts too"""
+    out = []
+    for m in CALL_START.finditer(text):
+        if m.group(0) != '(':
             continue
-        todo.extend(x)
-        if x and isinstance(x[0], str) and x[0] in NATIVE_CALLS:
-            size, at_nk, at_stmt = NATIVE_CALLS[x[0]]
-            if len(x) != size:
-                raise Reject('COVERAGE_MISSING', 'replay', '%s call with %d fields: %s' % (x[0], len(x), sexp_show(x)[:120]))
-            nk, stmt = x[at_nk], x[at_stmt]
-            if isinstance(nk, str) and nk.startswith('$'):
-                continue
-            out.append((x[0], nk, sexp_show(stmt)))
+        x = sexp_at(text, m.start())
+        size, at_nk, at_stmt = NATIVE_CALLS[x[0]]
+        if len(x) != size:
+            raise Reject('COVERAGE_MISSING', 'replay', '%s call with %d fields: %s' % (x[0], len(x), sexp_show(x)[:120]))
+        nk, stmt = x[at_nk], x[at_stmt]
+        if isinstance(nk, str) and nk.startswith('$'):
+            continue
+        out.append((x[0], nk, sexp_show(stmt)))
     return out
 
 
@@ -853,7 +877,7 @@ def coverage(cert, ctx):
         if pack_residual(cert) != file_sha(ctx['replay']):
             raise Reject('RESIDUAL_MISMATCH', 'replay', 'coverage is read from a replay file the certificate does not bind')
         with open(ctx['replay'], errors='replace') as f:
-            calls = native_calls(sexp_read(f.read()))
+            calls = native_calls(f.read())
         by_nk = {}
         for qi, (nk, stmt) in mq.items():
             by_nk.setdefault(nk, []).append((qi, stmt))
@@ -947,7 +971,7 @@ def run(argv):
     ctx = {}
     keys = {'--dag': 'dag', '--map': 'map', '--registry': 'registry', '--override': 'override', '--tvlib': 'tvlib',
             '--decl': 'decl', '--manifest': 'manifest', '--replay': 'replay', '--served-out': 'served_out', '--use': 'use',
-            '--coverage': 'coverage', '--refs': 'refs'}
+            '--coverage': 'coverage', '--refs': 'refs', '--empty-proofs': 'empty_proofs'}
     as_json = False
     i = 2
     while i < len(argv):
