@@ -1,0 +1,5 @@
+P3A_W134 w1 targets=15 bit_exact_vs_reference=15 replay_accept=15
+P3A_W134 w3 targets=3 bit_exact_vs_reference=3 replay_accept=3
+P3A_W134 w4 targets=20 bit_exact_vs_reference=20 replay_accept=20
+P3A_W134 w1 targets matched to an answer already matched (S2 counted it twice): 2 [('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))'), ('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))')]
+P3A_W134 total=38 accepted_bit_exact=38

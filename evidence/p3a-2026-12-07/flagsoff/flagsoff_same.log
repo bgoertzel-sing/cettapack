@@ -1,0 +1,7 @@
+# flagsoff 2026-12-07T19:12:02Z mode=same tree=1346404 dirty=1 main=f21d9f5 tcc=b3cd45f4945f5597 tcc_main=1e3e0fea085bea5c
+FLAGSOFF direct files=17 SAME
+FLAGSOFF smokes files=15 SAME
+FLAGSOFF machine_failure_inversion files=16 SAME
+FLAGSOFF toothbrush files=15 SAME
+FLAGSOFF existential_residual files=16 SAME
+FLAGSOFF_DONE

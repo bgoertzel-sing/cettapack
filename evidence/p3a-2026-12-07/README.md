@@ -39,4 +39,6 @@ is f21d9f5). Host pop-os (8 cores, 15 GB, shared). Design: docs/p3a-certificates
 | per-unit structural check | the router refuses to put a pack whose certificate is not accepted (emitter failure included) | vcommit: p3a_cert returns non-zero -> the DIFF branch (accept_p2f.sh) |
 | per-unit structural check (certificates) | every certificate: schema, self hashes, signature, deps, rule IDs, scopes, DAG binding, order rules, side conditions, recomputed values | the replayer's checks 1-9 (docs/p3a-certificates.md section 3) |
 | pilot before the long runs | 3 programs, then the chain | pilot2 (18:33Z) before the suite (18:33Z-) |
+| reruns and stops | two chain launches stopped within minutes, before the acceptance runs, to finish the replayer (independence check findings) | logs/chain.log is the third launch (head 64887d1, dirty 0) |
+| post-run fix | emitter log parsing (1346404): the chainer reference was missing for 5 served ids; certificates re-emitted from the run's artifacts | served/reemit.out: identical apart from the added references, 39/39 ACCEPT |
 | failure modes | a replayer that copies kernel code (independence check), one that accepts a permuted order (seeds fold_perm, value-identical cases included), one that accepts nothing (null control) | independence/, seeds/ |

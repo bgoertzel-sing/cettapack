@@ -8,6 +8,7 @@ of its cache entry, and the id's certified answers must exist, be marked native,
 capture's kernel list) and the chainer's printed value attached, and be bit-exact to both."""
 import sys, os, json, subprocess, collections
 RUN, STSV, REF, REG, TV, IMG, OUT = sys.argv[1:8]
+CERTDIR = sys.argv[8] if len(sys.argv) > 8 else None   # optional: certificates re-emitted elsewhere (CERTDIR/e2e_STEM.cert.json)
 HERE = os.path.dirname(os.path.abspath(__file__))
 served = [l.rstrip('\n').split('\t') for l in open(STSV) if l.strip()]
 served = [r for r in served if len(r) > 3 and r[3] == 'yes']
@@ -18,7 +19,7 @@ for r in served:
     qi = ids.index(sid)
     n = 'e2e_' + stem; d = os.path.join(RUN, stem)
     key = open(os.path.join(d, 'o', n + '.key')).read().strip(); entry = os.path.join(d, 'ccache', key)
-    cp = os.path.join(entry, 'cert.json')
+    cp = os.path.join(CERTDIR, n + '.cert.json') if CERTDIR else os.path.join(entry, 'cert.json')
     if stem not in verdicts:
         p = subprocess.run([sys.executable, os.path.join(HERE, 'p3a_replay.py'), cp, '--entry', entry, '--registry', REG, '--tvlib', TV,
                             '--override', os.path.join(IMG, 'examples', n + '.decl')], capture_output=True, text=True)

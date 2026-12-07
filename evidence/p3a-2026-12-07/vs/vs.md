@@ -1,0 +1,56 @@
+| run | workload | answers | nodes | replay verdict | Vs replay wall ms | replayer own ms | emit wall ms | chainer ms | Vs / chainer |
+|---|---|---|---|---|---|---|---|---|---|
+| e2e_rep1 | e2e_base_rate_cache | 3 | 18 | ACCEPT | 24 | 1.2 | 26 | 1587 | 0.015 |
+| e2e_rep1 | e2e_best_first_runtime | 0 | 0 | ACCEPT | 25 | 0.8 | 30 | 1238 | 0.020 |
+| e2e_rep1 | e2e_deductionrevision | 0 | 0 | ACCEPT | 23 | 0.5 | 25 | 2342 | 0.010 |
+| e2e_rep1 | e2e_direct | 3 | 29 | ACCEPT | 25 | 1.3 | 27 | 602 | 0.042 |
+| e2e_rep1 | e2e_direct_compound_fact | 1 | 1 | ACCEPT | 25 | 0.5 | 27 | 94 | 0.266 |
+| e2e_rep1 | e2e_evidence_semantics | 0 | 0 | ACCEPT | 25 | 0.5 | 27 | 1070 | 0.023 |
+| e2e_rep1 | e2e_existential_residual | 5 | 46 | ACCEPT | 28 | 1.7 | 43 | 1306 | 0.021 |
+| e2e_rep1 | e2e_experimental_toothbrush_member | 1 | 15 | ACCEPT | 25 | 0.9 | 27 | 636 | 0.039 |
+| e2e_rep1 | e2e_explicit_exists | 2 | 6 | ACCEPT | 25 | 0.9 | 31 | 2459 | 0.010 |
+| e2e_rep1 | e2e_foldall_merged_outputs | 1 | 4 | ACCEPT | 25 | 0.6 | 27 | 525 | 0.048 |
+| e2e_rep1 | e2e_forward_backward_compose | 2 | 7 | ACCEPT | 25 | 1.0 | 29 | 1826 | 0.014 |
+| e2e_rep1 | e2e_frontier_pooling | 5 | 16 | ACCEPT | 24 | 1.0 | 26 | 1228 | 0.020 |
+| e2e_rep1 | e2e_idealized_confidence | 2 | 9 | ACCEPT | 26 | 0.8 | 28 | 557 | 0.047 |
+| e2e_rep1 | e2e_implication_inversion | 1 | 8 | ACCEPT | 26 | 0.8 | 27 | 367 | 0.071 |
+| e2e_rep1 | e2e_implication_premise | 2 | 4 | ACCEPT | 24 | 0.7 | 27 | 1448 | 0.017 |
+| e2e_rep1 | e2e_inheritance_aggregate_cycle | 1 | 3 | ACCEPT | 23 | 0.6 | 26 | 958 | 0.024 |
+| e2e_rep1 | e2e_lifting_merge | 1 | 5 | ACCEPT | 23 | 0.7 | 27 | 1656 | 0.014 |
+| e2e_rep1 | e2e_logic_config | 4 | 9 | ACCEPT | 24 | 0.8 | 26 | 696 | 0.034 |
+| e2e_rep1 | e2e_machine_failure_inversion | 4 | 22 | ACCEPT | 24 | 1.2 | 29 | 931 | 0.026 |
+| e2e_rep1 | e2e_math | 1 | 4 | ACCEPT | 23 | 0.6 | 25 | 905 | 0.025 |
+| e2e_rep1 | e2e_member_compat | 1 | 1 | ACCEPT | 22 | 0.4 | 24 | 652 | 0.034 |
+| e2e_rep1 | e2e_merged_subgoal_rule_application | 1 | 7 | ACCEPT | 40 | 1.1 | 30 | 624 | 0.064 |
+| e2e_rep1 | e2e_module_boundaries | 1 | 1 | ACCEPT | 25 | 0.5 | 27 | 94 | 0.266 |
+| e2e_rep1 | e2e_nary_conjuction | 1 | 4 | ACCEPT | 24 | 0.6 | 27 | 181 | 0.133 |
+| e2e_rep1 | e2e_negated_evidence_merge | 1 | 2 | ACCEPT | 24 | 0.6 | 26 | 431 | 0.056 |
+| e2e_rep1 | e2e_negated_facts | 0 | 0 | ACCEPT | 27 | 0.4 | 31 | 567 | 0.048 |
+| e2e_rep1 | e2e_numeric_pattern_dist | 0 | 0 | ACCEPT | 30 | 0.6 | 90 | 407 | 0.074 |
+| e2e_rep1 | e2e_or_inversion_conditioned_merge | 1 | 3 | ACCEPT | 25 | 0.6 | 28 | 1910 | 0.013 |
+| e2e_rep1 | e2e_py_acceptance_s10_t2 | 1 | 36 | ACCEPT | 25 | 1.6 | 28 | 6176 | 0.004 |
+| e2e_rep1 | e2e_py_acceptance_s10_t3 | 1 | 36 | ACCEPT | 25 | 1.6 | 29 | 6001 | 0.004 |
+| e2e_rep1 | e2e_query_adds | 5 | 14 | ACCEPT | 26 | 1.0 | 28 | 419 | 0.062 |
+| e2e_rep1 | e2e_query_compute_in_compound | 2 | 10 | ACCEPT | 26 | 0.8 | 28 | 953 | 0.027 |
+| e2e_rep1 | e2e_query_materialize | 3 | 8 | ACCEPT | 26 | 0.8 | 28 | 328 | 0.079 |
+| e2e_rep1 | e2e_raveninduction | 1 | 6 | ACCEPT | 25 | 0.8 | 26 | 2715 | 0.009 |
+| e2e_rep1 | e2e_raveninduction_implication_pettachainer | 2 | 12 | ACCEPT | 23 | 0.9 | 26 | 870 | 0.026 |
+| e2e_rep1 | e2e_smokes | 1 | 8 | ACCEPT | 27 | 0.8 | 29 | 13032 | 0.002 |
+| e2e_rep1 | e2e_test | 4 | 10 | ACCEPT | 27 | 1.1 | 28 | 712 | 0.038 |
+| e2e_rep1 | e2e_toothbrush | 1 | 16 | ACCEPT | 26 | 1.0 | 28 | 1222 | 0.021 |
+| e2e_rep1 | e2e_var_head | 1 | 2 | ACCEPT | 26 | 0.6 | 26 | 783 | 0.033 |
+| acc_rep1 | base_rate_acceptance_game_pettachainer | 0 | 0 | ACCEPT | 27 | 0.5 | 28 | 6019 | 0.004 |
+| acc_rep1 | deductionrevision | 0 | 0 | ACCEPT | 25 | 0.5 | 27 | 2208 | 0.011 |
+| acc_rep1 | direct | 3 | 29 | ACCEPT | 25 | 1.2 | 28 | 663 | 0.038 |
+| acc_rep1 | existential_residual | 5 | 46 | ACCEPT | 26 | 1.7 | 28 | 1295 | 0.020 |
+| acc_rep1 | flyingraven | 0 | 0 | ACCEPT | 24 | 0.5 | 26 | 7552 | 0.003 |
+| acc_rep1 | machine_failure_inversion | 4 | 22 | ACCEPT | 31 | 1.4 | 40 | 884 | 0.035 |
+| acc_rep1 | raveninduction | 1 | 6 | ACCEPT | 25 | 0.7 | 27 | 2787 | 0.009 |
+| acc_rep1 | raveninduction_implication_pettachainer | 2 | 12 | ACCEPT | 23 | 0.9 | 25 | 774 | 0.030 |
+| acc_rep1 | s0_w2_wmtm | 0 | 0 | ACCEPT | 29 | 2.7 | 33 | 19582 | 0.001 |
+| acc_rep1 | s0_w3_benchgen | 3 | 159 | ACCEPT | 31 | 7.4 | 35 | 61029 | 0.001 |
+| acc_rep1 | smokes | 1 | 8 | ACCEPT | 27 | 0.9 | 33 | 13100 | 0.002 |
+| acc_rep1 | stationops_fold_inverse | 0 | 0 | ACCEPT | 26 | 0.5 | 27 | 476 | 0.055 |
+| acc_rep1 | toothbrush | 1 | 16 | ACCEPT | 26 | 1.0 | 27 | 1113 | 0.023 |
+
+VS_SUMMARY workloads=52 with_chainer_time=52 Vs_le_chainer=52 Vs_gt_chainer=0 sum_Vs_ms=1336 sum_chainer_ms=177990 sum_ratio=0.0075 max_ratio=0.2660

@@ -1,0 +1,2 @@
+CENSUS_FAIL tcc /home/openclaw/research-agent/projects/cettapack/scratch/p3a/empty_pack/c_p2h/3545aa575d5ccf2a7b27887ce5b172b3-e3b0c44298fc1c14 vacuous scope iff empty pack violated|decl.json != independent re-derivation
+CENSUS packs=112 pass=111 fail=1 (contract=ordered-stream=108 m1=4 pln-sigcache=53 pln-tcc=55 scope=any=1 scope=closed=102 scope=vacuous=5 weight=counting=108 with_folds=22 with_trace_fitted_fold=10) dropped_entries=0 -> NOT 100%

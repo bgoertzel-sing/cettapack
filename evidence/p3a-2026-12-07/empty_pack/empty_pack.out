@@ -1,0 +1,10 @@
+LOOKUP t_cc=p3a use=closed: MISS p2h=OK
+LOOKUP t_cc=p3a use=open: REFUSED p2h=scope:vacuous:empty-pack
+DECL t_cc=p3a scope=vacuous scope_by=empty-pack rules="rules": [] folds="folds": [] dag_nodes=0
+LOOKUP t_cc=p2h use=closed: MISS p2h=OK
+LOOKUP t_cc=p2h use=open: HIT p2h=OK
+DECL t_cc=p2h scope=any scope_by= rules="rules": [] folds="folds": [] dag_nodes=0
+P3A_EMIT ok answers=0 nodes=0 empty_roots=0 ms=1.6
+CERT pack scope=vacuous rules=0 folds=0
+REPLAY use=closed: P3A_REPLAY ACCEPT answers=0 nodes=0 ms=0.4
+REPLAY use=open: P3A_REPLAY REJECT reason=SCOPE_VIOLATION where=context detail=open_reuse_needs_scope_any,_the_pack_is_vacuous ms=0.4

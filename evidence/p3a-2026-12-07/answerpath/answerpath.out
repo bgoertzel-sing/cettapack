@@ -1,0 +1,70 @@
+ROW {'rep': 0, 'name': 'e2e_direct', 'arm': '1', 'cold': '965', 'vdone': '1231', 'fg': '890', 'bg': '630', 'p3a': 'ok:ACCEPT', 'emit': '34', 'replay': '32', 'state': 'EQ', 'warm_us': 1120.427856221795, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_direct', 'arm': '0', 'cold': '1342', 'vdone': '1520', 'fg': '1220', 'bg': '820', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 950.8070070296526, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_base_rate_cache', 'arm': '0', 'cold': '1949', 'vdone': '2124', 'fg': '1860', 'bg': '1550', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1291.2680394947529, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_base_rate_cache', 'arm': '1', 'cold': '2126', 'vdone': '2384', 'fg': '2049', 'bg': '1860', 'p3a': 'ok:ACCEPT', 'emit': '31', 'replay': '27', 'state': 'EQ', 'warm_us': 1200.5469761788845, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_deductionrevision', 'arm': '1', 'cold': '3181', 'vdone': '3445', 'fg': '3099', 'bg': '2700', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '29', 'state': 'EQ', 'warm_us': 1145.3658808022738, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_deductionrevision', 'arm': '0', 'cold': '3389', 'vdone': '3598', 'fg': '3319', 'bg': '2850', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1878.090901300311, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_existential_residual', 'arm': '0', 'cold': '2528', 'vdone': '2727', 'fg': '2389', 'bg': '1940', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1102.7578730136156, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_existential_residual', 'arm': '1', 'cold': '1782', 'vdone': '2035', 'fg': '1700', 'bg': '1460', 'p3a': 'ok:ACCEPT', 'emit': '27', 'replay': '28', 'state': 'EQ', 'warm_us': 986.5649044513702, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_test', 'arm': '1', 'cold': '1171', 'vdone': '1421', 'fg': '1070', 'bg': '800', 'p3a': 'ok:ACCEPT', 'emit': '27', 'replay': '24', 'state': 'EQ', 'warm_us': 1315.6479690223932, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_test', 'arm': '0', 'cold': '1080', 'vdone': '1282', 'fg': '1000', 'bg': '720', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1145.9228117018938, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_frontier_pooling', 'arm': '0', 'cold': '1680', 'vdone': '1849', 'fg': '1590', 'bg': '1310', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1150.80620162189, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_frontier_pooling', 'arm': '1', 'cold': '1673', 'vdone': '1915', 'fg': '1600', 'bg': '1260', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '24', 'state': 'EQ', 'warm_us': 1219.2674912512302, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '1', 'cold': '7197', 'vdone': '7432', 'fg': '7119', 'bg': '6760', 'p3a': 'ok:ACCEPT', 'emit': '27', 'replay': '25', 'state': 'EQ', 'warm_us': 1414.972823113203, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 0, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '0', 'cold': '6909', 'vdone': '7100', 'fg': '6829', 'bg': '6530', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1261.495053768158, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_smokes', 'arm': '0', 'cold': '14662', 'vdone': '14839', 'fg': '14580', 'bg': '14030', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1051.0992724448442, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 0, 'name': 'e2e_smokes', 'arm': '1', 'cold': '15045', 'vdone': '15305', 'fg': '14889', 'bg': '14690', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '26', 'state': 'EQ', 'warm_us': 1165.7304130494595, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_direct', 'arm': '0', 'cold': '1027', 'vdone': '1217', 'fg': '929', 'bg': '670', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 937.172444537282, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_direct', 'arm': '1', 'cold': '1055', 'vdone': '1308', 'fg': '950', 'bg': '700', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '27', 'state': 'EQ', 'warm_us': 1164.9960651993752, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_base_rate_cache', 'arm': '1', 'cold': '2274', 'vdone': '2509', 'fg': '2189', 'bg': '1940', 'p3a': 'ok:ACCEPT', 'emit': '30', 'replay': '27', 'state': 'EQ', 'warm_us': 1081.9879826158285, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_base_rate_cache', 'arm': '0', 'cold': '2005', 'vdone': '2198', 'fg': '1930', 'bg': '1630', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1100.4265397787094, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_deductionrevision', 'arm': '0', 'cold': '2909', 'vdone': '3099', 'fg': '2819', 'bg': '2820', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1155.3969234228134, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_deductionrevision', 'arm': '1', 'cold': '2780', 'vdone': '3036', 'fg': '2679', 'bg': '2449', 'p3a': 'ok:ACCEPT', 'emit': '29', 'replay': '26', 'state': 'EQ', 'warm_us': 1117.255538702011, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_existential_residual', 'arm': '1', 'cold': '1688', 'vdone': '1919', 'fg': '1590', 'bg': '1370', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '24', 'state': 'EQ', 'warm_us': 988.0131110548973, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_existential_residual', 'arm': '0', 'cold': '1808', 'vdone': '2001', 'fg': '1720', 'bg': '1430', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1160.7566848397255, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_test', 'arm': '0', 'cold': '1155', 'vdone': '1343', 'fg': '1090', 'bg': '830', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1173.1209233403206, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_test', 'arm': '1', 'cold': '1144', 'vdone': '1383', 'fg': '1060', 'bg': '810', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '23', 'state': 'EQ', 'warm_us': 1272.2336687147617, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_frontier_pooling', 'arm': '1', 'cold': '1869', 'vdone': '2130', 'fg': '1780', 'bg': '1290', 'p3a': 'ok:ACCEPT', 'emit': '30', 'replay': '27', 'state': 'EQ', 'warm_us': 1160.5119798332453, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_frontier_pooling', 'arm': '0', 'cold': '1627', 'vdone': '1808', 'fg': '1530', 'bg': '1220', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1156.1578139662743, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '0', 'cold': '7023', 'vdone': '7208', 'fg': '6949', 'bg': '6560', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1332.881161943078, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 1, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '1', 'cold': '7057', 'vdone': '7329', 'fg': '6979', 'bg': '7039', 'p3a': 'ok:ACCEPT', 'emit': '32', 'replay': '27', 'state': 'EQ', 'warm_us': 1532.5115527957678, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_smokes', 'arm': '1', 'cold': '15010', 'vdone': '15236', 'fg': '14920', 'bg': '14489', 'p3a': 'ok:ACCEPT', 'emit': '27', 'replay': '26', 'state': 'EQ', 'warm_us': 1210.697228088975, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 1, 'name': 'e2e_smokes', 'arm': '0', 'cold': '14656', 'vdone': '14844', 'fg': '14569', 'bg': '14200', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1132.006524130702, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_direct', 'arm': '1', 'cold': '1029', 'vdone': '1277', 'fg': '950', 'bg': '670', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '27', 'state': 'EQ', 'warm_us': 953.7192527204752, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_direct', 'arm': '0', 'cold': '1078', 'vdone': '1376', 'fg': '1000', 'bg': '690', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 880.9738792479038, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_base_rate_cache', 'arm': '0', 'cold': '2129', 'vdone': '2318', 'fg': '2049', 'bg': '1600', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1147.6743966341019, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_base_rate_cache', 'arm': '1', 'cold': '1988', 'vdone': '2226', 'fg': '1900', 'bg': '1540', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '24', 'state': 'EQ', 'warm_us': 1224.9185238033533, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_deductionrevision', 'arm': '1', 'cold': '2756', 'vdone': '3001', 'fg': '2670', 'bg': '2390', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '26', 'state': 'EQ', 'warm_us': 1143.160043284297, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_deductionrevision', 'arm': '0', 'cold': '2732', 'vdone': '2919', 'fg': '2649', 'bg': '2440', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1004.4793598353863, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_existential_residual', 'arm': '0', 'cold': '1747', 'vdone': '1935', 'fg': '1640', 'bg': '1410', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 974.6025316417217, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_existential_residual', 'arm': '1', 'cold': '1772', 'vdone': '2002', 'fg': '1680', 'bg': '1430', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '24', 'state': 'EQ', 'warm_us': 1083.5512075573206, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_test', 'arm': '1', 'cold': '1225', 'vdone': '1466', 'fg': '1140', 'bg': '870', 'p3a': 'ok:ACCEPT', 'emit': '27', 'replay': '25', 'state': 'EQ', 'warm_us': 1103.2205075025558, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_test', 'arm': '0', 'cold': '1149', 'vdone': '1343', 'fg': '1050', 'bg': '820', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1204.668078571558, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_frontier_pooling', 'arm': '0', 'cold': '1734', 'vdone': '1940', 'fg': '1650', 'bg': '1300', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1233.4596831351519, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_frontier_pooling', 'arm': '1', 'cold': '1629', 'vdone': '1878', 'fg': '1560', 'bg': '1230', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '25', 'state': 'EQ', 'warm_us': 1106.4941063523293, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '1', 'cold': '6986', 'vdone': '7224', 'fg': '6890', 'bg': '6810', 'p3a': 'ok:ACCEPT', 'emit': '28', 'replay': '24', 'state': 'EQ', 'warm_us': 1306.949183344841, 'warm_status': 'HIT', 'cert': True}
+ROW {'rep': 2, 'name': 'e2e_py_acceptance_s10_t2', 'arm': '0', 'cold': '7964', 'vdone': '8152', 'fg': '7859', 'bg': '7690', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1247.0297515392303, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_smokes', 'arm': '0', 'cold': '14876', 'vdone': '15069', 'fg': '14799', 'bg': '14659', 'p3a': '-', 'emit': '-', 'replay': '-', 'state': 'EQ', 'warm_us': 1205.2308302372694, 'warm_status': 'HIT', 'cert': False}
+ROW {'rep': 2, 'name': 'e2e_smokes', 'arm': '1', 'cold': '14599', 'vdone': '14850', 'fg': '14519', 'bg': '14160', 'p3a': 'ok:ACCEPT', 'emit': '26', 'replay': '24', 'state': 'EQ', 'warm_us': 1045.5904994159937, 'warm_status': 'HIT', 'cert': True}
+| program | arm | cold_wall_ms (answer path) | warm lookup us (answer path) | verify_done_ms (background) | emit ms | replay ms | warm status | cert written |
+|---|---|---|---|---|---|---|---|---|
+| e2e_direct | P3A_CERT=0 | 1078 | 937 | 1376 | -/-/- | -/-/- | HIT | False |
+| e2e_direct | P3A_CERT=1 | 1029 | 1120 | 1277 | 34/28/28 | 32/27/27 | HIT | True |
+| e2e_base_rate_cache | P3A_CERT=0 | 2005 | 1148 | 2198 | -/-/- | -/-/- | HIT | False |
+| e2e_base_rate_cache | P3A_CERT=1 | 2126 | 1201 | 2384 | 31/30/28 | 27/27/24 | HIT | True |
+| e2e_deductionrevision | P3A_CERT=0 | 2909 | 1155 | 3099 | -/-/- | -/-/- | HIT | False |
+| e2e_deductionrevision | P3A_CERT=1 | 2780 | 1143 | 3036 | 28/29/28 | 29/26/26 | HIT | True |
+| e2e_existential_residual | P3A_CERT=0 | 1808 | 1103 | 2001 | -/-/- | -/-/- | HIT | False |
+| e2e_existential_residual | P3A_CERT=1 | 1772 | 988 | 2002 | 27/26/26 | 28/24/24 | HIT | True |
+| e2e_test | P3A_CERT=0 | 1149 | 1173 | 1343 | -/-/- | -/-/- | HIT | False |
+| e2e_test | P3A_CERT=1 | 1171 | 1272 | 1421 | 27/26/27 | 24/23/25 | HIT | True |
+| e2e_frontier_pooling | P3A_CERT=0 | 1680 | 1156 | 1849 | -/-/- | -/-/- | HIT | False |
+| e2e_frontier_pooling | P3A_CERT=1 | 1673 | 1161 | 1915 | 26/30/28 | 24/27/25 | HIT | True |
+| e2e_py_acceptance_s10_t2 | P3A_CERT=0 | 7023 | 1261 | 7208 | -/-/- | -/-/- | HIT | False |
+| e2e_py_acceptance_s10_t2 | P3A_CERT=1 | 7057 | 1415 | 7329 | 27/32/28 | 25/27/24 | HIT | True |
+| e2e_smokes | P3A_CERT=0 | 14662 | 1132 | 14844 | -/-/- | -/-/- | HIT | False |
+| e2e_smokes | P3A_CERT=1 | 15010 | 1166 | 15236 | 26/27/26 | 26/26/24 | HIT | True |
+
+MEDIAN_OVER_PROGRAMS P3A_CERT=0 cold_wall_ms=1906 warm_lookup_us=1152 verify_done_ms=2100
+MEDIAN_OVER_PROGRAMS P3A_CERT=1 cold_wall_ms=1949 warm_lookup_us=1163 verify_done_ms=2193
+PAIRED_DIFF (P3A on - off) cold_wall_ms median=8 min=-129 max=348 ; warm_lookup_us median=43 min=-115 max=183

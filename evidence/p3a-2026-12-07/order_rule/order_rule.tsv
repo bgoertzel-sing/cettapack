@@ -1,0 +1,175 @@
+certificate	F node	permutation	permuted value	full context	standalone (order rule only)
+7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9	6	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9	6	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9	14	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9	14	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+1c7ee9dcbad1484efce93bdec807e154-785ef0be07850cf1	6	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+1c7ee9dcbad1484efce93bdec807e154-785ef0be07850cf1	6	[1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	71	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+756d13c79d87d98ef162738ba8755f29-58211983529a329e	93	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	71	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e	93	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Reliable:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Cheap:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:HighVolume:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fast:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Local:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	differs	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_a	[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 3, 2, 4, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER
+brag.cert.json	brag:Fragile:fold_b	[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]	identical	REJECT:FOLD_ORDER	REJECT:FOLD_ORDER

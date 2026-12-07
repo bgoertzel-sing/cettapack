@@ -25,7 +25,7 @@ for line in open(LST):
         d = dict(name=name, rep=rep, python_start_ms=base, emit_wall_ms=ew, replay_wall_ms=rw, verdict=ro.split()[1] if ro.split() else '-')
         for src in (ee, re_):
             for k, v in re.findall(r'(\w+)_ms=([0-9.]+)', ' '.join(l for l in src.split('\n') if l.startswith('P3A_PROFILE'))):
-                d[('emit_' if src is ee else 'replay_') + k] = float(v)
+                d[('emit_' if src is ee else 'replay_') + k + '_ms'] = float(v)
         m = re.search(r'nodes=(\d+)', ro); d['nodes'] = int(m.group(1)) if m else 0
         rows.append(d)
 keys = sorted(set(k for r in rows for k in r if k not in ('name', 'rep', 'verdict')))
