@@ -1,0 +1,7 @@
+# fe_b1prof.py on s1_w4 (39,920 static compileadds), memo seeded from the r1 base capture; cgroup memory at its 8 GB limit
+# per-file memo (v2 layout), first pass, cold (03:27-03:44 12-07):
+{"imgid_ms": 856, "split_ms": 992, "forms": 39920, "pre_forms": 1, "pre_bytes": 33, "hits": 39920, "key_ms": 808, "exists_ms": 5271, "read_ms": 1052715, "lookups_over_50ms": 2665, "max_lookup_ms": 1352, "load": "9.01"}
+# per-file memo, second pass right after the first (no gate in between):
+{"imgid_ms": 2, "split_ms": 1162, "forms": 39920, "pre_forms": 1, "pre_bytes": 33, "hits": 39920, "key_ms": 802, "exists_ms": 986, "read_ms": 775327, "lookups_over_50ms": 846, "max_lookup_ms": 159, "load": "8.70"}
+# memo.pack (this task), evicted first (--evict --pack):
+{"imgid_ms": 2, "split_ms": 799, "forms": 39920, "pre_forms": 1, "pre_bytes": 33, "evicted": 1, "evict_ms": 4, "hits": 39920, "key_ms": 35, "exists_ms": 16, "read_ms": 854, "lookups_over_50ms": 0, "max_lookup_ms": null, "load": "8.51"}
