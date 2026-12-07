@@ -133,6 +133,9 @@ others = {'pln_kernel3.c': os.path.join(ROOT, 'bench/s1/kernel/pln_kernel3.c'), 
           'p2h_decl.py': os.path.join(ROOT, 'bench/sc1/contracts/p2h_decl.py'), 'sigcache.py': os.path.join(ROOT, 'bench/sc1/sigcache.py')}
 pln = '/home/openclaw/research-agent/projects/cettapack/scratch/p2c/build/cetta-sc1/src/cettapack_pln.c'
 if os.path.exists(pln): others['cettapack_pln.c (in-process kernel)'] = pln
+if os.path.exists(pln.replace('cettapack_pln.c', 'cettapack_tvf3.h')): others['cettapack_tvf3.h (in-process kernel)'] = pln.replace('cettapack_pln.c', 'cettapack_tvf3.h')
+for extra in ('cpx_exp.c', 'cpx_cache.c'):   # the C exporter and the key/declaration code
+    others[extra] = os.path.join(ROOT, 'bench/sc1/cpx', extra)
 rs = shingles(rt); res['copy'] = {}
 allok = True
 for name, path in others.items():
