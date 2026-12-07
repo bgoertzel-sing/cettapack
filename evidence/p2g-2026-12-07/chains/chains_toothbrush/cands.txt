@@ -1,0 +1,11 @@
+19 rule
+23 fact
+20 rule
+16 rule
+26 fact
+18 rule
+17 rule
+25 fact
+24 fact
+21 rule
+22 fact

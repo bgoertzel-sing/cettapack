@@ -1,0 +1,4 @@
+REBUILD smokes result=fail why=mk_replay_rc=1 capture_rc=1 capture_ms=10701 capture_cpu_ms=10680 capw_lines=9 synth_capw_lines=9
+PUTREPLAY smokes src=synth sha=082ecc8ea88a1f01 synth_sha=082ecc8ea88a1f01
+VERIFY smokes result=EQ bytes=1088 rc=1 put=PUT
+LINEAGE smokes ok forms=9 queries=1 flags=ok 1;merge 1; ms=105

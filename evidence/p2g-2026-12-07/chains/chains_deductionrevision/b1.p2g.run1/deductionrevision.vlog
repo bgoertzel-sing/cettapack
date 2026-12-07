@@ -1,0 +1,4 @@
+REBUILD deductionrevision result=fail why=capture_rc=1 capture_rc=1 capture_ms=1862 capture_cpu_ms=1850 capw_lines=9 synth_capw_lines=3
+PUTREPLAY deductionrevision src=synth sha=f97491e1c57ac50b synth_sha=f97491e1c57ac50b
+VERIFY deductionrevision result=EQ bytes=881 rc=1 put=PUT
+LINEAGE deductionrevision ok forms=7 queries=2 flags=ok 1;merge 1; ms=127

@@ -1,0 +1,9 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+s0_w3_benchgen	v1	p2g	put_replay	63310	63310	rc=0 out_vs_plain=EQ sha=bdbc2d35161cfa7a nsha=a6d2eaac48f58d3f
+s0_w3_benchgen	v1	p2g	synth_replay	60901	60901	rc=0 out_vs_plain=EQ sha=bdbc2d35161cfa7a nsha=a6d2eaac48f58d3f
+s0_w3_benchgen	v2	p2g	put_replay	57686	57686	rc=0 out_vs_plain=EQ sha=57608d3ea7045a9d nsha=61663883643b1c50
+s0_w3_benchgen	v2	p2g	synth_replay	71939	71939	rc=0 out_vs_plain=EQ sha=57608d3ea7045a9d nsha=61663883643b1c50
+s0_w3_benchgen	v3	p2g	put_replay	53002	53002	rc=0 out_vs_plain=EQ sha=b09b4f94fe223519 nsha=ffd365d239e85acd
+s0_w3_benchgen	v3	p2g	synth_replay	52877	52877	rc=0 out_vs_plain=EQ sha=b09b4f94fe223519 nsha=ffd365d239e85acd
+s0_w3_benchgen	v4	p2g	put_replay	52538	52538	rc=0 out_vs_plain=EQ sha=1c5fea647499f67e nsha=cd82dd94d0a05fbe
+s0_w3_benchgen	v4	p2g	synth_replay	51076	51076	rc=0 out_vs_plain=EQ sha=1c5fea647499f67e nsha=cd82dd94d0a05fbe

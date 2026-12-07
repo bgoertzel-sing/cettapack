@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T11:53:33Z host=pop-os nproc=8 load=6.07 5.75 5.33 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE deductionrevision struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP deductionrevision after cold (cold gate)
+PENDINGPROBE deductionrevision verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY deductionrevision result=NA (structural check failed; plain output printed)
+COLD deductionrevision chainer_only=0 verify=bg key_miss_ms=4 key_sig_inner_ms=1.01 cexport_inner_ms=0.30 proofs_ms=29 gen_ms=58 capture_ms=2311 capture_rc=1 mkreplay_ms=105 mkreplay_rc=1 plain_cold_ms=2059 plain_cold_rc=1 plain_wait_ms=0 gate_ms=26 put_ms=bg cold_wall_ms=2574 fg_cpu_ms=2480 bg_cpu_ms=2029 verify_done_ms=2593 verify_state=REFUSED harness_bgwait_ms=14
+EXPORTCMP deductionrevision c_vs_py=EQ
+FINAL deductionrevision state=cold_only verify=REFUSED
+ACCEPT_DONE

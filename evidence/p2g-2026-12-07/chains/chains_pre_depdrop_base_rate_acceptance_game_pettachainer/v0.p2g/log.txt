@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T10:52:26Z host=pop-os nproc=8 load=2.88 2.96 2.65 RUNS=0 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=fe739e4 dirty=0
+COLDGATE base_rate_acceptance_game_pettachainer struct=OK plain=NA printed=capture
+PENDINGPROBE base_rate_acceptance_game_pettachainer verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY base_rate_acceptance_game_pettachainer result=EQ bytes=17119 rc=0 put=PUT
+LINEAGE base_rate_acceptance_game_pettachainer ok forms=0 queries=0 flags=ok 1;merge 0; ms=111
+COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=178 key_sig_inner_ms=176.16 cexport_inner_ms=0.24 proofs_ms=16 gen_ms=39 capture_ms=6215 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=6222 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=6508 fg_cpu_ms=6430 bg_cpu_ms=6210 verify_done_ms=6665 verify_state=EQ harness_bgwait_ms=150 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full
+EXPORTCMP base_rate_acceptance_game_pettachainer c_vs_py=EQ
+FINAL base_rate_acceptance_game_pettachainer state=cold_only verify=EQ
+ACCEPT_DONE

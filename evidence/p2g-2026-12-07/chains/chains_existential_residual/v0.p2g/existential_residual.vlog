@@ -1,0 +1,2 @@
+VERIFY existential_residual result=EQ bytes=3690 rc=0 put=PUT
+LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=98

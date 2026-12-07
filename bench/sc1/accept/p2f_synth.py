@@ -43,6 +43,17 @@ refused here (exit 3, why=guard:...), and the router takes P2E's cold path. Pure
 or changed) take the P2F path. A wrong first answer stays possible in principle for them; the background verification
 still catches it before any HIT.
 
+p2g (t-2026-12-07-cettapack-sc-p2g-edit-fixes), P2G_DEPDROP (default 1; 0 = P2F's behaviour): a carried capq/capqc line is
+the previous version's evidence that the kernel and the chainer agreed on that query. When a deleted form's proof name
+(the NAME of !(compileadd KB (: NAME ...)), an atom or a compound term) occurs in that line (as a whole token sequence) (in the kernel's or the chainer's answers, i.e. the
+previous answer was derived from the deleted form), the evidence says nothing about the new version: the line and the
+query's capw lines are not carried, so mk_replay keeps that query on the chainer inside the replay (the answer path still
+runs no capture and no whole-program plain run). Found on the P2G lineage sets: existential_residual, deleting
+fidoRarelyChasesMilo, whose name was in both answers of the query (KnownWitnessDisjunction fido): the chainer's answer changed
+(a new 0.0 witness disjunction), the kernel's did not, and the carried SERVE decision printed a wrong first answer (caught by
+the verification, DIFF, no HIT). A dependence that leaves no name in the previous answers is not detected; the background
+verification still checks every printed answer before any HIT.
+
 usage: p2f_synth.py LINEAGE_DIR NEW_PREF NEW_PROG IMG OUT_CAPTURE  -> one JSON line (ok, counts, ms); exit 0 ok, 3 refused
 LINEAGE_DIR (written by p2f_lineage.py when a version verified EQ): capture.out, forms.json (J -> form text), q.json
 (the previous version's closedq/openq/writeq entries).
@@ -223,6 +234,22 @@ def main(lin, npref, nprog, img, outp):
             for k in unused:
                 p = tvpatch(pforms[k], nforms[j], pcap[k])
                 if p is not None: lines[j] = p; stale.append((j, pcap[k])); unused.remove(k); miss.remove(j); R['tvpatch'] += 1; break
+    # p2g: proof names of the previous forms the new version no longer has (deleted forms)
+    # a name is an atom (fidoDog) or a compound term ((bench-base-fact s1Bench 1 3)): kept as its space-joined token sequence
+    DELN = set()
+    for k in unused:
+        tk = tokens(pforms[k])
+        if ':' not in tk or tk.index(':') + 1 >= len(tk): continue
+        i0 = tk.index(':') + 1; i1 = i0 + 1
+        if tk[i0] == '(':
+            d = 0; i1 = i0
+            while i1 < len(tk):
+                d += 1 if tk[i1] == '(' else -1 if tk[i1] == ')' else 0
+                i1 += 1
+                if d == 0: break
+        DELN.add(' '.join(tk[i0:i1]))
+    def cites(l): t = ' ' + ' '.join(tokens(l)) + ' '; return any(' ' + n + ' ' in t for n in DELN)
+    DEP = os.environ.get('P2G_DEPDROP', '1') != '0'
     G = os.environ.get('P2F_GUARD', 'deletes')
     if G != 'none' and (R['tvpatch'] or miss): R['why'] = 'guard:changed_form(tvpatch=%d,compile=%d)' % (R['tvpatch'], len(miss)); return 3
     if miss:
@@ -252,7 +279,8 @@ def main(lin, npref, nprog, img, outp):
         elif l.startswith('(capw-end '): PW.setdefault(int(l[len('(capw-end '):-1]), []).append(l)
         else:
             m = re.match(r'^\((capq|capqc) (\d+) ', l); PQX.setdefault((m.group(1), int(m.group(2))), []).append(l)
-    seen = {}; out = []; R.update(queries=len(N), q_carried=0, q_unmatched=0, q_native_unchecked=0, w_carried=0, w_carried_prefix=0, w_dropped=0, w_none=0)
+    seen = {}; out = []; R.update(deleted_names=len(DELN), q_dep_dropped=0); DQ = []
+    R.update(queries=len(N), q_carried=0, q_unmatched=0, q_native_unchecked=0, w_carried=0, w_carried_prefix=0, w_dropped=0, w_none=0)
     pp = os.path.join(lin, 'prog.metta'); PT, PD = qdirs(pp) if os.path.exists(pp) else ([], []); NT, ND = qdirs(nprog)
     def same_prefix(prq, nrq):
         if prq >= len(PD) or nrq >= len(ND): return False
@@ -267,10 +295,15 @@ def main(lin, npref, nprog, img, outp):
             if kind == 'closed' and not q.get('later', True) and os.environ.get('P2F_NEWQ', 'native') == 'native':
                 out.append('(capqc %d 1 1 p2f-unchecked p2f-unchecked)' % q['qx']); out.append('(capw-end %d)' % q['rq']); R['q_native_unchecked'] += 1
             continue
-        p = c[i]; R['q_carried'] += 1
+        p = c[i]
         if kind in ('closed', 'open'):
             tag = 'capqc' if kind == 'closed' else 'capq'
-            for l in PQX.get((tag, p['qx']), []): out.append('(%s %d %s' % (tag, q['qx'], l.split(' ', 2)[2]))
+            CL = PQX.get((tag, p['qx']), [])
+            if DEP and DELN and any(cites(l) for l in CL):
+                R['q_dep_dropped'] += 1; DQ.append('%s%d' % (tag, q['qx'])); continue   # p2g: kept on the chainer in the replay
+            R['q_carried'] += 1
+            for l in CL: out.append('(%s %d %s' % (tag, q['qx'], l.split(' ', 2)[2]))
+        else: R['q_carried'] += 1
         wl = PW.get(p['rq'], [])
         if not wl: R['w_none'] += 1; continue
         ch = any(wchanged(l, idc) for l in wl if l.startswith('(capw '))
@@ -279,6 +312,7 @@ def main(lin, npref, nprog, img, outp):
             for l in wl: out.append('(capw-end %d)' % q['rq'] if l.startswith('(capw-end ') else '(capw %d %s' % (q['rq'], l.split(' ', 2)[2]))
             R['w_carried'] += 1; R['w_carried_prefix'] += 1 if pre else 0
         else: R['w_dropped'] += 1
+    if DQ: R['dep_dropped'] = ','.join(DQ[:20])
     if os.environ.get('P2F_INJECT_STALE') == '1':
         # forced-mismatch test hook (accept_p2f.sh P2F_FORCE_MISMATCH): a covered edit whose answer change the reuse misses.
         # A TV-patched form keeps the previous version's line (stale); without one, one digit of the first cap line changes.

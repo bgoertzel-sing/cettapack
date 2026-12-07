@@ -1,0 +1,11 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+machine_failure_inversion	v1	12	rule	covered	1	618	broken
+machine_failure_inversion	v1	3	fact	covered	1	197	broken
+machine_failure_inversion	v1	1	fact	covered	1	229	broken
+machine_failure_inversion	v1	5	rule	covered	1	244	broken
+machine_failure_inversion	v1	8	fact	covered	1	1247	broken
+machine_failure_inversion	v1	10	fact	covered	1	996	broken
+machine_failure_inversion	v1	2	fact	covered	1	465	broken
+machine_failure_inversion	v1	4	rule	covered	1	284	broken
+machine_failure_inversion	v1	9	fact	covered	1	851	broken
+machine_failure_inversion	v1	11	rule	covered	1	1366	broken

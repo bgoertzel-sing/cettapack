@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T15:06:52Z host=pop-os nproc=8 load=3.66 3.54 3.39 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cc9b650 dirty=0
+COLDGATE flyingraven struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP flyingraven after cold (cold gate)
+PENDINGPROBE flyingraven verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY flyingraven result=NA (structural check failed; plain output printed)
+COLD flyingraven chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.34 proofs_ms=16 gen_ms=33 capture_ms=364 capture_rc=1 mkreplay_ms=65 mkreplay_rc=1 plain_cold_ms=350 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=522 fg_cpu_ms=440 bg_cpu_ms=340 verify_done_ms=539 verify_state=REFUSED harness_bgwait_ms=12
+EXPORTCMP flyingraven c_vs_py=EQ
+FINAL flyingraven state=cold_only verify=REFUSED
+ACCEPT_DONE

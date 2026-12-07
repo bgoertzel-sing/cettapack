@@ -1,0 +1,39 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T10:59:26Z host=pop-os nproc=8 load=2.62 2.81 2.72 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=5a62703 dirty=0
+COLDGATE existential_residual struct=OK plain=NA printed=p2f_replay replay_rc=0
+PENDINGPROBE existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY existential_residual SAME files=11
+REBUILD existential_residual result=ok capture_rc=0 capture_ms=570 capture_cpu_ms=550 capw_lines=7 synth_capw_lines=4
+PUTREPLAY existential_residual src=rebuild sha=69de2e57f9986abe synth_sha=69de2e57f9986abe
+VERIFY existential_residual result=EQ bytes=2078 rc=0 put=PUT
+LINEAGE existential_residual ok forms=9 queries=5 flags=ok 1;merge 0; ms=126
+COLD existential_residual chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=25 answer_run_ms=191 answer_rc=0 synth={"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":3,"queries":5,"q_carried":2,"q_unmatched":0,"q_native_unchecked":0,"w_carried":2,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"dep_dropped":"capqc0,capqc2,capqc4","ms":2} key_miss_ms=2 key_sig_inner_ms=0.59 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=46 capture_ms=0 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=602 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=330 fg_cpu_ms=250 bg_cpu_ms=600 verify_done_ms=1092 verify_state=EQ harness_bgwait_ms=751 p2g_rebuild=ok p2g_rebuild_ms=570 p2g_put_src=rebuild p2g_capexp=eq_printed gen_inc=inc geninc_identity=SAME
+EXPORTCMP existential_residual c_vs_py=EQ
+PROBE existential_residual i=0 order=plain,replay plain_ms=492 replay_ms=172 key_ms=1 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe0 MORE n=1 median=2.844 lcb=2.773 ucb=2.915 from=probation why=n<nmin
+PROBE existential_residual i=1 order=replay,plain plain_ms=462 replay_ms=164 key_ms=1 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe1 MORE n=2 median=2.822 lcb=2.764 ucb=2.880 from=probation why=n<nmin
+PROBE existential_residual i=2 order=plain,replay plain_ms=512 replay_ms=184 key_ms=1 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe2 ROUTE n=3 median=2.800 lcb=2.730 ucb=2.870 from=probation why=lcb>=1+H
+existential_residual plain r1 rc=0 ms=519 sig_ms=0 lines=15 sigst=-
+existential_residual replay r1 rc=0 ms=187 sig_ms=1 lines=15 sigst=HIT
+existential_residual route r1 rc=0 ms=171 sig_ms=0 lines=6 sigst=-
+existential_residual skel r1 rc=0 ms=167 sig_ms=0 lines=13 sigst=-
+existential_residual load r1 rc=0 ms=161 sig_ms=0 lines=14 sigst=-
+GATE existential_residual r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r1 ROUTE n=4 median=2.784 lcb=2.736 ucb=2.831 from=route why=median>=1_stay
+existential_residual load r2 rc=0 ms=170 sig_ms=0 lines=14 sigst=-
+existential_residual skel r2 rc=0 ms=163 sig_ms=0 lines=13 sigst=-
+existential_residual route r2 rc=0 ms=163 sig_ms=0 lines=6 sigst=-
+existential_residual replay r2 rc=0 ms=163 sig_ms=1 lines=15 sigst=HIT
+existential_residual plain r2 rc=0 ms=475 sig_ms=0 lines=15 sigst=-
+GATE existential_residual r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r2 ROUTE n=5 median=2.800 lcb=2.735 ucb=2.865 from=route why=median>=1_stay
+existential_residual plain r3 rc=0 ms=485 sig_ms=0 lines=15 sigst=-
+existential_residual replay r3 rc=0 ms=180 sig_ms=1 lines=15 sigst=HIT
+existential_residual route r3 rc=0 ms=176 sig_ms=0 lines=6 sigst=-
+existential_residual skel r3 rc=0 ms=171 sig_ms=0 lines=13 sigst=-
+existential_residual load r3 rc=0 ms=175 sig_ms=0 lines=14 sigst=-
+GATE existential_residual r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r3 ROUTE n=6 median=2.784 lcb=2.707 ucb=2.860 from=route why=median>=1_stay
+FINAL existential_residual state=routed verify=EQ
+ACCEPT_DONE

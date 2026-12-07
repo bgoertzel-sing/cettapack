@@ -1,0 +1,2 @@
+VERIFY s0_w3_benchgen result=EQ bytes=1529832 rc=0 put=PUT
+LINEAGE s0_w3_benchgen ok forms=3957 queries=3 flags=ok 1;merge 0; ms=493

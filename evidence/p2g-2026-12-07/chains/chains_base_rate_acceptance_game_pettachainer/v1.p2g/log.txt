@@ -1,0 +1,31 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:01:26Z host=pop-os nproc=8 load=3.20 2.92 2.77 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=5a62703 dirty=1
+COLDGATE base_rate_acceptance_game_pettachainer struct=OK plain=NA printed=p2f_replay replay_rc=0
+PENDINGPROBE base_rate_acceptance_game_pettachainer verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY base_rate_acceptance_game_pettachainer SAME files=9
+REBUILD base_rate_acceptance_game_pettachainer result=ok capture_rc=0 capture_ms=6862 capture_cpu_ms=6850 capw_lines=0 synth_capw_lines=0
+PUTREPLAY base_rate_acceptance_game_pettachainer src=rebuild sha=fb6213b83755dba5 synth_sha=fb6213b83755dba5
+VERIFY base_rate_acceptance_game_pettachainer result=EQ bytes=17023 rc=0 put=PUT
+LINEAGE base_rate_acceptance_game_pettachainer ok forms=0 queries=0 flags=ok 1;merge 0; ms=155
+COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=25 answer_run_ms=6447 answer_rc=0 synth={"ok":true,"forms":0,"hit":0,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":0,"q_dep_dropped":0,"queries":0,"q_carried":0,"q_unmatched":0,"q_native_unchecked":0,"w_carried":0,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"ms":3} key_miss_ms=2 key_sig_inner_ms=0.57 cexport_inner_ms=0.26 proofs_ms=16 gen_ms=38 capture_ms=0 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=6366 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=6580 fg_cpu_ms=6510 bg_cpu_ms=6360 verify_done_ms=13688 verify_state=EQ harness_bgwait_ms=7101 p2g_rebuild=ok p2g_rebuild_ms=6862 p2g_put_src=rebuild p2g_capexp=eq_printed gen_inc=inc geninc_identity=SAME
+EXPORTCMP base_rate_acceptance_game_pettachainer c_vs_py=EQ
+KEEP base_rate_acceptance_game_pettachainer before probation (no native answer possible)
+base_rate_acceptance_game_pettachainer plain r1 rc=0 ms=6694 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer replay r1 rc=0 ms=6466 sig_ms=0 lines=102 sigst=KEEP keep_us=11
+base_rate_acceptance_game_pettachainer route r1 rc=0 ms=6389 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer skel r1 rc=0 ms=6675 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer load r1 rc=0 ms=6006 sig_ms=0 lines=103 sigst=-
+GATE base_rate_acceptance_game_pettachainer r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+base_rate_acceptance_game_pettachainer load r2 rc=0 ms=5955 sig_ms=0 lines=103 sigst=-
+base_rate_acceptance_game_pettachainer skel r2 rc=0 ms=6016 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer route r2 rc=0 ms=6371 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer replay r2 rc=0 ms=5516 sig_ms=0 lines=102 sigst=KEEP keep_us=8
+base_rate_acceptance_game_pettachainer plain r2 rc=0 ms=5991 sig_ms=0 lines=102 sigst=-
+GATE base_rate_acceptance_game_pettachainer r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+base_rate_acceptance_game_pettachainer plain r3 rc=0 ms=5864 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer replay r3 rc=0 ms=6104 sig_ms=0 lines=102 sigst=KEEP keep_us=7
+base_rate_acceptance_game_pettachainer route r3 rc=0 ms=5674 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer skel r3 rc=0 ms=5685 sig_ms=0 lines=102 sigst=-
+base_rate_acceptance_game_pettachainer load r3 rc=0 ms=6323 sig_ms=0 lines=103 sigst=-
+GATE base_rate_acceptance_game_pettachainer r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL base_rate_acceptance_game_pettachainer state=chainer verify=EQ
+ACCEPT_DONE

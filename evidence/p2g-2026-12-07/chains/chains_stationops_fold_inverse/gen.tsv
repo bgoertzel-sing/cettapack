@@ -1,0 +1,11 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+stationops_fold_inverse	v1	3	fact	covered	1	272	broken
+stationops_fold_inverse	v1	9	rule	covered	1	414	broken
+stationops_fold_inverse	v1	6	fact	covered	1	346	broken
+stationops_fold_inverse	v1	8	fact	covered	1	487	broken
+stationops_fold_inverse	v1	5	rule	covered	1	142	broken
+stationops_fold_inverse	v1	7	fact	covered	0	926	working
+stationops_fold_inverse	v2	6	fact	covered	1	556	broken
+stationops_fold_inverse	v2	8	fact	covered	1	818	broken
+stationops_fold_inverse	v2	5	rule	covered	1	249	broken
+stationops_fold_inverse	v2	4	fact	covered	1	294	broken

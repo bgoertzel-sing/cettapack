@@ -1,0 +1,10 @@
+12 rule
+3 fact
+1 fact
+5 rule
+8 fact
+10 fact
+2 fact
+4 rule
+9 fact
+11 rule

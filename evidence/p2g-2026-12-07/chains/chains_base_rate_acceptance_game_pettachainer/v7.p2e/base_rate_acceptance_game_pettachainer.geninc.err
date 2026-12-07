@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 0
+query in a definition: True (compileadds kept in place)
+open queries kept on the chainer: 0
+p2d: deferred compileadds inline (no import!): no (0)
+p2d: 0 directives ingest the deferred compileadds first; 0 routed queries instrumented for writes
+GENINC mode=inc forms=88 reused_prefix=49 reused_suffix=39 rescanned=0 graph=none ms=17

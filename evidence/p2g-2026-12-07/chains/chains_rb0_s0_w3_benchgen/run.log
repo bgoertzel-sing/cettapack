@@ -1,0 +1,11 @@
+13:27:17 chain s0_w3_benchgen K=4 head=bd6c4d4 dirty=0 RUNS_AFTER=0 WORKCHECK=1 load=5.53
+13:28:50 v0 base cold_wall_ms=89235 verify=EQ LINEAGE s0_w3_benchgen ok forms=3957 queries=3 flags=ok 1;merge 0; ms=760
+13:30:05 v1 deleted=1935 (form 1935) tries=1
+13:33:31 v1 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=72428 verify_state=EQ p2g_rebuild= p2g_rebuild_ms= p2g_put_src=synth FINAL s0_w3_benchgen state=cold_only verify=EQ
+13:34:45 v2 deleted=1935,2043 (form 2043) tries=1
+13:38:32 v2 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=79800 verify_state=EQ p2g_rebuild= p2g_rebuild_ms= p2g_put_src=synth FINAL s0_w3_benchgen state=cold_only verify=EQ
+13:39:45 v3 deleted=1935,2043,2310 (form 2310) tries=1
+13:42:47 v3 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=61947 verify_state=EQ p2g_rebuild= p2g_rebuild_ms= p2g_put_src=synth FINAL s0_w3_benchgen state=cold_only verify=EQ
+13:43:52 v4 deleted=1935,2043,2310,612 (form 612) tries=1
+13:46:50 v4 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=63857 verify_state=EQ p2g_rebuild= p2g_rebuild_ms= p2g_put_src=synth FINAL s0_w3_benchgen state=cold_only verify=EQ
+13:46:50 DONE

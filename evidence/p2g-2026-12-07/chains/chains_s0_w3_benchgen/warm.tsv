@@ -1,0 +1,16 @@
+workload	version	arm	replay	median_ms	runs_ms	info
+s0_w3_benchgen	v1	p2e	capture_replay	371	321,371,551	rc=000 out_vs_plain=EQ sha=5b92bbc9ae3e95e5 nsha=7c6653b27aa72155
+s0_w3_benchgen	v1	p2g	put_replay	510	538,510,326	rc=000 out_vs_plain=EQ sha=a894fa101d8814be nsha=7c6653b27aa72155
+s0_w3_benchgen	v1	p2g	synth_replay	56256	55599,56256,62224	rc=000 out_vs_plain=EQ sha=681e2e40fbdf47c0 nsha=a6d2eaac48f58d3f
+s0_w3_benchgen	v2	p2g	put_replay	335	335,359,335	rc=000 out_vs_plain=EQ sha=b7b1757bf091c228 nsha=d1815766a5de97c8
+s0_w3_benchgen	v2	p2g	synth_replay	51936	52907,51936,51734	rc=000 out_vs_plain=EQ sha=47ed7a8226768e6b nsha=61663883643b1c50
+s0_w3_benchgen	v2	p2e	capture_replay	341	358,326,341	rc=000 out_vs_plain=EQ sha=bf040aaaee60f4a1 nsha=d1815766a5de97c8
+s0_w3_benchgen	v3	p2e	capture_replay	343	339,343,347	rc=000 out_vs_plain=EQ sha=c4a4eebbb67c3388 nsha=d0fc581c04338495
+s0_w3_benchgen	v3	p2g	put_replay	355	396,355,332	rc=000 out_vs_plain=EQ sha=77bcca2dbd82346d nsha=d0fc581c04338495
+s0_w3_benchgen	v3	p2g	synth_replay	66748	55830,66748,69928	rc=000 out_vs_plain=EQ sha=c43c901d8b5d0d86 nsha=ffd365d239e85acd
+s0_w3_benchgen	v4	p2g	put_replay	345	329,505,345	rc=000 out_vs_plain=EQ sha=3039555130d9e7eb nsha=69ee444aeb71644b
+s0_w3_benchgen	v4	p2g	synth_replay	52236	52797,51887,52236	rc=000 out_vs_plain=EQ sha=88a861493e8f3050 nsha=cd82dd94d0a05fbe
+s0_w3_benchgen	v4	p2e	capture_replay	317	317,317,308	rc=000 out_vs_plain=EQ sha=86482663bfc43572 nsha=69ee444aeb71644b
+s0_w3_benchgen	v5	p2e	capture_replay	328	328,327,342	rc=000 out_vs_plain=EQ sha=1cf6a0fe1310bbd1 nsha=1c8cb0f09b7388ab
+s0_w3_benchgen	v5	p2g	put_replay	580	553,622,580	rc=000 out_vs_plain=EQ sha=fa6c23643ad7d044 nsha=1c8cb0f09b7388ab
+s0_w3_benchgen	v5	p2g	synth_replay	61282	61899,61282,57691	rc=000 out_vs_plain=EQ sha=46ac68aa04eb9685 nsha=a4fe8c5475fcc552

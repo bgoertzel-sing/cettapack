@@ -4,8 +4,8 @@ Per run dir MMDIR/<case>/eID.p2f/log.txt: FORCED_MISMATCH line, COLD (p2f, cold_
 VERIFY_MISMATCH, KEEP lines, probation (PROBE) and round lines of the replay arm (sigst), GATE lines, FINAL."""
 import sys, os, re, glob
 D = sys.argv[1]
-print('| case | edit | injected | printed | verification | lookup right after the answer | probation / rounds: replay arm served by | gates | final |')
-print('|---|---|---|---|---|---|---|---|---|')
+print('| case | edit | injected | printed | verification | lookup right after the answer | probation / rounds: replay arm served by | gates | capexp vs plain per round (p2g) | KEEP lines | final |')
+print('|---|---|---|---|---|---|---|---|---|---|---|')
 for lg in sorted(glob.glob(os.path.join(D, '*', 'e*.p2f', 'log.txt'))):
     case = lg.split(os.sep)[-3]; e = lg.split(os.sep)[-2].split('.')[0]
     L = [l.rstrip('\n') for l in open(lg, errors='replace')]
@@ -22,7 +22,9 @@ for lg in sorted(glob.glob(os.path.join(D, '*', 'e*.p2f', 'log.txt'))):
     rounds = [re.search(r'sigst=(\S+)', l).group(1) for l in L if re.match(r'^\S+ replay r\d+ ', l)]
     gates = [re.search(r'replay_vs_plain=(\S+)', l).group(1) for l in g('GATE ')]
     fin = g('FINAL ')
-    print('| %s | %s | %s | p2f=%s %s ms | %s%s | %s | probes %s; rounds %s | %s | %s |' % (case, e, inj.group(1) if inj else 'no',
+    cx = [re.search(r'capture_expanded_vs_plain=(\S+)', l).group(1) for l in g('GATE ')]
+    kp = '; '.join(l.split(' ', 2)[2] for l in g('KEEP ')) or 'none'
+    print('| %s | %s | %s | p2f=%s %s ms | %s%s | %s | probes %s; rounds %s | %s | %s | %s | %s |' % (case, e, inj.group(1) if inj else 'no',
           c.get('p2f'), c.get('cold_wall_ms'), (v[0].split('result=')[1].split()[0] if v else '-'), ' + VERIFY_MISMATCH, dropped' if vm else '',
           ' '.join(re.search(r'sigst=(\S+)', x).group(1) + '/' + re.search(r'verify_state_before=(\S+)', x).group(1) for x in pp) or '-',
-          ','.join(probes) or '-', ','.join(rounds) or '-', ','.join(gates) or '-', fin[-1].split(' ', 2)[2] if fin else '-'))
+          ','.join(probes) or '-', ','.join(rounds) or '-', ','.join(gates) or '-', ','.join(cx) or '-', kp, fin[-1].split(' ', 2)[2] if fin else '-'))

@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:53:48Z host=pop-os nproc=8 load=6.24 5.81 5.36 RUNS=0 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE flyingraven struct=OK plain=NA printed=capture
+PENDINGPROBE flyingraven verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY flyingraven result=EQ bytes=17047 rc=0 put=PUT
+LINEAGE flyingraven ok forms=6 queries=3 flags=ok 1;merge 1; ms=123
+COLD flyingraven chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=291 key_sig_inner_ms=288.17 cexport_inner_ms=0.98 proofs_ms=28 gen_ms=85 capture_ms=9746 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=10690 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=10222 fg_cpu_ms=10129 bg_cpu_ms=10670 verify_done_ms=10852 verify_state=EQ harness_bgwait_ms=622 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full
+EXPORTCMP flyingraven c_vs_py=EQ
+FINAL flyingraven state=cold_only verify=EQ
+ACCEPT_DONE

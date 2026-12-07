@@ -1,0 +1,9 @@
+14:40:22 start head=cc9b650 dirty=0 load=2.79
+14:46:17 mm2 rc=0
+14:46:19 broken rerun rc=0 BROKEN_RERUN_DONE
+15:03:19 suite2 rc=0 All 40 files (kept files run the chainer): chainer 60673 ms, router 31329 ms -> 1.94x
+15:06:55 broken rerun (IMG fixed) rc=0 BROKEN_RERUN_DONE
+15:08:35 mm3 (ctl_sm, P2G_DEPDROP=0) rc=0
+15:09:20 flagsoff2 rc=0 5 SAME
+15:48:46 w4 geninc2 rc=0
+15:48:46 PHASE2_DONE

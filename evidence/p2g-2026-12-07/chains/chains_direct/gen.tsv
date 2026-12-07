@@ -1,0 +1,8 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+direct	v1	3	rule	covered	1	405	broken
+direct	v1	4	fact	covered	1	253	broken
+direct	v1	2	rule	covered	1	243	broken
+direct	v1	7	fact	covered	1	269	broken
+direct	v1	1	rule	covered	1	248	broken
+direct	v1	5	fact	covered	1	277	broken
+direct	v1	6	fact	covered	1	265	broken

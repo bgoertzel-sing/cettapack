@@ -1,0 +1,20 @@
+11:52:49 chain raveninduction_implication_pettachainer K=1 head=cca1333 dirty=0 RUNS_AFTER=3 WORKCHECK=1 load=5.76
+11:52:52 v0 base cold_wall_ms=1889 verify=EQ LINEAGE raveninduction_implication_pettachainer ok forms=4 queries=1 flags=ok 1;merge 1; ms=206
+11:52:56 v1: no covered working candidate in 4 tries (stop)
+11:52:58 broken b7 p2e rc=0 COLD raveninduction_implication_pettachainer chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.87 cexport_inner_ms=0.15 proofs_ms=27 gen_ms=53 capture_ms=1002 capture_rc=1 mkreplay_ms=107 mkreplay_rc=1 plain_cold_ms=966 plain_cold_rc=1 plain_wait_ms=0 gate_ms=28 put_ms=bg cold_wall_ms=1260 fg_cpu_ms=1170 bg_cpu_ms=960 verify_done_ms=1263 verify_state=REFUSED harness_bgwait_ms=0
+11:53:01 broken b7 p2g rc=0  p2f=yes capture_rc=1 plain_cold_rc=1 cold_wall_ms=1192 verify_state=EQ
+11:53:03 broken b8 p2e rc=0 COLD raveninduction_implication_pettachainer chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.85 cexport_inner_ms=0.15 proofs_ms=24 gen_ms=70 capture_ms=1002 capture_rc=1 mkreplay_ms=115 mkreplay_rc=1 plain_cold_ms=1046 plain_cold_rc=1 plain_wait_ms=0 gate_ms=29 put_ms=bg cold_wall_ms=1284 fg_cpu_ms=1190 bg_cpu_ms=1000 verify_done_ms=1291 verify_state=REFUSED harness_bgwait_ms=2
+11:53:05 broken b8 p2g rc=0  p2f=yes capture_rc=1 plain_cold_rc=1 cold_wall_ms=1243 verify_state=EQ
+11:53:05 DONE
+14:46:18 rerun broken b7 p2e rc=2 
+14:46:18 rerun broken b7 p2g rc=2 
+14:46:18 rerun broken b8 p2e rc=2 
+14:46:18 rerun broken b8 p2g rc=2 
+15:05:55 rerun broken b7 p2e rc=0 cold_wall_ms=727 verify_state=REFUSED 
+15:05:57 rerun broken b7 p2g rc=0 p2f=yes cold_wall_ms=740 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:05:58 rerun broken b8 p2e rc=0 cold_wall_ms=693 verify_state=REFUSED 
+15:05:59 rerun broken b8 p2g rc=0 p2f=yes cold_wall_ms=726 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:00 rerun broken b7 p2e rc=0 cold_wall_ms=753 verify_state=REFUSED 
+15:06:02 rerun broken b7 p2g rc=0 p2f=yes cold_wall_ms=705 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 
+15:06:03 rerun broken b8 p2e rc=0 cold_wall_ms=755 verify_state=REFUSED 
+15:06:05 rerun broken b8 p2g rc=0 p2f=yes cold_wall_ms=722 verify_state=EQ p2g_rebuild=fail p2g_put_src=synth 

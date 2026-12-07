@@ -1,0 +1,5 @@
+workload	step	form	kind	fe	plain_rc	plain_ms	verdict
+s0_w3_benchgen	v1	1935	fact	covered	0	73986	working
+s0_w3_benchgen	v2	2043	fact	covered	0	73582	working
+s0_w3_benchgen	v3	2310	fact	covered	0	72120	working
+s0_w3_benchgen	v4	612	fact	covered	0	64573	working

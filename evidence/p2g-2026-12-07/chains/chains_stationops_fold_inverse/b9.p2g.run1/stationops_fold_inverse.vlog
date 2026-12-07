@@ -1,0 +1,4 @@
+REBUILD stationops_fold_inverse result=fail why=capture_rc=1 capture_rc=1 capture_ms=290 capture_cpu_ms=280 capw_lines=2 synth_capw_lines=1
+PUTREPLAY stationops_fold_inverse src=synth sha=b8225b5f32d5c70d synth_sha=b8225b5f32d5c70d
+VERIFY stationops_fold_inverse result=EQ bytes=52 rc=1 put=PUT
+LINEAGE stationops_fold_inverse ok forms=6 queries=3 flags=ok 1;merge 0; ms=115

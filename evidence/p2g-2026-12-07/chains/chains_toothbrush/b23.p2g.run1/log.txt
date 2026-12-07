@@ -1,0 +1,11 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T11:51:58Z host=pop-os nproc=8 load=6.11 5.70 5.28 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE toothbrush struct=OK plain=NA printed=p2f_replay replay_rc=1
+PENDINGPROBE toothbrush verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+REBUILD toothbrush result=fail why=capture_rc=1 capture_rc=1 capture_ms=682 capture_cpu_ms=670 capw_lines=9 synth_capw_lines=0
+PUTREPLAY toothbrush src=synth sha=cd0265d2382ec1c6 synth_sha=cd0265d2382ec1c6
+VERIFY toothbrush result=EQ bytes=775 rc=1 put=PUT
+LINEAGE toothbrush ok forms=10 queries=1 flags=ok 1;merge 0; ms=119
+COLD toothbrush chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=42 answer_run_ms=822 answer_rc=1 synth={"ok":true,"forms":10,"hit":10,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":1,"queries":1,"q_carried":0,"q_unmatched":0,"q_native_unchecked":0,"w_carried":0,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"dep_dropped":"capqc0","ms":5} key_miss_ms=3 key_sig_inner_ms=0.66 cexport_inner_ms=0.07 proofs_ms=21 gen_ms=79 capture_ms=0 capture_rc=1 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=986 plain_cold_rc=1 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=1026 fg_cpu_ms=930 bg_cpu_ms=970 verify_done_ms=1864 verify_state=EQ harness_bgwait_ms=827 p2g_rebuild=fail p2g_rebuild_ms=682 p2g_put_src=synth p2g_capexp=eq_printed gen_inc=inc
+EXPORTCMP toothbrush c_vs_py=EQ
+FINAL toothbrush state=cold_only verify=EQ
+ACCEPT_DONE

@@ -1,0 +1,231 @@
+demo_benchgen_case_small_b nomemo SAME files=9 GENINC mode=full forms=5 reused_prefix=0 reused_suffix=0 rescanned=5 graph=inc ms=20
+demo_benchgen_case_small_b del2orig SAME files=9 GENINC mode=inc forms=5 reused_prefix=2 reused_suffix=2 rescanned=1 graph=memo ms=17
+demo_benchgen_case_small_b orig2del SAME files=9 GENINC mode=inc forms=4 reused_prefix=2 reused_suffix=2 rescanned=0 graph=memo ms=17
+demo_benchgen_case_small_b negctl detected DIFF files=9 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json
+deductionrevision nomemo SAME files=11 GENINC mode=full forms=11 reused_prefix=0 reused_suffix=0 rescanned=11 graph=inc ms=21
+deductionrevision del2orig SAME files=11 GENINC mode=inc forms=11 reused_prefix=5 reused_suffix=5 rescanned=1 graph=memo ms=18
+deductionrevision orig2del SAME files=10 GENINC mode=inc forms=10 reused_prefix=5 reused_suffix=5 rescanned=0 graph=memo ms=18
+deductionrevision negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta,.g1.metta:missing
+direct nomemo SAME files=11 GENINC mode=full forms=11 reused_prefix=0 reused_suffix=0 rescanned=11 graph=inc ms=20
+direct del2orig SAME files=11 GENINC mode=inc forms=11 reused_prefix=5 reused_suffix=5 rescanned=1 graph=memo ms=18
+direct orig2del SAME files=11 GENINC mode=inc forms=10 reused_prefix=5 reused_suffix=5 rescanned=0 graph=memo ms=17
+direct negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json,.g0.metta
+existential_residual nomemo SAME files=11 GENINC mode=full forms=19 reused_prefix=0 reused_suffix=0 rescanned=19 graph=inc ms=19
+existential_residual del2orig SAME files=11 GENINC mode=inc forms=19 reused_prefix=9 reused_suffix=9 rescanned=1 graph=memo ms=17
+existential_residual orig2del SAME files=11 GENINC mode=inc forms=18 reused_prefix=9 reused_suffix=9 rescanned=0 graph=memo ms=17
+existential_residual negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+experimental_flyingraven_member nomemo SAME files=10 GENINC mode=full forms=9 reused_prefix=0 reused_suffix=0 rescanned=9 graph=inc ms=19
+experimental_flyingraven_member del2orig SAME files=10 GENINC mode=inc forms=9 reused_prefix=4 reused_suffix=4 rescanned=1 graph=memo ms=16
+experimental_flyingraven_member orig2del SAME files=10 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=4 rescanned=0 graph=memo ms=16
+experimental_flyingraven_member negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+experimental_raveninduction_member nomemo SAME files=10 GENINC mode=full forms=7 reused_prefix=0 reused_suffix=0 rescanned=7 graph=inc ms=19
+experimental_raveninduction_member del2orig SAME files=10 GENINC mode=inc forms=7 reused_prefix=3 reused_suffix=3 rescanned=1 graph=memo ms=17
+experimental_raveninduction_member orig2del SAME files=10 GENINC mode=inc forms=6 reused_prefix=3 reused_suffix=3 rescanned=0 graph=memo ms=17
+experimental_raveninduction_member negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+experimental_toothbrush_member nomemo SAME files=10 GENINC mode=full forms=28 reused_prefix=0 reused_suffix=0 rescanned=28 graph=inc ms=21
+experimental_toothbrush_member del2orig SAME files=10 GENINC mode=inc forms=28 reused_prefix=14 reused_suffix=13 rescanned=1 graph=memo ms=18
+experimental_toothbrush_member orig2del SAME files=10 GENINC mode=inc forms=27 reused_prefix=14 reused_suffix=13 rescanned=0 graph=memo ms=18
+experimental_toothbrush_member negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+flyingraven nomemo SAME files=10 GENINC mode=full forms=10 reused_prefix=0 reused_suffix=0 rescanned=10 graph=inc ms=21
+flyingraven del2orig SAME files=10 GENINC mode=inc forms=10 reused_prefix=5 reused_suffix=4 rescanned=1 graph=memo ms=18
+flyingraven orig2del SAME files=10 GENINC mode=inc forms=9 reused_prefix=5 reused_suffix=4 rescanned=0 graph=memo ms=18
+flyingraven negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+machine_failure_inversion nomemo SAME files=11 GENINC mode=full forms=17 reused_prefix=0 reused_suffix=0 rescanned=17 graph=inc ms=21
+machine_failure_inversion del2orig SAME files=11 GENINC mode=inc forms=17 reused_prefix=8 reused_suffix=8 rescanned=1 graph=memo ms=18
+machine_failure_inversion orig2del SAME files=11 GENINC mode=inc forms=16 reused_prefix=8 reused_suffix=8 rescanned=0 graph=memo ms=19
+machine_failure_inversion negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g1.metta
+raveninduction nomemo SAME files=10 GENINC mode=full forms=7 reused_prefix=0 reused_suffix=0 rescanned=7 graph=inc ms=20
+raveninduction del2orig SAME files=10 GENINC mode=inc forms=7 reused_prefix=3 reused_suffix=3 rescanned=1 graph=memo ms=18
+raveninduction orig2del SAME files=10 GENINC mode=inc forms=6 reused_prefix=3 reused_suffix=3 rescanned=0 graph=memo ms=18
+raveninduction negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+raveninduction_implication_pettachainer nomemo SAME files=10 GENINC mode=full forms=10 reused_prefix=0 reused_suffix=0 rescanned=10 graph=inc ms=22
+raveninduction_implication_pettachainer del2orig SAME files=10 GENINC mode=inc forms=10 reused_prefix=5 reused_suffix=4 rescanned=1 graph=memo ms=20
+raveninduction_implication_pettachainer orig2del SAME files=10 GENINC mode=inc forms=9 reused_prefix=5 reused_suffix=4 rescanned=0 graph=memo ms=18
+raveninduction_implication_pettachainer negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+smokes nomemo SAME files=10 GENINC mode=full forms=12 reused_prefix=0 reused_suffix=0 rescanned=12 graph=inc ms=19
+smokes del2orig SAME files=10 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=5 rescanned=1 graph=memo ms=17
+smokes orig2del SAME files=10 GENINC mode=inc forms=11 reused_prefix=6 reused_suffix=5 rescanned=0 graph=memo ms=17
+smokes negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+toothbrush nomemo SAME files=10 GENINC mode=full forms=28 reused_prefix=0 reused_suffix=0 rescanned=28 graph=inc ms=20
+toothbrush del2orig SAME files=10 GENINC mode=inc forms=28 reused_prefix=14 reused_suffix=13 rescanned=1 graph=memo ms=17
+toothbrush orig2del SAME files=10 GENINC mode=inc forms=27 reused_prefix=14 reused_suffix=13 rescanned=0 graph=memo ms=17
+toothbrush negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+repro_petta_ax_k_revision nomemo SAME files=9 GENINC mode=full forms=3 reused_prefix=0 reused_suffix=0 rescanned=3 graph=inc ms=18
+repro_petta_ax_k_revision del2orig SAME files=9 GENINC mode=inc forms=3 reused_prefix=1 reused_suffix=1 rescanned=1 graph=memo ms=17
+repro_petta_ax_k_revision orig2del SAME files=8 GENINC mode=inc forms=2 reused_prefix=1 reused_suffix=1 rescanned=0 graph=memo ms=18
+repro_petta_ax_k_revision negctl detected DIFF files=9 differ=.eager.metta,.route.metta,.eagerfb.metta,.replay.tmpl,.capture.metta,.g0.metta:missing
+test nomemo SAME files=17 GENINC mode=full forms=38 reused_prefix=0 reused_suffix=0 rescanned=38 graph=inc ms=22
+test del2orig SAME files=17 GENINC mode=inc forms=38 reused_prefix=19 reused_suffix=18 rescanned=1 graph=memo ms=20
+test orig2del SAME files=17 GENINC mode=inc forms=37 reused_prefix=19 reused_suffix=18 rescanned=0 graph=memo ms=20
+test negctl detected DIFF files=17 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.g0.metta
+test_backward_open_query_results nomemo DIFF files=0 differ=log 
+test_backward_open_query_results del2orig DIFF files=0 differ=log 
+test_backward_open_query_results orig2del DIFF files=0 differ=log 
+test_base_rate_cache nomemo SAME files=15 GENINC mode=full forms=38 reused_prefix=0 reused_suffix=0 rescanned=38 graph=inc ms=21
+test_base_rate_cache del2orig SAME files=15 GENINC mode=inc forms=38 reused_prefix=19 reused_suffix=18 rescanned=1 graph=memo ms=28
+test_base_rate_cache orig2del SAME files=15 GENINC mode=inc forms=37 reused_prefix=19 reused_suffix=18 rescanned=0 graph=memo ms=21
+test_base_rate_cache negctl detected DIFF files=15 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_benchgen_metta nomemo SAME files=9 GENINC mode=full forms=28 reused_prefix=0 reused_suffix=0 rescanned=28 graph=inc ms=23
+test_benchgen_metta del2orig SAME files=9 GENINC mode=inc forms=28 reused_prefix=14 reused_suffix=13 rescanned=1 graph=memo ms=19
+test_benchgen_metta orig2del SAME files=9 GENINC mode=inc forms=27 reused_prefix=14 reused_suffix=13 rescanned=0 graph=memo ms=17
+test_benchgen_metta negctl detected DIFF files=9 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_best_first_runtime nomemo SAME files=14 GENINC mode=full forms=44 reused_prefix=0 reused_suffix=0 rescanned=44 graph=inc ms=21
+test_best_first_runtime del2orig SAME files=14 GENINC mode=inc forms=44 reused_prefix=22 reused_suffix=21 rescanned=1 graph=memo ms=19
+test_best_first_runtime orig2del SAME files=14 GENINC mode=inc forms=43 reused_prefix=22 reused_suffix=21 rescanned=0 graph=memo ms=19
+test_best_first_runtime negctl detected DIFF files=14 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g2.metta
+test_compute_inversion nomemo SAME files=10 GENINC mode=full forms=13 reused_prefix=0 reused_suffix=0 rescanned=13 graph=inc ms=19
+test_compute_inversion del2orig SAME files=10 GENINC mode=inc forms=13 reused_prefix=6 reused_suffix=6 rescanned=1 graph=memo ms=16
+test_compute_inversion orig2del SAME files=10 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=6 rescanned=0 graph=memo ms=17
+test_compute_inversion negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_direct_compound_fact nomemo SAME files=10 GENINC mode=full forms=3 reused_prefix=0 reused_suffix=0 rescanned=3 graph=inc ms=19
+test_direct_compound_fact del2orig SAME files=10 GENINC mode=inc forms=3 reused_prefix=1 reused_suffix=1 rescanned=1 graph=memo ms=18
+test_direct_compound_fact orig2del SAME files=9 GENINC mode=inc forms=2 reused_prefix=1 reused_suffix=1 rescanned=0 graph=memo ms=17
+test_direct_compound_fact negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta:missing
+test_empty_member_inheritance_cache nomemo SAME files=12 GENINC mode=full forms=33 reused_prefix=0 reused_suffix=0 rescanned=33 graph=inc ms=22
+test_empty_member_inheritance_cache del2orig SAME files=12 GENINC mode=inc forms=33 reused_prefix=16 reused_suffix=16 rescanned=1 graph=memo ms=18
+test_empty_member_inheritance_cache orig2del SAME files=12 GENINC mode=inc forms=32 reused_prefix=16 reused_suffix=16 rescanned=0 graph=memo ms=19
+test_empty_member_inheritance_cache negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_evidence_semantics nomemo SAME files=11 GENINC mode=full forms=12 reused_prefix=0 reused_suffix=0 rescanned=12 graph=inc ms=21
+test_evidence_semantics del2orig SAME files=11 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=5 rescanned=1 graph=memo ms=22
+test_evidence_semantics orig2del SAME files=10 GENINC mode=inc forms=11 reused_prefix=6 reused_suffix=5 rescanned=0 graph=memo ms=18
+test_evidence_semantics negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta,.g1.metta:missing
+test_explicit_exists nomemo SAME files=19 GENINC mode=full forms=49 reused_prefix=0 reused_suffix=0 rescanned=49 graph=inc ms=23
+test_explicit_exists del2orig SAME files=19 GENINC mode=inc forms=49 reused_prefix=24 reused_suffix=24 rescanned=1 graph=memo ms=21
+test_explicit_exists orig2del SAME files=19 GENINC mode=inc forms=48 reused_prefix=24 reused_suffix=24 rescanned=0 graph=memo ms=20
+test_explicit_exists negctl detected DIFF files=19 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json,.g6.metta
+test_foldall_merged_outputs nomemo SAME files=11 GENINC mode=full forms=6 reused_prefix=0 reused_suffix=0 rescanned=6 graph=inc ms=21
+test_foldall_merged_outputs del2orig SAME files=11 GENINC mode=inc forms=6 reused_prefix=3 reused_suffix=2 rescanned=1 graph=memo ms=18
+test_foldall_merged_outputs orig2del SAME files=11 GENINC mode=inc forms=5 reused_prefix=3 reused_suffix=2 rescanned=0 graph=memo ms=18
+test_foldall_merged_outputs negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json,.g0.metta
+test_foldall_query_goal nomemo SAME files=10 GENINC mode=full forms=12 reused_prefix=0 reused_suffix=0 rescanned=12 graph=inc ms=21
+test_foldall_query_goal del2orig SAME files=10 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=5 rescanned=1 graph=memo ms=17
+test_foldall_query_goal orig2del SAME files=10 GENINC mode=inc forms=11 reused_prefix=6 reused_suffix=5 rescanned=0 graph=memo ms=17
+test_foldall_query_goal negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.g0.metta
+test_forward_backward_compose nomemo SAME files=20 GENINC mode=full forms=56 reused_prefix=0 reused_suffix=0 rescanned=56 graph=inc ms=21
+test_forward_backward_compose del2orig SAME files=20 GENINC mode=inc forms=56 reused_prefix=28 reused_suffix=27 rescanned=1 graph=memo ms=18
+test_forward_backward_compose orig2del SAME files=20 GENINC mode=inc forms=55 reused_prefix=28 reused_suffix=27 rescanned=0 graph=memo ms=18
+test_forward_backward_compose negctl detected DIFF files=20 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g5.metta
+test_forward_incremental_base_rates nomemo SAME files=22 GENINC mode=full forms=86 reused_prefix=0 reused_suffix=0 rescanned=86 graph=inc ms=24
+test_forward_incremental_base_rates del2orig SAME files=22 GENINC mode=inc forms=86 reused_prefix=43 reused_suffix=42 rescanned=1 graph=memo ms=21
+test_forward_incremental_base_rates orig2del SAME files=21 GENINC mode=inc forms=85 reused_prefix=43 reused_suffix=42 rescanned=0 graph=memo ms=21
+test_forward_incremental_base_rates negctl detected DIFF files=22 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g10.metta,.g11.metta,.g12.metta:missing,.g6.metta,.g7.metta,.g8.metta,.g9.metta
+test_forward_incremental_member_inheritance nomemo SAME files=15 GENINC mode=full forms=58 reused_prefix=0 reused_suffix=0 rescanned=58 graph=inc ms=24
+test_forward_incremental_member_inheritance del2orig SAME files=15 GENINC mode=inc forms=58 reused_prefix=29 reused_suffix=28 rescanned=1 graph=memo ms=20
+test_forward_incremental_member_inheritance orig2del SAME files=15 GENINC mode=inc forms=57 reused_prefix=29 reused_suffix=28 rescanned=0 graph=memo ms=20
+test_forward_incremental_member_inheritance negctl detected DIFF files=15 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_frontier_pooling nomemo SAME files=14 GENINC mode=full forms=14 reused_prefix=0 reused_suffix=0 rescanned=14 graph=inc ms=21
+test_frontier_pooling del2orig SAME files=14 GENINC mode=inc forms=14 reused_prefix=7 reused_suffix=6 rescanned=1 graph=memo ms=18
+test_frontier_pooling orig2del SAME files=13 GENINC mode=inc forms=13 reused_prefix=7 reused_suffix=6 rescanned=0 graph=memo ms=18
+test_frontier_pooling negctl detected DIFF files=14 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.g2.metta,.g3.metta,.g4.metta:missing
+test_idealized_confidence nomemo SAME files=10 GENINC mode=full forms=17 reused_prefix=0 reused_suffix=0 rescanned=17 graph=inc ms=20
+test_idealized_confidence del2orig SAME files=10 GENINC mode=inc forms=17 reused_prefix=8 reused_suffix=8 rescanned=1 graph=memo ms=18
+test_idealized_confidence orig2del SAME files=10 GENINC mode=inc forms=16 reused_prefix=8 reused_suffix=8 rescanned=0 graph=memo ms=18
+test_idealized_confidence negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_implication_inversion nomemo SAME files=10 GENINC mode=full forms=5 reused_prefix=0 reused_suffix=0 rescanned=5 graph=inc ms=22
+test_implication_inversion del2orig SAME files=10 GENINC mode=inc forms=5 reused_prefix=2 reused_suffix=2 rescanned=1 graph=memo ms=18
+test_implication_inversion orig2del SAME files=10 GENINC mode=inc forms=4 reused_prefix=2 reused_suffix=2 rescanned=0 graph=memo ms=19
+test_implication_inversion negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_implication_premise nomemo SAME files=17 GENINC mode=full forms=37 reused_prefix=0 reused_suffix=0 rescanned=37 graph=inc ms=22
+test_implication_premise del2orig SAME files=17 GENINC mode=inc forms=37 reused_prefix=18 reused_suffix=18 rescanned=1 graph=memo ms=20
+test_implication_premise orig2del SAME files=17 GENINC mode=inc forms=36 reused_prefix=18 reused_suffix=18 rescanned=0 graph=memo ms=18
+test_implication_premise negctl detected DIFF files=17 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g4.metta
+test_inheritance_aggregate_cycle nomemo SAME files=10 GENINC mode=full forms=5 reused_prefix=0 reused_suffix=0 rescanned=5 graph=inc ms=19
+test_inheritance_aggregate_cycle del2orig SAME files=10 GENINC mode=inc forms=5 reused_prefix=2 reused_suffix=2 rescanned=1 graph=memo ms=16
+test_inheritance_aggregate_cycle orig2del SAME files=10 GENINC mode=inc forms=4 reused_prefix=2 reused_suffix=2 rescanned=0 graph=memo ms=16
+test_inheritance_aggregate_cycle negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_inverse_compound_adapters nomemo SAME files=10 GENINC mode=full forms=6 reused_prefix=0 reused_suffix=0 rescanned=6 graph=inc ms=19
+test_inverse_compound_adapters del2orig SAME files=10 GENINC mode=inc forms=6 reused_prefix=3 reused_suffix=2 rescanned=1 graph=memo ms=16
+test_inverse_compound_adapters orig2del SAME files=10 GENINC mode=inc forms=5 reused_prefix=3 reused_suffix=2 rescanned=0 graph=memo ms=16
+test_inverse_compound_adapters negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_lifting_merge nomemo SAME files=15 GENINC mode=full forms=31 reused_prefix=0 reused_suffix=0 rescanned=31 graph=inc ms=19
+test_lifting_merge del2orig SAME files=15 GENINC mode=inc forms=31 reused_prefix=15 reused_suffix=15 rescanned=1 graph=memo ms=18
+test_lifting_merge orig2del SAME files=15 GENINC mode=inc forms=30 reused_prefix=15 reused_suffix=15 rescanned=0 graph=memo ms=18
+test_lifting_merge negctl detected DIFF files=15 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g3.metta
+test_logic_config nomemo SAME files=20 GENINC mode=full forms=38 reused_prefix=0 reused_suffix=0 rescanned=38 graph=inc ms=22
+test_logic_config del2orig SAME files=20 GENINC mode=inc forms=38 reused_prefix=19 reused_suffix=18 rescanned=1 graph=memo ms=19
+test_logic_config orig2del SAME files=19 GENINC mode=inc forms=37 reused_prefix=19 reused_suffix=18 rescanned=0 graph=memo ms=19
+test_logic_config negctl detected DIFF files=20 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json,.g5.metta,.g6.metta,.g7.metta,.g8.metta,.g9.metta:missing
+test_math nomemo SAME files=10 GENINC mode=full forms=9 reused_prefix=0 reused_suffix=0 rescanned=9 graph=inc ms=20
+test_math del2orig SAME files=10 GENINC mode=inc forms=9 reused_prefix=4 reused_suffix=4 rescanned=1 graph=memo ms=18
+test_math orig2del SAME files=10 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=4 rescanned=0 graph=memo ms=18
+test_math negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_member_compat nomemo SAME files=13 GENINC mode=full forms=18 reused_prefix=0 reused_suffix=0 rescanned=18 graph=inc ms=21
+test_member_compat del2orig SAME files=13 GENINC mode=inc forms=18 reused_prefix=9 reused_suffix=8 rescanned=1 graph=memo ms=19
+test_member_compat orig2del SAME files=13 GENINC mode=inc forms=17 reused_prefix=9 reused_suffix=8 rescanned=0 graph=memo ms=18
+test_member_compat negctl detected DIFF files=13 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_member_inheritance_premise nomemo SAME files=12 GENINC mode=full forms=15 reused_prefix=0 reused_suffix=0 rescanned=15 graph=inc ms=20
+test_member_inheritance_premise del2orig SAME files=12 GENINC mode=inc forms=15 reused_prefix=7 reused_suffix=7 rescanned=1 graph=memo ms=18
+test_member_inheritance_premise orig2del SAME files=12 GENINC mode=inc forms=14 reused_prefix=7 reused_suffix=7 rescanned=0 graph=memo ms=18
+test_member_inheritance_premise negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g1.metta
+test_merged_subgoal_rule_application nomemo SAME files=10 GENINC mode=full forms=8 reused_prefix=0 reused_suffix=0 rescanned=8 graph=inc ms=21
+test_merged_subgoal_rule_application del2orig SAME files=10 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=3 rescanned=1 graph=memo ms=18
+test_merged_subgoal_rule_application orig2del SAME files=10 GENINC mode=inc forms=7 reused_prefix=4 reused_suffix=3 rescanned=0 graph=memo ms=16
+test_merged_subgoal_rule_application negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_module_boundaries nomemo SAME files=10 GENINC mode=full forms=7 reused_prefix=0 reused_suffix=0 rescanned=7 graph=inc ms=19
+test_module_boundaries del2orig SAME files=10 GENINC mode=inc forms=7 reused_prefix=3 reused_suffix=3 rescanned=1 graph=memo ms=17
+test_module_boundaries orig2del SAME files=10 GENINC mode=inc forms=6 reused_prefix=3 reused_suffix=3 rescanned=0 graph=memo ms=16
+test_module_boundaries negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_nary_conjuction nomemo SAME files=10 GENINC mode=full forms=5 reused_prefix=0 reused_suffix=0 rescanned=5 graph=inc ms=19
+test_nary_conjuction del2orig SAME files=10 GENINC mode=inc forms=5 reused_prefix=2 reused_suffix=2 rescanned=1 graph=memo ms=16
+test_nary_conjuction orig2del SAME files=10 GENINC mode=inc forms=4 reused_prefix=2 reused_suffix=2 rescanned=0 graph=memo ms=17
+test_nary_conjuction negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_negated_evidence_merge nomemo SAME files=12 GENINC mode=full forms=13 reused_prefix=0 reused_suffix=0 rescanned=13 graph=inc ms=19
+test_negated_evidence_merge del2orig SAME files=12 GENINC mode=inc forms=13 reused_prefix=6 reused_suffix=6 rescanned=1 graph=memo ms=18
+test_negated_evidence_merge orig2del SAME files=11 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=6 rescanned=0 graph=memo ms=18
+test_negated_evidence_merge negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta,.g1.metta,.g2.metta:missing
+test_negated_facts nomemo SAME files=11 GENINC mode=full forms=14 reused_prefix=0 reused_suffix=0 rescanned=14 graph=inc ms=21
+test_negated_facts del2orig SAME files=11 GENINC mode=inc forms=14 reused_prefix=7 reused_suffix=6 rescanned=1 graph=memo ms=18
+test_negated_facts orig2del SAME files=11 GENINC mode=inc forms=13 reused_prefix=7 reused_suffix=6 rescanned=0 graph=memo ms=18
+test_negated_facts negctl detected DIFF files=11 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g1.metta
+test_numeric_pattern_dist nomemo SAME files=10 GENINC mode=full forms=21 reused_prefix=0 reused_suffix=0 rescanned=21 graph=inc ms=20
+test_numeric_pattern_dist del2orig SAME files=10 GENINC mode=inc forms=21 reused_prefix=10 reused_suffix=10 rescanned=1 graph=memo ms=18
+test_numeric_pattern_dist orig2del SAME files=10 GENINC mode=inc forms=20 reused_prefix=10 reused_suffix=10 rescanned=0 graph=memo ms=18
+test_numeric_pattern_dist negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.g0.metta
+test_or_inversion_conditioned_merge nomemo SAME files=10 GENINC mode=full forms=13 reused_prefix=0 reused_suffix=0 rescanned=13 graph=inc ms=21
+test_or_inversion_conditioned_merge del2orig SAME files=10 GENINC mode=inc forms=13 reused_prefix=6 reused_suffix=6 rescanned=1 graph=memo ms=18
+test_or_inversion_conditioned_merge orig2del SAME files=10 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=6 rescanned=0 graph=memo ms=19
+test_or_inversion_conditioned_merge negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_query_adds nomemo SAME files=12 GENINC mode=full forms=14 reused_prefix=0 reused_suffix=0 rescanned=14 graph=inc ms=22
+test_query_adds del2orig SAME files=12 GENINC mode=inc forms=14 reused_prefix=7 reused_suffix=6 rescanned=1 graph=memo ms=19
+test_query_adds orig2del SAME files=12 GENINC mode=inc forms=13 reused_prefix=7 reused_suffix=6 rescanned=0 graph=memo ms=18
+test_query_adds negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g1.metta
+test_query_compute_in_compound nomemo SAME files=12 GENINC mode=full forms=9 reused_prefix=0 reused_suffix=0 rescanned=9 graph=inc ms=21
+test_query_compute_in_compound del2orig SAME files=12 GENINC mode=inc forms=9 reused_prefix=4 reused_suffix=4 rescanned=1 graph=memo ms=17
+test_query_compute_in_compound orig2del SAME files=12 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=4 rescanned=0 graph=memo ms=16
+test_query_compute_in_compound negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json,.g0.metta
+test_query_materialize nomemo SAME files=10 GENINC mode=full forms=12 reused_prefix=0 reused_suffix=0 rescanned=12 graph=inc ms=19
+test_query_materialize del2orig SAME files=10 GENINC mode=inc forms=12 reused_prefix=6 reused_suffix=5 rescanned=1 graph=memo ms=17
+test_query_materialize orig2del SAME files=10 GENINC mode=inc forms=11 reused_prefix=6 reused_suffix=5 rescanned=0 graph=memo ms=17
+test_query_materialize negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_specializing_rule nomemo SAME files=16 GENINC mode=full forms=24 reused_prefix=0 reused_suffix=0 rescanned=24 graph=inc ms=20
+test_specializing_rule del2orig SAME files=16 GENINC mode=inc forms=24 reused_prefix=12 reused_suffix=11 rescanned=1 graph=memo ms=17
+test_specializing_rule orig2del SAME files=16 GENINC mode=inc forms=23 reused_prefix=12 reused_suffix=11 rescanned=0 graph=memo ms=18
+test_specializing_rule negctl detected DIFF files=16 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g2.metta
+test_stv_implication_derived_ctv nomemo SAME files=10 GENINC mode=full forms=4 reused_prefix=0 reused_suffix=0 rescanned=4 graph=inc ms=19
+test_stv_implication_derived_ctv del2orig SAME files=10 GENINC mode=inc forms=4 reused_prefix=2 reused_suffix=1 rescanned=1 graph=memo ms=17
+test_stv_implication_derived_ctv orig2del SAME files=10 GENINC mode=inc forms=3 reused_prefix=2 reused_suffix=1 rescanned=0 graph=memo ms=18
+test_stv_implication_derived_ctv negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+test_total_implication_aggregate nomemo SAME files=10 GENINC mode=full forms=33 reused_prefix=0 reused_suffix=0 rescanned=33 graph=inc ms=21
+test_total_implication_aggregate del2orig SAME files=10 GENINC mode=inc forms=33 reused_prefix=16 reused_suffix=16 rescanned=1 graph=inc ms=25
+test_total_implication_aggregate orig2del SAME files=10 GENINC mode=inc forms=32 reused_prefix=16 reused_suffix=16 rescanned=0 graph=inc ms=24
+test_total_implication_aggregate negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta
+test_var_head nomemo SAME files=12 GENINC mode=full forms=9 reused_prefix=0 reused_suffix=0 rescanned=9 graph=inc ms=20
+test_var_head del2orig SAME files=12 GENINC mode=inc forms=9 reused_prefix=4 reused_suffix=4 rescanned=1 graph=memo ms=18
+test_var_head orig2del SAME files=12 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=4 rescanned=0 graph=memo ms=18
+test_var_head negctl detected DIFF files=12 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.closedq.json
+py_acceptance_s10_t2 nomemo SAME files=10 GENINC mode=full forms=86 reused_prefix=0 reused_suffix=0 rescanned=86 graph=inc ms=23
+py_acceptance_s10_t2 del2orig SAME files=10 GENINC mode=inc forms=86 reused_prefix=43 reused_suffix=42 rescanned=1 graph=memo ms=18
+py_acceptance_s10_t2 orig2del SAME files=10 GENINC mode=inc forms=85 reused_prefix=43 reused_suffix=42 rescanned=0 graph=memo ms=20
+py_acceptance_s10_t2 negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+py_acceptance_s10_t3 nomemo SAME files=10 GENINC mode=full forms=86 reused_prefix=0 reused_suffix=0 rescanned=86 graph=inc ms=22
+py_acceptance_s10_t3 del2orig SAME files=10 GENINC mode=inc forms=86 reused_prefix=43 reused_suffix=42 rescanned=1 graph=memo ms=18
+py_acceptance_s10_t3 orig2del SAME files=10 GENINC mode=inc forms=85 reused_prefix=43 reused_suffix=42 rescanned=0 graph=memo ms=18
+py_acceptance_s10_t3 negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+py_acceptance_s25_t3 nomemo SAME files=10 GENINC mode=full forms=176 reused_prefix=0 reused_suffix=0 rescanned=176 graph=inc ms=21
+py_acceptance_s25_t3 del2orig SAME files=10 GENINC mode=inc forms=176 reused_prefix=88 reused_suffix=87 rescanned=1 graph=memo ms=18
+py_acceptance_s25_t3 orig2del SAME files=10 GENINC mode=inc forms=175 reused_prefix=88 reused_suffix=87 rescanned=0 graph=memo ms=17
+py_acceptance_s25_t3 negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.closedq.json,.g0.metta
+py_conjunction_frontier nomemo SAME files=10 GENINC mode=full forms=9 reused_prefix=0 reused_suffix=0 rescanned=9 graph=inc ms=19
+py_conjunction_frontier del2orig SAME files=10 GENINC mode=inc forms=9 reused_prefix=4 reused_suffix=4 rescanned=1 graph=memo ms=17
+py_conjunction_frontier orig2del SAME files=10 GENINC mode=inc forms=8 reused_prefix=4 reused_suffix=4 rescanned=0 graph=memo ms=18
+py_conjunction_frontier negctl detected DIFF files=10 differ=.eager.metta,.lazy.metta,.route.metta,.eagerfb.metta,.lazyfb.metta,.replay.tmpl,.capture.metta,.openq.json,.g0.metta

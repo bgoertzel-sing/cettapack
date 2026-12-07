@@ -1,0 +1,40 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T13:50:15Z host=pop-os nproc=8 load=5.48 5.21 5.28 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=bd6c4d4 dirty=0
+COLDGATE smokes struct=OK plain=NA printed=p2f_replay replay_rc=1
+PENDINGPROBE smokes verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+REBUILD smokes result=fail why=capture_rc=1 capture_rc=1 capture_ms=14835 capture_cpu_ms=14750 capw_lines=9 synth_capw_lines=0
+PUTREPLAY smokes src=synth sha=4e08d105c57e92f1 synth_sha=4e08d105c57e92f1
+VERIFY smokes result=EQ bytes=923 rc=1 put=PUT
+LINEAGE smokes ok forms=9 queries=1 flags=ok 1;merge 1; ms=225
+COLD smokes chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=28 answer_run_ms=17761 answer_rc=1 synth={"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":1,"queries":1,"q_carried":0,"q_unmatched":0,"q_native_unchecked":0,"w_carried":0,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"dep_dropped":"capqc0","ms":2} key_miss_ms=3 key_sig_inner_ms=0.70 cexport_inner_ms=0.28 proofs_ms=19 gen_ms=53 capture_ms=0 capture_rc=1 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=19377 plain_cold_rc=1 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=17929 fg_cpu_ms=17810 bg_cpu_ms=19330 verify_done_ms=33040 verify_state=EQ harness_bgwait_ms=15099 p2g_rebuild=fail p2g_rebuild_ms=14835 p2g_put_src=synth p2g_capexp=eq_printed gen_inc=inc
+EXPORTCMP smokes c_vs_py=EQ
+PROBE smokes i=0 order=plain,replay plain_ms=14660 replay_ms=17240 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe0 MORE n=1 median=0.850 lcb=0.829 ucb=0.872 from=probation why=n<nmin
+PROBE smokes i=1 order=replay,plain plain_ms=16175 replay_ms=13980 key_ms=2 sigst=HIT gate=PASS
+COSTDEC smokes after=probe1 MORE n=2 median=1.004 lcb=0.601 ucb=1.406 from=probation why=n<nmin
+PROBE smokes i=2 order=plain,replay plain_ms=14299 replay_ms=13323 key_ms=2 sigst=HIT gate=PASS
+COSTDEC smokes after=probe2 MORE n=3 median=1.073 lcb=0.844 ucb=1.302 from=probation why=undecided
+PROBE smokes i=3 order=replay,plain plain_ms=13334 replay_ms=16610 key_ms=2 sigst=HIT gate=PASS
+COSTDEC smokes after=probe3 MORE n=4 median=0.962 lcb=0.710 ucb=1.213 from=probation why=undecided
+PROBE smokes i=4 order=plain,replay plain_ms=13735 replay_ms=16377 key_ms=1 sigst=HIT gate=PASS
+COSTDEC smokes after=probe4 KEEP n=5 median=0.850 lcb=0.671 ucb=1.029 from=probation why=ucb<1+H
+KEEP smokes after probation (cost)
+smokes plain r1 rc=1 ms=14773 sig_ms=0 lines=1 sigst=-
+smokes replay r1 rc=1 ms=18365 sig_ms=0 lines=1 sigst=KEEP keep_us=12
+smokes route r1 rc=1 ms=81 sig_ms=0 lines=1 sigst=-
+smokes skel r1 rc=1 ms=15722 sig_ms=0 lines=1 sigst=-
+smokes load r1 rc=1 ms=15031 sig_ms=0 lines=1 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+smokes load r2 rc=1 ms=14835 sig_ms=0 lines=1 sigst=-
+smokes skel r2 rc=1 ms=13474 sig_ms=0 lines=1 sigst=-
+smokes route r2 rc=1 ms=83 sig_ms=0 lines=1 sigst=-
+smokes replay r2 rc=1 ms=17867 sig_ms=0 lines=1 sigst=KEEP keep_us=12
+smokes plain r2 rc=1 ms=16250 sig_ms=0 lines=1 sigst=-
+GATE smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+smokes plain r3 rc=1 ms=17937 sig_ms=0 lines=1 sigst=-
+smokes replay r3 rc=1 ms=14395 sig_ms=0 lines=1 sigst=KEEP keep_us=13
+smokes route r3 rc=1 ms=84 sig_ms=0 lines=1 sigst=-
+smokes skel r3 rc=1 ms=16087 sig_ms=0 lines=1 sigst=-
+smokes load r3 rc=1 ms=16347 sig_ms=0 lines=1 sigst=-
+GATE smokes r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL smokes state=chainer verify=EQ
+ACCEPT_DONE

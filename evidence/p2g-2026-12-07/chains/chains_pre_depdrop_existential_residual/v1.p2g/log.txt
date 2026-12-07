@@ -1,0 +1,39 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T10:51:11Z host=pop-os nproc=8 load=2.80 2.97 2.62 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=1309573 dirty=1
+COLDGATE existential_residual struct=OK plain=NA printed=p2f_replay replay_rc=0
+PENDINGPROBE existential_residual verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+GENINC_IDENTITY existential_residual SAME files=11
+REBUILD existential_residual result=ok capture_rc=0 capture_ms=564 capture_cpu_ms=560 capw_lines=7 synth_capw_lines=6
+PUTREPLAY existential_residual src=rebuild sha=69de2e57f9986abe synth_sha=32d5447e11202a85
+VERIFY existential_residual result=EQ bytes=2078 rc=0 put=PUT
+LINEAGE existential_residual ok forms=9 queries=5 flags=ok 1;merge 0; ms=102
+COLD existential_residual chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=24 answer_run_ms=186 answer_rc=0 synth={"ok":true,"forms":9,"hit":9,"tvpatch":0,"compile":0,"compile_ms":0,"queries":5,"q_carried":5,"q_unmatched":0,"q_native_unchecked":0,"w_carried":3,"w_carried_prefix":0,"w_dropped":2,"w_none":0,"ms":2} key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.17 proofs_ms=17 gen_ms=45 capture_ms=0 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=530 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=323 fg_cpu_ms=250 bg_cpu_ms=520 verify_done_ms=1055 verify_state=EQ harness_bgwait_ms=721 p2g_rebuild=ok p2g_rebuild_ms=564 p2g_put_src=rebuild p2g_capexp=eq_printed gen_inc=inc geninc_identity=SAME
+EXPORTCMP existential_residual c_vs_py=EQ
+PROBE existential_residual i=0 order=plain,replay plain_ms=440 replay_ms=164 key_ms=1 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe0 MORE n=1 median=2.667 lcb=2.600 ucb=2.734 from=probation why=n<nmin
+PROBE existential_residual i=1 order=replay,plain plain_ms=502 replay_ms=170 key_ms=2 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe1 MORE n=2 median=2.793 lcb=2.462 ucb=3.124 from=probation why=n<nmin
+PROBE existential_residual i=2 order=plain,replay plain_ms=519 replay_ms=175 key_ms=1 sigst=HIT gate=PASS
+COSTDEC existential_residual after=probe2 ROUTE n=3 median=2.919 lcb=2.694 ucb=3.143 from=probation why=lcb>=1+H
+existential_residual plain r1 rc=0 ms=493 sig_ms=0 lines=15 sigst=-
+existential_residual replay r1 rc=0 ms=164 sig_ms=1 lines=15 sigst=HIT
+existential_residual route r1 rc=0 ms=163 sig_ms=0 lines=6 sigst=-
+existential_residual skel r1 rc=0 ms=159 sig_ms=0 lines=13 sigst=-
+existential_residual load r1 rc=0 ms=157 sig_ms=0 lines=14 sigst=-
+GATE existential_residual r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r1 ROUTE n=4 median=2.934 lcb=2.752 ucb=3.116 from=route why=median>=1_stay
+existential_residual load r2 rc=0 ms=159 sig_ms=0 lines=14 sigst=-
+existential_residual skel r2 rc=0 ms=163 sig_ms=0 lines=13 sigst=-
+existential_residual route r2 rc=0 ms=170 sig_ms=0 lines=6 sigst=-
+existential_residual replay r2 rc=0 ms=173 sig_ms=1 lines=15 sigst=HIT
+existential_residual plain r2 rc=0 ms=537 sig_ms=0 lines=15 sigst=-
+GATE existential_residual r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r2 ROUTE n=5 median=2.949 lcb=2.774 ucb=3.124 from=route why=median>=1_stay
+existential_residual plain r3 rc=0 ms=485 sig_ms=0 lines=15 sigst=-
+existential_residual replay r3 rc=0 ms=181 sig_ms=1 lines=15 sigst=HIT
+existential_residual route r3 rc=0 ms=193 sig_ms=0 lines=6 sigst=-
+existential_residual skel r3 rc=0 ms=175 sig_ms=0 lines=13 sigst=-
+existential_residual load r3 rc=0 ms=163 sig_ms=0 lines=14 sigst=-
+GATE existential_residual r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+COSTDEC existential_residual after=r3 ROUTE n=6 median=2.934 lcb=2.755 ucb=3.112 from=route why=median>=1_stay
+FINAL existential_residual state=routed verify=EQ
+ACCEPT_DONE

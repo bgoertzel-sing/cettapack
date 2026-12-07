@@ -1,0 +1,4 @@
+REBUILD raveninduction_implication_pettachainer result=fail why=mk_replay_rc=1 capture_rc=1 capture_ms=562 capture_cpu_ms=550 capw_lines=3 synth_capw_lines=0
+PUTREPLAY raveninduction_implication_pettachainer src=synth sha=5b3c9ad29a471728 synth_sha=5b3c9ad29a471728
+VERIFY raveninduction_implication_pettachainer result=EQ bytes=827 rc=1 put=PUT
+LINEAGE raveninduction_implication_pettachainer ok forms=3 queries=1 flags=ok 1;merge 1; ms=119

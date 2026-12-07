@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T11:41:39Z host=pop-os nproc=8 load=5.35 5.02 4.84 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=cca1333 dirty=0
+COLDGATE base_rate_acceptance_game_pettachainer struct=OK plain=NA printed=capture
+PENDINGPROBE base_rate_acceptance_game_pettachainer verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY base_rate_acceptance_game_pettachainer result=EQ bytes=15914 rc=0 put=PUT
+COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.77 cexport_inner_ms=0.22 proofs_ms=17 gen_ms=48 capture_ms=7471 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=8303 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=7598 fg_cpu_ms=7510 bg_cpu_ms=8270 verify_done_ms=8319 verify_state=EQ harness_bgwait_ms=718
+EXPORTCMP base_rate_acceptance_game_pettachainer c_vs_py=EQ
+FINAL base_rate_acceptance_game_pettachainer state=cold_only verify=EQ
+ACCEPT_DONE

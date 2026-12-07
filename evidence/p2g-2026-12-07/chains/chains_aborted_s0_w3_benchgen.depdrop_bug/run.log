@@ -1,0 +1,4 @@
+11:54:34 chain s0_w3_benchgen K=5 head=cca1333 dirty=0 RUNS_AFTER=3 WORKCHECK=1 load=5.81
+11:56:07 v0 base cold_wall_ms=90976 verify=EQ LINEAGE s0_w3_benchgen ok forms=3957 queries=3 flags=ok 1;merge 0; ms=493
+11:57:23 v1 deleted=1935 (form 1935) tries=1
+11:59:00 v1 p2e rc=0 COLD s0_w3_benchgen chainer_only=0 verify=bg key_miss_ms=60 key_sig_inner_ms=11.09 cexport_inner_ms=45.89 proofs_ms=20 gen_ms=908 capture_ms=92059 capture_rc=0 mkreplay_ms=373 mkreplay_rc=0 plain_cold_ms=89011 plain_cold_rc=0 plain_wait_ms=0 gate_ms=28 put_ms=bg cold_wall_ms=94052 fg_cpu_ms=93609 bg_cpu_ms=88399 verify_done_ms=94114 verify_state=EQ harness_bgwait_ms=40  FINAL s0_w3_benchgen state=cold_only verify=EQ

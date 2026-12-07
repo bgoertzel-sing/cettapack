@@ -1,0 +1,7 @@
+# flagsoff 2026-12-07T15:08:36Z tree=cc9b650 dirty=0 main=ec282a1
+FLAGSOFF direct files=17 SAME
+FLAGSOFF smokes files=15 SAME
+FLAGSOFF machine_failure_inversion files=16 SAME
+FLAGSOFF toothbrush files=15 SAME
+FLAGSOFF existential_residual files=16 SAME
+FLAGSOFF_DONE
