@@ -1,0 +1,1 @@
+OPENQ 0 rq=0 queryComputeKb@q0 (And (P $x) (Compute + ($x 1) $y) (P $y)) SERVE kernel=2 chainer=2 bound atoms equal in order; writer, effect replayed: writes cross-query state read later: &rule_evidence_names (id counters advanced: bwd_tmp_ruleid)

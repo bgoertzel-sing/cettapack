@@ -1,0 +1,5 @@
+WRITEQ closed rq=0 queryAddsKb@q0 (A) writer=no no cross-query write
+WRITEQ closed rq=1 queryAddsKb@q1 (B) writer=no no cross-query write
+WRITEQ closed rq=2 queryAddsKb@q2 (And (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=3 queryAddsKb2@q3 (And (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=4 queryAddsKb3@q4 (And (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

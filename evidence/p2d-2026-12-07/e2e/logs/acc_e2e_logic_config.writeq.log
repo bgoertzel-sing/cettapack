@@ -1,0 +1,10 @@
+WRITEQ open rq=6 predicateLogicOpenOrKb (Or (P $x) (Q $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=0 plnLogicKb@q0 (Or (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=1 plnProjectionNeedsEvidenceKb@q1 (B) writer=no no cross-query write
+WRITEQ closed rq=2 plnMarginalProjectionKb@q2 (B) writer=no no cross-query write
+WRITEQ closed rq=3 plnProjectionKb@q3 (B) writer=no no cross-query write
+WRITEQ closed rq=4 plnOrProjectionKb@q4 (B) writer=no no cross-query write
+WRITEQ closed rq=5 predicateLogicKb@q5 (Or (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=7 plnAfterSwitchKb (Or (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=8 customEitherKb (Either (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=9 noOrKb (Or (A) (B)) writer=no no cross-query write

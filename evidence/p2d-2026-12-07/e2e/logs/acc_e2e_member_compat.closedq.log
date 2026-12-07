@@ -1,0 +1,5 @@
+CLOSEDQ 0 rq=0 memberCompatKb@q0 (Member Tom Human) SERVE native answers equal the chainer answers
+CLOSEDQ 1 rq=1 memberCompatKb@q1 (Member Tom Mortal) FALLBACK kernel has no answer
+CLOSEDQ 2 rq=2 memberClosedKb@q2 (Inheritance Human Mortal) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 memberDerivedKb@q3 (Inheritance Human Mortal) FALLBACK kernel has no answer
+CLOSEDQ 4 rq=4 memberCycleKb@q4 (Inheritance Human Mortal) FALLBACK kernel has no answer

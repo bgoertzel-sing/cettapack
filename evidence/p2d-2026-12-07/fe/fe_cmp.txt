@@ -1,0 +1,4 @@
+rows 294 294
+this {'not_covered': 171, '-': 30, 'covered': 93}
+p2b-v2 {'not_covered': 171, '-': 30, 'covered': 93}
+rows differing outside check_ms: 0

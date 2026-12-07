@@ -1,0 +1,3 @@
+WRITEQ open rq=1 directKb@q1 (Grandfather $who c) writer=no no cross-query write
+WRITEQ open rq=2 directKb@q2 (Old $who) writer=no writes &base_rate_cache but nothing runs after it
+WRITEQ closed rq=0 directKb@q0 (Grandfather a c) writer=no no cross-query write

@@ -1,0 +1,1 @@
+OPENQ 0 rq=1 foldMergedKb (FoldAll (Score $x $n) $n 0 (|-> ($acc $elem) (+ $acc $elem)) -> $result) FALLBACK kernel=0 chainer=1 no kernel answer

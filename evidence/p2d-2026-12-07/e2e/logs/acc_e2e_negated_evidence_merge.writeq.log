@@ -1,0 +1,3 @@
+WRITEQ closed rq=0 negEvidenceMergeKb@q0 (Animal) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 totalMpFallbackKb@q1 (Animal) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=2 totalMpNegOnlyKb@q2 (Animal) writer=no no cross-query write

@@ -62,12 +62,14 @@ base-rate cache (harvest-base-rates at the end of every chainer run). Detection 
   names (except &self) plus the KB index spaces, and every change-state!/next-search-id counter, minus the per-query
   scratch state that chainer-run-many clears or resets at the start of every chainer run (its explicit
   remove-all-atoms list, the bwd_gid/bwd_pid/bwd_live_epoch reset, and bwd_root_count, which it assigns before reading).
-- The capture wraps every routed query: pln-wsnap snapshots that state, the query runs, and pln-capw prints
-  (capw RQ KIND NAME BEFORE AFTER) for every item whose value is not a variant (=@=) of its value before, then
-  (capw-end RQ). These lines are not program output; mk_replay.py removes them from the expanded capture.
-- mk_replay.py: a query is a writer if it changed a space (compared as a multiset of atoms with variables numbered per
-  atom, so a pure re-store in another order is not a change) or a counter that is not an id counter, and something runs
-  after it. Id counters (next-search-id keys, ctxid, particleid) only name fresh objects; whether a skipped increment
+- The capture wraps every routed query: pln-wsnap records, for each space, SWI-Prolog's variant_sha1 of its atom list
+  (variable names do not matter) and each counter's value; the query runs; pln-capw prints (capw RQ space NAME -
+  CONTENT-AFTER) for every space whose digest changed, (capw RQ counter NAME BEFORE AFTER) for every changed counter,
+  then (capw-end RQ). These lines are not program output; mk_replay.py removes them from the expanded capture. (A first
+  version kept full copies of the spaces across the query; on s0_w3_benchgen, whose &kb holds 3957 facts, that made the
+  capture take 96 s instead of 58 s.)
+- mk_replay.py: a query is a writer if it changed a space (any digest change, including a re-store in another order) or
+  a counter that is not an id counter, and something runs after it. Id counters (next-search-id keys, ctxid, particleid) only name fresh objects; whether a skipped increment
   shows in the output is left to the whole-file gate.
 - A writer whose native answer passes P2C's closed/open-query check is served natively and its effect is replayed
   (pln-qi-eff): each changed space is set to the content the capture recorded after that query, at the point where the
@@ -101,3 +103,17 @@ evaluated in a definition body but not in a data atom, so that file's replay fai
 the chainer, no wrong answer was served), and 3957 data atoms made s0_w3_benchgen's replay take 28 s. On a key MISS the
 key now costs 1-2 ms with the shared id memo, against 160-175 ms in P2C (each program hashed the 32 MB cetta binary and
 the chainer image again).
+
+## 4. Slowest remaining step
+
+The capture run: 67.1 s of the 72.1 s cold wall time on the 40 suite files (evidence/p2d-2026-12-07/e2e/e2e_final.cold.md).
+It is the program's own chainer run plus the write snapshots and the closed-query check, and the default mode pays a
+second, concurrent chainer run as the plain-output check. Replacements: (1) P2D_COLD_VERIFY=struct, implemented and
+measured (73.9 s wall, one chainer run of CPU, printed output equal to plain on 40 of 40), not the default because it
+cannot see a well-formed capture that differs from plain before printing; (2) proposed, not implemented: for an edit that
+P2B's fast-edit check calls covered, rebuild the replay from the previous version's capture without a chainer run.
+
+## Results
+
+See evidence/p2d-2026-12-07/RESULT.md: cold wall 72.1 s against P2C's 132.7 s; 57 of 91 kernel-exact ids served (P2C 50);
+1a RUNS=3 39/39 PASS at 3.11x; suite e2e 1.95x on all 40 files (P2C 1.81x); flags-off identity; fe/adv/joint pass.

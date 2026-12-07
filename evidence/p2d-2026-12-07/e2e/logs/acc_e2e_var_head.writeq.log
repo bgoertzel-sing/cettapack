@@ -1,0 +1,3 @@
+WRITEQ open rq=1 kb@q1 (Friend alice $x) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=0 kb@q0 (Friend alice bob) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=2 directVariableHeadKb@q2 (Observed alice) writer=no writes &base_rate_cache but nothing runs after it

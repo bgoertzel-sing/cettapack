@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 4
+query in a definition: no
+open queries kept on the chainer: 0
+p2d: deferred compileadds inline (no import!): yes (29)
+p2d: 48 directives ingest the deferred compileadds first [d8 forward-chain] [d9 clear-base-rate] [d10 clear-base-rate] [d15 forward-chain] [d17 forward-chain] [d18 match] [d19 match] [d20 match] [d25 forward-chain] [d27 forward-chain] [d28 match] [d29 match] [d30 match] [d31 match] [d32 match] [d33 match] [d34 match] [d35 remove-compiled-statement] [d36 match] [d37 match] [d41 forward-chain] [d42 match] [d44 forward-chain] [d45 match] [d46 match] [d47 match] [d51 forward-chain] [d52 cached-base-rate] [d53 base-rate-cache-entries] [d54 cached-base-rate] [d56 base-rate-cache-entries] [d60 cached-base-rate] [d61 forward-chain] [d62 cached-base-rate] [d63 match] [d64 forward-chain] [d65 cached-base-rate] [d66 match] [d68 set-base-rate] [d70 forward-chain] [d71 base-rate-cache-entries] [d75 store-forward-base-rate!] [d77 cached-base-rate] [d78 set-concept-prior-confidence] [d81 forward-chain] [d82 cached-base-rate] [d83 base-rate-cache-entries] [d85 base-rate-cache-entries]; 4 routed queries instrumented for writes
+queries 4 groups 13 deferred 29 snapshot True

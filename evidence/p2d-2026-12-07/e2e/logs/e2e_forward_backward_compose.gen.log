@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 11
+query in a definition: no
+open queries kept on the chainer: 0
+p2d: deferred compileadds inline (no import!): yes (36)
+p2d: 2 directives ingest the deferred compileadds first [d33 forward-chain] [d37 forward-chain]; 17 routed queries instrumented for writes
+queries 17 groups 11 deferred 36 snapshot True

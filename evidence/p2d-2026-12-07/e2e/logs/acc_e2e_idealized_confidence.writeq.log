@@ -1,0 +1,2 @@
+WRITEQ closed rq=0 med@q0 (Flu p) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 med@q1 (Tired p) writer=no no cross-query write

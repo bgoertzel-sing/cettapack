@@ -1,0 +1,2 @@
+WRITEQ closed rq=0 evKb (Implication (A $x) (D $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=1 sharedKb (D m) writer=no writes &base_rate_cache but nothing runs after it

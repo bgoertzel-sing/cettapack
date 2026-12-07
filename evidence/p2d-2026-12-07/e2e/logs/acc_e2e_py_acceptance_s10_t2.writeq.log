@@ -1,0 +1,6 @@
+WRITEQ closed rq=0 kbpys10t2@q0 (AcceptContract contractReliable) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 kbpys10t2@q1 (AcceptContract contractFast) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=2 kbpys10t2@q2 (AcceptContract contractCheap) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=3 kbpys10t2@q3 (AcceptContract contractLocal) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=4 kbpys10t2@q4 (AcceptContract contractHighVolume) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=5 kbpys10t2@q5 (AcceptContract contractFragile) writer=no writes &base_rate_cache but nothing runs after it

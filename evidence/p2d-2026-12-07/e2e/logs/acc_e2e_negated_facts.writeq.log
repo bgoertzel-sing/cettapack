@@ -1,0 +1,5 @@
+WRITEQ closed rq=0 negatedFactKb@q0 (P a) writer=no no cross-query write
+WRITEQ closed rq=1 negatedFactKb@q1 (Not (P a)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=2 negatedFactKb@q2 (P a) writer=no no cross-query write
+WRITEQ closed rq=3 negatedFactKb@q3 (Not (P a)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=4 negatedBaseRateKb (P current) writer=no writes &base_rate_cache but nothing runs after it

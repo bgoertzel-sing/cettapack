@@ -1,0 +1,1 @@
+OPENQ 0 rq=0 kb@q0 (XYZSample $sample) FALLBACK kernel=4 chainer=4 same bound atoms, different order

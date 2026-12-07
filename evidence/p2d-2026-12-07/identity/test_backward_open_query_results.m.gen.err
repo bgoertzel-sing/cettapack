@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/openclaw/research-agent/projects/cettapack/scratch/p2d/main/bench/sc1/lazy/gen_lazy.py", line 79, in <module>
+    QI={int(l.split()[1]):l.split()[2] for l in open(mp) if l.startswith('Q ') and len(l.split())>2}
+FileNotFoundError: [Errno 2] No such file or directory: '/home/openclaw/research-agent/projects/cettapack/scratch/p2d/genid_suite/test_backward_open_query_results/kb.map'

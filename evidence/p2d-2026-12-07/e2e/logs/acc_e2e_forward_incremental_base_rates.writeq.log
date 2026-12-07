@@ -1,0 +1,4 @@
+WRITEQ closed rq=0 forwardBackwardDedupKb@q0 (P alice) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 forwardBaseRateKb@q1 (P alice) writer=yes write check not evaluated on capture
+WRITEQ closed rq=2 forwardApproxRefineKb@q2 (P alice) writer=yes write check not evaluated on capture
+WRITEQ closed rq=3 forwardInheritanceBaseRateKb@q3 (Inheritance Raven Penguin) writer=yes write check not evaluated on capture

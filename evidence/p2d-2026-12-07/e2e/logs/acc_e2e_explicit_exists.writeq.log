@@ -1,0 +1,19 @@
+WRITEQ open rq=4 explicitExistsConclusionKb@q4 (GeneratedBy alice $witness) writer=no no cross-query write
+WRITEQ open rq=7 implicitExistsConclusionKb (GeneratedBy bob $witness) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ open rq=9 explicitExistsKb (Exists ($x) (P $x)) writer=no no cross-query write
+WRITEQ closed rq=0 explicitExistsKb@q0 (T) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 explicitExistsJoinKb@q1 (HasDoctorChild alice) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=2 explicitExistsJoinKb@q2 (HasDoctorChild eve) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=3 explicitExistsConclusionKb@q3 (ExistentialClaim
+            (GeneratedBy alice (exists-slot 0))) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=5 explicitExistsConclusionKb (HasGenerated alice) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=6 aggregatedWitnessKb (ExistentialClaim (Generated (exists-slot 0))) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=8 disjointInverseKb (A (exists a_b 0 (beta))) writer=no no cross-query write
+WRITEQ closed rq=10 existentialResidualKb@q10 (ExistentialClaim
+            (And
+               (Cat (exists-slot 0))
+               (Chases fido (exists-slot 0)))) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=11 existentialResidualKb@q11 (KnownWitnessDisjunction fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=12 existentialResidualKb@q12 (OtherWitnessEstimate fido) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=13 existentialResidualKb@q13 (KnownWitnessDisjunction fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=14 existentialResidualKb (OtherWitnessEstimate fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

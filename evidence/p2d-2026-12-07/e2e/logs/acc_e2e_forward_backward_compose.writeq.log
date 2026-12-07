@@ -1,0 +1,17 @@
+WRITEQ closed rq=0 bwdOnlyKb@q0 (Goal) writer=no no cross-query write
+WRITEQ closed rq=1 bwdOnlyKb@q1 (Goal) writer=no no cross-query write
+WRITEQ closed rq=2 bwdOnlyKb@q2 (Implication (A) (Goal)) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid,ctxid) effect=replayable
+WRITEQ closed rq=3 transitiveClosedKb@q3 (Provable (→ (PropP) (PropT))) writer=no no cross-query write
+WRITEQ closed rq=4 openImplicationKb@q4 (Implication (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=5 openVariablePatternImplicationKb@q5 (Implication (Feature $x) (Target)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=6 openVariableConclusionImplicationKb@q6 (Implication (Tall $x) (Female $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=7 openVariableConclusionImplicationKb@q7 (Implication (Tall $x) (Female $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=8 openVariableConclusionImplicationKb@q8 (Implication ($p $x) ($p $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=9 openVariableConclusionImplicationKb@q9 (Implication (Female $x) (Tall $x)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=10 existentialDisjunctionKb@q10 (T) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=11 composeKb (Goal) writer=no no cross-query write
+WRITEQ closed rq=12 composeKbShort (Goal) writer=no no cross-query write
+WRITEQ closed rq=13 noReuseKb (C) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=14 independentKb (C) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=15 derivedAndRuleKb (Expert kebede) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=16 derivedAndRuleKb (SeniorExpert kebede) writer=no writes &base_rate_cache but nothing runs after it

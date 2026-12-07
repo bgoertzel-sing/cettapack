@@ -148,7 +148,7 @@ for n in NAMES:
             for m in re.finditer(r'\((pln-qi|pln-qo|pln-qraw|pln-qi-full-fallback|pln-qi-eff) ', f):
                 k = m.group(1); i = m.end()
                 if k == 'pln-qi': a = args(f, i, 5); rq.append(('qi', a[1], a[2], a[4]))
-                elif k == 'pln-qi-eff': a = args(f, i, 6); rq.append(('qi', a[2], a[3], a[5]))   # p2d: writer served natively, effect replayed
+                elif k == 'pln-qi-eff': a = args(f, i, 9); rq.append(('qi', a[5], a[6], a[8]))   # p2d: (pln-qi-eff RQ G LAST EFFS STEPS KB NK PAT STMT PS), writer served natively, effect replayed
                 elif k == 'pln-qi-full-fallback': a = args(f, i, 4); rq.append(('qc', a[1], None, a[3]))
                 elif k == 'pln-qo': a = args(f, i, 4); rq.append(('qo', a[1], None, a[3]))
                 else: a = args(f, i, 3); rq.append(('qraw', a[1], None, None))

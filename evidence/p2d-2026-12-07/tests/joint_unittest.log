@@ -1,0 +1,52 @@
+........................E.E.....EDITS sequences=40 modes={'copy': 40} steps=10 answers=1210 edits={'start': 40, 'drop': 64, 'flip': 122, 'tell': 61, 'soft': 91, 'add': 62} worst=0.000e+00 dirty_ops=2217 over 382 evals fails=0 -> PASS
+.........
+======================================================================
+ERROR: test_frechet_and_or (tests.test_s56.TestBoundsRoute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/tests/test_s56.py", line 97, in test_frechet_and_or
+    r = self.credal("And", 0.5, 0.7)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/tests/test_s56.py", line 94, in credal
+    return k.ask(facts, ["(C x p1)"])[("C", "x", "p1")]
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/pln.py", line 886, in ask
+    return self._ask_core(case_facts, queries, case)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/pln.py", line 1034, in _ask_core
+    b = bounds_route.answer(self, mq[2], mq[3], answers[q][1], byvar, softvals, case)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 99, in answer
+    return _credal(kernel, vs, fs, loc, qv, prem, point, byvar)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 124, in _credal
+    jb, recheck = _prims()
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 46, in _prims
+    import jb  # noqa: E402
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint_bounds/jb.py", line 6, in <module>
+    _lib = C.CDLL(os.environ.get("JB_LIB", os.path.join(_HERE, "build", "libjb.so")))
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: /home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint_bounds/build/libjb.so: cannot open shared object file: No such file or directory
+
+======================================================================
+ERROR: test_unknown_branch (tests.test_s56.TestBoundsRoute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/tests/test_s56.py", line 108, in test_unknown_branch
+    r = k.ask([], ["(Y y c1)"])[("Y", "y", "c1")]
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/pln.py", line 909, in ask
+    ans = self._ask_core(keep, queries, case)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/pln.py", line 1034, in _ask_core
+    b = bounds_route.answer(self, mq[2], mq[3], answers[q][1], byvar, softvals, case)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 101, in answer
+    return _vertex(kernel, vs, fs, loc, qv, free, point, byvar, softvals, case)
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 192, in _vertex
+    jb, _ = _prims()
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint/bounds_route.py", line 46, in _prims
+    import jb  # noqa: E402
+  File "/home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint_bounds/jb.py", line 6, in <module>
+    _lib = C.CDLL(os.environ.get("JB_LIB", os.path.join(_HERE, "build", "libjb.so")))
+  File "/usr/lib/python3.10/ctypes/__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: /home/openclaw/research-agent/projects/cettapack/wt/p2d/kernel/joint_bounds/build/libjb.so: cannot open shared object file: No such file or directory
+
+----------------------------------------------------------------------
+Ran 41 tests in 12.058s
+
+FAILED (errors=2)

@@ -1,0 +1,8 @@
+WRITEQ closed rq=0 existentialExampleKb@q0 (ExistentialClaim
+         (And
+            (Cat (exists-slot 0))
+            (Chases fido (exists-slot 0)))) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=1 existentialExampleKb@q1 (KnownWitnessDisjunction fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=2 existentialExampleKb@q2 (OtherWitnessEstimate fido) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=3 existentialExampleKb@q3 (KnownWitnessDisjunction fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=4 existentialExampleKb@q4 (OtherWitnessEstimate fido) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

@@ -1,0 +1,4 @@
+WRITEQ open rq=0 kb@q0 (ScoreTotal $x) writer=no no cross-query write
+WRITEQ open rq=1 kb@q1 (Count MissingTotal $x) writer=no no cross-query write
+WRITEQ open rq=2 kb@q2 (DerivedTotal $x) writer=no no cross-query write
+WRITEQ open rq=3 kb@q3 (Cardinality (DogsIn house1) $x) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

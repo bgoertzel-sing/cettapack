@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 4
+query in a definition: no
+open queries: 1 (1 checked against the chainer on capture, rest kept on the chainer)
+p2d: deferred compileadds inline (no import!): yes (13)
+p2d: 10 directives ingest the deferred compileadds first [d11 merge-proof-atoms] [d18 import!] [d24 import!] [d27 clear-logic-config] [d28 set-logic-name] [d29 set-compound-connective] [d32 clear-logic-config] [d33 set-logic-name] [d34 set-compound-connective] [d37 import!]; 10 routed queries instrumented for writes
+queries 10 groups 10 deferred 13 snapshot True

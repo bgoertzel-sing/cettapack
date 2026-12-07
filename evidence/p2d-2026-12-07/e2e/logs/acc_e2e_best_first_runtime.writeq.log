@@ -1,0 +1,14 @@
+WRITEQ closed rq=0 kb@q0 (SwitchGoal) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=2 kb@q2 (SwitchGoal) writer=no no cross-query write
+WRITEQ closed rq=3 kb@q3 (SwitchGoal) writer=no no cross-query write
+WRITEQ closed rq=4 kb@q4 (SwitchGoal) writer=no no cross-query write
+WRITEQ closed rq=5 kb@q5 (SwitchGoal) writer=no no cross-query write
+WRITEQ closed rq=6 priorityStrengthKb@q6 (StrengthPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=7 priorityStrengthKb@q7 (StrengthPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=8 chainedPriorityKb@q8 (ChainedPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=9 chainedPriorityKb@q9 (ChainedPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=10 priorityNegKb@q10 (NegPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=11 priorityNegKb@q11 (NegPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=12 priorityNegKb@q12 (NegPriorityGoal) writer=no no cross-query write
+WRITEQ closed rq=13 incumbentPriorityKb@q13 (IncumbentGoal) writer=no no cross-query write
+WRITEQ closed rq=14 incumbentPriorityKb@q14 (IncumbentGoal) writer=no no cross-query write

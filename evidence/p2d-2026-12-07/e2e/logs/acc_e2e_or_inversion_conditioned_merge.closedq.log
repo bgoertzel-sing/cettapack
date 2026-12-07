@@ -1,0 +1,5 @@
+CLOSEDQ 0 rq=0 orInversionConditionedMergeKb@q0 (Or
+            (LocalProblem current)
+            (ProblemDependency current)) SERVE native answers equal the chainer answers; writer, effect replayed: writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid)
+CLOSEDQ 1 rq=1 orInversionConditionedMergeKb@q1 (Problem current) FALLBACK kernel has no answer
+CLOSEDQ 2 rq=2 orInversionConditionedMergeKb@q2 (LocalProblem current) FALLBACK TV differs

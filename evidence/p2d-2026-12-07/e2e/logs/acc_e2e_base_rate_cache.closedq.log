@@ -1,0 +1,6 @@
+CLOSEDQ 0 rq=0 brKb@q0 (P alice) SERVE native answers equal the chainer answers; writer, effect replayed: writes cross-query state read later: &base_rate_cache
+CLOSEDQ 1 rq=1 brKb@q1 (P alice) SERVE native answers equal the chainer answers; writer, effect replayed: writes cross-query state read later: &base_rate_cache
+CLOSEDQ 2 rq=2 brKb@q2 (P alice) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 brKb@q3 (P alice) SERVE native answers equal the chainer answers
+CLOSEDQ 4 rq=4 brKb2@q4 (P alice) FALLBACK kernel has no answer
+CLOSEDQ 5 rq=5 brKb3@q5 (P alice) FALLBACK kernel has no answer

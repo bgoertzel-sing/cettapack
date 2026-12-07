@@ -1,0 +1,6 @@
+CLOSEDQ 0 rq=0 twoImplKb@q0 (B i) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 1 rq=1 diffImplKb@q1 (B i) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 2 rq=2 conjKb@q2 (B i) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 3 rq=3 sharedRuleKb@q3 (D m) SERVE native answers equal the chainer answers; writer, effect replayed: writes cross-query state read later: &base_rate_cache
+CLOSEDQ 4 rq=4 mlKb@q4 (C i) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)
+CLOSEDQ 5 rq=5 rtKb@q5 (D i) FALLBACK kernel answer without a proof fact (proof form not rendered; guard prefix 0 of 1)

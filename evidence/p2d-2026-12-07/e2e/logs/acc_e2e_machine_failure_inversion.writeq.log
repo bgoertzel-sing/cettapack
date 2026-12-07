@@ -1,0 +1,8 @@
+WRITEQ closed rq=0 machineForwardKb@q0 (Or
+            (Defective press)
+            (UpstreamFailure press)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=1 machineForwardKb@q1 (NoOutput press) writer=no no cross-query write
+WRITEQ closed rq=2 machineInverseKb@q2 (Or
+            (Defective press)
+            (UpstreamFailure press)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ closed rq=3 machineInverseKb@q3 (Defective press) writer=no no cross-query write

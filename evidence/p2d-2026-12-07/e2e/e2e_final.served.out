@@ -1,0 +1,7 @@
+kernel-exact ids: 91; live-served natively: 57
+  gap P5       exact  12 served  12
+  gap P5+P7    exact   1 served   1
+  gap P7       exact   6 served   4
+  gap P9       exact   8 served   3
+  gap base     exact  64 served  37
+served ids that are not kernel-exact in the suite table: 0 
