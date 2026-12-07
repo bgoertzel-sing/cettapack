@@ -33,6 +33,16 @@ query lines (decisions carried from the previous version's capture):
 The new version is answered from the replay and verified in the background against the plain program (accept_p2f.sh);
 nothing here is trusted beyond that: a HIT needs the verification EQ.
 
+Guard (P2F_GUARD, default 'deletes'; 'none' turns it off). A carried capture check is evidence that the kernel and the
+chainer agreed on the previous version's inputs. Measured on the fast-edit sets (evidence/p2f-2026-12-07, sets1 with the
+guard off), that evidence did not carry over to two kinds of covered edits: a changed TV (the chainer orders disjunction
+witnesses by TV and its last float digits differ from the kernel's at new values: existential_residual e1, e4) and an added
+query (no check at all; the kernel answered where the chainer found nothing: machine_failure_inversion e19, e20). With the
+guard, an edit that changes a form's TV (tvpatch or compile) or adds or changes a query (an unmatched routed query) is
+refused here (exit 3, why=guard:...), and the router takes P2E's cold path. Pure deletions (forms removed, nothing added
+or changed) take the P2F path. A wrong first answer stays possible in principle for them; the background verification
+still catches it before any HIT.
+
 usage: p2f_synth.py LINEAGE_DIR NEW_PREF NEW_PROG IMG OUT_CAPTURE  -> one JSON line (ok, counts, ms); exit 0 ok, 3 refused
 LINEAGE_DIR (written by p2f_lineage.py when a version verified EQ): capture.out, forms.json (J -> form text), q.json
 (the previous version's closedq/openq/writeq entries).
@@ -213,6 +223,8 @@ def main(lin, npref, nprog, img, outp):
             for k in unused:
                 p = tvpatch(pforms[k], nforms[j], pcap[k])
                 if p is not None: lines[j] = p; stale.append((j, pcap[k])); unused.remove(k); miss.remove(j); R['tvpatch'] += 1; break
+    G = os.environ.get('P2F_GUARD', 'deletes')
+    if G != 'none' and (R['tvpatch'] or miss): R['why'] = 'guard:changed_form(tvpatch=%d,compile=%d)' % (R['tvpatch'], len(miss)); return 3
     if miss:
         if os.environ.get('P2F_COMPILE', '1') == '0': R['why'] = 'forms need a compile: %s' % miss[:5]; return 3
         tf = tops(open(nprog).read())
@@ -251,6 +263,7 @@ def main(lin, npref, nprog, img, outp):
         c = pk.get(k, [])
         if i >= len(c):
             R['q_unmatched'] += 1
+            if G != 'none': R['why'] = 'guard:added_or_changed_query'; return 3
             if kind == 'closed' and not q.get('later', True) and os.environ.get('P2F_NEWQ', 'native') == 'native':
                 out.append('(capqc %d 1 1 p2f-unchecked p2f-unchecked)' % q['qx']); out.append('(capw-end %d)' % q['rq']); R['q_native_unchecked'] += 1
             continue
