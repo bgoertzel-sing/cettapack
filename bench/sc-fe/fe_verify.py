@@ -34,7 +34,7 @@ def main():
     r = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.capture.metta'],
                        cwd=IMG, stdout=open(p + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
     R['gate_ms'] = round((time.time() - t0) * 1000); R['gate_rc'] = r.returncode
-    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=rb.FE_ENV)   # same P2C=0 as the fast replay (fe_rebuild.FE_ENV)
     if r.returncode == 0 and mk.returncode == 0:
         R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
     else:

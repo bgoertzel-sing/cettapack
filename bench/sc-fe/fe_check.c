@@ -112,7 +112,7 @@ static int budget_changed(N *x, const char *kb, const char *B, Span *bs, long i0
         else if(!partner&&!eqb){ differ=1; if(!qy->kid[1]->list) snprintf(old,sizeof old,"%s",qy->kid[1]->sym); } } }
     nfree(y); }
   if(!any||!differ) return 0;
-  snprintf(why,wn,"query_budget_change:%s %s->%s",kb,*old?old:"?",!qx->kid[1]->list?qx->kid[1]->sym:"?"); return 1; }
+  snprintf(why,wn,"query_budget_change:%s:%s->%s",kb,*old?old:"?",!qx->kid[1]->list?qx->kid[1]->sym:"?"); return 1; }
 static int mentions_spec(const char *t, size_t a, size_t b){ /* any specializing-predicate token except the reader specializing-predicate? */
   const char *k="specializing-predicate"; size_t L=strlen(k);
   for(size_t i=a;i+L<=b;i++) if(t[i]=='s'&&!memcmp(t+i,k,L)&&!(i+L<b&&t[i+L]=='?')) return 1; return 0; }

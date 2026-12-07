@@ -37,7 +37,7 @@ for r in rows:
     wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True, errors='replace')
     try: j = json.loads(q.stdout.strip().split('\n')[-1])
     except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
-    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'b1_ms', 'memo_miss', 'forms', 'ok') if k in j})
+    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok') if k in j})
     if j.get('ok'):
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)

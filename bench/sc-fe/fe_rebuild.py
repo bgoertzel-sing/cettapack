@@ -15,6 +15,11 @@ from edits import spans
 from capdiff import IMG
 from fx import runprog
 ROOT = os.path.abspath(os.path.join(H, '..', '..')); SC1 = os.path.join(ROOT, 'bench', 'sc1')
+# sc-fe-followups: the fast path builds its replay from static compileadd cap lines only. Main's P2C/P2D (on by
+# default since PR 33) add writer-effect and closed-query capture lines (capw/capqc) that only a whole-file capture
+# produces, so with them on every fast replay differed from its gate (all covered edits revoked) and the w4 first
+# answer timed out at 600 s. The fast path and its gate therefore pin CETTAPACK_P2C=0 for gen_lazy and mk_replay.
+FE_ENV = dict(os.environ, CETTAPACK_P2C='0')
 def sha(b): return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 def forms(p): t = open(p).read(); return [t[a:b] for a, b in spans(t)]
 def split(fs):
@@ -66,9 +71,12 @@ def main():
     if a.seed: R['seeded'] = seed(a.memo, iid, *a.seed)
     p = a.pref; t0 = time.time()
     subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'), a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
+    R['export_ms'] = round((time.time() - t0) * 1000); t1 = time.time()
     # (P2A's snap(kb, new) gives every query, test/collapse too, its own KB snapshot; the old CETTAPACK_FE_SNAP flag is gone)
     subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s2/inproc/proof_proto2.py'), p + '.dag', p + '.map'], stdout=open(p + '.p2', 'w'), stderr=subprocess.DEVNULL, check=True)
-    subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    R['proofs_ms'] = round((time.time() - t1) * 1000); t1 = time.time()
+    subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, env=FE_ENV)
+    R['gen_ms'] = round((time.time() - t1) * 1000)
     R['common_ms'] = round((time.time() - t0) * 1000)
     import capdiff; w0 = capdiff.WAITED_MS[0]; t0 = time.time()
     pre, ca = split(forms(a.prog)); lines = []; miss = 0; bad = None; pid = preid(pre); memo = load(a.memo)
@@ -84,7 +92,9 @@ def main():
     if bad: R.update(ok=False, why=bad)
     else:
         open(p + '.partcap', 'w').write('\n'.join(lines) + '\n')
-        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True)
+        t1 = time.time()
+        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=FE_ENV)
+        R['mkreplay_ms'] = round((time.time() - t1) * 1000)
         R.update(ok=True, replay=p + '.replay.metta', replay_sha=sha(open(p + '.replay.metta', 'rb').read())[:16])
     print(json.dumps(R), flush=True)
 if __name__ == '__main__': main()
