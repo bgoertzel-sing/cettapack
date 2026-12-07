@@ -102,6 +102,9 @@ echo "# accept_p2f.sh p2f=$P2F fe_check=$([ -n "$FEC" ] && sha256sum $FEC | cut 
 for n in "$@"; do
   co=0; for c in $CO; do [ $c = $n ] && co=1; done
   FGC=$OUT/o/$n.fgcpu; BGC=$OUT/o/$n.bgcpu; : > $FGC; rm -rf $OUT/o/$n.linsnap $OUT/o/$n.linready $OUT/o/$n.p2f.json; [ $P2F = 1 ] && rm -f $OUT/o/$n.rbmode $OUT/o/$n.rcap.* $OUT/o/$n.rcapexp.out $OUT/o/$n.rcpu $OUT/o/$n.synth.*.metta $OUT/o/$n.put.replay.metta $OUT/o/$n.geninc.*; rm -f $BGC $OUT/o/$n.fgdone $OUT/o/$n.coldplain.rcms $OUT/o/$n.vdone $OUT/o/$n.vlog $VST/$n $COST/$n.json
+  # p2g: a KEEP marker left by an older version (e.g. its verification DIFF) does not hold this newer version on the chainer
+  # (P2E's rounds already compare mtimes; the probe, the cost gate and FINAL tested only for the file)
+  if [ $P2F = 1 ] && [ -f $KEEP/$n ] && [ $X/$n.metta -nt $KEEP/$n ]; then rm -f $KEEP/$n; echo "KEEP_STALE $n removed (older version's marker)" | tee -a $OUT/log.txt; fi
   # ---------------- cold path (key MISS) ----------------
   s0=$(now); echo PENDING > $VST/$n
   NICE=""; [ $VERIFY = bg ] && NICE="nice -n 19"
@@ -116,7 +119,7 @@ for n in "$@"; do
     echo $(ms $s0) > $OUT/o/$n.vdone ) & PP=$!; }
   s=$(now); r=$(fgt $TCC cc $X/$n.metta $CCACHE $KEYOPT); t_key=$(ms $s); set -- $r; kst=$1; echo $2 > $OUT/o/$n.key
   [ "$kst" = MISS ] || echo "WARN $n first C lookup was $kst"
-  DAG=$5; MAP=$(dirname $DAG)/kb.map; exp_c=$(echo $r | sed 's/.*export_ms=\([0-9.]*\).*/\1/'); sig_c=$(echo $r | sed 's/.*sig_ms=\([0-9.]*\).*/\1/')
+  DAG=$5; MAP=$(dirname $DAG)/kb.map; [ "${P2G_GENINC_CHECK:-0}" = 1 ] && [ $GI = 1 ] && { ln -f $DAG $OUT/o/$n.geninc.dag; ln -f $MAP $OUT/o/$n.geninc.map; }; exp_c=$(echo $r | sed 's/.*export_ms=\([0-9.]*\).*/\1/'); sig_c=$(echo $r | sed 's/.*sig_ms=\([0-9.]*\).*/\1/')
   # p2f: the fast-edit check against the previous verified version (lineage), if any
   p2f=no; why_p2f=off; t_fe=0; LIN=$CCACHE/p2f/$n
   if [ $P2F = 1 ]; then why_p2f=no_lineage
@@ -203,8 +206,9 @@ for n in "$@"; do
     rbl=$(grep '^REBUILD ' $OUT/o/$n.vlog 2>/dev/null | tail -1); pul=$(grep '^PUTREPLAY ' $OUT/o/$n.vlog 2>/dev/null | tail -1); gil=$(grep '^GENINC ' $OUT/o/$n.geninc.err 2>/dev/null | tail -1)
     p2gf=" p2g_rebuild=$(echo "$rbl" | sed -n 's/.* result=\([^ ]*\).*/\1/p') p2g_rebuild_ms=$(echo "$rbl" | sed -n 's/.* capture_ms=\([^ ]*\).*/\1/p') p2g_put_src=$(echo "$pul" | sed -n 's/.* src=\([^ ]*\).*/\1/p') p2g_capexp=$([ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.capexp.out $OUT/o/$n.cold.out && echo eq_printed || echo other; } || echo none) gen_inc=$(echo "$gil" | sed -n 's/.* mode=\([^ ]*\).*/\1/p')"
     if [ "${P2G_GENINC_CHECK:-0}" = 1 ] && [ $GI = 1 ] && [ $co = 0 ]; then   # untimed: full gen_lazy.py vs gen_lazy_inc.py, every output file
-      R=$OUT/o/$n.geninc.ref; rm -rf $R; mkdir -p $R; env P2D_IMG=$IMG python3 $SC1/lazy/gen_lazy.py $X/$n.metta $DAG $MAP $OUT/o/$n.proto2.out $R/acc_$n > $R/gen.log 2>&1
-      gid=$(python3 $H/p2g_geninc_cmp.py $R/acc_$n $X/acc_$n); echo "GENINC_IDENTITY $n $gid" | tee -a $OUT/log.txt; p2gf="$p2gf geninc_identity=${gid%% *}"; rm -rf $R; fi
+      R=$OUT/o/$n.geninc.ref; rm -rf $R; mkdir -p $R; env P2D_IMG=$IMG python3 $SC1/lazy/gen_lazy.py $X/$n.metta $OUT/o/$n.geninc.dag $OUT/o/$n.geninc.map $OUT/o/$n.proto2.out $R/acc_$n > $R/gen.log 2>&1
+      # (hard links taken at the miss: a verification DIFF moves the cache entry aside before this untimed check runs)
+      gid=$(python3 $H/p2g_geninc_cmp.py $R/acc_$n $X/acc_$n - - $OUT/o/$n.geninc.dag=$DAG $OUT/o/$n.geninc.map=$MAP); rm -f $OUT/o/$n.geninc.dag $OUT/o/$n.geninc.map; echo "GENINC_IDENTITY $n $gid" | tee -a $OUT/log.txt; p2gf="$p2gf geninc_identity=${gid%% *}"; rm -rf $R; fi
   fi
   if [ $VERIFY != par ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi
   echo "COLD $n chainer_only=$co verify=$VERIFY p2f=$p2f p2f_why=$why_p2f fe_ms=$t_fe synth_ms=$t_syn answer_run_ms=$t_ans answer_rc=$ans_rc synth=$(echo "$syn" | tr -d ' ') key_miss_ms=$t_key key_sig_inner_ms=$sig_c cexport_inner_ms=$exp_c proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk mkreplay_rc=$mk_rc plain_cold_ms=$pl_ms plain_cold_rc=$pl_rc plain_wait_ms=$t_wait gate_ms=$t_gate put_ms=$t_put cold_wall_ms=$t_cold fg_cpu_ms=$fg_cpu bg_cpu_ms=$bg_cpu verify_done_ms=$vdone verify_state=$(cat $VST/$n) harness_bgwait_ms=$t_bgwait$p2gf" | tee -a $OUT/log.txt
