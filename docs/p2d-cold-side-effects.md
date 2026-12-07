@@ -70,9 +70,13 @@ base-rate cache (harvest-base-rates at the end of every chainer run). Detection 
   after it. Id counters (next-search-id keys, ctxid, particleid) only name fresh objects; whether a skipped increment
   shows in the output is left to the whole-file gate.
 - A writer whose native answer passes P2C's closed/open-query check is served natively and its effect is replayed
-  (pln-qi-eff): the deferred compileadds before it are ingested (so the order of compileadds and effects is the plain
-  program's), the native answer is computed, and each changed space is set to the content the capture recorded after
-  that query. This is allowed only if the query ran exactly once on the capture, changed only spaces, and the recorded
+  (pln-qi-eff): each changed space is set to the content the capture recorded after that query, at the point where the
+  plain program had the change, i.e. after the G deferred compileadd groups that precede the query and before group G.
+  If those groups are already ingested the effect is applied at once; otherwise it is registered and pln-ingest-upto
+  applies it just before it ingests group G (or at its end), so every chainer query and every state-touching directive
+  after it sees the effect in plain-program order. A program that never ingests again never observes the effect. (A
+  first version ingested every earlier compileadd before the native answer; on s0_w3_benchgen that ran 3957 compileadds
+  in every replay.) This is allowed only if the query ran exactly once on the capture, changed only spaces, and the recorded
   content is at most 256 KB; otherwise the writer stays on the chainer (pln-qi-full-fallback).
 - Every decision is logged per query in PREFIX.writeq.log (and in closedq.log/openq.log for the routed decision).
 
@@ -88,7 +92,12 @@ Profile (scratch/p2d/prof1-3.log, explicit_exists, 3 runs each): process start p
 is the floor of every run, routed or not; the replay header (proof facts, wrappers) adds 5 ms; the kernel load adds about
 0 ms; the key check on a HIT is 1-2 ms. The cost in the kept files was the lazy ingest: one import! of a deferred-group
 file costs about 28 ms, so explicit_exists' 9 groups took 540 ms against 300 ms for the same compileadds run in place.
-Change: the deferred compileadds are data atoms (pln-dc G J KB ATOM) in the routed file and pln-run-dc runs them without
-import! (a compileadd form that is not exactly (compileadd KB ATOM) keeps the import path). Data atoms load like the
-replay data (P2C measured 3957 definitions at 15.5 s, data atoms at 0.12 s). On a key MISS the key now costs 1-2 ms with
-the shared id memo, against 160-175 ms in P2C (each program hashed the 100 MB cetta binary again).
+Change: the deferred compileadds' definitions (= (pln-deferred G J) (compileadd ...)), the same text as P2C's group
+files, are placed in the routed file itself and pln-ingest-group runs them without import! (inline definitions load in
+about 3 ms for 27 compileadds). Above 200 deferred compileadds (P2D_INLINE_MAX) the file keeps P2C's import path, because
+many definitions load slowly (s0_w3_benchgen has 3957). A first version stored the compileadds as data atoms; it was
+dropped after the 1a run: a compileadd argument that calls a function (stationops_fold_inverse's (station-candidates)) is
+evaluated in a definition body but not in a data atom, so that file's replay failed the gate in round 1 (it was kept on
+the chainer, no wrong answer was served), and 3957 data atoms made s0_w3_benchgen's replay take 28 s. On a key MISS the
+key now costs 1-2 ms with the shared id memo, against 160-175 ms in P2C (each program hashed the 32 MB cetta binary and
+the chainer image again).

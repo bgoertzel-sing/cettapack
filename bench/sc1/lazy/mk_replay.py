@@ -95,10 +95,11 @@ def writer(q, kind):
         else: r = (False, 'no cross-query write%s' % extra)
     WLOG.append('WRITEQ %s rq=%d %s %s writer=%s %s%s' % (kind, rq, q['nk'], q['stmt'], 'yes' if r[0] else 'no', r[1], ' effect=replayable' if eff else ''))
     return r[0], r[1], eff
-def eff_q(qi, eff):
-    assert qi.startswith('(pln-qi '), qi[:40]
+def eff_q(q, eff):
+    qi = q['qi']; assert qi.startswith('(pln-qi '), qi[:40]
     EFF_USED[0] += 1
-    return '(pln-qi-eff %s %s' % (eff, qi[len('(pln-qi '):])
+    ng = q.get('ng', 0)
+    return '(pln-qi-eff %d %d %d %s %s' % (q['rq'], ng, ng - 1, eff, qi[len('(pln-qi '):])
 def unq(s):
     assert s[0] == '"' and s[-1] == '"', s[:40]
     o = []; i = 1
@@ -146,7 +147,7 @@ if P2C and os.path.exists(pref + '.openq.json'):
             if not w_: ef_ = None
         log.append('OPENQ %d rq=%d %s %s %s kernel=%d chainer=%d %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, nk_, nc_, why))
         assert t.count('(pln-qx %d)' % q['qx']) == 1, q['qx']
-        t = t.replace('(pln-qx %d)' % q['qx'], (eff_q(q['qi'], ef_) if ef_ else q['qi']) if d == 'SERVE' else q['qo'], 1)
+        t = t.replace('(pln-qx %d)' % q['qx'], (eff_q(q, ef_) if ef_ else q['qi']) if d == 'SERVE' else q['qo'], 1)
     open(pref + '.openq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qx ' not in t
 def closedq_decide(q, lines):
@@ -190,7 +191,7 @@ if P2C and os.path.exists(pref + '.closedq.json'):
             if not w_: ef_ = None
         log.append('CLOSEDQ %d rq=%d %s %s %s %s' % (q['qx'], q['rq'], q['nk'], q['stmt'], d, why))
         assert t.count('(pln-qc %d)' % q['qx']) == 1, q['qx']
-        t = t.replace('(pln-qc %d)' % q['qx'], (eff_q(q['qi'], ef_) if ef_ else q['qi']) if d == 'SERVE' else q['fb'], 1)
+        t = t.replace('(pln-qc %d)' % q['qx'], (eff_q(q, ef_) if ef_ else q['qi']) if d == 'SERVE' else q['fb'], 1)
     open(pref + '.closedq.log', 'w').write(''.join(x + '\n' for x in log))
     assert '(pln-qc ' not in t
 if P2D and os.path.exists(pref + '.writeq.json'):
@@ -198,7 +199,7 @@ if P2D and os.path.exists(pref + '.writeq.json'):
     for q in json.load(open(pref + '.writeq.json')):
         w_, ww_, ef_ = writer(q, 'defq')
         assert t.count('(pln-qw %d)' % q['wx']) == 1, q['wx']
-        t = t.replace('(pln-qw %d)' % q['wx'], (eff_q(q['qi'], ef_) if ef_ else q['fb']) if w_ else q['qi'], 1)
+        t = t.replace('(pln-qw %d)' % q['wx'], (eff_q(q, ef_) if ef_ else q['fb']) if w_ else q['qi'], 1)
     assert '(pln-qw ' not in t
 if P2D: open(pref + '.writeq.log', 'w').write(''.join(x + '\n' for x in WLOG))
 need = t.count('!(pln-replay ')
@@ -216,7 +217,21 @@ if EFF_USED[0]:
     body = '\n'.join([body,
         '(= (pln-wadd $sp $A) (if (== $A ()) done (let $a (car-atom $A) (let $_ (add-atom $sp $a) (pln-wadd $sp (cdr-atom $A))))))',
         '(= (pln-wset $L) (if (== $L ()) done (let ($sp $atoms) (car-atom $L) (let $_ (remove-all-atoms $sp) (let $_2 (pln-wadd $sp $atoms) (pln-wset (cdr-atom $L)))))))',
-        '(= (pln-qi-eff $effs $steps $kb $nk $pat $stmt $ps) (let $_ (pln-ingest-upto 0 $ps) (let $r (collapse (pln-qi $steps $kb $nk $pat $stmt $ps)) (let $_2 (pln-wset $effs) (superpose $r)))))'])
+        # the effect of writer RQ is applied where the plain program had it: after the deferred groups before the query
+        # (G of them) and before group G. pln-qi-eff answers natively and registers the effect; it is applied at once if
+        # groups 0..G-1 are already ingested, else by pln-ingest-upto just before it ingests group G (or at its end).
+        # Effects are applied in program order. A program that never ingests group G again never observes it.
+        '(= (pln-qi-eff $rq $g $last $effs $steps $kb $nk $pat $stmt $ps) (let $r (collapse (pln-qi $steps $kb $nk $pat $stmt $ps)) (let $_ (add-atom &self (pln-eff-pending $rq $g $effs)) (let $_2 (if (or (== $last -1) (not (== (collapse (match &self (pln-ingested $last) t)) ()))) (pln-eff-flush $g) done) (superpose $r)))))',
+        '(= (pln-eff-flush $i) (let $l (collapse (match &self (pln-eff-pending $rq $g $effs) ($rq $g $effs))) (pln-eff-fl $i $l)))',
+        '(= (pln-eff-fl $i $l) (if (== $l ()) done (let ($rq $g $effs) (car-atom $l) (let $_ (if (and (<= $g $i) (== (collapse (match &self (pln-eff-done $rq) t)) ())) (let $d (add-atom &self (pln-eff-done $rq)) (pln-wset $effs)) done) (pln-eff-fl $i (cdr-atom $l))))))'])
+    LZU = '''(= (pln-ingest-upto $i $ps)
+   (if (== $ps ()) done
+       (let $_ (pln-ingest-group $i (car-atom $ps)) (pln-ingest-upto (+ $i 1) (cdr-atom $ps)))))'''
+    LZE = '''(= (pln-ingest-upto $i $ps)
+   (if (== $ps ()) (pln-eff-flush $i)
+       (let $_0 (pln-eff-flush $i) (let $_ (pln-ingest-group $i (car-atom $ps)) (pln-ingest-upto (+ $i 1) (cdr-atom $ps))))))'''
+    assert t.count(LZU) == 1, 'pln-ingest-upto definition not found once'
+    t = t.replace(LZU, LZE)
 open(pref + '.replay.metta', 'w').write(t.replace(';;REPLAY_DEFS', body, 1))
 print('replay', need, 'defs')
 if len(sys.argv) > 3: open(sys.argv[3], 'w').write(''.join(x + '\n' for x in exp))

@@ -254,7 +254,7 @@ for di,f in enumerate(T_):
                 QX=len(OPENQ)
                 OPENQ.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
                               'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'qo':'(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
-                if P2D: OPENQ[-1]['later']=later_
+                if P2D: OPENQ[-1]['later']=later_; OPENQ[-1]['ng']=len(rgroups)
                 out.append(f[last:m.start()]); out.append('(pln-qo %s %s %s %s (%s))'%(N,kb,pat,st,ps))
                 outx.append(f[last:m.start()]); outx.append('(pln-qx %d)'%QX)
                 capx.append(f[lastc:m.start()]); capx.append('(pln-capq %d %s %s %s)'%(QX,nk,st,capw(rq-1,f[m.start():e]) if P2D else '(collapse %s)'%f[m.start():e])); lastc=e
@@ -270,7 +270,7 @@ for di,f in enumerate(T_):
                 QX=len(CLOSEDQ_L)
                 CLOSEDQ_L.append({'qx':QX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,
                                   'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'fb':'(pln-qi-full-fallback %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
-                if P2D: CLOSEDQ_L[-1]['later']=later_
+                if P2D: CLOSEDQ_L[-1]['later']=later_; CLOSEDQ_L[-1]['ng']=len(rgroups)
                 outx.append(f[last:m.start()]); outx.append('(pln-qc %d)'%QX)
                 capx.append(f[lastc:m.start()]); capx.append('(pln-capqc %d %s %s %s %s)'%(QX,nk,st,re.sub(r'\$([A-Za-z0-9_]+)',r'$cqv_\1',pat),capw(rq-1,f[m.start():e]) if P2D else '(collapse %s)'%f[m.start():e])); lastc=e
                 last=e; continue
@@ -278,7 +278,7 @@ for di,f in enumerate(T_):
                 # p2d (b) where the closed-query check does not run (a query inside a definition keeps every compileadd in
                 # place): the replay gets (pln-qw WX), resolved by mk_replay.py to pln-qi unless the query writes state
                 WX=len(WRITEQ)
-                WRITEQ.append({'wx':WX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,'later':later_,
+                WRITEQ.append({'wx':WX,'rq':rq-1,'kb':kb,'nk':nk,'stmt':st,'later':later_,'ng':len(rgroups),
                                'qi':'(pln-qi %s %s %s %s %s (%s))'%(N,kb,nk,pat,st,ps),'fb':'(pln-qi-full-fallback %s %s %s %s (%s))'%(N,kb,pat,st,ps)})
                 outx.append(f[last:m.start()]); outx.append('(pln-qw %d)'%WX)
                 capx.append(f[lastc:m.start()]); capx.append('(superpose %s)'%capw(rq-1,f[m.start():e])); lastc=e
@@ -324,27 +324,24 @@ if P2C and (OPENQ or CLOSEDQ_L):
     cap.insert(1,CQ)
     if CLOSEDQ_L: cap.insert(1,'\n'.join(PF))   # the replay's proof facts: the closed-query check joins with them
 if P2D and NCAPW[0]: cap.insert(1,p2d_state.capw_metta(P2D_IMG))
-# p2d (item 3): deferred compileadds as data atoms (pln-dc G J KB ATOM) in the routed files, run by pln-run-dc without
-# import!. Measured on explicit_exists: one import! of a group file costs about 28 ms (9 groups: 540 ms against 300 ms
-# for the same compileadds run in place); data atoms load like the replay data. A compileadd form that is not exactly
-# (compileadd KB ATOM) keeps the import path for the whole file.
-def dc_split(f):
-    x=f[len('!(compileadd '):-1].strip()
-    if not x: return None
-    e=term_end(x,0) if x[0]=='(' else len(re.match(r'[^\s()]+',x).group(0)); kb=x[:e]; a=x[e:].strip()
-    if not a or a[0]!='(' or term_end(a,0)!=len(a) or '"' in f: return None   # (term_end does not skip strings)
-    return kb,a
-P2D_DC=P2D and bool(RGF) and all(dc_split(f) for g in RGF for f in g)
-if P2D_DC:
-    DC=['(pln-dc %d %d %s %s)'%((G,J)+dc_split(f)) for G,g in enumerate(RGF) for J,f in enumerate(g)]
-    DCR=['(= (pln-run-dc $g $j $n) (if (< $j $n) (let $l (collapse (match &self (pln-dc $g $j $k $a) ($k $a))) (let ($k2 $a2) (car-atom $l) (let $_ (collapse (compileadd $k2 $a2)) (pln-run-dc $g (+ $j 1) $n)))) done))']
+# p2d (item 3): the deferred compileadds' definitions (= (pln-deferred G J) (compileadd ...)), the same text as the group
+# files, go into the routed files themselves, and pln-ingest-group runs them without import!. Measured on explicit_exists:
+# one import! of a group file costs about 28 ms (9 groups: 540 ms against 300 ms for the same compileadds in place), while
+# the inline definitions load in about 3 ms. Many definitions load slowly (P2C: 3957 took 15.5 s), so above P2D_INLINE_MAX
+# deferred compileadds (default 200) the file keeps the import path. (Data atoms were tried first and dropped: a compileadd
+# argument that calls a function, stationops_fold_inverse's (station-candidates), is evaluated in a definition body but not
+# in a data atom, and 3957 such atoms made s0_w3_benchgen's replay load take 28 s.)
+NDEF=sum(len(g) for g in RGF)
+P2D_INL=P2D and 0<NDEF<=int(os.environ.get('P2D_INLINE_MAX','200'))
+if P2D_INL:
+    DEFS=['(= (pln-deferred %d %d) %s)'%(G,j,c[1:]) for G,g in enumerate(RGF) for j,c in enumerate(g)]
     LZI='(let $i (import! &self $p) (pln-run-deferred $g 0 $n))'
     for L_ in (route,tmpl):
         k_=next(i for i,x in enumerate(L_) if x.startswith('(= (pln-load-args)'))
         assert L_[k_-1]==LZ and LZ.count(LZI)==1
-        L_[k_-1]=LZ.replace(LZI,'(pln-run-dc $g 0 $n)')
-        L_[k_+1:k_+1]=DCR+DC
-print('p2d: deferred compileadds as data atoms: %s'%('yes (%d)'%sum(len(g) for g in RGF) if P2D_DC else 'no'),file=sys.stderr) if P2D else None
+        L_[k_-1]=LZ.replace(LZI,'(pln-run-deferred $g 0 $n)')
+        L_[k_+1:k_+1]=DEFS
+print('p2d: deferred compileadds inline (no import!): %s'%('yes (%d)'%NDEF if P2D_INL else 'no (%d)'%NDEF),file=sys.stderr) if P2D else None
 if P2D: open(outp+'.p2dmodel.json','w').write(json.dumps(p2d_state.state_model(P2D_IMG),indent=0)+'\n')
 if P2D:
     print('p2d: %d directives ingest the deferred compileadds first%s; %d routed queries instrumented for writes'%(len(P2D_ING),''.join(' [d%d %s]'%x for x in P2D_ING),NCAPW[0]),file=sys.stderr)
