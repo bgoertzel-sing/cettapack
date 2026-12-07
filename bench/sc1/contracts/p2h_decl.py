@@ -117,7 +117,8 @@ def derive(dag_text, map_text, reg, reg_sha_hex, ovr, ovr_sha_hex):
         if not scope_by:
             for r in rules:
                 if r['scope'] == 'closed': scope_by = 'rule:%s:%s:%s' % (r['op'], r['match'], r['kind']); break
-    else: scope = 'any'
+    elif rules or folds: scope = 'any'
+    else: scope = 'vacuous'; scope_by = 'empty-pack'   # p3a: an empty pack proves nothing; vacuous does not cover open reuse
     di = sha((reg_sha_hex + '\n' + ovr_sha_hex).encode())
     return dict(p2h=DECL_VERSION, registry=reg['version'], contract=contract, weight=weight, scope=scope, scope_by=scope_by,
                 obs=obs[0] if len(obs) == 1 else '', rules=rules, folds=folds, decl_inputs=di)

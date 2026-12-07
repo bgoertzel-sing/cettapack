@@ -1,0 +1,123 @@
+kind	variant	source	target	permuted_value	reason	verdict
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/base_rate_cache//ccache/7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/best_first_runtime//ccache/c1c5e0dc12351dcf5636aebdee863f94-272dfa337f773ae8/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/deductionrevision//ccache/5abc3c961d2a4a2af2ff6d0bfa94c7e5-7b2476d888d3c2f6/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/direct//ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/direct_compound_fact//ccache/d6c5183b65b0d7512548be6e29998a4e-0852200fa6d31a06/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/evidence_semantics//ccache/8c3f418c622ca4474b7bc71820a9c789-cd1f5cc27f886f6c/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/existential_residual//ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/experimental_toothbrush_member//ccache/ea2b3dc43287fb4e509c9bdc2a899d2a-eddb14eaf8602a4b/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/explicit_exists//ccache/33829b72ad7d51610ba4ecba1a202c0e-dfb05eb5d5de0eb7/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/foldall_merged_outputs//ccache/f9be9fcaeba37e314683531bc0f4836c-a0acf1a012e669a3/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/forward_backward_compose//ccache/fe356c2bc5b942b53eb8d247c8ac6dc7-1f515740e17547ab/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/frontier_pooling//ccache/32472f5e22524ec673c39ae786ca539c-b743d8692d8e92e9/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/idealized_confidence//ccache/9af09581f090440bd223371687477c9a-375197f58edfc80f/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/implication_inversion//ccache/1c7ee9dcbad1484efce93bdec807e154-785ef0be07850cf1/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/implication_premise//ccache/cf0454bc3ef6dc249c453709d91c9c0b-8ef903054b9a8c7e/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/inheritance_aggregate_cycle//ccache/b024e40333c6fd2a5c663d431e7cf1c7-d34dadb98490599f/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/lifting_merge//ccache/ff9e318611dd589709d7edaf1305efe2-6b22a71a10c2582e/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/logic_config//ccache/3fb32cca488d520d53866ee7af69bf62-3f81020020e597c2/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/machine_failure_inversion//ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/math//ccache/c206deb4937df75e8ff12ca919f635ac-f633bc39fbf559b3/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/member_compat//ccache/de6a3374f4dd0fcd5ba6961873f649e3-bc3e051403e3286a/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/merged_subgoal_rule_application//ccache/cee7969fe1b3147f89e7de2f5a0f639e-c3b3ba54e4f9edfc/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/module_boundaries//ccache/70445c170c6d773e4465b9646a178048-d622d9ecf1ac52e5/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/nary_conjuction//ccache/c407b18998b4cc360831f919e039d4f7-bfc8e5673fd560d1/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/negated_evidence_merge//ccache/14e5691219deac416601addcc4575ea5-91ef86c954675af2/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/negated_facts//ccache/b2c321aa80e19c7bb4861099ab72f4ff-fa44366403b57517/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/numeric_pattern_dist//ccache/3bf6feffbef04796c021b807ed8c021b-3f1b79c6054c18b0/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/or_inversion_conditioned_merge//ccache/8248b1a7aceedc0b0a21b85a497bd35c-79f285a39f26468f/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/py_acceptance_s10_t2//ccache/756d13c79d87d98ef162738ba8755f29-58211983529a329e/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/py_acceptance_s10_t3//ccache/3f3f4fb1faa09a923efe80e6ca2f057b-1ebb649916f4e67e/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_adds//ccache/297e3c9a022ff46478a10987bc4561a0-1292699790803d24/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_compute_in_compound//ccache/bcb12c70407ab71ba53ccbf2db959288-d184e4c1f291aa07/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_materialize//ccache/67f4f0eb59d60b95068a8026dcb4f2fe-2c38e22183ef134b/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/raveninduction//ccache/1d999be569687d9f3010f0b1e01d5e9b-ff1dac94b491b381/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/raveninduction_implication_pettachainer//ccache/a846d10479f6a607020d6bafe0873f48-b489b4d5d9654c13/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/smokes//ccache/dcb58db8326d99d6682e5950db6da469-ba8507cd2928fcb4/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/test//ccache/bba669c3d4f584b2fa714bc2d5ec8ba2-4f93fa4c58a26f2e/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/toothbrush//ccache/f9719bd08977d448068ee043e00f7fb4-266f6db594d88900/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/var_head//ccache/e9a04013ff70cac621f574d053114a1f-299345f91d076a67/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/fcce0aed6b9367c3712e080cfbe1cbff-e3b0c44298fc1c14/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/5abc3c961d2a4a2af2ff6d0bfa94c7e5-7b2476d888d3c2f6/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/39b4f271cadde697a12397c2a8625232-1f98793c4a27b7ef/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/1d999be569687d9f3010f0b1e01d5e9b-ff1dac94b491b381/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/a846d10479f6a607020d6bafe0873f48-b489b4d5d9654c13/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/fa52bd4b137a34fa1147627be623f3f2-a15cc6f01a3ead31/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/faac971708cfce8d2f9bb1a8fb7cd795-0ae93684e091fdbb/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/dcb58db8326d99d6682e5950db6da469-ba8507cd2928fcb4/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/31385d1aa95a7b2263de3ac6297fcb86-e3b0c44298fc1c14/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/f9719bd08977d448068ee043e00f7fb4-266f6db594d88900/cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/deductionrevision.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/direct.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/machine_failure_inversion.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction_implication_pettachainer.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/s0_w3_benchgen.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/s1_w4.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/smokes.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/toothbrush.cert.json	-	-	-	ACCEPT
+null	-	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/brag/brag.cert.json	-	-	-	ACCEPT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/brag/brag.cert.json	answer q1 s	-	TV_MISMATCH	REJECT
+tv_ulp	node	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/foldall_merged_outputs//ccache/f9be9fcaeba37e314683531bc0f4836c-a0acf1a012e669a3/cert.json	q0 node 3 (R) c	-	TV_MISMATCH	REJECT
+tv_ulp	node	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/var_head//ccache/e9a04013ff70cac621f574d053114a1f-299345f91d076a67/cert.json	q2 node 7 (M) s	-	TV_MISMATCH	REJECT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/idealized_confidence//ccache/9af09581f090440bd223371687477c9a-375197f58edfc80f/cert.json	answer q1 c	-	TV_MISMATCH	REJECT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/implication_inversion//ccache/1c7ee9dcbad1484efce93bdec807e154-785ef0be07850cf1/cert.json	answer q0 c	-	TV_MISMATCH	REJECT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	answer q2 c	-	TV_MISMATCH	REJECT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_compute_in_compound//ccache/bcb12c70407ab71ba53ccbf2db959288-d184e4c1f291aa07/cert.json	answer q0 c	-	TV_MISMATCH	REJECT
+tv_ulp	node	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/deductionrevision.cert.json	q1 node 15 (M) c	-	TV_MISMATCH	REJECT
+tv_ulp	node	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	q0 node 2 (A) s	-	TV_MISMATCH	REJECT
+tv_ulp	answer	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/existential_residual//ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	answer q0 s	-	TV_MISMATCH	REJECT
+rule_id	same-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	q4 node 43 rule#5:O:or-fold:exists-fold -> rule#6:O:*:or	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction.cert.json	q0 node 5 rule#7:R:*:revision -> rule#13:W:*:inversion-baserate	-	RULE_ID_MISMATCH	REJECT
+rule_id	same-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	q0 node 0 rule#2:L:*:fact -> rule#0:L:cpu-foldall:ground_fold	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction.cert.json	q0 node 5 rule#7:R:*:revision -> rule#5:O:or-fold:exists-fold	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/base_rate_cache//ccache/7b7e21cddd8b244b741ccfb4ddcd2043-c94cb6d572902ce9/cert.json	q1 node 15 rule#14:U:*:inversion-foldrate -> rule#10:C:mii:mii-baserate	-	RULE_ID_MISMATCH	REJECT
+rule_id	same-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/negated_evidence_merge//ccache/14e5691219deac416601addcc4575ea5-91ef86c954675af2/cert.json	q1 node 2 rule#2:L:*:fact -> rule#0:L:cpu-foldall:ground_fold	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/toothbrush//ccache/f9719bd08977d448068ee043e00f7fb4-266f6db594d88900/cert.json	q0 node 4 rule#9:M:*:modus-ponens -> rule#11:C:*:stv-impl-baserate	-	RULE_ID_MISMATCH	REJECT
+rule_id	same-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/f9719bd08977d448068ee043e00f7fb4-266f6db594d88900/cert.json	q0 node 0 rule#2:L:*:fact -> rule#1:L:cpu:compute	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	q0 node 1 rule#9:M:*:modus-ponens -> rule#10:C:mii:mii-baserate	-	RULE_ID_MISMATCH	REJECT
+rule_id	other-op	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/explicit_exists//ccache/33829b72ad7d51610ba4ecba1a202c0e-dfb05eb5d5de0eb7/cert.json	q0 node 3 rule#9:M:*:modus-ponens -> rule#3:A:*:and	-	RULE_ID_MISMATCH	REJECT
+side_missing	fold.zero_conf_step	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_adds//ccache/297e3c9a022ff46478a10987bc4561a0-1292699790803d24/cert.json	q2 node 4 (A) without fold.zero_conf_step	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	fold.zero_conf_step	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	q0 node 5 (B) without fold.zero_conf_step	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction.cert.json	q0 node 5 (R) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	q1 node 11 (A) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	q3 node 24 (V) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/1d999be569687d9f3010f0b1e01d5e9b-ff1dac94b491b381/cert.json	q0 node 4 (C) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/var_head//ccache/e9a04013ff70cac621f574d053114a1f-299345f91d076a67/cert.json	q2 node 7 (M) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/toothbrush.cert.json	q0 node 12 (M) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	inv.consistent	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/raveninduction//ccache/1d999be569687d9f3010f0b1e01d5e9b-ff1dac94b491b381/cert.json	q0 node 3 (W) without inv.consistent	-	SIDE_CONDITION_MISSING	REJECT
+side_missing	children.nonempty	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/a846d10479f6a607020d6bafe0873f48-b489b4d5d9654c13/cert.json	q0 node 7 (W) without children.nonempty	-	SIDE_CONDITION_MISSING	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/s0_w3_benchgen.cert.json	q1 node 100 [97, 98, 99] -> [99, 97, 98]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	q2 node 20 [18, 19] -> [19, 18]	identical	FOLD_ORDER	REJECT
+fold_perm	R	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/a846d10479f6a607020d6bafe0873f48-b489b4d5d9654c13/cert.json	q0 node 5 [2, 4] -> [4, 2]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/experimental_toothbrush_member//ccache/ea2b3dc43287fb4e509c9bdc2a899d2a-eddb14eaf8602a4b/cert.json	q0 node 7 [5, 6] -> [6, 5]	identical	FOLD_ORDER	REJECT
+fold_perm	B	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	q1 node 11 [6, 10] -> [10, 6]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/query_adds//ccache/297e3c9a022ff46478a10987bc4561a0-1292699790803d24/cert.json	q3 node 7 [5, 6] -> [6, 5]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/machine_failure_inversion.cert.json	q3 node 21 [19, 20] -> [20, 19]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/toothbrush//ccache/f9719bd08977d448068ee043e00f7fb4-266f6db594d88900/cert.json	q0 node 8 [7, 6] -> [6, 7]	identical	FOLD_ORDER	REJECT
+fold_perm	R	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/raveninduction.cert.json	q0 node 5 [2, 4] -> [4, 2]	identical	FOLD_ORDER	REJECT
+fold_perm	A	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/s0_w3_benchgen.cert.json	q0 node 49 [38, 43, 48] -> [48, 43, 38]	differs	FOLD_ORDER	REJECT
+sig_hash	re-hashed, key differs	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/faac971708cfce8d2f9bb1a8fb7cd795-0ae93684e091fdbb/cert.json	dyn changed and every hash recomputed	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	answer to another pack	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/module_boundaries//ccache/70445c170c6d773e4465b9646a178048-d622d9ecf1ac52e5/cert.json	answer q0 pack_sig	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	answer to another pack	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/member_compat//ccache/de6a3374f4dd0fcd5ba6961873f649e3-bc3e051403e3286a/cert.json	answer q0 pack_sig	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	stale sig_hash	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/member_compat//ccache/de6a3374f4dd0fcd5ba6961873f649e3-bc3e051403e3286a/cert.json	static.deny changed, sig_hash kept	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	stale sig_hash	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/negated_evidence_merge//ccache/14e5691219deac416601addcc4575ea5-91ef86c954675af2/cert.json	static.tvlib changed, sig_hash kept	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	stale sig_hash	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/direct//ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	static.decl changed, sig_hash kept	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	answer to another pack	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/w134/s0_w3_benchgen.cert.json	answer q2 pack_sig	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	stale sig_hash	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/existential_residual//ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	static.kernel changed, sig_hash kept	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	re-hashed, key differs	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/py_acceptance_s10_t2//ccache/756d13c79d87d98ef162738ba8755f29-58211983529a329e/cert.json	dyn changed and every hash recomputed	-	SIG_HASH_MISMATCH	REJECT
+sig_hash	answer to another pack	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/existential_residual//ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	answer q0 pack_sig	-	SIG_HASH_MISMATCH	REJECT
+scope	pack scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/faac971708cfce8d2f9bb1a8fb7cd795-0ae93684e091fdbb/cert.json	pack s0_w3_benchgen -> any	-	SCOPE_VIOLATION	REJECT
+scope	pack scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/test//ccache/bba669c3d4f584b2fa714bc2d5ec8ba2-4f93fa4c58a26f2e/cert.json	pack e2e_test -> any	-	SCOPE_VIOLATION	REJECT
+scope	pack rule scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/raveninduction_implication_pettachainer//ccache/a846d10479f6a607020d6bafe0873f48-b489b4d5d9654c13/cert.json	rule#7:R:*:revision -> any	-	SCOPE_VIOLATION	REJECT
+scope	pack scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/math//ccache/c206deb4937df75e8ff12ca919f635ac-f633bc39fbf559b3/cert.json	pack e2e_math -> any	-	SCOPE_VIOLATION	REJECT
+scope	node rule scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/existential_residual//ccache/326a1ac36766f303fde3549381595c76-850042636b84b66c/cert.json	q1 node 5 rule#2:L:*:fact -> any	-	SCOPE_VIOLATION	REJECT
+scope	empty pack vacuous -> any	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/31385d1aa95a7b2263de3ac6297fcb86-e3b0c44298fc1c14/cert.json	pack stationops_fold_inverse	-	SCOPE_VIOLATION	REJECT
+scope	pack rule scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/module_boundaries//ccache/70445c170c6d773e4465b9646a178048-d622d9ecf1ac52e5/cert.json	rule#2:L:*:fact -> any	-	SCOPE_VIOLATION	REJECT
+scope	pack rule scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/nary_conjuction//ccache/c407b18998b4cc360831f919e039d4f7-bfc8e5673fd560d1/cert.json	rule#2:L:*:fact -> any	-	SCOPE_VIOLATION	REJECT
+scope	answer scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/acc_rep1/ccache/99eb816c866ee68d2379d69ed549ee6b-9b19f54ea9fdff06/cert.json	answer q2 -> any	-	SCOPE_VIOLATION	REJECT
+scope	pack scope	/home/openclaw/research-agent/projects/cettapack/scratch/p3a/e2e_rep1/direct//ccache/96d78e5d51a5e56483ec0fe0a20a62b8-5a1177bc6806f782/cert.json	pack e2e_direct -> any	-	SCOPE_VIOLATION	REJECT

@@ -1,0 +1,1 @@
+[('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))'), ('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))')]

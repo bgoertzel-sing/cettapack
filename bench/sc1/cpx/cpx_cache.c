@@ -237,7 +237,8 @@ static char *p2h_derive(const char *dag, const char *map, const char *reg_path, 
   else if(clo){ scope="closed";
     for(int k=0;k<nf&&!*sb_;k++) snprintf(sb_,sizeof sb_,"fold:%s#%d:%s:%s",fr[k].f->kind,fr[k].node,fr[k].f->order,fr[k].f->src);
     for(int k=0;k<na&&!*sb_;k++) if(!strcmp(ag[k].scope,"closed")) snprintf(sb_,sizeof sb_,"rule:%s:%s:%s",ag[k].op,ag[k].match,ag[k].kind); }
-  else scope="any";
+  else if(na||nf) scope="any";
+  else { scope="vacuous"; snprintf(sb_,sizeof sb_,"empty-pack"); }   /* p3a: an empty pack proves nothing; vacuous does not cover open reuse */
   char di[65], t[200]; snprintf(t,sizeof t,"%s\n%s",reg_h,ovr_h); sha_str(t,strlen(t),di);
   /* canonical JSON, keys sorted as json.dumps(sort_keys=True) */
   SB b={0}; sb_puts(&b,"{\"contract\": "); sb_jstr(&b,contract); sb_puts(&b,", \"decl_inputs\": "); sb_jstr(&b,di); sb_puts(&b,", \"folds\": [");

@@ -1,0 +1,7 @@
+qi	statement	certified (s c)	vs chainer and pln_kernel3	replay
+0	(AcceptContract contractReliable)	0.9413899955587415 0.0013475398254442729	EQ	ACCEPT
+1	(AcceptContract contractCheap)	0.8554970505106633 0.0011165040006284807	EQ	ACCEPT
+2	(AcceptContract contractHighVolume)	0.9413899955587415 0.0013475398254442729	EQ	ACCEPT
+3	(AcceptContract contractFast)	0.4956647398110692 0.0009689956668943943	EQ	ACCEPT
+4	(AcceptContract contractLocal)	0.3161960264382091 0.0011826825479946757	EQ	ACCEPT
+5	(AcceptContract contractFragile)	0.0 0.0002942041538039228	EQ	ACCEPT

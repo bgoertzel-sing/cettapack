@@ -90,7 +90,7 @@ QI={int(l.split()[1]):l.split()[2] for l in open(mp) if l.startswith('Q ') and l
 MK=set(QI.values())
 snap=any('@q' in v for v in QI.values())
 if snap:
-    PF=['(pln-proof-k %s "%s" %s %s)'%(QI[qi],qs_(cv(b)),b,p) for qi,(b,p) in zip(PQ,PA)]
+    PF=list(dict.fromkeys('(pln-proof-k %s "%s" %s %s)'%(QI[qi],qs_(cv(b)),b,p) for qi,(b,p) in zip(PQ,PA)))   # p3a: the proof-fact index is a set (read by existence and join): d duplicated kernel entries now print d answers, not d x d
 else:
     # v3.2 (review 2): proof facts are keyed by KB even without snapshots. Keyed by statement only, a
     # file with two KBs proving the same statement got both KBs' proofs (machine_failure_inversion).

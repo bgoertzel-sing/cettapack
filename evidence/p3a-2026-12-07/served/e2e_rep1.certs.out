@@ -1,0 +1,6 @@
+P3A_SERVED ids=56 ok=51 fail=5 certified_answers=58 packs_replayed=29 packs_accepted=29
+FAIL existential_residual#10	base	0	1	(0.95 0.899999998460563)	yes	no	ACCEPT	FAIL
+FAIL explicit_exists#14	base	3	1	(1.0 0.9998000399670116)	yes	no	ACCEPT	FAIL
+FAIL machine_failure_inversion#6	base	0	1	(0.8200000000000001 0.9318166197352297)	yes	no	ACCEPT	FAIL
+FAIL machine_failure_inversion#15	base	2	1	(0.82 0.8970590810311)	yes	no	ACCEPT	FAIL
+FAIL or_inversion_conditioned_merge#10	base	0	1	(0.52 0.9140621948732192)	yes	no	ACCEPT	FAIL

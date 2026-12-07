@@ -79,6 +79,8 @@ TM=/usr/bin/time
 P2F=${P2F_EDIT:-0}; FEC=${FE_CHECK:-}; [ $P2F = 1 ] && [ -z "$FEC" ] && { echo 'P2F_EDIT=1 needs FE_CHECK' >&2; exit 2; }
 RB=${P2G_REBUILD:-1}; GI=${P2G_GENINC:-1}; [ $P2F = 1 ] || { RB=0; GI=0; }
 PH=${P2H_CONTRACT:-1}; [ $P2F = 1 ] || PH=0; REG=$ROOT/bench/sc1/contracts/registry.txt   # p2h
+P3=${P3A_CERT:-1}; [ $P2F = 1 ] || P3=0; CERTD=$ROOT/bench/sc1/cert   # p3a
+[ $P3 = 1 ] && [ ! -x "${P3A_TCERT:-}" ] && { echo 'P3A_CERT=1 needs P3A_TCERT (the t_cert witness binary)' >&2; exit 2; }
 [ $PH = 1 ] && KEYOPT="$KEYOPT --decl $REG --require ordered-stream --use closed"
 now() { date +%s%N; }
 ms() { echo $(( ($(now)-$1)/1000000 )); }
@@ -93,7 +95,10 @@ vcommit() { # background (bg) or next-request (next) verification of $n: printed
   if [ $PH = 1 ] && [ $vrc = 0 ]; then   # p2h: the declaration, re-derived independently (background), before put
     pv=$(nice -n 19 python3 $ROOT/bench/sc1/contracts/p2h_decl.py verify $CCACHE/$(cat $OUT/o/$n.key) $REG $X/$n.decl 2>&1); pvr=$?; echo "$pv" | head -1 >> $OUT/o/$n.vlog
     [ $pvr = 0 ] || { vrc=9; v="$v P2H_DECL_MISMATCH"; echo "!!! P2H_DECL_MISMATCH $n: decl.json differs from its independent re-derivation; replay and key dropped" >&2; }; fi
-  if [ $vrc = 0 ]; then echo EQ > $VST/$n; [ $P2F = 1 ] && [ -f $OUT/o/$n.rbmode ] && rebuild_commit; $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta > $OUT/o/$n.put.out; echo "$v put=$(cut -c1-3 $OUT/o/$n.put.out)" >> $OUT/o/$n.vlog
+  if [ $P3 = 1 ] && [ $vrc = 0 ]; then   # p3a: the certificate, emitted and replayed independently (background), before put
+    [ $P2F = 1 ] && [ -f $OUT/o/$n.rbmode ] && { rebuild_commit; RBDONE=1; }   # the residual is the replay that put will store
+    p3a_cert || { vrc=10; v="$v P3A_CERT_REJECT"; echo "!!! P3A_CERT_REJECT $n: $(cat $OUT/o/$n.p3a.why); replay and key dropped" >&2; }; fi
+  if [ $vrc = 0 ]; then echo EQ > $VST/$n; [ $P2F = 1 ] && [ -f $OUT/o/$n.rbmode ] && [ -z "${RBDONE:-}" ] && rebuild_commit; $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta > $OUT/o/$n.put.out; echo "$v put=$(cut -c1-3 $OUT/o/$n.put.out)" >> $OUT/o/$n.vlog
     if [ $P2F = 1 ] && [ $co = 0 ] && [ ! -f $OUT/o/$n.p2hrefused ]; then i=0; while [ ! -f $OUT/o/$n.linready ] && [ $i -lt 3000 ]; do sleep 0.02; i=$((i+1)); done
       nice -n 19 python3 $H/p2f_lineage.py $n $OUT/o/$n.linsnap $CCACHE/p2f/$n $X/$n.metta $IMG $FEC $OUT/o/$n.coldplain.out >> $OUT/o/$n.vlog 2>&1
       [ $PH = 1 ] && p2h_declid $CCACHE/$(cat $OUT/o/$n.key)/decl.json > $CCACHE/p2f/$n.declid; fi
@@ -101,8 +106,23 @@ vcommit() { # background (bg) or next-request (next) verification of $n: printed
     k=$(cat $OUT/o/$n.key); [ -d $CCACHE/$k ] && mv $CCACHE/$k $CCACHE/$k.dropped-$(date +%s)
     for a in replay route skel load; do [ -f $X/acc_$n.$a.metta ] && mv $X/acc_$n.$a.metta $OUT/o/$n.dropped.$a.metta; done
     [ $P2F = 1 ] && [ -f $OUT/o/$n.rcap.pid ] && { kill $(cat $OUT/o/$n.rcap.pid) 2>/dev/null; echo "REBUILD $n result=killed (verification DIFF)" >> $OUT/o/$n.vlog; }
-    echo "$v DROPPED replay+key KEEP until next version" >> $OUT/o/$n.vlog; echo "!!! VERIFY_MISMATCH $n: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer" >&2
-  fi; }
+    echo "$v DROPPED replay+key KEEP until next version" >> $OUT/o/$n.vlog
+    case $vrc in 9|10) ;; *) echo "!!! VERIFY_MISMATCH $n: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer" >&2;; esac
+  fi; RBDONE=; }
+p3a_cert() { # p3a: emit cert.json into the cache entry (p3a_emit.py, kernel witness via t_cert), then replay it (p3a_replay.py,
+  # stdlib only, no kernel or exporter code) in the router context: the entry's files, the registry, override, tv library,
+  # the replay file (residual) and the printed output. 0 = ACCEPT. Logs P3A_CERT (and P3A_CERT_REJECT reason) to the vlog.
+  K=$CCACHE/$(cat $OUT/o/$n.key); CAPF=$OUT/o/$n.capture.out
+  if [ -f $OUT/o/$n.rbmode ]; then CAPF=$OUT/o/$n.synth.out; grep -q "^REBUILD $n result=ok" $OUT/o/$n.vlog 2>/dev/null && CAPF=$OUT/o/$n.rcap.out; fi
+  s=$(now); pe=$(nice -n 19 python3 $CERTD/p3a_emit.py --tcert $P3A_TCERT --registry $REG --override $X/$n.decl --tvlib $TV --entry $K --program $X/$n.metta --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out --capture $CAPF --qprefix $X/acc_$n --name $n --answers native --out $K/cert.json 2>&1 | tail -1); per=0; te=$(ms $s)
+  inlist $n "${P3A_FORCE_BADCERT:-}" && echo "FORCED_BADCERT $n $(python3 $CERTD/p3a_corrupt.py $K/cert.json)" >> $OUT/o/$n.vlog   # test only
+  s=$(now); pr=$(nice -n 19 python3 $CERTD/p3a_replay.py $K/cert.json --entry $K --registry $REG --override $X/$n.decl --tvlib $TV --replay $X/acc_$n.replay.metta --served-out $OUT/o/$n.cold.out 2>&1 | tail -1); tr=$(ms $s); prr=1; case "$pr" in "P3A_REPLAY ACCEPT "*) prr=0;; esac
+  cp $K/cert.json $OUT/o/$n.cert.json 2>/dev/null
+  case "$pe" in "P3A_EMIT ok"*) ;; *) per=1;; esac
+  echo "P3A_CERT $n emit=$([ $per = 0 ] && echo ok || echo FAIL) replay=$(echo "$pr" | cut -d' ' -f2) emit_wall_ms=$te replay_wall_ms=$tr | $pe | $pr" >> $OUT/o/$n.vlog
+  if [ $per = 0 ] && [ $prr = 0 ]; then return 0; fi
+  if [ $per != 0 ]; then echo "emit failed: $pe" > $OUT/o/$n.p3a.why; else echo "$pr" | sed 's/^P3A_REPLAY //' > $OUT/o/$n.p3a.why; fi
+  echo "P3A_CERT_REJECT $n $(cat $OUT/o/$n.p3a.why)" >> $OUT/o/$n.vlog; return 1; }
 rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the rebuilt capture's replay replaces the synthesized one
   if [ "$(cat $OUT/o/$n.rbmode)" = rebuild ]; then i=0; while [ ! -f $OUT/o/$n.rcap.rcms ] && [ $i -lt $(( (TMO + 120) * 50 )) ]; do sleep 0.02; i=$((i+1)); done
     set -- $(cat $OUT/o/$n.rcap.rcms 2>/dev/null || echo "- -"); rrc=$1; rms=$2; why=""; mkrc=-
@@ -233,12 +253,13 @@ for n in "$@"; do
     rbl=$(grep '^REBUILD ' $OUT/o/$n.vlog 2>/dev/null | tail -1); pul=$(grep '^PUTREPLAY ' $OUT/o/$n.vlog 2>/dev/null | tail -1); gil=$(grep '^GENINC ' $OUT/o/$n.geninc.err 2>/dev/null | tail -1)
     p2gf=" p2g_rebuild=$(echo "$rbl" | sed -n 's/.* result=\([^ ]*\).*/\1/p') p2g_rebuild_ms=$(echo "$rbl" | sed -n 's/.* capture_ms=\([^ ]*\).*/\1/p') p2g_put_src=$(echo "$pul" | sed -n 's/.* src=\([^ ]*\).*/\1/p') p2g_capexp=$([ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.capexp.out $OUT/o/$n.cold.out && echo eq_printed || echo other; } || echo none) gen_inc=$(echo "$gil" | sed -n 's/.* mode=\([^ ]*\).*/\1/p')"
     [ $PH = 1 ] && p2gf="$p2gf p2h_load=$p2hr p2h_load_us=$p2hus p2h_verify=$(sed -n 's/^P2H_VERIFY \([A-Z]*\).*/\1/p' $OUT/o/$n.vlog 2>/dev/null | tail -1)"
+    [ $P3 = 1 ] && p2gf="$p2gf p3a_cert=$(sed -n 's/^P3A_CERT [^ ]* emit=\([a-zA-Z]*\) replay=\([A-Z_]*\).*/\1:\2/p' $OUT/o/$n.vlog 2>/dev/null | tail -1) p3a_emit_ms=$(sed -n 's/^P3A_CERT .* emit_wall_ms=\([0-9]*\).*/\1/p' $OUT/o/$n.vlog 2>/dev/null | tail -1) p3a_replay_ms=$(sed -n 's/^P3A_CERT .* replay_wall_ms=\([0-9]*\).*/\1/p' $OUT/o/$n.vlog 2>/dev/null | tail -1)"
     if [ "${P2G_GENINC_CHECK:-0}" = 1 ] && [ $GI = 1 ] && [ $co = 0 ]; then   # untimed: full gen_lazy.py vs gen_lazy_inc.py, every output file
       R=$OUT/o/$n.geninc.ref; rm -rf $R; mkdir -p $R; env P2D_IMG=$IMG python3 $SC1/lazy/gen_lazy.py $X/$n.metta $OUT/o/$n.geninc.dag $OUT/o/$n.geninc.map $OUT/o/$n.proto2.out $R/acc_$n > $R/gen.log 2>&1
       # (hard links taken at the miss: a verification DIFF moves the cache entry aside before this untimed check runs)
       gid=$(python3 $H/p2g_geninc_cmp.py $R/acc_$n $X/acc_$n - - $OUT/o/$n.geninc.dag=$DAG $OUT/o/$n.geninc.map=$MAP); rm -f $OUT/o/$n.geninc.dag $OUT/o/$n.geninc.map; echo "GENINC_IDENTITY $n $gid" | tee -a $OUT/log.txt; p2gf="$p2gf geninc_identity=${gid%% *}"; rm -rf $R; fi
   fi
-  if [ $VERIFY != par ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi
+  if [ $VERIFY != par ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && { if grep -q '^P3A_CERT_REJECT ' $OUT/o/$n.vlog; then loud "P3A_CERT_REJECT $n certificate rejected by the replayer; replay and key DROPPED; KEEP $n until its next version"; else loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi; }; fi
   echo "COLD $n chainer_only=$co verify=$VERIFY p2f=$p2f p2f_why=$why_p2f fe_ms=$t_fe synth_ms=$t_syn answer_run_ms=$t_ans answer_rc=$ans_rc synth=$(echo "$syn" | tr -d ' ') key_miss_ms=$t_key key_sig_inner_ms=$sig_c cexport_inner_ms=$exp_c proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk mkreplay_rc=$mk_rc plain_cold_ms=$pl_ms plain_cold_rc=$pl_rc plain_wait_ms=$t_wait gate_ms=$t_gate put_ms=$t_put cold_wall_ms=$t_cold fg_cpu_ms=$fg_cpu bg_cpu_ms=$bg_cpu verify_done_ms=$vdone verify_state=$(cat $VST/$n) harness_bgwait_ms=$t_bgwait$p2gf" | tee -a $OUT/log.txt
   # evidence only (untimed): the C export equals the python export_kb3.py export
   r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt $([ $PH = 1 ] && echo "--decl $REG --require ordered-stream")); set -- $r

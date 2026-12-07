@@ -1,0 +1,5 @@
+bare python3 -c pass                                                   median 9.5 ms (min 8.8)
+replayer imports (hashlib json os struct sys time)                     median 18.8 ms (min 17.2)
+emitter imports (sys os json hashlib re subprocess time)               median 22.1 ms (min 19.9)
+replayer: print usage (start + compile/load the module, no work)       median 24.7 ms (min 24.4)
+emitter: print usage                                                   median 25.3 ms (min 22.1)

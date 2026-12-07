@@ -1,0 +1,15 @@
+post start 2026-12-07T19:06:23Z head=39aef57 dirty=0
+served_certs rc=1 P3A_SERVED ids=56 ok=51 fail=5 certified_answers=58 packs_replayed=29 packs_accepted=29
+w4 program sha256 45a0711ab32ba365
+w134 rc=0 P3A_W134 total=38 accepted_bit_exact=38
+brag rc=0 P3A_BRAG answers=6 accepted_bit_exact=6
+seeds list: 62 certificates
+seeds rc=0 SEED_VERDICT PASS
+standalone fold_perm: 0 FOLD_ORDER of 10
+empty_pack rc=0
+census rc=1 CENSUS packs=112 pass=111 fail=1 (contract=ordered-stream=108 m1=4 pln-sigcache=53 pln-tcc=55 scope=any=1 scope=closed=102 scope=vacuous=5 weight=counting=108 with_folds=22 with_trace_fitted_fold=10) dropped_entries=0 -> NOT 100%
+independence rc=1
+vs: VS_SUMMARY workloads=52 with_chainer_time=52 Vs_le_chainer=52 Vs_gt_chainer=0 sum_Vs_ms=1336 sum_chainer_ms=177990 sum_ratio=0.0075 max_ratio=0.2660
+answerpath rc=0 PAIRED_DIFF (P3A on - off) cold_wall_ms median=8 min=-129 max=348 ; warm_lookup_us median=43 min=-115 max=183
+profile rc=0 TOTAL over 61 entries (sums of medians, ms): emit+replay wall 3213.1; two interpreter starts 1105.6 (34%); emit_tcert 0.0 (0%); emit_build 0.0 (0%); emit_write_hash 0.0 (0%); replay_load 0.0 (0%); replay_selfhash 0.0 (0%); replay_sig_deps 0.0 (0%); replay_rules_scope 0.0 (0%); replay_dag_order 0.0 (
+POST_DONE

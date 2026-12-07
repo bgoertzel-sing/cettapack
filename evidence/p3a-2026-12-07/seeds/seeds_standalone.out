@@ -1,0 +1,10 @@
+fold_perm_00 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=3 nodes=159 ms=2.7
+fold_perm_01 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=3 nodes=29 ms=0.8
+fold_perm_02 op=R permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=2 nodes=12 ms=0.5
+fold_perm_03 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=1 nodes=15 ms=0.5
+fold_perm_04 op=B permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=4 nodes=22 ms=0.7
+fold_perm_05 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=5 nodes=14 ms=0.6
+fold_perm_06 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=4 nodes=22 ms=0.7
+fold_perm_07 op=A permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=1 nodes=16 ms=0.6
+fold_perm_08 op=R permuted_value=identical standalone: P3A_REPLAY ACCEPT_STANDALONE answers=1 nodes=6 ms=0.4
+fold_perm_09 op=A permuted_value=differs standalone: P3A_REPLAY REJECT reason=TV_MISMATCH where=answer_q0/0_node_49 detail=recomputed_(0x1.0000000000000p+0_0x1.30fef85ec60e0p-3),_certified_['0x1.0000000000000p+0',
