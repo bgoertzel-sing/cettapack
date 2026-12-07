@@ -1,0 +1,3 @@
+contract observation:full-closure-tv
+eps_s 0x1p-13
+eps_c 0x1p-7

@@ -1,0 +1,2 @@
+!!! CKD_TIMEOUT emit e2e_direct: no answer from the long-lived checker after 2 s; a fresh process runs
+!!! CKD_TIMEOUT replay e2e_direct: no answer from the long-lived checker after 2 s; a fresh process runs

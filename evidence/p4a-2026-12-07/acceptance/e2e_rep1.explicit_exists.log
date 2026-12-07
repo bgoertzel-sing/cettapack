@@ -1,0 +1,25 @@
+PENDINGPROBE e2e_explicit_exists verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+PROBE e2e_explicit_exists i=0 order=plain,replay plain_ms=2456 replay_ms=2218 key_ms=1 sigst=HIT gate=PASS
+COSTDEC e2e_explicit_exists after=probe0 MORE n=1 median=1.107 lcb=1.079 ucb=1.135 from=probation why=n<nmin
+PROBE e2e_explicit_exists i=1 order=replay,plain plain_ms=2802 replay_ms=2453 key_ms=2 sigst=HIT gate=PASS
+COSTDEC e2e_explicit_exists after=probe1 MORE n=2 median=1.124 lcb=1.079 ucb=1.169 from=probation why=n<nmin
+PROBE e2e_explicit_exists i=2 order=plain,replay plain_ms=2550 replay_ms=2190 key_ms=1 sigst=HIT gate=PASS
+COSTDEC e2e_explicit_exists after=probe2 ROUTE n=3 median=1.141 lcb=1.093 ucb=1.190 from=probation why=lcb>=1+H
+e2e_explicit_exists plain r1 rc=0 ms=2394 sig_ms=0 lines=80 sigst=-
+e2e_explicit_exists replay r1 rc=0 ms=3326 sig_ms=1 lines=80 sigst=HIT
+e2e_explicit_exists route r1 rc=0 ms=2921 sig_ms=0 lines=41 sigst=-
+e2e_explicit_exists skel r1 rc=0 ms=2585 sig_ms=0 lines=80 sigst=-
+e2e_explicit_exists load r1 rc=0 ms=2648 sig_ms=0 lines=81 sigst=-
+COSTDEC e2e_explicit_exists after=r1 ROUTE n=4 median=1.124 lcb=0.861 ucb=1.388 from=route why=median>=1_stay
+e2e_explicit_exists load r2 rc=0 ms=3472 sig_ms=0 lines=81 sigst=-
+e2e_explicit_exists skel r2 rc=0 ms=3021 sig_ms=0 lines=80 sigst=-
+e2e_explicit_exists route r2 rc=0 ms=2619 sig_ms=0 lines=41 sigst=-
+e2e_explicit_exists replay r2 rc=0 ms=2754 sig_ms=2 lines=80 sigst=HIT
+e2e_explicit_exists plain r2 rc=0 ms=2815 sig_ms=0 lines=80 sigst=-
+COSTDEC e2e_explicit_exists after=r2 ROUTE n=5 median=1.107 lcb=0.903 ucb=1.311 from=route why=median>=1_stay
+e2e_explicit_exists plain r3 rc=0 ms=2437 sig_ms=0 lines=80 sigst=-
+e2e_explicit_exists replay r3 rc=0 ms=2881 sig_ms=2 lines=80 sigst=HIT
+e2e_explicit_exists route r3 rc=0 ms=2633 sig_ms=0 lines=41 sigst=-
+e2e_explicit_exists skel r3 rc=0 ms=2465 sig_ms=0 lines=80 sigst=-
+e2e_explicit_exists load r3 rc=0 ms=2343 sig_ms=0 lines=81 sigst=-
+COSTDEC e2e_explicit_exists after=r3 ROUTE n=6 median=1.064 lcb=0.880 ucb=1.248 from=route why=median>=1_stay

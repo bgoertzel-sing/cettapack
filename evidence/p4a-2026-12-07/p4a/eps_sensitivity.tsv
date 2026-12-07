@@ -1,0 +1,6 @@
+eps_s	eps_c	interval	exact	no_proof	pruned_nodes	max_width_s	max_width_c
+0x1p-16	0x1p-10	0	12	2	0	0	0
+0x1p-13	0x1p-7	3	9	2	6	0.0001	0.00463
+0x1p-10	0x1p-6	3	9	2	3	0.0001	0.0126
+0x1p-8	0x1p-4	3	9	2	3	0.0001	0.0126
+0x1p-6	0x1p-3	3	9	2	3	0.0001	0.0126

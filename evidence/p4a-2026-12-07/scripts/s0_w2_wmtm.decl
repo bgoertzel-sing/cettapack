@@ -1,0 +1,4 @@
+# p4a: opt-in observation contract for w2 (order item 1): a certified interval containing the full-closure TV
+contract observation:full-closure-interval
+eps_s 0x1p-13
+eps_c 0x1p-7

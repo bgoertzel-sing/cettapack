@@ -1,0 +1,1 @@
+P4A_VERIFY s0_w2_wmtm ACCEPT contract=observation:full-closure-interval | P3A_EMIT ok answers=14 nodes=202 empty_roots=2 ms=17.1 metric=p4a-iv-1 | P3A_REPLAY ACCEPT answers=14 nodes=202 covered=14 ms=264.0

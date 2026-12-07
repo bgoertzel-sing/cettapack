@@ -1,0 +1,1592 @@
+{
+ "copy": {
+  "cettapack_pln.c (in-process kernel)": {
+   "by_class": {
+    "format": 0,
+    "metta": 0,
+    "other": 0,
+    "python": 0
+   },
+   "jaccard": 0.0,
+   "other": [],
+   "other_tokens": 2790,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 0,
+   "shared_lines": [],
+   "shingles": []
+  },
+  "cettapack_tvf3.h (in-process kernel)": {
+   "by_class": {
+    "format": 0,
+    "metta": 41,
+    "other": 4,
+    "python": 0
+   },
+   "jaccard": 0.00347,
+   "other": [
+    "( bsa - bsn ) * ( bsa",
+    "- bsn ) * ( bsa - bsn",
+    "bsa - bsn ) * ( bsa -",
+    "bsn ) * ( bsa - bsn )"
+   ],
+   "other_tokens": 1556,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 45,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "metta",
+     "( ( ( d2 * d2 ) *"
+    ],
+    [
+     "metta",
+     "( ( sa + sb ) - 1.0"
+    ],
+    [
+     "metta",
+     "( 0.0 , ( ( sa + sb"
+    ],
+    [
+     "metta",
+     "( 1.0 , ( sb - ( sa"
+    ],
+    [
+     "metta",
+     "( 1.0 - cs ) ) / ("
+    ],
+    [
+     "other",
+     "( bsa - bsn ) * ( bsa"
+    ],
+    [
+     "metta",
+     "( cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "( p * sa ) / ( q"
+    ],
+    [
+     "metta",
+     "( s2 * s2 ) ) + ("
+    ],
+    [
+     "metta",
+     "( sa + sb ) - 1.0 )"
+    ],
+    [
+     "metta",
+     ") ) + ( ( s1 * s1"
+    ],
+    [
+     "metta",
+     ") ) / ( 1.0 - sa )"
+    ],
+    [
+     "metta",
+     ") + ( ( ( ( 1.0 -"
+    ],
+    [
+     "metta",
+     ") + ( ( ( d2 * d2"
+    ],
+    [
+     "metta",
+     ") + ( ( d3 * d3 )"
+    ],
+    [
+     "metta",
+     ") + ( ( s1 * s1 )"
+    ],
+    [
+     "metta",
+     ") / ( 1.0 - sa ) )"
+    ],
+    [
+     "metta",
+     "* ( 1.0 - cs ) ) /"
+    ],
+    [
+     "metta",
+     "* ( s2 * s2 ) ) +"
+    ],
+    [
+     "metta",
+     "* s2 ) ) + ( ( s1"
+    ],
+    [
+     "metta",
+     "* sa ) / ( q * q"
+    ],
+    [
+     "metta",
+     "+ ( ( ( d2 * d2 )"
+    ],
+    [
+     "metta",
+     "+ ( ( d3 * d3 ) *"
+    ],
+    [
+     "metta",
+     "+ ( ( s1 * s1 ) *"
+    ],
+    [
+     "metta",
+     "+ sb ) - 1.0 ) / sa"
+    ],
+    [
+     "metta",
+     ", ( ( sa + sb ) -"
+    ],
+    [
+     "other",
+     "- bsn ) * ( bsa - bsn"
+    ],
+    [
+     "metta",
+     "/ ( 1.0 - sa ) ) )"
+    ],
+    [
+     "metta",
+     "0.0 , ( ( sa + sb )"
+    ],
+    [
+     "metta",
+     "1.0 , ( sb - ( sa *"
+    ],
+    [
+     "metta",
+     "= ( p * sa ) / ("
+    ],
+    [
+     "metta",
+     "= cs * ( 1.0 - cs )"
+    ],
+    [
+     "other",
+     "bsa - bsn ) * ( bsa -"
+    ],
+    [
+     "other",
+     "bsn ) * ( bsa - bsn )"
+    ],
+    [
+     "metta",
+     "cs * ( 1.0 - cs ) )"
+    ],
+    [
+     "metta",
+     "d3 = ( p * sa ) /"
+    ],
+    [
+     "metta",
+     "maxvar = cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "p * sa ) / ( q *"
+    ],
+    [
+     "metta",
+     "return ( ( d1 * d1 ) *"
+    ],
+    [
+     "metta",
+     "return ( cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "s2 ) ) + ( ( s1 *"
+    ],
+    [
+     "metta",
+     "s2 * s2 ) ) + ( ("
+    ],
+    [
+     "metta",
+     "sa ) / ( q * q )"
+    ],
+    [
+     "metta",
+     "sa + sb ) - 1.0 ) /"
+    ],
+    [
+     "metta",
+     "sb ) - 1.0 ) / sa )"
+    ]
+   ]
+  },
+  "cpx_cache.c": {
+   "by_class": {
+    "format": 0,
+    "metta": 0,
+    "other": 0,
+    "python": 0
+   },
+   "jaccard": 0.0,
+   "other": [],
+   "other_tokens": 11019,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 0,
+   "shared_lines": [],
+   "shingles": []
+  },
+  "cpx_exp.c": {
+   "by_class": {
+    "format": 0,
+    "metta": 45,
+    "other": 4,
+    "python": 0
+   },
+   "jaccard": 0.00109,
+   "other": [
+    "( bsa - bsn ) * ( bsa",
+    "- bsn ) * ( bsa - bsn",
+    "bsa - bsn ) * ( bsa -",
+    "bsn ) * ( bsa - bsn )"
+   ],
+   "other_tokens": 41675,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 49,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "metta",
+     "( ( ( d2 * d2 ) *"
+    ],
+    [
+     "metta",
+     "( ( sa + sb ) - 1.0"
+    ],
+    [
+     "metta",
+     "( 0.0 , ( ( sa + sb"
+    ],
+    [
+     "metta",
+     "( 1.0 - cs ) ) / ("
+    ],
+    [
+     "other",
+     "( bsa - bsn ) * ( bsa"
+    ],
+    [
+     "metta",
+     "( cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "( p * sa ) / ( q"
+    ],
+    [
+     "metta",
+     "( s2 * s2 ) ) + ("
+    ],
+    [
+     "metta",
+     "( sa + sb ) - 1.0 )"
+    ],
+    [
+     "metta",
+     ") ) + ( ( s1 * s1"
+    ],
+    [
+     "metta",
+     ") ) / c , c / ("
+    ],
+    [
+     "metta",
+     ") + ( ( ( ( 1.0 -"
+    ],
+    [
+     "metta",
+     ") + ( ( ( d2 * d2"
+    ],
+    [
+     "metta",
+     ") + ( ( d3 * d3 )"
+    ],
+    [
+     "metta",
+     ") + ( ( s1 * s1 )"
+    ],
+    [
+     "metta",
+     ") / c , c / ( c"
+    ],
+    [
+     "metta",
+     "* ( 1.0 - cs ) ) /"
+    ],
+    [
+     "metta",
+     "* ( s2 * s2 ) ) +"
+    ],
+    [
+     "metta",
+     "* s2 ) ) + ( ( s1"
+    ],
+    [
+     "metta",
+     "* sa ) / ( q * q"
+    ],
+    [
+     "metta",
+     "+ ( ( ( d2 * d2 )"
+    ],
+    [
+     "metta",
+     "+ ( ( d3 * d3 ) *"
+    ],
+    [
+     "metta",
+     "+ ( ( s1 * s1 ) *"
+    ],
+    [
+     "metta",
+     "+ sb ) - 1.0 ) / sa"
+    ],
+    [
+     "metta",
+     ", ( ( sa + sb ) -"
+    ],
+    [
+     "metta",
+     ", STR , STR , STR , STR"
+    ],
+    [
+     "metta",
+     ", c / ( c + 800 )"
+    ],
+    [
+     "other",
+     "- bsn ) * ( bsa - bsn"
+    ],
+    [
+     "metta",
+     "/ c , c / ( c +"
+    ],
+    [
+     "metta",
+     "0 ] , v [ 1 ] )"
+    ],
+    [
+     "metta",
+     "0.0 , ( ( sa + sb )"
+    ],
+    [
+     "metta",
+     "= ( p * sa ) / ("
+    ],
+    [
+     "metta",
+     "= cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR ,"
+    ],
+    [
+     "metta",
+     "[ 0 ] , v [ 1 ]"
+    ],
+    [
+     "other",
+     "bsa - bsn ) * ( bsa -"
+    ],
+    [
+     "other",
+     "bsn ) * ( bsa - bsn )"
+    ],
+    [
+     "metta",
+     "c , c / ( c + 800"
+    ],
+    [
+     "metta",
+     "cs * ( 1.0 - cs ) )"
+    ],
+    [
+     "metta",
+     "d3 = ( p * sa ) /"
+    ],
+    [
+     "metta",
+     "maxvar = cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "p * sa ) / ( q *"
+    ],
+    [
+     "metta",
+     "return ( ( d1 * d1 ) *"
+    ],
+    [
+     "metta",
+     "return ( cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "s2 ) ) + ( ( s1 *"
+    ],
+    [
+     "metta",
+     "s2 * s2 ) ) + ( ("
+    ],
+    [
+     "metta",
+     "sa ) / ( q * q )"
+    ],
+    [
+     "metta",
+     "sa + sb ) - 1.0 ) /"
+    ],
+    [
+     "metta",
+     "sb ) - 1.0 ) / sa )"
+    ]
+   ]
+  },
+  "export_kb3.py": {
+   "by_class": {
+    "format": 4,
+    "metta": 85,
+    "other": 9,
+    "python": 19
+   },
+   "jaccard": 0.00443,
+   "other": [
+    "( bsa - bsn ) * ( bsa",
+    ", r [ 2 ] ) ) ,",
+    "- bsn ) * ( bsa - bsn",
+    "0 ] , x [ 1 ] )",
+    "[ 0 ] , x [ 1 ]",
+    "] , r [ 2 ] ) )",
+    "] , x [ 1 ] ) )",
+    "bsa - bsn ) * ( bsa -",
+    "bsn ) * ( bsa - bsn )"
+   ],
+   "other_tokens": 17605,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 117,
+   "shared_lines": [
+    "from fractions import Fraction"
+   ],
+   "shingles": [
+    [
+     "metta",
+     "( ( ( d2 * d2 ) *"
+    ],
+    [
+     "metta",
+     "( ( 0.0 , 0.0 ) , ("
+    ],
+    [
+     "metta",
+     "( ( sa + sb ) - 1.0"
+    ],
+    [
+     "metta",
+     "( 0.0 , ( ( sa + sb"
+    ],
+    [
+     "metta",
+     "( 0.0 , 0.0 ) , ( 0.0"
+    ],
+    [
+     "metta",
+     "( 1.0 - cs ) ) / ("
+    ],
+    [
+     "python",
+     "( STR ) : sys . stderr ."
+    ],
+    [
+     "metta",
+     "( STR , STR , STR ) if"
+    ],
+    [
+     "metta",
+     "( STR , STR , STR , STR"
+    ],
+    [
+     "metta",
+     "( a [ 0 ] , a ["
+    ],
+    [
+     "other",
+     "( bsa - bsn ) * ( bsa"
+    ],
+    [
+     "metta",
+     "( cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "( p * sa ) / ( q"
+    ],
+    [
+     "metta",
+     "( p [ 0 ] , p ["
+    ],
+    [
+     "metta",
+     "( s , c ) : cs ="
+    ],
+    [
+     "metta",
+     "( s2 * s2 ) ) + ("
+    ],
+    [
+     "metta",
+     "( sa + sb ) - 1.0 )"
+    ],
+    [
+     "metta",
+     "( sa , sb , sab ) :"
+    ],
+    [
+     "metta",
+     ") ) + ( ( s1 * s1"
+    ],
+    [
+     "metta",
+     ") ) / c , c / ("
+    ],
+    [
+     "metta",
+     ") + ( ( ( ( 1.0 -"
+    ],
+    [
+     "metta",
+     ") + ( ( ( d2 * d2"
+    ],
+    [
+     "metta",
+     ") + ( ( d3 * d3 )"
+    ],
+    [
+     "metta",
+     ") + ( ( s1 * s1 )"
+    ],
+    [
+     "metta",
+     ") , ( 0.0 , 0.0 ) )"
+    ],
+    [
+     "metta",
+     ") / c , c / ( c"
+    ],
+    [
+     "python",
+     ") : sys . stderr . write ("
+    ],
+    [
+     "metta",
+     "* ( 1.0 - cs ) ) /"
+    ],
+    [
+     "metta",
+     "* ( s2 * s2 ) ) +"
+    ],
+    [
+     "metta",
+     "* 800 ) / ( 1 - min"
+    ],
+    [
+     "metta",
+     "* s2 ) ) + ( ( s1"
+    ],
+    [
+     "metta",
+     "* sa ) / ( q * q"
+    ],
+    [
+     "metta",
+     "+ ( ( ( d2 * d2 )"
+    ],
+    [
+     "metta",
+     "+ ( ( d3 * d3 ) *"
+    ],
+    [
+     "metta",
+     "+ ( ( s1 * s1 ) *"
+    ],
+    [
+     "metta",
+     "+ sb ) - 1.0 ) / sa"
+    ],
+    [
+     "metta",
+     ", ( ( sa + sb ) -"
+    ],
+    [
+     "metta",
+     ", 0.0 ) , ( 0.0 , 0.0"
+    ],
+    [
+     "metta",
+     ", STR : 0 , STR : 0"
+    ],
+    [
+     "metta",
+     ", STR : STR , STR : STR"
+    ],
+    [
+     "python",
+     ", [ ] ) . append ( ("
+    ],
+    [
+     "metta",
+     ", c / ( c + 800 )"
+    ],
+    [
+     "other",
+     ", r [ 2 ] ) ) ,"
+    ],
+    [
+     "metta",
+     ", sab ) : if sa <= 0.0"
+    ],
+    [
+     "metta",
+     ", sb , sab ) : if sa"
+    ],
+    [
+     "format",
+     "- 1 ] . append ( t )"
+    ],
+    [
+     "other",
+     "- bsn ) * ( bsa - bsn"
+    ],
+    [
+     "python",
+     ". environ . get ( STR ) :"
+    ],
+    [
+     "python",
+     ". get ( STR ) : sys ."
+    ],
+    [
+     "python",
+     ". get ( STR , ( ) )"
+    ],
+    [
+     "python",
+     ". get ( STR , STR ) )"
+    ],
+    [
+     "python",
+     ". stderr . write ( STR % ("
+    ],
+    [
+     "metta",
+     "/ c , c / ( c +"
+    ],
+    [
+     "metta",
+     "0 , STR : 0 , STR :"
+    ],
+    [
+     "metta",
+     "0 ] , p [ 1 ] )"
+    ],
+    [
+     "other",
+     "0 ] , x [ 1 ] )"
+    ],
+    [
+     "format",
+     "0 ] if op == STR : return"
+    ],
+    [
+     "metta",
+     "0.0 ) , ( 0.0 , 0.0 )"
+    ],
+    [
+     "metta",
+     "0.0 , ( ( sa + sb )"
+    ],
+    [
+     "metta",
+     "0.0 , 0.0 ) , ( 0.0 ,"
+    ],
+    [
+     "metta",
+     "1 ] , a [ 1 ] )"
+    ],
+    [
+     "metta",
+     "1.0 : return ( 0.0 , 0.0 )"
+    ],
+    [
+     "metta",
+     "800 ) / ( 1 - min ("
+    ],
+    [
+     "metta",
+     ": 0 , STR : 0 , STR"
+    ],
+    [
+     "python",
+     ": 0 , STR : 0 } def"
+    ],
+    [
+     "metta",
+     ": STR , STR : STR , STR"
+    ],
+    [
+     "python",
+     ": sys . stderr . write ( STR"
+    ],
+    [
+     "metta",
+     "= ( p * sa ) / ("
+    ],
+    [
+     "metta",
+     "= cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "= { STR : 0 , STR :"
+    ],
+    [
+     "metta",
+     "= { STR : STR , STR :"
+    ],
+    [
+     "metta",
+     ">= 1.0 : return ( 0.0 , 0.0"
+    ],
+    [
+     "python",
+     "STR ) : sys . stderr . write"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR )"
+    ],
+    [
+     "metta",
+     "STR , STR : STR , STR :"
+    ],
+    [
+     "metta",
+     "STR : 0 , STR : 0 ,"
+    ],
+    [
+     "metta",
+     "STR : 0 , STR : 0 }"
+    ],
+    [
+     "metta",
+     "STR : STR , STR : STR ,"
+    ],
+    [
+     "metta",
+     "STR : STR , STR : STR }"
+    ],
+    [
+     "format",
+     "[ - 1 ] . append ( t"
+    ],
+    [
+     "metta",
+     "[ 0 ] , p [ 1 ]"
+    ],
+    [
+     "other",
+     "[ 0 ] , x [ 1 ]"
+    ],
+    [
+     "format",
+     "[ 0 ] if op == STR :"
+    ],
+    [
+     "metta",
+     "[ 1 ] , a [ 1 ]"
+    ],
+    [
+     "metta",
+     "[ 1 ] <= b [ 1 ]"
+    ],
+    [
+     "metta",
+     "] , a [ 1 ] ) )"
+    ],
+    [
+     "other",
+     "] , r [ 2 ] ) )"
+    ],
+    [
+     "other",
+     "] , x [ 1 ] ) )"
+    ],
+    [
+     "other",
+     "bsa - bsn ) * ( bsa -"
+    ],
+    [
+     "other",
+     "bsn ) * ( bsa - bsn )"
+    ],
+    [
+     "metta",
+     "c , c / ( c + 800"
+    ],
+    [
+     "metta",
+     "c / ( c + 800 ) )"
+    ],
+    [
+     "metta",
+     "cs * ( 1.0 - cs ) )"
+    ],
+    [
+     "metta",
+     "d3 = ( p * sa ) /"
+    ],
+    [
+     "python",
+     "environ . get ( STR ) : sys"
+    ],
+    [
+     "python",
+     "get ( STR ) : sys . stderr"
+    ],
+    [
+     "metta",
+     "if c <= 0.0 : return ( ("
+    ],
+    [
+     "python",
+     "if os . environ . get ( STR"
+    ],
+    [
+     "python",
+     "in ( STR , STR ) : if"
+    ],
+    [
+     "python",
+     "in seen : continue seen . add ("
+    ],
+    [
+     "metta",
+     "maxvar = cs * ( 1.0 - cs"
+    ],
+    [
+     "python",
+     "or { } ) . items ( )"
+    ],
+    [
+     "python",
+     "os . environ . get ( STR )"
+    ],
+    [
+     "metta",
+     "p * sa ) / ( q *"
+    ],
+    [
+     "metta",
+     "p [ 0 ] , p [ 1"
+    ],
+    [
+     "metta",
+     "return ( ( 0.0 , 0.0 ) ,"
+    ],
+    [
+     "metta",
+     "return ( ( d1 * d1 ) *"
+    ],
+    [
+     "metta",
+     "return ( cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "s2 ) ) + ( ( s1 *"
+    ],
+    [
+     "metta",
+     "s2 * s2 ) ) + ( ("
+    ],
+    [
+     "metta",
+     "sa ) / ( q * q )"
+    ],
+    [
+     "metta",
+     "sa + sb ) - 1.0 ) /"
+    ],
+    [
+     "metta",
+     "sa , sb , sab ) : if"
+    ],
+    [
+     "metta",
+     "sb ) - 1.0 ) / sa )"
+    ],
+    [
+     "metta",
+     "sb , sab ) : if sa <="
+    ],
+    [
+     "python",
+     "sys . stderr . write ( STR %"
+    ],
+    [
+     "metta",
+     "{ STR : STR , STR : STR"
+    ]
+   ]
+  },
+  "p2h_decl.py": {
+   "by_class": {
+    "format": 9,
+    "metta": 9,
+    "other": 7,
+    "python": 24
+   },
+   "jaccard": 0.00339,
+   "other": [
+    "( STR ) . lower ( ) .",
+    ") . lower ( ) . startswith (",
+    ". lower ( ) . startswith ( STR",
+    ". lstrip ( STR ) . lower (",
+    "STR ) . lower ( ) . startswith",
+    "lower ( ) . startswith ( STR )",
+    "lstrip ( STR ) . lower ( )"
+   ],
+   "other_tokens": 3373,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 49,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "python",
+     "( ) . startswith ( STR ) else"
+    ],
+    [
+     "other",
+     "( STR ) . lower ( ) ."
+    ],
+    [
+     "metta",
+     "( STR , 1 ) [ 0 ]"
+    ],
+    [
+     "metta",
+     "( STR , STR , STR , STR"
+    ],
+    [
+     "python",
+     "( STR , { } ) . get"
+    ],
+    [
+     "metta",
+     "( a [ 1 ] , a ["
+    ],
+    [
+     "other",
+     ") . lower ( ) . startswith ("
+    ],
+    [
+     "python",
+     ") . startswith ( STR ) else float"
+    ],
+    [
+     "metta",
+     ", STR , STR , STR ) :"
+    ],
+    [
+     "metta",
+     ", STR , STR , STR , STR"
+    ],
+    [
+     "python",
+     ", { } ) . get ( STR"
+    ],
+    [
+     "python",
+     ". get ( STR , STR ) )"
+    ],
+    [
+     "python",
+     ". get ( STR , STR ) if"
+    ],
+    [
+     "python",
+     ". get ( STR , { } )"
+    ],
+    [
+     "other",
+     ". lower ( ) . startswith ( STR"
+    ],
+    [
+     "other",
+     ". lstrip ( STR ) . lower ("
+    ],
+    [
+     "python",
+     ". path . exists ( path ) :"
+    ],
+    [
+     "python",
+     ". split ( STR , 1 ) ["
+    ],
+    [
+     "python",
+     ". startswith ( STR ) else float ("
+    ],
+    [
+     "format",
+     ": return STR return label . split ("
+    ],
+    [
+     "metta",
+     "= { STR : STR , STR :"
+    ],
+    [
+     "other",
+     "STR ) . lower ( ) . startswith"
+    ],
+    [
+     "metta",
+     "STR , STR , STR ) : if"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR )"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR ,"
+    ],
+    [
+     "python",
+     "STR , { } ) . get ("
+    ],
+    [
+     "python",
+     "STR ] . get ( STR , STR"
+    ],
+    [
+     "format",
+     "STR in label : return STR return label"
+    ],
+    [
+     "format",
+     "STR return label . split ( STR ,"
+    ],
+    [
+     "python",
+     "[ STR ] . get ( STR ,"
+    ],
+    [
+     "python",
+     "] . get ( STR , STR )"
+    ],
+    [
+     "python",
+     "get ( STR , STR ) ) )"
+    ],
+    [
+     "python",
+     "get ( STR , { } ) ."
+    ],
+    [
+     "format",
+     "if STR in label : return STR return"
+    ],
+    [
+     "python",
+     "in ( STR , STR ) : raise"
+    ],
+    [
+     "python",
+     "in ( STR , STR , STR ,"
+    ],
+    [
+     "format",
+     "in label : return STR return label ."
+    ],
+    [
+     "format",
+     "label . split ( STR , 1 )"
+    ],
+    [
+     "format",
+     "label : return STR return label . split"
+    ],
+    [
+     "other",
+     "lower ( ) . startswith ( STR )"
+    ],
+    [
+     "other",
+     "lstrip ( STR ) . lower ( )"
+    ],
+    [
+     "python",
+     "not in ( STR , STR ) :"
+    ],
+    [
+     "python",
+     "or not os . path . exists ("
+    ],
+    [
+     "python",
+     "os . environ . get ( STR )"
+    ],
+    [
+     "python",
+     "os . path . exists ( path )"
+    ],
+    [
+     "format",
+     "return STR return label . split ( STR"
+    ],
+    [
+     "format",
+     "return label . split ( STR , 1"
+    ],
+    [
+     "python",
+     "split ( STR , 1 ) [ 0"
+    ],
+    [
+     "python",
+     "{ } ) . get ( STR )"
+    ]
+   ]
+  },
+  "p4a_iv.h": {
+   "by_class": {
+    "format": 1,
+    "metta": 0,
+    "other": 0,
+    "python": 0
+   },
+   "jaccard": 8e-05,
+   "other": [],
+   "other_tokens": 1719,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 1,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "format",
+     "* ( k + 1 ) ) /"
+    ]
+   ]
+  },
+  "pln_kernel3.c": {
+   "by_class": {
+    "format": 0,
+    "metta": 0,
+    "other": 0,
+    "python": 0
+   },
+   "jaccard": 0.0,
+   "other": [],
+   "other_tokens": 2324,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 0,
+   "shared_lines": [],
+   "shingles": []
+  },
+  "pln_kernel4.c": {
+   "by_class": {
+    "format": 0,
+    "metta": 8,
+    "other": 2,
+    "python": 0
+   },
+   "jaccard": 0.0006,
+   "other": [
+    "( sh , sl ) , mws )",
+    "sh , sl ) , mws ) )"
+   ],
+   "other_tokens": 6831,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 10,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "other",
+     "( sh , sl ) , mws )"
+    ],
+    [
+     "metta",
+     "[ 0 ] , p [ 1 ]"
+    ],
+    [
+     "metta",
+     "[ 2 ] , p [ 3 ]"
+    ],
+    [
+     "metta",
+     "[ 4 ] , p [ 5 ]"
+    ],
+    [
+     "metta",
+     "[ 6 ] , p [ 7 ]"
+    ],
+    [
+     "metta",
+     "p [ 0 ] , p [ 1"
+    ],
+    [
+     "metta",
+     "p [ 2 ] , p [ 3"
+    ],
+    [
+     "metta",
+     "p [ 4 ] , p [ 5"
+    ],
+    [
+     "metta",
+     "p [ 6 ] , p [ 7"
+    ],
+    [
+     "other",
+     "sh , sl ) , mws ) )"
+    ]
+   ]
+  },
+  "sigcache.py": {
+   "by_class": {
+    "format": 2,
+    "metta": 4,
+    "other": 0,
+    "python": 5
+   },
+   "jaccard": 0.00084,
+   "other": [],
+   "other_tokens": 1780,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 11,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "python",
+     "( STR ) ) ) . encode ("
+    ],
+    [
+     "metta",
+     "( STR , STR , STR , STR"
+    ],
+    [
+     "python",
+     ") ) ) . encode ( ) )"
+    ],
+    [
+     "metta",
+     ", STR , STR , STR , STR"
+    ],
+    [
+     "format",
+     "- 1 ] . append ( t )"
+    ],
+    [
+     "python",
+     ". get ( STR ) or { }"
+    ],
+    [
+     "python",
+     "STR ) ) ) . encode ( )"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR )"
+    ],
+    [
+     "metta",
+     "STR , STR , STR , STR ,"
+    ],
+    [
+     "format",
+     "[ - 1 ] . append ( t"
+    ],
+    [
+     "python",
+     "in ( STR , STR , STR ,"
+    ]
+   ]
+  },
+  "tvf3.h": {
+   "by_class": {
+    "format": 0,
+    "metta": 41,
+    "other": 4,
+    "python": 0
+   },
+   "jaccard": 0.00347,
+   "other": [
+    "( bsa - bsn ) * ( bsa",
+    "- bsn ) * ( bsa - bsn",
+    "bsa - bsn ) * ( bsa -",
+    "bsn ) * ( bsa - bsn )"
+   ],
+   "other_tokens": 1556,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 45,
+   "shared_lines": [],
+   "shingles": [
+    [
+     "metta",
+     "( ( ( d2 * d2 ) *"
+    ],
+    [
+     "metta",
+     "( ( sa + sb ) - 1.0"
+    ],
+    [
+     "metta",
+     "( 0.0 , ( ( sa + sb"
+    ],
+    [
+     "metta",
+     "( 1.0 , ( sb - ( sa"
+    ],
+    [
+     "metta",
+     "( 1.0 - cs ) ) / ("
+    ],
+    [
+     "other",
+     "( bsa - bsn ) * ( bsa"
+    ],
+    [
+     "metta",
+     "( cs * ( 1.0 - cs )"
+    ],
+    [
+     "metta",
+     "( p * sa ) / ( q"
+    ],
+    [
+     "metta",
+     "( s2 * s2 ) ) + ("
+    ],
+    [
+     "metta",
+     "( sa + sb ) - 1.0 )"
+    ],
+    [
+     "metta",
+     ") ) + ( ( s1 * s1"
+    ],
+    [
+     "metta",
+     ") ) / ( 1.0 - sa )"
+    ],
+    [
+     "metta",
+     ") + ( ( ( ( 1.0 -"
+    ],
+    [
+     "metta",
+     ") + ( ( ( d2 * d2"
+    ],
+    [
+     "metta",
+     ") + ( ( d3 * d3 )"
+    ],
+    [
+     "metta",
+     ") + ( ( s1 * s1 )"
+    ],
+    [
+     "metta",
+     ") / ( 1.0 - sa ) )"
+    ],
+    [
+     "metta",
+     "* ( 1.0 - cs ) ) /"
+    ],
+    [
+     "metta",
+     "* ( s2 * s2 ) ) +"
+    ],
+    [
+     "metta",
+     "* s2 ) ) + ( ( s1"
+    ],
+    [
+     "metta",
+     "* sa ) / ( q * q"
+    ],
+    [
+     "metta",
+     "+ ( ( ( d2 * d2 )"
+    ],
+    [
+     "metta",
+     "+ ( ( d3 * d3 ) *"
+    ],
+    [
+     "metta",
+     "+ ( ( s1 * s1 ) *"
+    ],
+    [
+     "metta",
+     "+ sb ) - 1.0 ) / sa"
+    ],
+    [
+     "metta",
+     ", ( ( sa + sb ) -"
+    ],
+    [
+     "other",
+     "- bsn ) * ( bsa - bsn"
+    ],
+    [
+     "metta",
+     "/ ( 1.0 - sa ) ) )"
+    ],
+    [
+     "metta",
+     "0.0 , ( ( sa + sb )"
+    ],
+    [
+     "metta",
+     "1.0 , ( sb - ( sa *"
+    ],
+    [
+     "metta",
+     "= ( p * sa ) / ("
+    ],
+    [
+     "metta",
+     "= cs * ( 1.0 - cs )"
+    ],
+    [
+     "other",
+     "bsa - bsn ) * ( bsa -"
+    ],
+    [
+     "other",
+     "bsn ) * ( bsa - bsn )"
+    ],
+    [
+     "metta",
+     "cs * ( 1.0 - cs ) )"
+    ],
+    [
+     "metta",
+     "d3 = ( p * sa ) /"
+    ],
+    [
+     "metta",
+     "maxvar = cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "p * sa ) / ( q *"
+    ],
+    [
+     "metta",
+     "return ( ( d1 * d1 ) *"
+    ],
+    [
+     "metta",
+     "return ( cs * ( 1.0 - cs"
+    ],
+    [
+     "metta",
+     "s2 ) ) + ( ( s1 *"
+    ],
+    [
+     "metta",
+     "s2 * s2 ) ) + ( ("
+    ],
+    [
+     "metta",
+     "sa ) / ( q * q )"
+    ],
+    [
+     "metta",
+     "sa + sb ) - 1.0 ) /"
+    ],
+    [
+     "metta",
+     "sb ) - 1.0 ) / sa )"
+    ]
+   ]
+  },
+  "tvi3.h": {
+   "by_class": {
+    "format": 0,
+    "metta": 0,
+    "other": 0,
+    "python": 0
+   },
+   "jaccard": 0.0,
+   "other": [],
+   "other_tokens": 3233,
+   "replayer_tokens": 14025,
+   "shared_8shingles": 0,
+   "shared_lines": [],
+   "shingles": []
+  }
+ },
+ "imports": {
+  "dynamic_loading": [],
+  "modules": [
+   "fractions",
+   "hashlib",
+   "json",
+   "math",
+   "os",
+   "re",
+   "struct",
+   "sys",
+   "time"
+  ],
+  "non_stdlib": [],
+  "ok": true
+ },
+ "runtime": {
+  "compiled": [
+   "/home/openclaw/research-agent/projects/cettapack/wt/p4a/bench/sc1/cert/p3a_replay.py",
+   "<string>"
+  ],
+  "forbidden_paths": [],
+  "imported_modules": [
+   "_blake2",
+   "_decimal",
+   "_hashlib",
+   "_struct",
+   "_weakrefset",
+   "collections.abc",
+   "decimal",
+   "fractions",
+   "hashlib",
+   "math",
+   "numbers",
+   "pkgutil",
+   "struct",
+   "weakref"
+  ],
+  "module_files_outside_python": [],
+  "ok": true,
+  "opened": [
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/indep_s0_w2_wmtm/audit_events.json",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/decl.json",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/kb.dag",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/kb.map",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/manifest.json",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/p4a/s0_w2_wmtm.cert.json",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/img/examples/s0_w2_wmtm.decl",
+   "/home/openclaw/research-agent/projects/cettapack/scratch/p4a/img/tv_formulas.metta",
+   "/home/openclaw/research-agent/projects/cettapack/wt/p4a/bench/sc1/cert/p3a_replay.py",
+   "/home/openclaw/research-agent/projects/cettapack/wt/p4a/bench/sc1/contracts/registry.txt"
+  ],
+  "verdict_line": "P3A_REPLAY ACCEPT answers=14 nodes=202 covered=14 ms=303.1"
+ }
+}

@@ -1,0 +1,5 @@
+s0_w2_wmtm	contract observation:full-closure-interval;eps_s 0x1p-13;eps_c 0x1p-7;
+p4a_w2_exact	contract observation:full-closure-tv;
+p4a_w2_badeps	contract observation:full-closure-interval;eps_s 2;eps_c 0x1p-7;
+p4a_w2_epsexact	contract observation:full-closure-tv;eps_s 0x1p-13;eps_c 0x1p-7;
+p4a_w2_nodecl	
