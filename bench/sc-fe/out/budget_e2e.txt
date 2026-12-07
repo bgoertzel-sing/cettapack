@@ -1,0 +1,8 @@
+new check: FE not_covered reason=query_budget_change:existentialExampleKb:300->200 ms=0.320 base=[12,13) new=1 S=2078 Eb=2223 Ee=2223 kbs=existentialExampleKb
+new ledger: ROUTE sci_fub_er_b200 full rc=0 capture_rc=0 fe=full_query_budget_change:existentialExampleKb:300->200 answer_ms=110 total_ms=2784
+old check: FE covered reason=ok ms=0.275 base=[12,13) new=1 S=2078 Eb=2223 Ee=2223 kbs=existentialExampleKb
+old ledger: ROUTE sci_fub_er_b200 fe_fast rc=0 check_ms=0.307 rebuild_ms=2969 answer_ms=255 total_ms=3585
+old gate: {"prog": "sci_fub_er_b200.metta", "sha": "8613bac1007d443e", "lock_wait_ms": 0, "gate_ms": 3104, "gate_rc": 0, "mode": "replay_bytes", "agree": true}
+old ledger: FE-GATE sci_fub_er_b200.metta agree gate_ms=3104 at=2026-12-07T04:19:09Z fe_mismatch_total=0
+plain rc=0
+new route answer == plain chainer: yes
