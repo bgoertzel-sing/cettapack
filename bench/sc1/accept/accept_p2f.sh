@@ -24,6 +24,18 @@
 #   P2G_GENINC=1 (default with P2F_EDIT=1): gen_lazy_inc.py (incremental per form, memo CCACHE/p2f/NAME.genmemo) in place
 #           of gen_lazy.py; P2G_GENINC_CHECK=1 also runs the full gen_lazy.py after the answer (untimed) and logs
 #           GENINC_IDENTITY (every output file byte-identical, run prefix normalized).
+# p2h (t-2026-12-07-cettapack-sc-p2h-contracts), only with P2F_EDIT=1 and P2H_CONTRACT=1 (the default with P2F_EDIT=1;
+#   P2H_CONTRACT=0 or P2F_EDIT unset: nothing below changes anything):
+#   every key lookup passes --decl (bench/sc1/contracts/registry.txt; the program's override is examples/NAME.decl) and
+#           the router's context: --require ordered-stream --use closed (the whole-file gate is byte-identical output).
+#           The pack declaration (contract, per-rule/fold scope, weight domain, fold order) is part of the key and is
+#           checked at load inside t_cc; a pack that does not cover the context is REFUSED (P2H_REFUSED line), the file
+#           runs on the chainer (KEEP), and its output is the plain run's.
+#   mk_replay gets P2H_DECL (the entry's decl.json): contract-dependent answer comparison, dedup only in the Bool domain.
+#   vcommit (background): contracts/p2h_decl.py verify re-derives decl.json independently before put; a mismatch drops the
+#           replay and the key as a verification DIFF does (P2H_DECL_MISMATCH).
+#   the P2F path carries a lineage only when the declaration's contract, weight and inputs are unchanged (p2f_why=decl_changed).
+#   the untimed EXPORTCMP sigcache.py entry gets the declaration too (--decl).
 # The P2E description follows.
 # p2e (t-2026-12-07-cettapack-sc-p2e-verify-cost): the P2D router (accept_p2d.sh) with
 #   item 1  background cold verification (default P2E_COLD_VERIFY=bg; cos decision 2026-12-07),
@@ -66,6 +78,8 @@ cat $ROOT/bench/s2/inproc/search_dep.txt $ROOT/bench/s2/inproc/search_dep_s2.txt
 TM=/usr/bin/time
 P2F=${P2F_EDIT:-0}; FEC=${FE_CHECK:-}; [ $P2F = 1 ] && [ -z "$FEC" ] && { echo 'P2F_EDIT=1 needs FE_CHECK' >&2; exit 2; }
 RB=${P2G_REBUILD:-1}; GI=${P2G_GENINC:-1}; [ $P2F = 1 ] || { RB=0; GI=0; }
+PH=${P2H_CONTRACT:-1}; [ $P2F = 1 ] || PH=0; REG=$ROOT/bench/sc1/contracts/registry.txt   # p2h
+[ $PH = 1 ] && KEYOPT="$KEYOPT --decl $REG --require ordered-stream --use closed"
 now() { date +%s%N; }
 ms() { echo $(( ($(now)-$1)/1000000 )); }
 crun() { # crun TAG FILE -> rc ms into $OUT/o/TAG.{out,err}
@@ -76,9 +90,13 @@ cpums() { [ -s "$1" ] && awk '/^[0-9.]+ [0-9.]+$/ {t+=$1+$2} END {printf "%d", t
 loud() { echo "$*" | tee -a $OUT/log.txt; echo "!!! $*" >&2; }
 vcommit() { # background (bg) or next-request (next) verification of $n: printed cold output vs the plain run, then put or drop
   set -- $(cat $OUT/o/$n.coldplain.rcms); v=$(python3 $H/p2e_verify.py $n $OUT/o/$n.cold.out $(cat $OUT/o/$n.caprc) $OUT/o/$n.coldplain.out $1); vrc=$?
+  if [ $PH = 1 ] && [ $vrc = 0 ]; then   # p2h: the declaration, re-derived independently (background), before put
+    pv=$(nice -n 19 python3 $ROOT/bench/sc1/contracts/p2h_decl.py verify $CCACHE/$(cat $OUT/o/$n.key) $REG $X/$n.decl 2>&1); pvr=$?; echo "$pv" | head -1 >> $OUT/o/$n.vlog
+    [ $pvr = 0 ] || { vrc=9; v="$v P2H_DECL_MISMATCH"; echo "!!! P2H_DECL_MISMATCH $n: decl.json differs from its independent re-derivation; replay and key dropped" >&2; }; fi
   if [ $vrc = 0 ]; then echo EQ > $VST/$n; [ $P2F = 1 ] && [ -f $OUT/o/$n.rbmode ] && rebuild_commit; $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta > $OUT/o/$n.put.out; echo "$v put=$(cut -c1-3 $OUT/o/$n.put.out)" >> $OUT/o/$n.vlog
-    if [ $P2F = 1 ] && [ $co = 0 ]; then i=0; while [ ! -f $OUT/o/$n.linready ] && [ $i -lt 3000 ]; do sleep 0.02; i=$((i+1)); done
-      nice -n 19 python3 $H/p2f_lineage.py $n $OUT/o/$n.linsnap $CCACHE/p2f/$n $X/$n.metta $IMG $FEC $OUT/o/$n.coldplain.out >> $OUT/o/$n.vlog 2>&1; fi
+    if [ $P2F = 1 ] && [ $co = 0 ] && [ ! -f $OUT/o/$n.p2hrefused ]; then i=0; while [ ! -f $OUT/o/$n.linready ] && [ $i -lt 3000 ]; do sleep 0.02; i=$((i+1)); done
+      nice -n 19 python3 $H/p2f_lineage.py $n $OUT/o/$n.linsnap $CCACHE/p2f/$n $X/$n.metta $IMG $FEC $OUT/o/$n.coldplain.out >> $OUT/o/$n.vlog 2>&1
+      [ $PH = 1 ] && p2h_declid $CCACHE/$(cat $OUT/o/$n.key)/decl.json > $CCACHE/p2f/$n.declid; fi
   else echo MISMATCH > $VST/$n; mkdir -p $KEEP; touch $KEEP/$n
     k=$(cat $OUT/o/$n.key); [ -d $CCACHE/$k ] && mv $CCACHE/$k $CCACHE/$k.dropped-$(date +%s)
     for a in replay route skel load; do [ -f $X/acc_$n.$a.metta ] && mv $X/acc_$n.$a.metta $OUT/o/$n.dropped.$a.metta; done
@@ -89,7 +107,7 @@ rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the r
   if [ "$(cat $OUT/o/$n.rbmode)" = rebuild ]; then i=0; while [ ! -f $OUT/o/$n.rcap.rcms ] && [ $i -lt $(( (TMO + 120) * 50 )) ]; do sleep 0.02; i=$((i+1)); done
     set -- $(cat $OUT/o/$n.rcap.rcms 2>/dev/null || echo "- -"); rrc=$1; rms=$2; why=""; mkrc=-
     prc_=$(cut -d' ' -f1 $OUT/o/$n.coldplain.rcms 2>/dev/null)   # a failing program's capture is used only if it fails as the plain run did
-    if [ "$rrc" != - ] && [ "$rrc" != 124 ] && [ "$rrc" = "$prc_" ]; then python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.rcap.out $OUT/o/$n.rcapexp.out > $OUT/o/$n.rcap.mk.log 2>&1; mkrc=$?
+    if [ "$rrc" != - ] && [ "$rrc" != 124 ] && [ "$rrc" = "$prc_" ]; then env $(cat $OUT/o/$n.p2hdecl 2>/dev/null) python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.rcap.out $OUT/o/$n.rcapexp.out > $OUT/o/$n.rcap.mk.log 2>&1; mkrc=$?
       [ $mkrc = 0 ] || why="mk_replay rc=$mkrc"; [ -z "$why" ] && ! cmp -s $OUT/o/$n.rcapexp.out $OUT/o/$n.coldplain.out && why="expansion != plain"
     else why="capture rc=$rrc plain rc=$prc_"; fi
     if [ -z "$why" ]; then cp $OUT/o/$n.rcapexp.out $OUT/o/$n.capexp.out; python3 $H/mk_skel.py $X/acc_$n.replay.metta $X/acc_$n.skel.metta $X/acc_$n.load.metta > /dev/null 2>&1
@@ -99,11 +117,12 @@ rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the r
   else src=synth; fi
   cp $X/acc_$n.replay.metta $OUT/o/$n.put.replay.metta; echo "PUTREPLAY $n src=$src sha=$(sha256sum $X/acc_$n.replay.metta | cut -c1-16) synth_sha=$(sha256sum $OUT/o/$n.synth.replay.metta | cut -c1-16)" >> $OUT/o/$n.vlog; }
 inlist() { for x in $2; do [ "$x" = "$1" ] && return 0; done; return 1; }
+p2h_declid() { sed -n 's/.*"contract": "\([^"]*\)", "decl_inputs": "\([0-9a-f]*\)".*"weight": "\([^"]*\)".*/\1 \2 \3/p' $1 2>/dev/null; }   # p2h: contract, inputs, weight
 CO=$(grep -v '^#' $ROOT/bench/s2/inproc/chainer_only.txt)
 echo "# accept_p2f.sh p2f=$P2F fe_check=$([ -n "$FEC" ] && sha256sum $FEC | cut -c1-16) $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut -d' ' -f1-3 /proc/loadavg) RUNS=$RUNS verify=$VERIFY nmin=${P2E_COST_NMIN:-3} nmax=${P2E_COST_NMAX:-9} h=${P2E_COST_H:-0.05} cetta=$(sha256sum $KERN | cut -c1-16) tcc=$(sha256sum $TCC | cut -c1-16) head=$(git -C $ROOT rev-parse --short HEAD) dirty=$(git -C $ROOT status --porcelain | grep -v '^??' | wc -l)" | tee -a $OUT/log.txt
 for n in "$@"; do
   co=0; for c in $CO; do [ $c = $n ] && co=1; done
-  FGC=$OUT/o/$n.fgcpu; BGC=$OUT/o/$n.bgcpu; : > $FGC; rm -rf $OUT/o/$n.linsnap $OUT/o/$n.linready $OUT/o/$n.p2f.json; [ $P2F = 1 ] && rm -f $OUT/o/$n.rbmode $OUT/o/$n.rcap.* $OUT/o/$n.rcapexp.out $OUT/o/$n.rcpu $OUT/o/$n.synth.*.metta $OUT/o/$n.put.replay.metta $OUT/o/$n.geninc.*; rm -f $BGC $OUT/o/$n.fgdone $OUT/o/$n.coldplain.rcms $OUT/o/$n.vdone $OUT/o/$n.vlog $VST/$n $COST/$n.json
+  FGC=$OUT/o/$n.fgcpu; BGC=$OUT/o/$n.bgcpu; : > $FGC; rm -rf $OUT/o/$n.linsnap $OUT/o/$n.linready $OUT/o/$n.p2f.json; [ $P2F = 1 ] && rm -f $OUT/o/$n.rbmode $OUT/o/$n.rcap.* $OUT/o/$n.rcapexp.out $OUT/o/$n.rcpu $OUT/o/$n.synth.*.metta $OUT/o/$n.put.replay.metta $OUT/o/$n.geninc.*; rm -f $BGC $OUT/o/$n.fgdone $OUT/o/$n.coldplain.rcms $OUT/o/$n.vdone $OUT/o/$n.vlog $VST/$n $COST/$n.json; [ $PH = 1 ] && rm -f $OUT/o/$n.p2hrefused $OUT/o/$n.p2hdecl; MKENV=""
   # p2g: a KEEP marker left by an older version (e.g. its verification DIFF) does not hold this newer version on the chainer
   # (P2E's rounds already compare mtimes; the probe, the cost gate and FINAL tested only for the file)
   if [ $P2F = 1 ] && [ -f $KEEP/$n ] && [ $X/$n.metta -nt $KEEP/$n ]; then rm -f $KEEP/$n; echo "KEEP_STALE $n removed (older version's marker)" | tee -a $OUT/log.txt; fi
@@ -120,12 +139,18 @@ for n in "$@"; do
     else echo REFUSED > $VST/$n; echo "VERIFY $n result=NA (structural check failed; plain output printed)" >> $OUT/o/$n.vlog; fi
     echo $(ms $s0) > $OUT/o/$n.vdone ) & PP=$!; }
   s=$(now); r=$(fgt $TCC cc $X/$n.metta $CCACHE $KEYOPT); t_key=$(ms $s); set -- $r; kst=$1; echo $2 > $OUT/o/$n.key
-  [ "$kst" = MISS ] || echo "WARN $n first C lookup was $kst"
+  [ "$kst" = MISS ] || [ "$kst" = REFUSED ] || echo "WARN $n first C lookup was $kst"
+  DAG=$5; p2hr=-; p2hus=-
+  if [ $PH = 1 ]; then p2hr=$(echo "$r" | sed -n 's/.* p2h=\([^ ]*\).*/\1/p'); p2hus=$(echo "$r" | sed -n 's/.* p2h_us=\([^ ]*\).*/\1/p')
+    MKENV="P2H_DECL=$(dirname $DAG)/decl.json"; echo "$MKENV" > $OUT/o/$n.p2hdecl
+    if [ "$kst" = REFUSED ]; then co=1; touch $OUT/o/$n.p2hrefused; mkdir -p $KEEP; touch $KEEP/$n
+      echo "P2H_REFUSED $n at load: $p2hr (the pack's declaration does not cover the router's context ordered-stream/closed); the file runs on the chainer" | tee -a $OUT/log.txt; fi; fi
   DAG=$5; MAP=$(dirname $DAG)/kb.map; [ "${P2G_GENINC_CHECK:-0}" = 1 ] && [ $GI = 1 ] && { ln -f $DAG $OUT/o/$n.geninc.dag; ln -f $MAP $OUT/o/$n.geninc.map; }; exp_c=$(echo $r | sed 's/.*export_ms=\([0-9.]*\).*/\1/'); sig_c=$(echo $r | sed 's/.*sig_ms=\([0-9.]*\).*/\1/')
   # p2f: the fast-edit check against the previous verified version (lineage), if any
   p2f=no; why_p2f=off; t_fe=0; LIN=$CCACHE/p2f/$n
   if [ $P2F = 1 ]; then why_p2f=no_lineage
     if [ $co = 1 ]; then why_p2f=chainer_only
+    elif [ $PH = 1 ] && [ -d $LIN/rec ] && [ "$(p2h_declid $(dirname $DAG)/decl.json)" != "$(cat $CCACHE/p2f/$n.declid 2>/dev/null)" ]; then why_p2f=decl_changed
     elif [ -d $LIN/rec ]; then s=$(now); fc=$(fgt $FEC check $LIN/rec $X/$n.metta); t_fe=$(ms $s); echo "$fc" > $OUT/o/$n.fecheck
       set -- $fc; if [ "${2:-}" = covered ]; then p2f=yes; why_p2f=covered; else why_p2f=$(echo "$fc" | sed -n 's/.*reason=\([^ ]*\).*/\1/p'); why_p2f=not_covered:${why_p2f:-check_failed}; fi
     fi
@@ -138,7 +163,7 @@ for n in "$@"; do
     # p2f: capture lines from the previous capture plus the edit (no capture run), replay, then the replay run answers
     s=$(now); inj=0; inlist $n "${P2F_FORCE_MISMATCH:-}" && inj=1; syn=$(fgt env P2F_INJECT_STALE=$inj python3 $H/p2f_synth.py $LIN $X/acc_$n $X/$n.metta $IMG $OUT/o/$n.synth.out); src=$?; t_syn=$(ms $s); echo "$syn" > $OUT/o/$n.p2f.json
     if inlist $n "${P2F_FORCE_MISMATCH:-}"; then echo "FORCED_MISMATCH $n p2f synth $(echo $syn | tr -d ' ' | cut -c1-200)" | tee -a $OUT/log.txt; fi
-    if [ $src = 0 ]; then s=$(now); fgt python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.synth.out > $OUT/o/$n.mk.log 2>&1; mk_rc=$?; t_mk=$(ms $s)
+    if [ $src = 0 ]; then s=$(now); fgt env $MKENV python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.synth.out > $OUT/o/$n.mk.log 2>&1; mk_rc=$?; t_mk=$(ms $s)
       fgt python3 $H/mk_skel.py $X/acc_$n.replay.metta $X/acc_$n.skel.metta $X/acc_$n.load.metta > /dev/null 2>&1
     else mk_rc=-; t_mk=0; fi
     if [ $src = 0 ] && [ $mk_rc = 0 ] && ! grep -Eq '\((cap|capq|capqc|capw|capw-end)[[:space:])]' $X/$n.metta; then
@@ -161,7 +186,7 @@ for n in "$@"; do
   else
     s=$(now); (cd $IMG && CETTA_PETTA_SEARCH_MACHINE=1 $TM -f '%U %S' -a -o $FGC timeout $TMO ./cetta --lang petta --profile extended --space-engine native $X/acc_$n.capture.metta > $OUT/o/$n.capture.out 2> $OUT/o/$n.capture.err); cap_rc=$?; t_cap=$(ms $s)
     if inlist $n "${P2E_FORCE_MISMATCH:-}"; then python3 $H/p2e_force_mismatch.py $n $OUT/o/$n.capture.out | tee -a $OUT/log.txt; fi
-    s=$(now); fgt python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.capture.out $OUT/o/$n.capexp.out > $OUT/o/$n.mk.log 2>&1; mk_rc=$?; t_mk=$(ms $s)
+    s=$(now); fgt env $MKENV python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.capture.out $OUT/o/$n.capexp.out > $OUT/o/$n.mk.log 2>&1; mk_rc=$?; t_mk=$(ms $s)
     fgt python3 $H/mk_skel.py $X/acc_$n.replay.metta $X/acc_$n.skel.metta $X/acc_$n.load.metta > /dev/null 2>&1
   fi
   echo $cap_rc > $OUT/o/$n.caprc
@@ -207,6 +232,7 @@ for n in "$@"; do
   p2gf=""; if [ $P2F = 1 ]; then   # p2g fields (P2F_EDIT=1 only)
     rbl=$(grep '^REBUILD ' $OUT/o/$n.vlog 2>/dev/null | tail -1); pul=$(grep '^PUTREPLAY ' $OUT/o/$n.vlog 2>/dev/null | tail -1); gil=$(grep '^GENINC ' $OUT/o/$n.geninc.err 2>/dev/null | tail -1)
     p2gf=" p2g_rebuild=$(echo "$rbl" | sed -n 's/.* result=\([^ ]*\).*/\1/p') p2g_rebuild_ms=$(echo "$rbl" | sed -n 's/.* capture_ms=\([^ ]*\).*/\1/p') p2g_put_src=$(echo "$pul" | sed -n 's/.* src=\([^ ]*\).*/\1/p') p2g_capexp=$([ -f $OUT/o/$n.capexp.out ] && { cmp -s $OUT/o/$n.capexp.out $OUT/o/$n.cold.out && echo eq_printed || echo other; } || echo none) gen_inc=$(echo "$gil" | sed -n 's/.* mode=\([^ ]*\).*/\1/p')"
+    [ $PH = 1 ] && p2gf="$p2gf p2h_load=$p2hr p2h_load_us=$p2hus p2h_verify=$(sed -n 's/^P2H_VERIFY \([A-Z]*\).*/\1/p' $OUT/o/$n.vlog 2>/dev/null | tail -1)"
     if [ "${P2G_GENINC_CHECK:-0}" = 1 ] && [ $GI = 1 ] && [ $co = 0 ]; then   # untimed: full gen_lazy.py vs gen_lazy_inc.py, every output file
       R=$OUT/o/$n.geninc.ref; rm -rf $R; mkdir -p $R; env P2D_IMG=$IMG python3 $SC1/lazy/gen_lazy.py $X/$n.metta $OUT/o/$n.geninc.dag $OUT/o/$n.geninc.map $OUT/o/$n.proto2.out $R/acc_$n > $R/gen.log 2>&1
       # (hard links taken at the miss: a verification DIFF moves the cache entry aside before this untimed check runs)
@@ -215,7 +241,7 @@ for n in "$@"; do
   if [ $VERIFY != par ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi
   echo "COLD $n chainer_only=$co verify=$VERIFY p2f=$p2f p2f_why=$why_p2f fe_ms=$t_fe synth_ms=$t_syn answer_run_ms=$t_ans answer_rc=$ans_rc synth=$(echo "$syn" | tr -d ' ') key_miss_ms=$t_key key_sig_inner_ms=$sig_c cexport_inner_ms=$exp_c proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk mkreplay_rc=$mk_rc plain_cold_ms=$pl_ms plain_cold_rc=$pl_rc plain_wait_ms=$t_wait gate_ms=$t_gate put_ms=$t_put cold_wall_ms=$t_cold fg_cpu_ms=$fg_cpu bg_cpu_ms=$bg_cpu verify_done_ms=$vdone verify_state=$(cat $VST/$n) harness_bgwait_ms=$t_bgwait$p2gf" | tee -a $OUT/log.txt
   # evidence only (untimed): the C export equals the python export_kb3.py export
-  r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); set -- $r
+  r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt $([ $PH = 1 ] && echo "--decl $REG --require ordered-stream")); set -- $r
   e=EQ; cmp -s $3 $DAG || e=DIFF_DAG; cmp -s $4 $MAP || e="$e DIFF_MAP"; echo "EXPORTCMP $n c_vs_py=$e" | tee -a $OUT/log.txt
   # ---------------- cost gate: probation pairs ----------------
   CS=$COST/$n.json

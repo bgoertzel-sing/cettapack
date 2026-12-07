@@ -6,7 +6,11 @@ static  = ordered non-query top-level forms of the example (compileadd atoms+TVs
 dynamic = the query forms. Today's exporter also writes Q lines, so the cache entry key is
           <static sig>-<dynamic hash>; the static sig alone names the family.
 Usage: sigcache.py EXAMPLE --cache DIR --exporter PY --kernel FILE [--tvlib F] [--deny F] [--sig-only]
-Prints: HIT|MISS <key> <dag> <map> <ms>   (or the signature JSON with --sig-only)"""
+Prints: HIT|MISS <key> <dag> <map> <ms>   (or the signature JSON with --sig-only)
+p2h (t-2026-12-07-cettapack-sc-p2h-contracts): --decl REGISTRY adds key component "decl" (as t_cc: sha256 of the registry's
+and the override's sha, override = EXAMPLE with .metta replaced by .decl) and writes the pack declaration (decl.json +
+manifest "p2h", contracts/p2h_decl.py); --require C [--use closed|open] checks it: prints REFUSED <key> .. p2h=REASON.
+Without --decl nothing changes."""
 import sys, os, re, json, hashlib, subprocess, time, argparse, tempfile, shutil
 def tok(s): s=re.sub(r';[^\n]*','',s); return re.findall(r'\(|\)|[^\s()]+',s)
 def parse(ts):
@@ -37,7 +41,8 @@ def dirh(d):
     fs=sorted(os.path.relpath(os.path.join(r,f),d) for r,_,ns in os.walk(d) for f in ns
               if f.endswith('.metta') and (r==d or os.path.relpath(r,d).split(os.sep)[0]=='lib'))
     return H('\n'.join('%s %s'%(f,fileh(os.path.join(d,f))) for f in fs).encode())
-def signature(example, exporter, kernel, tvlib=None, deny=None, chainer=None):
+def ovr_path(example): return (example[:-6] if example.endswith('.metta') else example)+'.decl'
+def signature(example, exporter, kernel, tvlib=None, deny=None, chainer=None, decl=None):
     top=[f for f in parse(tok(open(example).read())) if isinstance(f,list)]
     st=[]; dy=[]
     for f in top:
@@ -46,10 +51,13 @@ def signature(example, exporter, kernel, tvlib=None, deny=None, chainer=None):
     comp={'kb':H('\n'.join(st).encode()),'exporter':fileh(exporter),'kernel':fileh(kernel),
           'tvlib':fileh(tvlib),'deny':fileh(deny)}
     if chainer: comp['chainer']=dirh(chainer)
+    if decl: comp['decl']=H((fileh(decl)+'\n'+(fileh(ovr_path(example)) if os.path.exists(ovr_path(example)) else H(b''))).encode())
     sig=H(json.dumps(comp,sort_keys=True).encode())
     return {'sig':sig,'dyn':H('\n'.join(dy).encode()),'components':comp,'n_static':len(st),'n_query':len(dy)}
-def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeout=300, chainer=None):
-    t0=time.time(); s=signature(example,exporter,kernel,tvlib,deny,chainer)
+def _p2h():
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'contracts')); import p2h_decl; return p2h_decl
+def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeout=300, chainer=None, decl=None):
+    t0=time.time(); s=signature(example,exporter,kernel,tvlib,deny,chainer,decl)
     key=s['sig'][:32]+'-'+s['dyn'][:16]; d=os.path.join(cache,key)
     dag,mp=os.path.join(d,'kb.dag'),os.path.join(d,'kb.map')
     if os.path.exists(os.path.join(d,'manifest.json')):
@@ -60,6 +68,10 @@ def get_or_build(example, cache, exporter, kernel, tvlib=None, deny=None, timeou
         r=subprocess.run([sys.executable,exporter,example,os.path.join(tmp,'kb.map')],stdout=o,stderr=subprocess.PIPE,timeout=timeout)
     if r.returncode: shutil.rmtree(tmp,ignore_errors=True); raise RuntimeError('export failed rc=%d %s'%(r.returncode,r.stderr[-300:]))
     s.update(example=os.path.abspath(example),export_ms=(time.time()-te)*1000,built=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+    if decl:   # p2h: the pack declaration, derived from this export (same bytes as t_cc's decl.json)
+        P=_p2h(); dd=P.derive_files(os.path.join(tmp,'kb.dag'),os.path.join(tmp,'kb.map'),decl,ovr_path(example)); txt=P.canon(dd)
+        open(os.path.join(tmp,'decl.json'),'w').write(txt)
+        s['p2h']={k:dd[k] for k in ('contract','weight','scope','scope_by','obs')}; s['p2h']['decl_sha']=H(txt.encode())
     json.dump(s,open(os.path.join(tmp,'manifest.json'),'w'),indent=1,sort_keys=True)
     try: os.rename(tmp,d)
     except OSError: shutil.rmtree(tmp,ignore_errors=True)   # lost a race: other writer's entry is identical by key
@@ -68,7 +80,13 @@ if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('example'); a.add_argument('--cache',default='cache/sc1')
     a.add_argument('--exporter',required=True); a.add_argument('--kernel',required=True)
     a.add_argument('--tvlib'); a.add_argument('--deny'); a.add_argument('--chainer',help='image dir: hash its .metta + lib/*.metta into the key (needed when replayed static output is cached)')
+    a.add_argument('--decl',help='p2h registry (bench/sc1/contracts/registry.txt)'); a.add_argument('--require'); a.add_argument('--use',default='closed')
     a.add_argument('--sig-only',action='store_true'); o=a.parse_args()
-    if o.sig_only: print(json.dumps(signature(o.example,o.exporter,o.kernel,o.tvlib,o.deny,o.chainer),sort_keys=True)); sys.exit(0)
-    st,key,dag,mp,ms=get_or_build(o.example,o.cache,o.exporter,o.kernel,o.tvlib,o.deny,chainer=o.chainer)
+    if o.sig_only: print(json.dumps(signature(o.example,o.exporter,o.kernel,o.tvlib,o.deny,o.chainer,o.decl),sort_keys=True)); sys.exit(0)
+    st,key,dag,mp,ms=get_or_build(o.example,o.cache,o.exporter,o.kernel,o.tvlib,o.deny,chainer=o.chainer,decl=o.decl)
+    if o.decl and o.require:   # p2h load check (as t_cc)
+        P=_p2h(); m=json.load(open(os.path.join(os.path.dirname(dag),'manifest.json'))); sm=m.get('p2h') or {}
+        dj=os.path.join(os.path.dirname(dag),'decl.json'); ok,why=P.covers(sm,o.require,o.use)
+        if ok and (not os.path.exists(dj) or H(open(dj,'rb').read())!=sm.get('decl_sha')): ok,why=False,'decl-sha-mismatch'
+        print('REFUSED' if not ok else st,key,dag,mp,'%.1f'%ms,'p2h='+why); sys.exit(0)
     print(st,key,dag,mp,'%.1f'%ms)
