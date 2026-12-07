@@ -1,0 +1,1 @@
+{"run": "unknown-dependence_m_s1", "learned_error": null, "coverage": 1.0, "keys": 20, "routes": {"bounded": 20, "keys": 20, "answered": 20}, "rc": [0, 0, 0], "wall_ms": [169, 134, 132], "tier": "(tier-stats bounded=20 decline=0 jsg=0 keys=20 observed=90 rules=60 tier_s=0.01554 told=0)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}

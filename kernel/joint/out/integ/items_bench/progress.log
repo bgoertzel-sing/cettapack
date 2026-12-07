@@ -1,0 +1,25 @@
+lures l items=0 r=1 rc=0 load1=6.92
+lures l items=1 r=1 rc=0 load1=7.16
+lures m items=0 r=1 rc=0 load1=7.16
+lures m items=1 r=1 rc=0 load1=7.16
+explaining-away l items=0 r=1 rc=0 load1=7.31
+explaining-away l items=1 r=1 rc=0 load1=7.31
+treewidth w10 items=0 r=1 rc=0 load1=7.70
+treewidth w10 items=1 r=1 rc=0 load1=7.15
+shared-evidence l items=0 r=1 rc=0 load1=7.15
+shared-evidence l items=1 r=1 rc=0 load1=7.15
+late-evidence l items=0 r=1 rc=0 load1=7.15
+late-evidence l items=1 r=1 rc=0 load1=7.15
+lures l items=1 r=2 rc=0 load1=7.15
+lures l items=0 r=2 rc=0 load1=7.21
+lures m items=1 r=2 rc=0 load1=7.21
+lures m items=0 r=2 rc=0 load1=7.21
+explaining-away l items=1 r=2 rc=0 load1=7.36
+explaining-away l items=0 r=2 rc=0 load1=7.65
+treewidth w10 items=1 r=2 rc=0 load1=7.94
+treewidth w10 items=0 r=2 rc=0 load1=6.96
+shared-evidence l items=1 r=2 rc=0 load1=6.96
+shared-evidence l items=0 r=2 rc=0 load1=6.96
+late-evidence l items=1 r=2 rc=0 load1=6.96
+late-evidence l items=0 r=2 rc=0 load1=6.96
+DONE

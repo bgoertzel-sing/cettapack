@@ -1,0 +1,1 @@
+{"run": "shared-evidence_s_s1", "learned_error": 2.0556473190325163e-17, "coverage": 1.0, "keys": 20, "routes": {"jsg": 20, "keys": 20, "answered": 20}, "rc": [0, 0, 0], "wall_ms": [409, 318, 359], "tier": "(tier-stats bounded=0 decline=0 jsg=20 keys=20 observed=65 rules=10 tier_s=0.01637 told=2420)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}

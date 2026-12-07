@@ -1,0 +1,1 @@
+{"run": "explaining-away_l_s1", "learned_error": 7.441963711940502e-16, "coverage": 1.0, "keys": 42, "routes": {"jsg": 42, "keys": 42, "answered": 42}, "rc": [0, 0, 0], "wall_ms": [2335, 199, 234], "tier": "(tier-stats bounded=0 decline=0 jsg=42 keys=42 observed=98 rules=14 tier_s=0.025735 told=4620)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
