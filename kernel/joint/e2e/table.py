@@ -27,14 +27,14 @@ for f in sorted(glob.glob(os.path.join(O, "*.e2e.json"))):
     if os.path.exists(mo):
         try:
             s = json.loads(open(mo).read().strip().splitlines()[-1])
-            ms, mq, me_err = s["seconds"] + s.get("setup_seconds", 0), s["ms_per_query"], s["learned_error"]
+            ms, mq, me_err = s["seconds"] + s.get("setup_seconds", 0), s["ms_per_query"], s.get("learned_error")
         except Exception:
             pass
     if os.path.exists(me):
         w = re.findall(r"wall_s=(\d+)", open(me).read())
         mp = int(w[-1]) if w else None
     fx = lambda a, b: "%.1fx" % (a * 1000 / b) if a and b else "-"
-    print("| %s | %s | %s | %.1e / %s | %s | %d | %d | %.0f | %s | %s | %s | %s | %s |" % (
-        run, r["keys"], routes, r["learned_error"], "%.1e" % me_err if me_err is not None else "-", r["coverage"], warm,
+    print("| %s | %s | %s | %s / %s | %s | %d | %d | %.0f | %s | %s | %s | %s | %s |" % (
+        run, r["keys"], routes, "%.1e" % r["learned_error"] if r["learned_error"] is not None else "-", "%.1e" % me_err if me_err is not None else "-", r["coverage"], warm,
         r["wall_ms"][0], float(tier.group(1)) * 1000 if tier else -1, "%.2f" % ms if ms else "-", mq or "-", mp or "-",
         fx(ms, warm), fx(mp, warm)))

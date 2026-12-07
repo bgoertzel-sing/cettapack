@@ -1,11 +1,47 @@
 ## Summary
-Asked: put the joint tier into the 1a router (opt-in, with DECLINE fallback and route tags), pass evidence as structured items, and time ChainerGame end to end through CeTTa against master 33cca343.
+Asked: put the joint tier into the 1a router (opt-in, with DECLINE fallback and route tags), pass evidence as structured items, and time ChainerGame end to end through CeTTa against master 33cca343. This revision answers review 1 (6 findings).
 
-Answer: all three are done and committed on hive/t-2026-12-06-cettapack-jsg-integrate (local; the deploy key is read-only). With JSG=1, the router (bench/sc1/accept/accept.sh) runs a recorded ChainerGame program as a CeTTa program. The joint tier runs inside the same process through SWI janus, and every answer prints with its route tag. Any other file is declined with the reason logged, then takes the unchanged 1a path. With the flag off, the 1a acceptance (RUNS=3, 13 files) gives all 210 outputs byte-identical to the v3.2 run, with the same router decisions. On 12 games (445 keys), every key took the jsg route, none were declined, coverage was 1.0 and learned_error at most 2.5e-16. Warm CeTTa runs took 3.5 s in total, against 110.8 s for master's timed suite section: 31.6x, or 7.9 vs 249 ms per key. Master itself misses the exact answer on 4 of the 12 games. The slowest step is the tier's start-up (`import pln`, mostly numpy): about 150 of ~276 ms per run. Structured evidence cuts lures l from 3.5-5.2 to 2.0-2.5 ms/query. Elsewhere it is within noise.
+Answer: all three are done and committed on hive/t-2026-12-06-cettapack-jsg-integrate (local; the deploy key is read-only). With JSG=1, the router (bench/sc1/accept/accept.sh) runs a recorded ChainerGame program in CeTTa, with the joint tier in the same process through janus. Every answer is printed with its route tag. Other files are declined, and so are routed runs that fail (rc != 0, no tier-stats, or an empty round). Both fall back, tagged, to the unchanged 1a path. With the flag off, the 13-file acceptance (RUNS=3) gives 210/210 outputs byte-identical to v3.2, with the same router decisions; the check now runs against committed sha256 references. w4 passes its gate 3/3. The review grid covers explaining-away s/m/l, treewidth w3/w10, lures m/l and unknown-dependence s/m/l, at seeds 1 and 2, end to end. All 20 runs reach coverage 1.0 with every key answered: jsg-route learned error is at most 7.4e-16, and unknown-dependence gives sound intervals on the bounded route. Routed runs are 2.8x to 71x faster than master's timed suite and 48x to 267x faster than the master process. Unknown-dependence was broken in round 1 and now works.
 
-Open: a declined key reaches the CeTTa chainer, but the chainer returns no answer on ChainerGame keys, so the fallback is wired and counted but does not answer yet. Suggested next step: make numpy a lazy import (it is used in one function).
+Open: the rule-by-rule (CeTTa chainer) column stays empty. At the b0e24f9b pin, PeTTaChainer has no inversion through an Or child, so every ChainerGame key returns (). Probes in kernel/joint/e2e/rbr_probe show this. A declined key therefore falls back correctly but gets no answer. Adding Or-child inversion to PeTTaChainer is a separate task. Smaller follow-up: make numpy a lazy import in the tier, since start-up is the slowest step.
 
 Supersedes: t-2026-12-06-cettapack-jsg-s5-fixes
+
+## Review 1 response (review-1 by reviewer.claude, 22:05; commits 11abfba, d500b85 and one more for this report)
+
+**F1: unknown-dependence rules were filed as facts.** Fixed in 11abfba. route_prog.py now classifies a statement by its shape (`is_rule`: `(: name (Implication A C) tv)`, ground or templated) rather than by whether it contains `$`. The 40 ground per-case rules of unknown-dependence therefore reach `jsg-rules`, and `parse_fact` never sees a CTV. The bounded answers also carry their sound interval through CeTTa (answers.py, jsg_tier.py). Rerun: all 6 unknown-dependence runs (s/m/l, seeds 1 and 2, 3 reps) answer 20/20 on the bounded route with rc 0/0/0 (F3 table).
+
+**F2: there was no fallback when a routed run failed.** Fixed in 11abfba (bench/sc1/accept/accept.sh). In each JSG round the script checks for three failures: rc != 0, a missing `(tier-stats ...)` line, or an empty round `()`. On any of these it stops the JSG rounds, logs `ROUTE <n> jsg-fail rc=<rc> why=<last stderr line> -> 1a path`, and runs the file on the normal 1a path. Canary (r2/f2fb: JSG=1, RUNS=1, cg_ea_s_s1, with JPYLIB set to a nonexistent path so the janus py_call fails):
+`cg_ea_s_s1 jsg r1 rc=2` -> `ROUTE cg_ea_s_s1 jsg-fail rc=2 why=error: uncaught PeTTa error: (Error (existence_error procedure (: janus (/ py_ca... -> 1a path`, after which the 1a capture runs. One limit: the 1a path answers nothing on ChainerGame keys anyway (see F4), so for these programs the fallback is correct but adds no answers.
+
+**F3: Acceptance 2 scope.** Done. kernel/joint/e2e/grid_e2e.sh ran each game at seeds 1 and 2, every run end to end through CeTTa (record, route, replay, scored by the suite), with 3 reps against native master 33cca343. Per-run JSON is in out/integ/r2/ and the table in evidence/integ-review1/grid_table.md. All 20 runs have coverage 1.0, rc 0/0/0, and every key answered:
+
+| game | keys | route | learned_error routed / master | routed warm ms | x vs master suite | x vs master process |
+|---|---|---|---|---|---|---|
+| explaining-away s / m / l (s1) | 22 / 29 / 42 | jsg | <=7.4e-16 / 5.8e-17, 4.5e-02, 9.3e-02 | 376 / 229 / 216 | 8.6 / 54 / 65 | 93 / 231 / 199 |
+| treewidth w3 / w10 (s1) | 60 / 200 | jsg | 5.0e-17, 4.0e-16 / 0.22, 0.10 | 245 / 1714 | 71 / 51 | 171 / 93 |
+| lures m / l (s1) | 22 / 22 | jsg | 6.6e-17 / 5.8e-17, 5.4e-02 | 317 / 940 | 21 / 41 | 98 / 65 |
+| unknown-dependence s / m / l (s1) | 20 each | bounded | (interval answers) | 187 / 133 / 289 | 4.4 / 6.8 / 3.2 | 267 / 211 / 86 |
+
+Seed 2 is in the same range: x vs the master suite spans 2.8 to 71 across all 20 runs. The lures answers are byte-identical to the base game's (lure invariance). The routed learned error is float noise. The master's error grows with size: master answers are approximate, and the joint tier is exact.
+
+**F4: rule-by-rule column / the CeTTa chainer returning ().** Diagnosed with kernel/joint/e2e/rbr_probe/ (run.sh diffs each probe against an .expected file on the b0e24f9b image; all reproduce). Results at the pin:
+- CTV rules work forward. ctv1 and fwd_t give the same answer as the STV form (stv1).
+- Inversion works only with ground history facts for the cause (inv_t2 answers, with c=0.0017 from h1..h4). A bare inversion query with no cause history returns (), both templated (inv_t) and ground (inv_g).
+- Inversion through an Or child returns () at every size tried (inv_or2..inv_or5). ChainerGame queries ask for a Cause given an Effect that is an Or of Hits/Leaks, so every ChainerGame key ends in (). This is a missing rule (Or-child inversion) in PeTTaChainer at the pin, not a CTV parse problem.
+
+So no honest rule-by-rule column exists to report: its answers would all be (). The column needs Or-child inversion in PeTTaChainer first, which is outside this task.
+
+**F5: w4 in the flag-off acceptance, and making the v3.2 byte check reproducible.**
+- w4: bench/sc1/accept/w4_gate.sh ran with JSG unset (RUNS=3; log in evidence/integ-review1/w4_gate_flagoff_log.txt). The capture returned rc 0 (1243 s), and the expanded capture matches the S1 chainer reference sha 08d2acb4. All three replay rounds have rc 0, sig HIT, stdout_vs_ref=EQ and GATE=PASS (5.3 / 4.0 / 3.3 s). The flag-off router is unchanged on w4.
+- The v3.2 reference no longer needs tmp/scp1/v32/acc. evidence/integ-review1/v32_acc_out.sha256 holds the sha256 of each v3.2 acceptance output, and v32_acc_decisions.txt holds its 44 GATE/KEEP lines. kernel/joint/e2e/cmp_acc_sha.sh NEW_OUT checks a new run against them. On the flag-off run (13 workloads, RUNS=3) it reports `outputs identical=210 differ=0 missing=0; GATE/KEEP decisions SAME`, the same as cmp_acc.sh against the directory.
+
+**F6 (minor).** Written up in kernel/joint/e2e/README.md:
+- Prerequisites: `cd kernel/joint && make && (cd ../joint_bounds && make)`. tests/test_s56.py and the unknown-dependence e2e need joint_bounds, and tests/test_jsg.py needs build/libjsg.so.
+- Case boundaries come from the generator's `;@resolve` comments. Chainer-driven discovery would need the chainer to report each fact's ground case key (e.g. the h1..hN argument), or a declared case-key position per predicate. Neither exists today.
+- The tier renders the Prolog terms to text (jsg_tier.render) and re-parses them: one render and one parse per told atom. The whole tier takes 14-560 ms in the grid (tier ms column), so this step is not the critical path at these sizes. A term-level bridge would remove it.
+- Also fixed: table.py no longer crashes on games without a learned error (unknown-dependence).
+
 
 # jsg-integrate: joint tier in the 1a router + structured evidence + end-to-end ChainerGame timing through CeTTa
 
@@ -99,7 +135,7 @@ numpy lazy (it is used only in owners.py, for the Gauss-Jacobi nodes of Beta own
 process per router session; and ship each round's statements in one py_call.
 
 ## 5. Open
-- A DECLINE has no chainer answer on ChainerGame programs: the CeTTa chainer image returns () (section 2). The
+- A DECLINE or jsg-fail has no chainer answer on ChainerGame programs: PeTTaChainer at b0e24f9b lacks Or-child inversion (Review 1 response, F4). The
   fallback is wired and counted, but it only helps once the chainer answers these keys.
 - cettapack push is refused (the deploy key is read-only). The branch hive/t-2026-12-06-cettapack-jsg-integrate is
   local in work/integ-wt.
@@ -107,4 +143,4 @@ process per router session; and ship each round's statements in one py_call.
   janus-swi, numpy 2.2.6).
 
 ## 6. Commits (branch hive/t-2026-12-06-cettapack-jsg-integrate on f3c3c26, worktree work/integ-wt, local)
-8c52557 Do 1 observe_items | d1a7df5 e2e harness | 48ae7e6 router JSG=1 + grid + profile | d6767dd items_bench, cmp_acc.sh | this report.
+8c52557 Do 1 observe_items | d1a7df5 e2e harness | 48ae7e6 router JSG=1 + grid + profile | d6767dd items_bench, cmp_acc.sh | cdc9a3f, be6822d report | review 1: 11abfba F1/F2, d500b85 F3-F6 evidence, then table.py fix + evidence logs + this revision.
