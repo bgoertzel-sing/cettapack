@@ -244,4 +244,4 @@ and the (1 + w)^n - 1 <= nw + (e/2)(nw)^2 bound for products.
 - The served observation is the per-query answer; the program's other prints are not reproduced.
 - The replayer may reject (never accept wrongly) a certificate whose kernel-side influence rounding puts a node exactly
   at the threshold where the exact value falls below it; this did not occur.
-- {{PUSH}}
+- Not pushed: git push -u origin hive/t-2026-12-07-cettapack-sc-p4a-w2-intervals failed for lack of GitHub credentials on this host (the branch is committed locally, head f61fe51 plus this RESULT commit; origin/main is still 33f6af8, so nothing to merge).
