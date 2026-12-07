@@ -32,13 +32,33 @@ inherited the loss. P2G_REBUILD=1 (the default with P2F_EDIT=1):
    and key dropped, KEEP), and the rebuild process is killed. EQ: wait for the rebuild; if it exited 0, mk_replay rebuilds
    the replay from it and its expansion must equal the plain output byte for byte; then that replay (all capw writer lines,
    so w3's writer queries are served natively again) replaces the synthesized one, capexp.out is the rebuilt expansion, and
-   the full capture becomes the lineage snapshot's capture.out. Otherwise (capture rc != 0, for example a program whose own
-   test fails, or an expansion difference) the synthesized replay is restored, as in P2F.
+   the full capture becomes the lineage snapshot's capture.out. A capture that exits non-zero is used only if the plain run
+   exited with the same status (a program whose own test fails); in practice such a capture is truncated and mk_replay
+   rejects it. Otherwise (timeout, different status, mk_replay error, expansion difference) the synthesized replay is
+   restored, as in P2F.
 4. Then t_cc put stores the replay (PUTREPLAY line: src=rebuild|synth and both shas) and p2f_lineage.py records the version.
    So no HIT can serve this version before the verification is EQ, and the replay a HIT serves is the rebuilt one.
 The cost moves to the background: one more chainer run (the capture) at nice 19 per covered edit, and the time to the first
 HIT becomes max(plain run, capture run) instead of the plain run. P2G_REBUILD=0 gives P2F's behaviour (the w3 comparison
 in chains_rb0/ uses it).
+
+## 2b. Carried query decisions that cite a deleted form (P2G_DEPDROP, p2f_synth.py)
+
+Found on the first existential_residual lineage: after six successive covered deletions, P2F's carried capqc line for
+(KnownWitnessDisjunction fido) cited the deleted fact fidoRarelyChasesMilo in both answers; the chainer's answer changed
+(a new zero-witness disjunction) and the kernel's did not, so the synthesized replay served a stale decision and printed a
+wrong first answer (twice; both caught by the verification, DIFF, no HIT). fe_check called the deletion covered; its
+functor-level relevance for that query does not reach Chases through the KnownExistential premise (a finding for the fe_check
+owner; fe_check is not edited). P2G_DEPDROP=1 (default): when a deleted form's proof name (an atom, or a compound name as a
+whole token sequence) occurs in a carried capq/capqc line, that line and the query's capw lines are not carried, and
+mk_replay keeps the query on the chainer inside the answer replay. The answer path still runs no capture and no whole-program
+plain run. A dependence that leaves no name in the previous answers is not detected; the verification remains the guarantee.
+
+## 2c. A KEEP marker of an older version
+
+P2E's warm rounds compare the program's mtime with the KEEP marker, but the probe right after the answer, the cost gate and
+FINAL only tested for the file, so a marker left by an older version (e.g. its verification DIFF) held every later version
+on the chainer. With P2F_EDIT=1 the router removes a marker older than the program at the start of a new version (KEEP_STALE).
 
 ## 3. The edit set (review finding 1)
 
@@ -81,4 +101,7 @@ deleted, then the original; and the reverse), with a negative control.
 
 ## 5. Results
 
-See evidence/p2g-2026-12-07/RESULT.md.
+See evidence/p2g-2026-12-07/RESULT.md (tables in evidence/p2g-2026-12-07/tables/). In short: mm_sm routed with HIT in all
+rounds (capexp EQ); w3 replay served after EQ 0.98-1.77x the capture-built one (rebuild off: 155-171x, loss inherited from
+v2 on); 33 rule-generated working covered deletions over 5 programs, 33/33 first answers EQ, 0 HIT before EQ, w4 first
+answer 84x faster than P2E's capture path; gen_lazy_inc byte-identical everywhere it was compared, w4 gen 5.0 s -> 0.33 s.
