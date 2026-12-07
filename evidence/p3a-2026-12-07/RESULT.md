@@ -137,4 +137,4 @@ The diff is code (the replayer, emitter, witness harness, scripts), a design doc
 
 ### Push
 
-See the line below (filled after git push).
+git fetch --prune origin showed that P2H had been merged into origin/main (1048a41, PR #38) while this task ran. Its tree is identical to this branch's base (git diff 916651e 1048a41 is empty). I merged origin/main into the branch (merge 4819ccc). The merge changed no file (git diff e288445 4819ccc is empty), so every check above applies to the merged tree as run, and nothing needed rerunning. origin/main is now an ancestor of the branch. git push -u origin hive/t-2026-12-07-cettapack-sc-p3a-certificates failed with "could not read Username for 'https://github.com'": this host has no GitHub credentials. The order says no push is needed; the branch is committed locally in wt/p3a.
