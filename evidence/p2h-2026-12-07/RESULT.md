@@ -119,8 +119,8 @@ The diff is code, a registry of the kernel's DAG ops, scripts, a design doc, log
 - Weight domain: every PLN pack is counting. No pass proves a PLN pack idempotent, so the Bool path is exercised only by override (control M3).
 - The weaker contracts (bag, set, observation) are opt-in per program and have no production user yet; the fixtures are their only users.
 - Served counts move by one or two borderline files between runs (54, then 57). The bar was met on rep2, not on rep1.
-- Not pushed: see the next section.
+- Not pushed (no GitHub credentials on this host); the order says no push is needed.
 
 ### Push
 
-git fetch --prune origin: see the commit log of this report. If origin/main is not an ancestor, the merge status is stated there. git push -u origin hive/t-2026-12-07-cettapack-sc-p2h-contracts was attempted; the outcome is recorded in the final section of RESULT-p2h-contracts.md.
+git fetch --prune origin succeeded. origin/main is still f21d9f5 and is an ancestor of this branch, so no merge was needed. git push -u origin hive/t-2026-12-07-cettapack-sc-p2h-contracts failed with "could not read Username for 'https://github.com'": this host has no GitHub credentials. The order says no push is needed; the branch is committed locally in wt/p2h.
