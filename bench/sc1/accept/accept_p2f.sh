@@ -131,11 +131,18 @@ p3a_cert() { # p3a: emit cert.json into the cache entry (p3a_emit.py, kernel wit
   echo "P3A_CERT_REJECT $n $(cat $OUT/o/$n.p3a.why)" >> $OUT/o/$n.vlog; return 1; }
 ckd_call() { # p3b: ckd_call MODE TAG ARGS.. -> the line p3a_emit.py / p3a_replay.py would print, plus ' via=checkd' (the
   # long-lived process answered) or ' via=process' (no daemon: a fresh process, as in P3A). TAG names the request FIFO.
-  m=$1; t=$2; shift 2
+  # p4a (P3B review finding 1): nothing here can block forever. The request line goes through a read-write open of
+  # req.fifo (never blocks, even with no daemon reading). The response read has a timeout: a watchdog writes TIMEOUT into
+  # the response FIFO after P3B_CKD_TMO s (default 30); then the FIFO is removed (a late answer cannot reach a later
+  # request), CKD_TIMEOUT goes to stderr, and the command line runs (' via=process ckd_timeout=1').
+  m=$1; t=$2; shift 2; ckt=
   if [ -n "$CKDIR" ] && [ -f $CKDIR/$m/pid ]; then read -r cpid < $CKDIR/$m/pid
-    if kill -0 $cpid 2>/dev/null; then rq=$CKDIR/$m/rq.$t; rp=$CKDIR/$m/rp.$t; [ -p $rp ] || mkfifo $rp; printf '%s\n' "$@" > $rq
-      printf '%s %s\n' $rq $rp > $CKDIR/$m/req.fifo; out=; IFS= read -r out < $rp; [ -n "$out" ] && { echo "$out via=checkd"; return 0; }; fi; fi
-  if [ $m = replay ]; then echo "$(nice -n 19 python3 $CERTD/p3a_replay.py "$@" 2>&1 | tail -1) via=process"; else echo "$(nice -n 19 python3 $CERTD/p3a_emit.py "$@" 2>&1 | tail -1) via=process"; fi; }
+    if kill -0 $cpid 2>/dev/null; then rq=$CKDIR/$m/rq.$t; rp=$CKDIR/$m/rp.$t; [ -p $rp ] || { rm -f $rp; mkfifo $rp; }; printf '%s\n' "$@" > $rq
+      ( sleep ${P3B_CKD_TMO:-30}; printf 'TIMEOUT\n' 1<> $rp ) < /dev/null > /dev/null 2>&1 & ckw=$!   # detached: \$(..) must not wait for it
+      printf '%s %s\n' $rq $rp 1<> $CKDIR/$m/req.fifo; out=; IFS= read -r out < $rp; kill $ckw 2>/dev/null
+      if [ "$out" = TIMEOUT ]; then rm -f $rp; out=; ckt=" ckd_timeout=1"; echo "!!! CKD_TIMEOUT $m $t: no answer from the long-lived checker after ${P3B_CKD_TMO:-30} s; a fresh process runs" >&2; fi
+      [ -n "$out" ] && { echo "$out via=checkd"; return 0; }; fi; fi
+  if [ $m = replay ]; then echo "$(nice -n 19 python3 $CERTD/p3a_replay.py "$@" 2>&1 | tail -1) via=process$ckt"; else echo "$(nice -n 19 python3 $CERTD/p3a_emit.py "$@" 2>&1 | tail -1) via=process$ckt"; fi; }
 rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the rebuilt capture's replay replaces the synthesized one
   if [ "$(cat $OUT/o/$n.rbmode)" = rebuild ]; then i=0; while [ ! -f $OUT/o/$n.rcap.rcms ] && [ $i -lt $(( (TMO + 120) * 50 )) ]; do sleep 0.02; i=$((i+1)); done
     set -- $(cat $OUT/o/$n.rcap.rcms 2>/dev/null || echo "- -"); rrc=$1; rms=$2; why=""; mkrc=-

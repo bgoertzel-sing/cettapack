@@ -4,6 +4,8 @@
 # usage: p4a_serve.sh PROGRAM CACHE
 # env:   P4A_W2=1      the opt-in; unset or anything else: the chainer runs the program, exactly as without P4A
 #        IMG           image (cetta, tv_formulas.metta); TCC: t_cc built from this tree; P4A_KERNEL: pln_kernel4
+#        P4A_FORCE_BADCERT=1  test only: the emitted certificate's first interval answer is narrowed 1 ulp and re-hashed
+#                      before the replay (the replay must reject it; then no put, and the next request is cold again)
 #        P4A_VERIFY    bg (default: the answer is printed, the certificate is emitted and replayed in the background at
 #                      nice 19, put only on ACCEPT) | fg (verify before returning) | off (never put: every request cold)
 # The program's override (PROGRAM without .metta + .decl) must declare
@@ -43,6 +45,7 @@ verify() {
   else
     em=$(python3 $ROOT/bench/sc1/cert/p3a_emit.py --tcert $P4A_KERNEL --tcert-mode exact --registry $REG --override $OVR --tvlib $TV --entry $E --program $PROG --name $NAME --served-iv $O.served.json --oracle $O.oracle.json --out $E/p4a.cert.json 2>&1 | tail -1)
   fi
+  [ "${P4A_FORCE_BADCERT:-0}" = 1 ] && em="$em FORCED_BADCERT $(python3 $H/p4a_corrupt.py $E/p4a.cert.json)"
   rp=$(python3 $ROOT/bench/sc1/cert/p3a_replay.py $E/p4a.cert.json --entry $E --registry $REG --override $OVR --tvlib $TV --coverage all 2>&1 | tail -1)
   case "$rp" in "P3A_REPLAY ACCEPT"*) cp $E/p4a.cert.json $CERT.tmp && mv $CERT.tmp $CERT && $TCC put $PROG $CACHE $KEYOPT --replay $CERT > /dev/null; v=ACCEPT;; *) v=REJECT;; esac
   echo "P4A_VERIFY $NAME $v contract=$REQ | $em | $rp" >> $O.vlog; }

@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "tvf3.h"
 #include "p4a_iv.h"
 typedef struct { char op; int k, *ch; double p[8]; TV tv; int done, empty; } Node;
@@ -124,6 +125,20 @@ static void iv_query(int qi, int j, int r, double es, double ec){
   post_reset(); post(r); double mass=0, Es=0; int np=0, nb=0, k=0;
   if(serve_ && semp(r)){ printf("(full-closure-interval q%d %s ())\n",qi,qstmt(qi)); return; }
   if(semp(r)){ printf("A %d %d %d E 0 0x0p+0 0x0p+0 0x0p+0 0 0\nR %d %d %d E 0x0p+0 0x0p+0 0x0p+0 0x0p+0\n",qi,j,r,qi,j,r); iv_run(r,0.0,&mass,&Es,&np,&nb); }
+  else if(!getenv("P4A_LINEAR")){
+    /* the ladder rule: the first k (largest tau = 2^-k) whose answer meets the budget; k = 0 if none before pruning
+       stops (np = 0). Pruning shrinks as k grows, so "meets the budget or prunes nothing" is monotone in k and a
+       binary search finds the same k as the linear scan (P4A_LINEAR=1 runs the scan; item 6 replacement). */
+    int lo=1, hi=61; while(lo<hi){ int mid=(lo+hi)/2; iv_run(r,ldexp(1.0,-mid),&mass,&Es,&np,&nb); Val *o=&val_[r];
+      if(o->kind=='E'){ fprintf(stderr,"pln_kernel4: root %d empty under pruning\n",r); exit(6); }
+      if(sub_up(o->sh,o->sl)>Es){ fprintf(stderr,"pln_kernel4: COMPOSITION_VIOLATION q%d k=%d\n",qi,mid); exit(7); }
+      int ok = np==0 || (Es<=es && mass<=es && sub_up(o->ch,o->cl)<=ec); if(ok) hi=mid; else lo=mid+1; }
+    k=lo; if(k<=60){ iv_run(r,ldexp(1.0,-k),&mass,&Es,&np,&nb); if(np==0) k=0; } else k=0;
+    if(k==0) iv_run(r,0.0,&mass,&Es,&np,&nb);
+    Val *o=&val_[r]; char kd = o->kind=='X' ? 'X' : 'I';
+    if(serve_){ printf("(full-closure-interval q%d %s (STV-interval %.17g %.17g %.17g %.17g))\n",qi,qstmt(qi),o->sl,o->sh,o->cl,o->ch); return; }
+    printf("A %d %d %d %c %d",qi,j,r,kd,k); hexpr(k?ldexp(1.0,-k):0.0); hexpr(mass); hexpr(Es); printf(" %d %d\n",np,nb);
+    printf("R %d %d %d %c",qi,j,r,kd); hexpr(o->sl); hexpr(o->sh); hexpr(o->cl); hexpr(o->ch); printf("\n"); }
   else {
     for(k=1;k<=60;k++){ double tau=ldexp(1.0,-k); iv_run(r,tau,&mass,&Es,&np,&nb); if(np==0){ k=0; break; }
       Val *o=&val_[r]; if(o->kind=='E') { fprintf(stderr,"pln_kernel4: root %d empty under pruning\n",r); exit(6); }
@@ -140,7 +155,10 @@ static void iv_query(int qi, int j, int r, double es, double ec){
     printf("N %d %c %c",v,nd[v].op,o->kind); hexpr(iota_[v]);
     if(o->kind=='E'){ hexpr(0.0); hexpr(0.0); hexpr(0.0); hexpr(0.0); } else { hexpr(o->sl); hexpr(o->sh); hexpr(o->cl); hexpr(o->ch); }
     hexpr(o->wxs); hexpr(o->wxc); printf("\n"); } }
+static double p4a_now_us(void){ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec*1e6+t.tv_nsec/1e3; }
+static double t_start_; static void p4a_prof(const char *what){ if(getenv("P4A_PROFILE")) fprintf(stderr,"P4A_PROFILE %s_us=%.1f\n",what,p4a_now_us()-t_start_); }
 int main(int argc,char**argv){
+  t_start_=p4a_now_us();
   if(argc<4){ fprintf(stderr,"usage: pln_kernel4 DAG MAP --exact|--plain|--check|--iv EPS_S EPS_C\n"); return 2; }
   FILE *f=fopen(argv[1],"r"); if(!f){ perror("dag"); return 2; }
   char t[4]; int N; if(fscanf(f,"%3s %d",t,&N)!=2||t[0]!='N') return 3; NN=N; nd=calloc(N,sizeof(Node));
@@ -163,7 +181,7 @@ int main(int argc,char**argv){
       char *st=line+off, *ex=strstr(st," exp "); if(ex) *ex=0; else { size_t L=strlen(st); while(L&&(st[L-1]=='\n'||st[L-1]==' ')) st[--L]=0; }
       for(int i=0;i<nq;i++) if(qi_[i]==q && !qkb_[i]){ qkb_[i]=strdup(kb); qst_[i]=strdup(st); } }
     free(line); fclose(m); }
-  semp_=malloc(N); sup_=malloc(N); memset(semp_,-1,N); memset(sup_,-1,N);
+  semp_=malloc(N); sup_=malloc(N); memset(semp_,-1,N); memset(sup_,-1,N); p4a_prof("parse");
   if(!strcmp(argv[3],"--plain")){
     for(int i=0;i<nq;i++){ for(int j=0;j<qk_[i];j++){ int a=qr_[i][j]; TV r=ev(a); if(nd[a].empty) printf("Q %d %d empty\n",qi_[i],a); else printf("Q %d %d %.17g %.17g\n",qi_[i],a,r.s,r.c); } if(!qk_[i]) printf("Q %d none\n",qi_[i]); }
     return 0; }
@@ -184,7 +202,8 @@ int main(int argc,char**argv){
   if((!strcmp(argv[3],"--iv")||serve_) && argc>=6){ double es=strtod(argv[4],NULL), ec=strtod(argv[5],NULL);
     order_=malloc(N*sizeof(int)); seen_=calloc(N,1); iota_=malloc(N*sizeof(double)); live_=calloc(N,1); pr_=calloc(N,1); val_=calloc(N,sizeof(Val));
     for(int i=0;i<N;i++) if(nd[i].op) ev(i);
+    p4a_prof("exact_eval");
     if(!serve_){ printf("LOAD %d\nP4A spec=p4a-iv-1",nq); hexpr(es); hexpr(ec); printf(" %d 2^-k\n",P4A_K); }
     for(int i=0;i<nq;i++){ if(!serve_) printf("Q %d %d %s\n",qi_[i],qk_[i],qkb_[i]?qkb_[i]:"-"); for(int j=0;j<qk_[i];j++) iv_query(qi_[i],j,qr_[i][j],es,ec); }
-    return 0; }
+    fflush(stdout); p4a_prof("ladder_and_print"); return 0; }
   fprintf(stderr,"pln_kernel4: unknown mode %s\n",argv[3]); return 2; }
