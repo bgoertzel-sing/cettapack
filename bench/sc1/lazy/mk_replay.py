@@ -66,8 +66,8 @@ EFF_MAX = int(os.environ.get('P2D_EFFECT_MAX', '262144'))
 def evars(txt, tag):
     return re.sub(r'\$V(\d+)', lambda m: '$pln_e%s_%s' % (tag, m.group(1)), txt)
 def writer(q, kind):
-    # p2d: (is_writer, why, effect). A routed query is a writer if, on the capture run, it changed a cross-query space (as
-    # a multiset of atoms, variables numbered per atom: a pure re-store in another order is not a change) or a counter
+    # p2d: (is_writer, why, effect). A routed query is a writer if, on the capture run, it changed a cross-query space (its
+    # variant_sha1 digest changed, so a re-store in another order also counts as a change) or a counter
     # that is not an id counter, and something runs after it. Id counters only name fresh objects; whether a skipped
     # increment shows in the output is left to the whole-file gate. effect: when the query ran exactly once on the capture
     # and changed only spaces, the spaces' contents after it, so that a native answer can replay the effect
@@ -78,7 +78,9 @@ def writer(q, kind):
     else:
         ch = []; chs = []; ids = []; ro = []
         for k, n, a, b in CAPW.get(rq, []):
-            if k == 'space':
+            if k == 'space' and a == '-':
+                ch.append(n); chs.append((n, b))   # digest changed; b = content after the query
+            elif k == 'space':
                 ea = sorted(canon(x) for x in (elems(a) if a.startswith('(') else [a]))
                 eb = sorted(canon(x) for x in (elems(b) if b.startswith('(') else [b]))
                 if ea == eb: ro.append(n)
