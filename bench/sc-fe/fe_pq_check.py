@@ -21,9 +21,14 @@ def head(f):
     try: x, _ = parse(toks(f.lstrip('!')))
     except (IndexError, RecursionError): return None
     if not (isinstance(x, list) and x and x[0] == 'compileadd' and len(x) > 2 and isinstance(x[2], list) and len(x[2]) > 2): return None
-    b = x[2][2]
+    b = x[2][2]; out = set()
     if isinstance(b, list) and b and b[0] == 'Implication' and len(b) > 2: b = b[2]
-    return b[0] if isinstance(b, list) and b and isinstance(b[0], str) else (b if isinstance(b, str) else None)
+    def walk(a):   # as fe_check.c prem_heads: And/Or/Not recurse, Exists-family conclusions unwrap to their body
+        if isinstance(a, list) and a and a[0] in ('And', 'Or', 'Not'): [walk(k) for k in a[1:]]
+        elif isinstance(a, list) and a and a[0] in ('Exists', 'KnownExistential', 'ExistentialResidual', 'ExistentialClaim') and len(a) > 1: walk(a[-1])
+        elif isinstance(a, list) and a and isinstance(a[0], str): out.add(a[0])
+        elif isinstance(a, str): out.add(a)
+    walk(b); return out
 def outlines(p): return [l for l in open(p, errors='replace') if not l.startswith('(cap')]
 vd, rec, bcd = sys.argv[1:4]; gates = {}
 for gp, kd in zip(sys.argv[4::2], sys.argv[5::2]):
@@ -37,7 +42,7 @@ for l in open(vd):
     src = '/tmp/_pq.metta' if False else os.path.join(edits.X, 'sci_fpq_%s_e%d.src.metta' % (w, i)); edits.apply(w, i, src)
     e = open(src).read(); os.remove(src); es = spans(e); n = int(r[8]); pre = sum(1 for _ in bs[:a0])
     fs = [b[x:y] for x, y in bs[a0:a1]] + [e[x:y] for x, y in es[pre:pre + n]]
-    hs = set(filter(None, map(head, fs))); qs = [k for k, (_, R) in enumerate(Q) if hs & R or not hs]
+    hs = set().union(*[h for h in map(head, fs) if h]); qs = [k for k, (_, R) in enumerate(Q) if hs & R or not hs]
     newq = any('(query ' in f for f in fs)
     kind = 'none' if not qs and not newq else ('all' if len(qs) == len(Q) else 'some'); tot['edits'] += 1; tot[kind] += 1
     msg = ''

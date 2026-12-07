@@ -164,8 +164,17 @@ functors:
   - 2 add a query: e19-20.
 - On w4 a per-query gate would therefore skip the 31 min gate entirely for 8 of 14 edits. It would save nothing on
   the other 6, because all 20 query cones are the same 7 functors of the one KB and cover every rule.
-- All 93 covered edits (out/pq_reach_fu.txt): 18 reach no query (8 on w4, 9 of 14 on w3, 1 elsewhere) and 75
-  reach every query of their file. None reaches only some queries: on these programs the functor-level cones of all
+- All 93 covered edits (out/pq_reach_fu.txt): 17 reach no query (8 on w4, 9 on w3) and 76 reach every query of
+  their file. None reaches only some queries: on these programs the functor-level cones of all
   queries in a file coincide.
 
-PQ_STATUS_PLACEHOLDER
+**Precondition on data.** For each edit that reaches no query, fe_pq_check.py compares the kept whole-file gate
+output (FE_KEEP captures) with the base capture: the output must be unchanged, or a per-query gate would have kept a
+stale answer.
+- Non-w4, 79 covered edits: the 9 no-reach edits (all on w3) are checked, and the precondition holds on all 9.
+- w4: holds on every no-reach edit gated so far (w4_PQ_PROGRESS).
+- A first run reported one break, existential_residual e16 (delete the dogChasesCat rule). It was a bug in
+  fe_pq_check.py, not in the precondition: head() took `Exists` as the rule's head, but fe_check.c unwraps an Exists
+  conclusion to its body (Cat, Chases). Both of those are in every query's cone. Fixed by using the same unwrapping
+  as fe_check.c's prem_heads. Now e16 reaches 5/5 queries and is not a no-reach edit. This is the precondition's
+  main risk: the reach computation must use exactly the functor rules the relevance map was built with.
