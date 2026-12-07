@@ -33,7 +33,7 @@ for p in PROGS:
     # warm entries (built once; then HIT path)
     for c, x in ((c0, []), (c1, D)):
         run([TCC, 'cc', p, c] + K + x + ['--memo', memo]); run([TCC, 'put', p, c] + K + x + ['--replay', rep, '--memo', memo])   # replay.sha: the HIT path
-    nq = len(re.findall(r'\((?:test|query|collapse)\b', open(p).read()))
+    nq = len(re.findall(r'\(query\s', open(p).read()))   # query forms in the program (the per-query share divides by these)
     for i in range(REPS):
         for arm in ((0, 1) if i % 2 == 0 else (1, 0)):
             us, r = run([TCC, 'cc', p, c1 if arm else c0] + K + (D if arm else []) + ['--replay', rep, '--memo', memo])
