@@ -222,7 +222,12 @@ def capture_values(capture, qprefix):
                 qx[(kind, r['qx'])] = r
         lg = '%s.%s.log' % (qprefix, kind)
         if os.path.exists(lg):
+            # a record starts with CLOSEDQ/OPENQ; a statement printed over several lines continues it (joined first)
+            recs = []
             for line in open(lg):
+                if re.match(r'^(?:CLOSEDQ|OPENQ) ', line) or not recs: recs.append(line.rstrip('\n'))
+                else: recs[-1] += ' ' + line.strip()
+            for line in recs:
                 m = re.match(r'^(?:CLOSEDQ|OPENQ) (\d+) rq=\d+ (\S+) .*? (SERVE|FALLBACK)', line)
                 if m and (kind, int(m.group(1))) in qx: qx[(kind, int(m.group(1)))]['decision'] = m.group(3)
     for line in open(capture, errors='replace'):
