@@ -27,7 +27,7 @@ from collections import Counter
 
 DECL_VERSION = 'p2h-decl-1'
 CONTRACTS = ('ordered-stream', 'bag', 'set')
-WEIGHTS = ('counting', 'bool')
+WEIGHTS = ('counting', 'bool', 'signed')   # p3b: signed = integer amplitudes (the soundness fixtures; no PLN pack declares it)
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def fsha(p):
@@ -148,6 +148,19 @@ def dedup(weight, xs):
     """remove duplicate answers: legal only in an idempotent domain (Bool: a+a=a). In counting a+a=2a, so refused."""
     if weight != 'bool': raise MergeRefused('dedup on a %s-domain pack (a+a != a)' % weight)
     return list(dict.fromkeys(xs))
+def merge(weight, items):
+    """p3b: combine weighted configurations [(config, w)] that share a config (plan section 2 #5: merging duplicate
+    configurations only when the weight domain allows it). bool: w in {0, 1}, combine = or (idempotent, the dedup pass);
+    counting: w >= 0, combine = + (multiplicities kept); signed: integer amplitudes, combine = + (paths interfere and may
+    cancel). A negative weight in a counting pack is refused: a signed amplitude is not a multiplicity, and summing its
+    absolute value would add paths that cancel. Returns [(config, w)] in first-seen order."""
+    if weight not in WEIGHTS: raise MergeRefused('merge on an unknown weight domain %r' % (weight,))
+    if weight == 'bool' and any(w not in (0, 1) for _, w in items): raise MergeRefused('bool-domain merge with a weight outside {0,1}')
+    if weight == 'counting' and any(w < 0 for _, w in items): raise MergeRefused('negative weight in a counting-domain pack (signed amplitudes are not multiplicities)')
+    out = {}
+    for c, w in items:
+        out[c] = max(out.get(c, 0), w) if weight == 'bool' else out.get(c, 0) + w
+    return list(out.items())
 def bag_equal(xs, ys):
     """multiset equality: multiplicity-preserving, legal in counting and Bool"""
     return Counter(xs) == Counter(ys)
