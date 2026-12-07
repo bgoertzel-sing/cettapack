@@ -27,6 +27,24 @@ P3B (t-2026-12-07-cettapack-sc-p3b-cert-coverage-fixtures):
   --empty-proofs skip (diagnostic, for packs the router does not serve natively, e.g. w2): an empty child of X or R (an
              inversion found inconsistent) is no proof and is skipped, and an inconsistent V/W inversion needs no premise
              value. Default: reject (EMPTY_CHILD), as in P3A; the router never passes this option.
+P4A (t-2026-12-07-cettapack-sc-p4a-w2-intervals; docs/p4a-w2-intervals.md):
+  no proof   the default semantics is now --empty-proofs propagate, the semantics of the fixed kernel (pln_kernel4): an
+             empty premise of M, C, V, W, U makes the node empty (the chainer's rule does not fire), X and R skip empty
+             proofs and are empty when every proof is; an empty child of any other op is still EMPTY_CHILD. A node is
+             accepted only with the emptiness this semantics recomputes. On a pack with no empty child under an answer
+             (every router certificate so far) the verdicts are those of P3A/P3B. --empty-proofs reject = P3A's strict
+             semantics, --empty-proofs skip = P3B's diagnostic.
+  contracts  observation:full-closure-tv (metric bit-exact float64, eps 0) and observation:full-closure-interval (metric
+             'full-closure interval float64 outward-rounded p4a-iv-1', eps {s, c} = the pack declaration's): the required references are served and oracle (the
+             exact full-closure value); a chainer value is information only (chainer_b100) and never compared.
+  intervals  every interval answer is recomputed here with this file's own outward-rounded interval arithmetic (exact
+             rationals, then the nearest double outward), from the leaves: the influence mass of every node (exact),
+             the pruned set (iota <= tau, structural emptiness and range premise from kb.dag), each node's value or box;
+             a certified box must contain the recomputed one, an exact node must be bit-identical; then the pruned mass
+             (<= budget eps_s), the composed bound E_s = sum mass + sum_X iota*hull excess + 2^-48 sum_MPbox iota + C n^2
+             w^2 with C = 0, the recomputed root width <= E_s <= eps_s, the certified interval widths <= eps, and the
+             oracle reference inside the interval. Reason codes IV_NOT_CONTAINED PRUNE_RULE MASS_UNDERSTATED
+             MASS_OVER_BUDGET MASS_DOMAIN COMPOSED_BOUND COMPOSITION_FALSE EPS_EXCEEDED EPS_MISMATCH ORACLE_OUTSIDE.
 prints a verdict line:
        P3A_REPLAY ACCEPT answers=N nodes=M ms=T            exit 0
        P3A_REPLAY REJECT reason=CODE where=... detail=...  exit 1     (the first failing check; checks run in a fixed order)
@@ -39,14 +57,18 @@ reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMA
 """
 import hashlib
 import json
+import math
 import os
 import re
 import struct
 import sys
 import time
+from fractions import Fraction
 
 CERT_VERSION = 'p3a-cert-1'
 EXACT_METRIC = 'bit-exact float64'
+P4A_METRIC = 'full-closure interval float64 outward-rounded p4a-iv-1'
+FULL_CLOSURE = ('observation:full-closure-tv', 'observation:full-closure-interval')
 
 
 class Reject(Exception):
@@ -307,16 +329,38 @@ def required_side(op):
     return req
 
 
-def evaluate(node, val, skip_empty=False):
-    """node: the certified record; val: child id -> (tv or None for empty). Returns (tv or None, side facts)."""
+def evaluate(node, val, mode='propagate'):
+    """node: the certified record; val: child id -> (tv or None for empty). Returns (tv or None, side facts).
+    mode: propagate (P4A default: no proof propagates through M C V W U, X and R skip empty proofs), reject (P3A's
+    strict semantics: any empty child of an interior node other than G/J is EMPTY_CHILD), skip (P3B's diagnostic)."""
     op, ch, p = node['op'], node['ch'], [fx(x) for x in node['p']]
     kids = [val[child] for child in ch]
     side = {}
     if op != 'L':
         side['children.nonempty'] = [k is not None for k in kids]
+    skip_empty = mode in ('skip', 'propagate')
     if op in ('G', 'J'):
         if kids[0] is None:
             return None, side
+    elif mode == 'propagate' and op in ('X', 'R') and all(k is None for k in kids):
+        # p4a: no proof among the proofs of the atom: no proof (no choice, no revision step)
+        if op == 'X':
+            side['max.choice'] = -1
+        else:
+            side['rev.zero_count_step'] = []
+        return None, side
+    elif mode == 'propagate' and op in ('M', 'C', 'V', 'W', 'U') and any(k is None for k in kids):
+        # p4a: a rule over a premise that has no proof produces nothing (pln_kernel4); the facts that depend only on
+        # the node's constants are still recomputed and compared
+        if op == 'C':
+            side['hneg.a_full'] = implication_ctv((p[0], p[1]), (p[2], p[3]), (p[4], p[5]))[1]
+        if op in ('V', 'W'):
+            rate_a, rate_b = (p[0], p[1]), (p[2], p[3])
+            implication = implication_ctv(rate_a, rate_b, (p[4], p[5]))[0] if op == 'W' else ((p[4], p[5]), (p[6], p[7]))
+            side.update(ctv_inversion(rate_a, rate_b, implication)[1])
+            if op == 'W':
+                side['hneg.a_full'] = implication_ctv(rate_a, rate_b, (p[4], p[5]))[1]
+        return None, side
     elif skip_empty and op in ('X', 'R'):
         # p3b (--empty-proofs skip, diagnostic for non-native packs such as w2; the router keeps the default, reject):
         # X and R fold over the proofs of one atom; an empty child (an inversion found inconsistent) is no proof
@@ -324,7 +368,7 @@ def evaluate(node, val, skip_empty=False):
         kids = [k for k in kids if k is not None]
         if not kids:
             return None, side
-    elif skip_empty and op in ('V', 'W') and kids[0] is None:
+    elif mode == 'skip' and op in ('V', 'W') and kids[0] is None:
         # p3b: the inversion's consistency depends only on its constants; if it is inconsistent the node is empty and the
         # premise is never used (CTVInversionFormula -> (empty) before modus ponens), so an empty premise is not an error
         rate_a, rate_b = (p[0], p[1]), (p[2], p[3])
@@ -557,10 +601,13 @@ def phase(name, t):
 
 def check(cert, ctx):
     tp = time.perf_counter()
-    refs = ctx.get('refs', 'served,chainer')
+    refs = ctx.get('refs')
+    if refs is None:   # p4a: a full-closure pack is checked against the full-closure oracle, never the chainer
+        fc = isinstance(cert, dict) and isinstance(cert.get('pack'), dict) and cert['pack'].get('contract') in FULL_CLOSURE
+        refs = 'served,oracle' if fc else 'served,chainer'
     if isinstance(refs, str):
         refs = () if refs == 'none' or ctx.get('standalone') else tuple(x for x in refs.split(',') if x)
-    if any(x not in ('served', 'chainer') for x in refs):
+    if any(x not in ('served', 'chainer', 'oracle') for x in refs):
         raise Reject('SCHEMA_INVALID', 'argv', 'unknown reference kind in %r' % (refs,))
     ctx['refs'] = refs
     if not ctx.get('standalone'):
@@ -625,8 +672,18 @@ def check(cert, ctx):
 
     tp = phase('sig_deps', tp)
     # 4. metric and error bound: exact packs carry eps = 0 under bit-exact float64
-    if pack['metric'] != EXACT_METRIC or pack['eps'] != 0:
+    interval = pack['metric'] == P4A_METRIC
+    if interval:   # p4a: eps > 0 only under the declared interval observation
+        if pack['contract'] != 'observation:full-closure-interval' or not isinstance(pack['eps'], dict) or set(pack['eps']) != {'s', 'c'}:
+            raise Reject('METRIC_INVALID', 'pack', 'interval metric needs contract observation:full-closure-interval and eps {s, c}')
+        for k in ('s', 'c'):
+            e = fx(pack['eps'][k])
+            if not (0.0 < e <= 1.0):
+                raise Reject('METRIC_INVALID', 'pack', 'eps %s = %r outside (0, 1]' % (k, e))
+    elif pack['metric'] != EXACT_METRIC or pack['eps'] != 0:
         raise Reject('METRIC_INVALID', 'pack', 'metric %r eps %r: only exact (eps 0) certificates are defined' % (pack['metric'], pack['eps']))
+    if pack['contract'] == 'observation:full-closure-interval' and not interval:
+        raise Reject('METRIC_INVALID', 'pack', 'an interval contract with an exact metric')
 
     # 5. rule IDs: every node's rule is the registry row its op and label class select
     rules = folds_reg = None
@@ -674,6 +731,18 @@ def check(cert, ctx):
             decl = json.load(f)
         if decl.get('scope') != pack['scope'] or decl.get('contract') != pack['contract'] or decl.get('weight') != pack['weight']:
             raise Reject('SCOPE_VIOLATION', 'decl.json', 'certified scope/contract/weight differ from the pack declaration')
+        if interval or 'p4a' in decl:   # p4a: the budget is the declaration's (it is part of the key), not the certificate's
+            de = decl.get('p4a') or {}
+
+            def tok(t):
+                try:
+                    return float.fromhex(t) if str(t).lstrip('+-').lower().startswith('0x') else float(t)
+                except (TypeError, ValueError):
+                    return None
+            if not interval or any(tok(de.get('eps_' + k)) is None or tok(de.get('eps_' + k)) != fx(pack['eps'][k]) for k in ('s', 'c')):
+                raise Reject('EPS_MISMATCH', 'decl.json', 'certified eps %r, declared %r' % (pack['eps'], de))
+    elif interval and not ctx.get('standalone'):
+        raise Reject('CONTEXT_MISSING', 'decl', 'an interval certificate is checked against its declaration (decl.json)')
     context_use = ctx.get('use') or pack['context'].get('use', 'closed')
     if context_use != 'closed' and context_use != 'open':
         raise Reject('SCOPE_VIOLATION', 'context', 'unknown use %r' % context_use)
@@ -732,7 +801,15 @@ def check(cert, ctx):
     # 8 + 9. recompute every node in the certified order from the leaves: side conditions (present, and equal to the
     #    recomputed branch), then the value (bit-exact against the certified witness), then the answer
     nn = 0
-    for a in answers:
+    if interval:   # p4a: interval answers are recomputed by p4a_check (needs the DAG: structural emptiness, influence)
+        if not ctx.get('dag'):
+            raise Reject('CONTEXT_MISSING', 'dag', 'interval answers need kb.dag (pruned sub-DAGs are not in the certificate)')
+        dagn = parse_dag(ctx['dag'])[0]
+        if any(a.get('p4a', {}).get('nprune', 0) for a in answers) and pack['weight'] not in ('counting', 'bool'):
+            raise Reject('MASS_DOMAIN', 'pack', 'mass-based pruning needs a nonnegative weight domain, the pack is %s' % pack['weight'])
+        for a in answers:
+            nn += p4a_check(a, pack, dagn, ctx)
+    for a in (answers if not interval else []):
         where = aw(a)
         val = {}
         for n in a['nodes']:
@@ -747,7 +824,7 @@ def check(cert, ctx):
             for name in req:
                 if name not in side:
                     raise Reject('SIDE_CONDITION_MISSING', '%s node %s' % (where, n['id']), '%s (op %s)' % (name, n['op']))
-            tv, got = evaluate(n, val, ctx.get('empty_proofs') == 'skip')
+            tv, got = evaluate(n, val, ctx.get('empty_proofs') or 'propagate')
             for name in req:
                 if name in got and got[name] != side[name]:
                     raise Reject('SIDE_CONDITION_FALSE', '%s node %s' % (where, n['id']), '%s certified %r, recomputed %r' % (name, side[name], got[name]))
@@ -794,6 +871,329 @@ def check(cert, ctx):
                 raise Reject('ANSWER_LIST_MISMATCH', 'answer q%s' % a['qi'], 'root %s emptiness flag differs from its record' % r)
     phase('recompute', tp)
     return nn
+
+
+# ======================================================================================================================
+# P4A: interval answers (specification p4a-iv-1, docs/p4a-w2-intervals.md section 4), written for this replayer from
+# the specification and tv_formulas.metta: exact rationals for every operation, then the nearest double outward.
+# ======================================================================================================================
+P4A_K = 32                       # pieces of the strength input for the confidence enclosure
+P4A_EPS_S = 2.0 ** -51           # slack of the RN-evaluated strength p*a + n*(1-a) around its real value
+P4A_RHO = Fraction(1, 2 ** 48)   # composed-bound slack per MP box node (rounding of its strength enclosure)
+P4A_OPS = 'LMCVWX'               # ops whose sub-DAGs may be pruned (constant branches, structural emptiness)
+
+
+def _lo(q):
+    f = float(q)
+    return f if Fraction(f) <= q else math.nextafter(f, -math.inf)
+
+
+def _hi(q):
+    f = float(q)
+    return f if Fraction(f) >= q else math.nextafter(f, math.inf)
+
+
+def _q(x):
+    return Fraction(x)
+
+
+def plus_lo(a, b): return _lo(_q(a) + _q(b))
+def plus_hi(a, b): return _hi(_q(a) + _q(b))
+def minus_lo(a, b): return _lo(_q(a) - _q(b))
+def minus_hi(a, b): return _hi(_q(a) - _q(b))
+def times_lo(a, b): return 0.0 if a == 0.0 or b == 0.0 else _lo(_q(a) * _q(b))
+def times_hi(a, b): return 0.0 if a == 0.0 or b == 0.0 else _hi(_q(a) * _q(b))
+def over_lo(a, b): return 0.0 if a == 0.0 else _lo(_q(a) / _q(b))
+def over_hi(a, b): return 0.0 if a == 0.0 else _hi(_q(a) / _q(b))
+
+
+def ivb_clipped_spread(lo, hi):
+    """x*(1-x) over x = ideal_clip(s), s in [lo, hi]: [l*(1-h), h*(1-l)] with l, h the clipped ends"""
+    l, h = ideal_clip(lo), ideal_clip(hi)
+    return times_lo(l, minus_lo(1.0, h)), times_hi(h, minus_hi(1.0, l))
+
+
+def ivb_count(lo, hi):
+    """confidence_to_count over [lo, hi] (increasing in the confidence)"""
+    return (over_lo(times_lo(lo, 800.0), minus_hi(1.0, min(lo, 0.9999))),
+            over_hi(times_hi(hi, 800.0), minus_lo(1.0, min(hi, 0.9999))))
+
+
+def ivb_var(s, c):
+    x, n = ivb_clipped_spread(*s), ivb_count(*c)
+    return over_lo(x[0], plus_hi(n[1], 1.0)), over_hi(x[1], plus_lo(n[0], 1.0))
+
+
+def ivb_strength(ps, ns, a):
+    """(ps*a) + (ns*(1-a)) for a in [a0, a1]: the real affine value at both ends, outward, widened by 2^-51 (the RN
+    evaluation of that expression is within 3u + 4u^2 of the real value for ps, ns, a in [0, 1]); clipped to [0, 1]"""
+    ends = []
+    for x in a:
+        ends.append((plus_lo(times_lo(ps, x), times_lo(ns, minus_lo(1.0, x))),
+                     plus_hi(times_hi(ps, x), times_hi(ns, minus_hi(1.0, x)))))
+    lo = minus_lo(min(e[0] for e in ends), P4A_EPS_S)
+    hi = plus_hi(max(e[1] for e in ends), P4A_EPS_S)
+    return max(lo, 0.0), min(hi, 1.0)
+
+
+def ivb_conf_from_var(s, var):
+    mv = ivb_clipped_spread(*s)
+    if var[1] <= 0.0:
+        return 0.9999, 0.9999
+    v = (min(var[0], mv[0]), min(var[1], mv[1]))
+    if v[0] <= 0.0:
+        out = [0.000001, 1.0]
+    else:
+        n0 = minus_lo(over_lo(mv[0], v[1]), 1.0)
+        n1 = minus_hi(over_hi(mv[1], v[0]), 1.0)
+        out = [0.000001 if n0 <= 0.0 else max(0.000001, over_lo(n0, plus_hi(n1, 800.0))),
+               0.000001 if n1 <= 0.0 else max(0.000001, over_hi(n1, plus_lo(n0, 800.0)))]
+    if var[0] <= 0.0:
+        out = [min(out[0], 0.9999), max(out[1], 0.9999)]
+    return out[0], out[1]
+
+
+def ivb_mp_conf_piece(a, c, pos, neg):
+    """ideal-mp-confidence (L47-60) over a.s in a, a.c in c; the branch variances are the constants' own values"""
+    (bsa, bca), (bsn, bcn) = pos, neg
+    va, vna = ideal_var(bsa, bca), ideal_var(bsn, bcn)
+    vz = ivb_var(a, c)
+    sb = ivb_strength(bsa, bsn, a)
+    sq = (times_lo(a[0], a[0]), times_hi(a[1], a[1]))
+    om = (minus_lo(1.0, a[1]), minus_hi(1.0, a[0]))
+    om2 = (times_lo(om[0], om[0]), times_hi(om[1], om[1]))
+    d2 = (bsa - bsn) * (bsa - bsn)
+    vv = va + vna
+    terms_lo = [times_lo(sq[0], va), times_lo(om2[0], vna), times_lo(d2, vz[0]), times_lo(vz[0], vv)]
+    terms_hi = [times_hi(sq[1], va), times_hi(om2[1], vna), times_hi(d2, vz[1]), times_hi(vz[1], vv)]
+    var = (plus_lo(terms_lo[0], plus_lo(terms_lo[1], plus_lo(terms_lo[2], terms_lo[3]))),
+           plus_hi(terms_hi[0], plus_hi(terms_hi[1], plus_hi(terms_hi[2], terms_hi[3]))))
+    return ivb_conf_from_var(sb, var)
+
+
+def ivb_mp_conf(a, c, pos, neg):
+    pieces = P4A_K if a[1] > a[0] else 1
+    width = a[1] - a[0]
+    lo, hi = 2.0, -1.0
+    for k in range(pieces):
+        x0 = a[0] if k == 0 else min(a[0] + (width * k) / pieces, a[1])
+        x1 = a[1] if k == pieces - 1 else min(a[0] + (width * (k + 1)) / pieces, a[1])
+        q = ivb_mp_conf_piece((x0, x1), c, pos, neg)
+        lo, hi = min(lo, q[0]), max(hi, q[1])
+    return lo, hi
+
+
+def p4a_branches(op, prm):
+    """the constant CTV branches of an MP-type DAG node as the reference computes them; None = an inconsistent inversion"""
+    if op == 'M':
+        return (prm[0], prm[1]), (prm[2], prm[3])
+    if op == 'C':
+        return implication_ctv((prm[0], prm[1]), (prm[2], prm[3]), (prm[4], prm[5]))[0]
+    if op == 'V':
+        return ctv_inversion((prm[0], prm[1]), (prm[2], prm[3]), ((prm[4], prm[5]), (prm[6], prm[7])))[0]
+    if op == 'W':
+        rate_a, rate_b = (prm[0], prm[1]), (prm[2], prm[3])
+        return ctv_inversion(rate_a, rate_b, implication_ctv(rate_a, rate_b, (prm[4], prm[5]))[0])[0]
+    return None
+
+
+class P4aDag:
+    """kb.dag facts the pruning rule needs: supported sub-DAGs (ops LMCVWX, every constant in [0, 1]) and their
+    structural emptiness (an inconsistent inversion, an empty premise, an X with every proof empty)"""
+
+    def __init__(self, dag):
+        self.dag, self._sup, self._emp = dag, {}, {}
+
+    def sup(self, v):
+        if v not in self._sup:
+            op, ch, prm = self.dag[v]
+            ok = op in P4A_OPS and all(0.0 <= x <= 1.0 for x in prm)
+            self._sup[v] = False
+            self._sup[v] = ok and all(self.sup(c) for c in ch)
+        return self._sup[v]
+
+    def empty(self, v):
+        if v not in self._emp:
+            op, ch, prm = self.dag[v]
+            if op == 'L':
+                e = False
+            elif op in ('M', 'C'):
+                e = self.empty(ch[0])
+            elif op in ('V', 'W'):
+                e = p4a_branches(op, prm) is None or self.empty(ch[0])
+            elif op == 'X':
+                e = all(self.empty(c) for c in ch)
+            else:
+                e = None
+            self._emp[v] = e
+        return self._emp[v]
+
+
+def p4a_check(a, pack, dag, ctx):
+    """recompute one interval answer; returns the number of certified nodes"""
+    where = aw(a)
+    need(a, ('p4a', 'iv'), where)
+    info = a['p4a']
+    need(info, ('kind', 'k', 'tau', 'mass', 'E_s', 'C', 'nprune'), where + ' p4a')
+    eps_s, eps_c = fx(pack['eps']['s']), fx(pack['eps']['c'])
+    k = info['k']
+    if not (isinstance(k, int) and 0 <= k <= 60) or fx(info['tau']) != (math.ldexp(1.0, -k) if k else 0.0):
+        raise Reject('PRUNE_RULE', where, 'tau %r is not the ladder value 2^-%r' % (info['tau'], k))
+    tau = Fraction(fx(info['tau']))
+    root = a['root']
+    if root not in dag:
+        raise Reject('DAG_MISMATCH', where, 'root not in the DAG')
+    D = P4aDag(dag)
+    # post-order of the root's sub-DAG (children in DAG order), then parents before children
+    order, seen, st = [], set(), [(root, 0)]
+    while st:
+        v, done = st.pop()
+        if done:
+            order.append(v)
+            continue
+        if v in seen:
+            continue
+        seen.add(v)
+        st.append((v, 1))
+        for c in reversed(dag[v][1]):
+            st.append((c, 0))
+    inf = None
+    iota, live, pruned = {root: Fraction(1)}, {root}, set()
+    for v in reversed(order):
+        if v not in live:
+            continue
+        op, ch, prm = dag[v]
+        if v != root and tau > 0 and op != 'L' and D.sup(v) and not D.empty(v) and iota[v] is not inf and iota[v] <= tau:
+            pruned.add(v)
+            continue
+        if D.sup(v) and D.empty(v):
+            continue
+        if op in 'MCVW':
+            pos, neg = p4a_branches(op, prm)
+            g = abs(Fraction(pos[0]) - Fraction(neg[0]))
+        elif op == 'X':
+            g = Fraction(1)
+        else:
+            g = inf
+        for c in ch:
+            live.add(c)
+            if g is inf or iota.get(v) is inf or iota.get(c, 0) is inf:
+                iota[c] = inf
+            else:
+                iota[c] = iota.get(c, Fraction(0)) + iota[v] * g
+    byid = {n['id']: n for n in a['nodes']}
+    if set(byid) != live:
+        raise Reject('PRUNE_RULE', where, 'certified nodes %s != the live sub-DAG under tau %s (missing %s, extra %s)' % (
+            len(byid), len(live), sorted(live - set(byid))[:5], sorted(set(byid) - live)[:5]))
+    val, kind, wxs = {}, {}, {}
+    for v in order:
+        if v not in live:
+            continue
+        op, ch, prm = dag[v]
+        n = byid[v]
+        if v in pruned:
+            kind[v], val[v] = 'P', (0.0, 1.0, 0.0, 1.0)
+        elif op in 'MCVW' and kind.get(ch[0]) in ('P', 'B'):
+            br = p4a_branches(op, prm)
+            if br is None:
+                kind[v], val[v] = 'E', None
+            else:
+                x = val[ch[0]]
+                s = ivb_strength(br[0][0], br[1][0], (x[0], x[1]))
+                c = ivb_mp_conf((x[0], x[1]), (x[2], x[3]), br[0], br[1])
+                kind[v], val[v] = 'B', (s[0], s[1], max(c[0], 0.0), min(c[1], 1.0))
+        elif op == 'X' and any(kind.get(c) in ('P', 'B') for c in ch):
+            cands = [val[c] for c in ch if kind[c] != 'E']
+            m = max(b[2] for b in cands)
+            win = [b for b in cands if b[3] >= m]
+            sl, sh, chi = min(b[0] for b in win), max(b[1] for b in win), max(b[3] for b in win)
+            mws = max([0.0] + [minus_lo(b[1], b[0]) for b in win])
+            kind[v], val[v] = 'B', (sl, sh, m, chi)
+            wxs[v] = max(0.0, minus_hi(minus_hi(sh, sl), mws))
+        else:
+            if any(kind.get(c) in ('P', 'B') for c in ch):
+                raise Reject('PRUNE_RULE', '%s node %s' % (where, v), 'op %s over a pruned sub-DAG (not prunable)' % op)
+            req = required_side(n['op'])
+            side = n.get('side', {})
+            for name in req:
+                if name not in side:
+                    raise Reject('SIDE_CONDITION_MISSING', '%s node %s' % (where, v), '%s (op %s)' % (name, op))
+            # a child outside the live sub-DAG hangs under a structurally empty node (an inconsistent inversion, an
+            # empty premise): its value is never used; its emptiness (children.nonempty) is the structural one
+            kids = {c: ((None if kind[c] == 'E' else (val[c][0], val[c][2])) if c in kind else (None if D.empty(c) else (0.5, 0.5))) for c in ch}
+            tv, got = evaluate(n, kids, 'propagate')
+            for name in req:
+                if name in got and got[name] != side[name]:
+                    raise Reject('SIDE_CONDITION_FALSE', '%s node %s' % (where, v), '%s certified %r, recomputed %r' % (name, side[name], got[name]))
+            kind[v], val[v] = ('E', None) if tv is None else ('X', (tv[0], tv[0], tv[1], tv[1]))
+        # the certified record of this node against the recomputation
+        ck = n.get('p4a_kind')
+        if ck != kind[v]:
+            raise Reject('PRUNE_RULE' if 'P' in (ck, kind[v]) else 'IV_NOT_CONTAINED', '%s node %s' % (where, v), 'certified kind %r, recomputed %r' % (ck, kind[v]))
+        if bool(n['empty']) != (kind[v] == 'E'):
+            raise Reject('SIDE_CONDITION_FALSE', '%s node %s' % (where, v), 'certified empty=%s, recomputed %s' % (n['empty'], kind[v] == 'E'))
+        if iota[v] is not inf and Fraction(fx(n.get('iota', '-0x1p+0'))) < iota[v]:
+            raise Reject('MASS_UNDERSTATED', '%s node %s' % (where, v), 'certified influence %s < recomputed %s' % (n.get('iota'), float(iota[v])))
+        if kind[v] == 'X' and not tv_same((val[v][0], val[v][2]), (fx(n['tv'][0]), fx(n['tv'][1]))):
+            raise Reject('TV_MISMATCH', '%s node %s' % (where, v), 'recomputed %s, certified %s' % (show((val[v][0], val[v][2])), n['tv']))
+        if kind[v] == 'B':
+            b = [fx(x) for x in n['box']]
+            r = val[v]
+            if not (b[0] <= r[0] and r[1] <= b[1] and b[2] <= r[2] and r[3] <= b[3]):
+                raise Reject('IV_NOT_CONTAINED', '%s node %s' % (where, v), 'certified box %s does not contain the recomputed %s' % (
+                    [x.hex() for x in b], [x.hex() for x in r]))
+    # the answer: emptiness, interval, mass, composed bound, budgets, references
+    rk = kind[root]
+    if (rk == 'E') != bool(a['empty']) or info['kind'] != {'E': 'E', 'X': 'X', 'B': 'I'}[rk]:
+        raise Reject('ANSWER_LIST_MISMATCH', where, 'answer kind %s, recomputed root %s' % (info['kind'], rk))
+    mass = sum((iota[u] for u in pruned), Fraction(0))
+    if Fraction(fx(info['mass'])) < mass:
+        raise Reject('MASS_UNDERSTATED', where, 'certified pruned mass %s < recomputed %s' % (info['mass'], float(mass)))
+    if fx(info['mass']) > eps_s or mass > Fraction(eps_s):
+        raise Reject('MASS_OVER_BUDGET', where, 'pruned mass %s over the budget %s' % (info['mass'], eps_s))
+    if info['nprune'] != len(pruned):
+        raise Reject('PRUNE_RULE', where, 'certified %s pruned nodes, recomputed %s' % (info['nprune'], len(pruned)))
+    if fx(info['C']) != 0.0 or any(dag[v][0] not in P4A_OPS for v in live if v in byid and kind[v] == 'B'):
+        raise Reject('COMPOSED_BOUND', where, 'the second-order constant is 0 for ops %s with constant branches; certified C %s' % (P4A_OPS, info['C']))
+    es = mass
+    for v in live:
+        if kind[v] == 'B':
+            es += iota[v] * Fraction(wxs[v]) if dag[v][0] == 'X' else iota[v] * P4A_RHO
+    if Fraction(fx(info['E_s'])) < es:
+        raise Reject('COMPOSED_BOUND', where, 'certified E_s %s < recomputed %s' % (info['E_s'], float(es)))
+    if fx(info['E_s']) > eps_s:
+        raise Reject('EPS_EXCEEDED', where, 'E_s %s over eps_s %s' % (info['E_s'], eps_s))
+    iv = [fx(x) for x in a['iv']] if a['iv'] else None
+    if rk != 'E':
+        r = val[root]
+        if Fraction(r[1]) - Fraction(r[0]) > Fraction(fx(info['E_s'])):
+            raise Reject('COMPOSITION_FALSE', where, 'recomputed strength width %s > E_s %s' % (r[1] - r[0], info['E_s']))
+        if iv is None or len(iv) != 4 or not (iv[0] <= r[0] and r[1] <= iv[1] and iv[2] <= r[2] and r[3] <= iv[3]):
+            raise Reject('IV_NOT_CONTAINED', where, 'certified interval %s does not contain the recomputed %s' % (a['iv'], [x.hex() for x in r]))
+        if Fraction(iv[1]) - Fraction(iv[0]) > Fraction(eps_s) or Fraction(iv[3]) - Fraction(iv[2]) > Fraction(eps_c):
+            raise Reject('EPS_EXCEEDED', where, 'certified interval wider than eps (%s, %s)' % (eps_s, eps_c))
+        if rk == 'X' and not tv_same((r[0], r[2]), (fx(a['tv'][0]), fx(a['tv'][1]))):
+            raise Reject('TV_MISMATCH', where, 'exact answer recomputed %s, certified %s' % (show((r[0], r[2])), a['tv']))
+    for src in ('served', 'oracle'):
+        ref = a.get(src)
+        if ref is None:
+            if src in ctx.get('refs', ()):
+                raise Reject('REFERENCE_MISSING', where, 'no %s reference: the comparison is required, not optional' % src)
+            continue
+        if ref.get('empty'):
+            if rk != 'E':
+                raise Reject('ORACLE_OUTSIDE' if src == 'oracle' else 'TV_MISMATCH', where, '%s says no proof, the answer has one' % src)
+            continue
+        if rk == 'E':
+            raise Reject('ORACLE_OUTSIDE' if src == 'oracle' else 'TV_MISMATCH', where, '%s has a value, the answer is no proof' % src)
+        if src == 'served':
+            if [fx(x) for x in ref['iv']] != iv:
+                raise Reject('TV_MISMATCH', where, 'served interval %s != certified %s' % (ref['iv'], a['iv']))
+        else:
+            s, c = fx(ref['tv'][0]), fx(ref['tv'][1])
+            if not (iv[0] <= s <= iv[1] and iv[2] <= c <= iv[3]):
+                raise Reject('ORACLE_OUTSIDE', where, 'the full-closure value %s is outside the certified interval %s' % (ref['tv'], a['iv']))
+    return len(byid)
 
 
 # ---------------------------------------------------------------- coverage (P3B): which queries the pack serves natively

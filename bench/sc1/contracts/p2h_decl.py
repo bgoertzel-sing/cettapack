@@ -22,7 +22,7 @@ CLI:
   p2h_decl.py check ENTRY --require R --use U            P2H_CHECK OK|REFUSED reason (exit 0|3)
   p2h_decl.py observe NAME FILE                          print the observation NAME of a program output
 """
-import sys, os, json, hashlib, re
+import sys, os, json, hashlib, re, math
 from collections import Counter
 
 DECL_VERSION = 'p2h-decl-1'
@@ -51,8 +51,31 @@ def read_override(path):
     if path and os.path.exists(path):
         for l in open(path):
             p = l.split()
-            if len(p) >= 2 and not p[0].startswith('#') and p[0] in ('contract', 'weight'): o[p[0]] = p[1]
+            if len(p) >= 2 and not p[0].startswith('#') and p[0] in ('contract', 'weight', 'eps_s', 'eps_c'): o[p[0]] = p[1]
     return o
+
+# ---- p4a (t-2026-12-07-cettapack-sc-p4a-w2-intervals): the full-closure observation contracts and their budget ----
+#   contract observation:full-closure-tv         the exact full-closure TV per query (eps 0; no eps line allowed)
+#   contract observation:full-closure-interval   a certified interval containing it; eps_s and eps_c required, in (0, 1]
+# The eps tokens are kept verbatim in decl.json ("p4a") and the manifest summary ("p4a_eps"); the override file's sha is
+# part of the key (component decl), so a budget change is a key change. Mass-based pruning needs a nonnegative weight.
+FC_TV, FC_IV = 'observation:full-closure-tv', 'observation:full-closure-interval'
+EPS_CHARS = re.compile(r'^[0-9a-fA-FxXpP.+-]+$')
+def parse_eps(tok):
+    if not tok or not EPS_CHARS.match(tok): return None
+    try: x = float.fromhex(tok) if tok.lstrip('+-').lower().startswith('0x') else float(tok)
+    except ValueError: return None
+    return x if math.isfinite(x) else None
+def p4a_check(contract, weight, p4a_eps):
+    """the P4A part of the load check: (ok, reason)"""
+    toks = (p4a_eps or '').split(' ') if p4a_eps else []
+    if contract == FC_IV:
+        es = [parse_eps(t) for t in toks] if len(toks) == 2 else [None]
+        if any(x is None or not (0.0 < x <= 1.0) for x in es): return False, 'p4a:eps-invalid'
+        if weight not in ('counting', 'bool'): return False, 'p4a:mass-pruning-needs-nonnegative-weight'
+    elif p4a_eps:
+        return False, 'p4a:eps-on-exact-contract' if contract == FC_TV else 'p4a:eps-without-full-closure-contract'
+    return True, 'OK'
 
 def valid_contract(c): return c in CONTRACTS or (c.startswith('observation:') and len(c) > 12)
 def sanitize(s): return re.sub(r'[^A-Za-z0-9_:+.\-]', '_', s)
@@ -120,8 +143,15 @@ def derive(dag_text, map_text, reg, reg_sha_hex, ovr, ovr_sha_hex):
     elif rules or folds: scope = 'any'
     else: scope = 'vacuous'; scope_by = 'empty-pack'   # p3a: an empty pack proves nothing; vacuous does not cover open reuse
     di = sha((reg_sha_hex + '\n' + ovr_sha_hex).encode())
-    return dict(p2h=DECL_VERSION, registry=reg['version'], contract=contract, weight=weight, scope=scope, scope_by=scope_by,
-                obs=obs[0] if len(obs) == 1 else '', rules=rules, folds=folds, decl_inputs=di)
+    d = dict(p2h=DECL_VERSION, registry=reg['version'], contract=contract, weight=weight, scope=scope, scope_by=scope_by,
+             obs=obs[0] if len(obs) == 1 else '', rules=rules, folds=folds, decl_inputs=di)
+    if 'eps_s' in ovr or 'eps_c' in ovr:   # p4a: only when the override declares a budget (every other pack: unchanged)
+        d['p4a'] = dict(eps_s=sanitize(ovr.get('eps_s', '')), eps_c=sanitize(ovr.get('eps_c', '')))
+    return d
+
+def p4a_eps_of(d):
+    p = d.get('p4a')
+    return ('%s %s' % (p['eps_s'], p['eps_c'])) if p else ''
 
 def canon(d): return json.dumps(d, sort_keys=True) + '\n'
 
@@ -138,9 +168,11 @@ def covers(summary, require, use):
     if ob and c != 'observation:' + ob: return False, 'decl-inconsistent:obs=%s,contract=%s' % (ob, c)
     if not (c == require or c == 'ordered-stream' or (c == 'bag' and require == 'set')):
         return False, 'contract:%s<%s' % (c, require)
+    if require.startswith('observation:full-closure') and c != require:   # p4a: not a projection of the ordered stream
+        return False, 'contract:%s<%s' % (c, require)
     if use == 'open' and s != 'any': return False, 'scope:%s:%s' % (s, summary.get('scope_by', ''))
     if use not in ('open', 'closed'): return False, 'use-unknown:%s' % use
-    return True, 'OK'
+    return p4a_check(c, w, summary.get('p4a_eps', ''))
 
 # ---- merge legality (weight domain) ----
 class MergeRefused(Exception): pass
@@ -226,6 +258,7 @@ def verify(entry, regp, ovrp=None):
     else:
         for k in ('contract', 'weight', 'scope', 'scope_by', 'obs'):
             if s.get(k) != d[k]: bad.append('manifest %s=%r != %r' % (k, s.get(k), d[k]))
+        if s.get('p4a_eps', '') != p4a_eps_of(d): bad.append('manifest p4a_eps=%r != %r' % (s.get('p4a_eps', ''), p4a_eps_of(d)))
         if os.path.exists(dp) and s.get('decl_sha') != sha(open(dp, 'rb').read()): bad.append('manifest decl_sha != sha(decl.json)')
     if m.get('components', {}).get('decl') != d['decl_inputs']: bad.append('key component decl != decl_inputs')
     return (not bad), bad, d

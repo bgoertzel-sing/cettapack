@@ -9,6 +9,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <dirent.h>
+#include <ctype.h>
+#include <math.h>
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err);
 /* ---- sha256 (FIPS 180-4) ---- */
 typedef struct { uint32_t h[8]; uint64_t len; unsigned char b[64]; size_t n; } Sha;
@@ -166,6 +168,18 @@ static void ovr_load(const char *path, char *contract, size_t nc, char *weight, 
   }
   free(s);
 }
+/* p4a (t-2026-12-07-cettapack-sc-p4a-w2-intervals): the budget of the full-closure interval observation, override lines
+   "eps_s VALUE" / "eps_c VALUE", kept verbatim (sanitized as p2h_decl.py sanitize) in decl.json "p4a" and the manifest
+   summary "p4a_eps"; absent from every pack whose override has neither line (their bytes are unchanged). */
+static void p4a_sanitize(char *s){ for(char *p=s;*p;p++){ unsigned char c=(unsigned char)*p; if(!(isalnum(c)||c=='_'||c==':'||c=='+'||c=='.'||c=='-')) *p='_'; } }
+static int ovr_p4a(const char *path, char *es, char *ec, size_t n){
+  size_t m; char *s=(path&&*path)?slurp(path,&m):NULL; int found=0; es[0]=ec[0]=0; if(!s) return 0; char *save=NULL;
+  for(char *l=strtok_r(s,"\n",&save); l; l=strtok_r(NULL,"\n",&save)){
+    char a[2][200]; int k=sscanf(l,"%199s %199s",a[0],a[1]); if(k<2||a[0][0]=='#') continue;
+    if(!strcmp(a[0],"eps_s")){ snprintf(es,n,"%s",a[1]); found=1; } else if(!strcmp(a[0],"eps_c")){ snprintf(ec,n,"%s",a[1]); found=1; } }
+  free(s); p4a_sanitize(es); p4a_sanitize(ec); return found; }
+static int p4a_eps_ok(const char *t){ if(!*t) return 0; for(const char *p=t;*p;p++) if(!strchr("0123456789abcdefABCDEFxXpP.+-",*p)) return 0;
+  char *e; double x=strtod(t,&e); return *e==0 && isfinite(x) && x>0.0 && x<=1.0; }
 typedef struct { char *p; size_t n, cap; } SB;
 static void sb_put(SB *b, const char *s, size_t n){ if(b->n+n+1>b->cap){ b->cap=(b->n+n+1)*2+256; b->p=realloc(b->p,b->cap); } memcpy(b->p+b->n,s,n); b->n+=n; b->p[b->n]=0; }
 static void sb_puts(SB *b, const char *s){ sb_put(b,s,strlen(s)); }
@@ -183,12 +197,13 @@ static void sb_jstr(SB *b, const char *s){ sb_puts(b,"\"");
 typedef struct { char op[8], match[112], kind[64], scope[96]; int n; } RAgg;
 typedef struct { int type, node, n, count, ch0; const FRow *f; } FRec;   /* type 0: F node, 1: cpu-foldall, 2: (foldall-proof */
 static int ragg_cmp(const void *a, const void *b){ const RAgg *x=a, *y=b; int c=strcmp(x->op,y->op); return c?c:strcmp(x->match,y->match); }
-typedef struct { char contract[160], weight[48], scope[16], scope_by[300], obs[128], decl_sha[65]; int found; } P2hSum;
+typedef struct { char contract[160], weight[48], scope[16], scope_by[300], obs[128], decl_sha[65]; int found; char p4a[420]; } P2hSum;
 /* the declaration of one export: canonical JSON text (malloc'd) + summary */
 static char *p2h_derive(const char *dag, const char *map, const char *reg_path, const char *ovr_path_, const char *reg_h, const char *ovr_h, P2hSum *S){
   static Reg R; reg_load(reg_path,&R);
   char contract[160], weight[48]; snprintf(contract,sizeof contract,"%s",R.contract); snprintf(weight,sizeof weight,"%s",R.weight);
   ovr_load(ovr_path_,contract,sizeof contract,weight,sizeof weight);
+  char p4es[200], p4ec[200]; int p4=ovr_p4a(ovr_path_,p4es,p4ec,sizeof p4es);
   if(!valid_contract(contract)) strcpy(contract,"invalid");
   if(strcmp(weight,"counting")&&strcmp(weight,"bool")) strcpy(weight,"invalid");
   /* labels by node id (map lines "ID LABEL") */
@@ -248,11 +263,14 @@ static char *p2h_derive(const char *dag, const char *map, const char *reg_path, 
     else if(r->type==1){ sb_puts(&b,"{\"kind\": "); sb_jstr(&b,kd); sb_printf(&b,", \"node\": %d",r->node); }
     else { sb_printf(&b,"{\"count\": %d, \"kind\": ",r->count); sb_jstr(&b,kd); sb_printf(&b,", \"node\": %d",r->node); }
     sb_puts(&b,", \"order\": "); sb_jstr(&b,od); sb_puts(&b,", \"order_src\": "); sb_jstr(&b,os); sb_puts(&b,", \"scope\": "); sb_jstr(&b,sc); sb_puts(&b,"}"); }
-  sb_puts(&b,"], \"obs\": "); sb_jstr(&b,nobs==1?obs:""); sb_puts(&b,", \"p2h\": \"p2h-decl-1\", \"registry\": "); sb_jstr(&b,R.version); sb_puts(&b,", \"rules\": [");
+  sb_puts(&b,"], \"obs\": "); sb_jstr(&b,nobs==1?obs:""); sb_puts(&b,", \"p2h\": \"p2h-decl-1\"");
+  if(p4){ sb_puts(&b,", \"p4a\": {\"eps_c\": "); sb_jstr(&b,p4ec); sb_puts(&b,", \"eps_s\": "); sb_jstr(&b,p4es); sb_puts(&b,"}"); }
+  sb_puts(&b,", \"registry\": "); sb_jstr(&b,R.version); sb_puts(&b,", \"rules\": [");
   for(int k=0;k<na;k++){ if(k) sb_puts(&b,", "); sb_puts(&b,"{\"kind\": "); sb_jstr(&b,ag[k].kind); sb_puts(&b,", \"match\": "); sb_jstr(&b,ag[k].match); sb_printf(&b,", \"n\": %d, \"op\": ",ag[k].n); sb_jstr(&b,ag[k].op); sb_puts(&b,", \"scope\": "); sb_jstr(&b,ag[k].scope); sb_puts(&b,"}"); }
   sb_puts(&b,"], \"scope\": "); sb_jstr(&b,scope); sb_puts(&b,", \"scope_by\": "); sb_jstr(&b,sb_); sb_puts(&b,", \"weight\": "); sb_jstr(&b,weight); sb_puts(&b,"}\n");
   memset(S,0,sizeof *S); snprintf(S->contract,sizeof S->contract,"%s",contract); snprintf(S->weight,sizeof S->weight,"%s",weight); snprintf(S->scope,sizeof S->scope,"%s",scope);
   snprintf(S->scope_by,sizeof S->scope_by,"%s",sb_); snprintf(S->obs,sizeof S->obs,"%s",nobs==1?obs:""); sha_str(b.p,b.n,S->decl_sha); S->found=1;
+  if(p4) snprintf(S->p4a,sizeof S->p4a,"%s %s",p4es,p4ec);
   free(lab); free(labn); free(ag); free(fr); free(chs);
   return b.p;
 }
@@ -265,7 +283,8 @@ static int p2h_read_sum(const char *dir, P2hSum *S){
   const char *b=strstr(m,"\"p2h\": {"); if(!b){ free(m); return 0; } const char *e=strchr(b,'}'); if(!e){ free(m); return 0; }
   char blk[2048]; size_t L=(size_t)(e-b); if(L>=sizeof blk) L=sizeof blk-1; memcpy(blk,b,L); blk[L]=0; free(m);
   mget(blk,"contract",S->contract,sizeof S->contract); mget(blk,"weight",S->weight,sizeof S->weight); mget(blk,"scope",S->scope,sizeof S->scope);
-  mget(blk,"scope_by",S->scope_by,sizeof S->scope_by); mget(blk,"obs",S->obs,sizeof S->obs); mget(blk,"decl_sha",S->decl_sha,sizeof S->decl_sha); S->found=1; return 1; }
+  mget(blk,"scope_by",S->scope_by,sizeof S->scope_by); mget(blk,"obs",S->obs,sizeof S->obs); mget(blk,"decl_sha",S->decl_sha,sizeof S->decl_sha); S->found=1;
+  mget(blk,"p4a_eps",S->p4a,sizeof S->p4a); return 1; }
 /* does the declaration cover the requesting context? 1 yes, 0 refused (why) -- mirrors p2h_decl.py covers() */
 static int p2h_covers(const P2hSum *S, const char *req, const char *use, char *why, size_t n){
   const char *c=S->contract, *w=S->weight, *s=S->scope;
@@ -275,8 +294,17 @@ static int p2h_covers(const P2hSum *S, const char *req, const char *use, char *w
     if(strcmp(req,o)){ snprintf(why,n,"scope-observation:%s",S->obs); return 0; }
     if(strcmp(c,o)){ snprintf(why,n,"decl-inconsistent:obs=%s,contract=%s",S->obs,c); return 0; } }
   if(!(!strcmp(c,req)||!strcmp(c,"ordered-stream")||(!strcmp(c,"bag")&&!strcmp(req,"set")))){ snprintf(why,n,"contract:%s<%s",c,req); return 0; }
+  /* p4a: a full-closure observation is not a projection of the chainer's ordered stream (the chainer's budgeted values
+     are not the closure), so only the same declaration covers it */
+  if(!strncmp(req,"observation:full-closure",24)&&strcmp(c,req)){ snprintf(why,n,"contract:%s<%s",c,req); return 0; }
   if(!strcmp(use,"open")&&strcmp(s,"any")){ snprintf(why,n,"scope:%s:%s",s,S->scope_by); return 0; }
   if(strcmp(use,"open")&&strcmp(use,"closed")){ snprintf(why,n,"use-unknown:%s",use); return 0; }
+  /* p4a: mirrors p2h_decl.py p4a_check */
+  if(!strcmp(c,"observation:full-closure-interval")){ char a1[210]="", a2[210]=""; const char *sp=strchr(S->p4a,' ');
+    if(sp){ size_t k=(size_t)(sp-S->p4a); if(k<sizeof a1){ memcpy(a1,S->p4a,k); a1[k]=0; } snprintf(a2,sizeof a2,"%s",sp+1); }
+    if(!sp||!p4a_eps_ok(a1)||!p4a_eps_ok(a2)||strchr(a2,' ')){ snprintf(why,n,"p4a:eps-invalid"); return 0; }
+    if(strcmp(w,"counting")&&strcmp(w,"bool")){ snprintf(why,n,"p4a:mass-pruning-needs-nonnegative-weight"); return 0; } }
+  else if(*S->p4a){ snprintf(why,n,"%s",!strcmp(c,"observation:full-closure-tv")?"p4a:eps-on-exact-contract":"p4a:eps-without-full-closure-contract"); return 0; }
   snprintf(why,n,"OK"); return 1; }
 char cpx_p2h_reason[600]; double cpx_p2h_us=-1;
 static double now_ms(void);
@@ -355,6 +383,7 @@ int cpx_compile(const char *program, const char *cache, const CpxOpt *o, char *k
     snprintf(p,sizeof p,"%s/decl.json",tmp); bad|=write_file(p,dd,strlen(dd)); free(dd);
     snprintf(t,sizeof t," \"exporter_impl\": \"%s (in-process C)\",\n \"n_query\": %d,\n \"n_static\": %d,\n",CPX_VERSION,s.n_query,s.n_static); buf_puts(&j,t);
     SB q={0}; sb_puts(&q," \"p2h\": {\"contract\": "); sb_jstr(&q,S.contract); sb_puts(&q,", \"decl_sha\": "); sb_jstr(&q,S.decl_sha); sb_puts(&q,", \"obs\": "); sb_jstr(&q,S.obs);
+    if(*S.p4a){ sb_puts(&q,", \"p4a_eps\": "); sb_jstr(&q,S.p4a); }
     sb_puts(&q,", \"scope\": "); sb_jstr(&q,S.scope); sb_puts(&q,", \"scope_by\": "); sb_jstr(&q,S.scope_by); sb_puts(&q,", \"weight\": "); sb_jstr(&q,S.weight); sb_puts(&q,"},\n"); buf_puts(&j,q.p); free(q.p);
     snprintf(t,sizeof t," \"program\": \"%s\",\n \"sig\": \"%s\"\n}\n",program,s.sig); buf_puts(&j,t); }
   else { snprintf(t,sizeof t," \"exporter_impl\": \"%s (in-process C)\",\n \"n_query\": %d,\n \"n_static\": %d,\n \"program\": \"%s\",\n \"sig\": \"%s\"\n}\n",CPX_VERSION,s.n_query,s.n_static,program,s.sig); buf_puts(&j,t); }

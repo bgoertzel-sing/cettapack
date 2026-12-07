@@ -14,6 +14,11 @@
           pln_kernel4 DAG MAP --plain                pln_kernel3's query lines (Q qi node s c | Q qi node empty), %.17g
           pln_kernel4 DAG MAP --iv EPS_S EPS_C       P4A interval answers (format below)
           pln_kernel4 DAG MAP --check                structural emptiness == evaluated emptiness on supported nodes
+          pln_kernel4 DAG MAP --serve-tv             the served observation, contract observation:full-closure-tv:
+                                                     one line per query root (full-closure qN STMT (STV s c)) or ... ())
+          pln_kernel4 DAG MAP --serve-iv EPS_S EPS_C contract observation:full-closure-interval:
+                                                     (full-closure-interval qN STMT (STV-interval sl sh cl ch)) or ... ())
+                                                     (decimal %.17g: round-trips to the certified doubles)
    --iv output (doubles as %a):
      LOAD n | P4A spec=p4a-iv-1 eps_s eps_c K ladder
      Q qi k kb
@@ -31,7 +36,7 @@
 #include "p4a_iv.h"
 typedef struct { char op; int k, *ch; double p[8]; TV tv; int done, empty; } Node;
 static Node *nd; static int NN;
-static int nq, *qi_, *qk_, **qr_; static char **qkb_;
+static int nq, *qi_, *qk_, **qr_; static char **qkb_, **qst_; static int serve_;
 static int branches(int i, TV *P, TV *Q){ Node *n=&nd[i]; double *p=n->p;
   if(n->op=='M'){ P->s=p[0]; P->c=p[1]; Q->s=p[2]; Q->c=p[3]; return 1; }
   if(n->op=='C'){ TV a={p[0],p[1]}, b={p[2],p[3]}, ii={p[4],p[5]}; CTV c=IMPLCTV(a,b,ii); *P=c.pos; *Q=c.neg; return 1; }
@@ -114,8 +119,10 @@ static void iv_run(int r, double tau, double *mass, double *Es, int *npr, int *n
   *Es=add_up(*mass,add_up(xs,rho)); }
 static void post_reset(void){ for(int t=0;t<norder_;t++) seen_[order_[t]]=0; norder_=0; }
 static void hexpr(double x){ printf(" %a",x); }
+static const char *qstmt(int qi){ for(int i=0;i<nq;i++) if(qi_[i]==qi && qst_[i]) return qst_[i]; return "?"; }
 static void iv_query(int qi, int j, int r, double es, double ec){
   post_reset(); post(r); double mass=0, Es=0; int np=0, nb=0, k=0;
+  if(serve_ && semp(r)){ printf("(full-closure-interval q%d %s ())\n",qi,qstmt(qi)); return; }
   if(semp(r)){ printf("A %d %d %d E 0 0x0p+0 0x0p+0 0x0p+0 0 0\nR %d %d %d E 0x0p+0 0x0p+0 0x0p+0 0x0p+0\n",qi,j,r,qi,j,r); iv_run(r,0.0,&mass,&Es,&np,&nb); }
   else {
     for(k=1;k<=60;k++){ double tau=ldexp(1.0,-k); iv_run(r,tau,&mass,&Es,&np,&nb); if(np==0){ k=0; break; }
@@ -126,6 +133,7 @@ static void iv_query(int qi, int j, int r, double es, double ec){
     if(k>60) k=0;
     if(k==0) iv_run(r,0.0,&mass,&Es,&np,&nb);
     Val *o=&val_[r]; char kd = o->kind=='X' ? 'X' : 'I';
+    if(serve_){ printf("(full-closure-interval q%d %s (STV-interval %.17g %.17g %.17g %.17g))\n",qi,qstmt(qi),o->sl,o->sh,o->cl,o->ch); return; }
     printf("A %d %d %d %c %d",qi,j,r,kd,k); hexpr(k?ldexp(1.0,-k):0.0); hexpr(mass); hexpr(Es); printf(" %d %d\n",np,nb);
     printf("R %d %d %d %c",qi,j,r,kd); hexpr(o->sl); hexpr(o->sh); hexpr(o->cl); hexpr(o->ch); printf("\n"); }
   for(int t=0;t<norder_;t++){ int v=order_[t]; Val *o=&val_[v]; if(!live_[v]) continue;
@@ -149,10 +157,11 @@ int main(int argc,char**argv){
     else if(t[0]=='M'){ n->k=1; n->ch=malloc(sizeof(int)); if(fscanf(f,"%d %lf %lf %lf %lf",n->ch,&n->p[0],&n->p[1],&n->p[2],&n->p[3])!=5) return 3; }
     else { if(fscanf(f,"%d",&n->k)!=1) return 3; n->ch=malloc((n->k?n->k:1)*sizeof(int)); for(int j=0;j<n->k;j++) if(fscanf(f,"%d",&n->ch[j])!=1) return 3; } }
   fclose(f);
-  qkb_=calloc(nq?nq:1,sizeof(char*));
+  qkb_=calloc(nq?nq:1,sizeof(char*)); qst_=calloc(nq?nq:1,sizeof(char*));
   FILE *m=fopen(argv[2],"r"); if(m){ char *line=NULL; size_t ln=0;
-    while(getline(&line,&ln,m)>0){ if(strncmp(line,"Q ",2)) continue; int q; char kb[4096]; if(sscanf(line,"Q %d %4095s",&q,kb)!=2) continue;
-      for(int i=0;i<nq;i++) if(qi_[i]==q && !qkb_[i]) qkb_[i]=strdup(kb); }
+    while(getline(&line,&ln,m)>0){ if(strncmp(line,"Q ",2)) continue; int q, off=0; char kb[4096]; if(sscanf(line,"Q %d %4095s %n",&q,kb,&off)!=2) continue;
+      char *st=line+off, *ex=strstr(st," exp "); if(ex) *ex=0; else { size_t L=strlen(st); while(L&&(st[L-1]=='\n'||st[L-1]==' ')) st[--L]=0; }
+      for(int i=0;i<nq;i++) if(qi_[i]==q && !qkb_[i]){ qkb_[i]=strdup(kb); qst_[i]=strdup(st); } }
     free(line); fclose(m); }
   semp_=malloc(N); sup_=malloc(N); memset(semp_,-1,N); memset(sup_,-1,N);
   if(!strcmp(argv[3],"--plain")){
@@ -167,10 +176,15 @@ int main(int argc,char**argv){
   if(!strcmp(argv[3],"--check")){ int bad=0, n=0;
     for(int i=0;i<N;i++){ if(!nd[i].op) continue; ev(i); if(!sup(i)) continue; n++; if(semp(i)!=nd[i].empty){ bad++; printf("MISMATCH node %d op %c semp %d ev %d\n",i,nd[i].op,semp(i),nd[i].empty); } }
     printf("CHECK supported=%d mismatches=%d\n",n,bad); return bad?1:0; }
-  if(!strcmp(argv[3],"--iv") && argc>=6){ double es=strtod(argv[4],NULL), ec=strtod(argv[5],NULL);
+  if(!strcmp(argv[3],"--serve-tv")){
+    for(int i=0;i<nq;i++) for(int j=0;j<qk_[i];j++){ int a=qr_[i][j]; TV r=ev(a);
+      if(nd[a].empty) printf("(full-closure q%d %s ())\n",qi_[i],qst_[i]?qst_[i]:"?"); else printf("(full-closure q%d %s (STV %.17g %.17g))\n",qi_[i],qst_[i]?qst_[i]:"?",r.s,r.c); }
+    return 0; }
+  if(!strcmp(argv[3],"--serve-iv")) serve_=1;
+  if((!strcmp(argv[3],"--iv")||serve_) && argc>=6){ double es=strtod(argv[4],NULL), ec=strtod(argv[5],NULL);
     order_=malloc(N*sizeof(int)); seen_=calloc(N,1); iota_=malloc(N*sizeof(double)); live_=calloc(N,1); pr_=calloc(N,1); val_=calloc(N,sizeof(Val));
     for(int i=0;i<N;i++) if(nd[i].op) ev(i);
-    printf("LOAD %d\nP4A spec=p4a-iv-1",nq); hexpr(es); hexpr(ec); printf(" %d 2^-k\n",P4A_K);
-    for(int i=0;i<nq;i++){ printf("Q %d %d %s\n",qi_[i],qk_[i],qkb_[i]?qkb_[i]:"-"); for(int j=0;j<qk_[i];j++) iv_query(qi_[i],j,qr_[i][j],es,ec); }
+    if(!serve_){ printf("LOAD %d\nP4A spec=p4a-iv-1",nq); hexpr(es); hexpr(ec); printf(" %d 2^-k\n",P4A_K); }
+    for(int i=0;i<nq;i++){ if(!serve_) printf("Q %d %d %s\n",qi_[i],qk_[i],qkb_[i]?qkb_[i]:"-"); for(int j=0;j<qk_[i];j++) iv_query(qi_[i],j,qr_[i][j],es,ec); }
     return 0; }
   fprintf(stderr,"pln_kernel4: unknown mode %s\n",argv[3]); return 2; }
