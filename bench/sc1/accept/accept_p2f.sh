@@ -17,7 +17,8 @@
 #   P2G_REBUILD=1 (default with P2F_EDIT=1; 0 = P2F's behaviour): after a P2F answer is printed, the version's own capture
 #           program (gen_lazy's acc_NAME.capture.metta) runs in the background at nice 19, beside the plain verification run.
 #           After the verification is EQ, vcommit waits for it; if it exited 0 and its expansion equals the plain output
-#           byte for byte, mk_replay rebuilds the replay from it (all capw writer lines), that replay is what put stores,
+#           byte for byte (exit status equal to the plain run's: a program whose own test fails is rebuilt only if its
+#           capture fails the same way), mk_replay rebuilds the replay from it (all capw writer lines), that replay is what put stores,
 #           and the full capture (not synth.out) becomes the next version's lineage capture. Otherwise the synthesized
 #           replay is restored and put, as in P2F (REBUILD result=fail why=...). The answer path stays capture-free.
 #   P2G_GENINC=1 (default with P2F_EDIT=1): gen_lazy_inc.py (incremental per form, memo CCACHE/p2f/NAME.genmemo) in place
@@ -87,9 +88,10 @@ vcommit() { # background (bg) or next-request (next) verification of $n: printed
 rebuild_commit() { # p2g: after verification EQ of a P2F-answered version: the rebuilt capture's replay replaces the synthesized one
   if [ "$(cat $OUT/o/$n.rbmode)" = rebuild ]; then i=0; while [ ! -f $OUT/o/$n.rcap.rcms ] && [ $i -lt $(( (TMO + 120) * 50 )) ]; do sleep 0.02; i=$((i+1)); done
     set -- $(cat $OUT/o/$n.rcap.rcms 2>/dev/null || echo "- -"); rrc=$1; rms=$2; why=""; mkrc=-
-    if [ "$rrc" = 0 ]; then python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.rcap.out $OUT/o/$n.rcapexp.out > $OUT/o/$n.rcap.mk.log 2>&1; mkrc=$?
+    prc_=$(cut -d' ' -f1 $OUT/o/$n.coldplain.rcms 2>/dev/null)   # a failing program's capture is used only if it fails as the plain run did
+    if [ "$rrc" != - ] && [ "$rrc" != 124 ] && [ "$rrc" = "$prc_" ]; then python3 $SC1/lazy/mk_replay.py $X/acc_$n $OUT/o/$n.rcap.out $OUT/o/$n.rcapexp.out > $OUT/o/$n.rcap.mk.log 2>&1; mkrc=$?
       [ $mkrc = 0 ] || why="mk_replay rc=$mkrc"; [ -z "$why" ] && ! cmp -s $OUT/o/$n.rcapexp.out $OUT/o/$n.coldplain.out && why="expansion != plain"
-    else why="capture rc=$rrc"; fi
+    else why="capture rc=$rrc plain rc=$prc_"; fi
     if [ -z "$why" ]; then cp $OUT/o/$n.rcapexp.out $OUT/o/$n.capexp.out; python3 $H/mk_skel.py $X/acc_$n.replay.metta $X/acc_$n.skel.metta $X/acc_$n.load.metta > /dev/null 2>&1
       i=0; while [ ! -f $OUT/o/$n.linready ] && [ $i -lt 3000 ]; do sleep 0.02; i=$((i+1)); done; cp $OUT/o/$n.rcap.out $OUT/o/$n.linsnap/capture.out; res=ok; src=rebuild
     else [ $mkrc = - ] || for a in replay skel load; do cp $OUT/o/$n.synth.$a.metta $X/acc_$n.$a.metta; done; res=fail; src=synth; fi
