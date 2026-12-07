@@ -23,6 +23,9 @@ st = dict(kb=E.sha_file(PROG), exporter=E.sha_file(os.path.join(F2, 'export_kb3s
           tvlib=E.sha_file(TV), decl=E.sha_bytes((E.sha_file(REG) + '\n' + E.sha_bytes(b'')).encode()))
 st['dyn'] = E.sha_bytes(''.join(l for l in open(MAP) if l.startswith('Q ')).encode()); st['sig'] = E.sha_bytes(E.canon(st).encode())
 cp = os.path.join(OUT, 'brag.cert.json')
+# brag has no t_cc entry (an S2 artifact), so its key record is written here, as t_cc writes manifest.json for a pack
+open(os.path.join(OUT, 'manifest.json'), 'w').write(json.dumps(dict(components={k: v for k, v in st.items() if k not in ('dyn', 'sig')}, dyn=st['dyn'], sig=st['sig'],
+     program=PROG, exporter_impl='export_kb3s2_R1U.py (S2 f2 artifact r1u.dag)'), sort_keys=True, indent=1) + '\n')
 print(E.emit(dict(tcert=TCERT, registry=REG, tvlib=TV, dag=DAG, map=MAP, program=PROG, name='brag_r1u', out=cp,
                   static=','.join('%s=%s' % kv for kv in st.items()))))
 c = json.load(open(cp))
@@ -89,10 +92,11 @@ p['rules'] = [dict(rule_id=k[0], op=k[1], cls=k[2], kind=k[3], scope=k[4], n=v) 
 p['folds'] = [dict(node=n['id'], select='op:F' if n['fold']['order'] == 'p9-fitted' else 'label:(foldall-proof', kind=n['fold']['kind'], order=n['fold']['order'],
                    order_src=n['fold']['order_src'], scope='closed', baked_into=n['id'].rsplit(':', 1)[0]) for n in added if n['op'] == 'F']
 p['scope'] = E.scope_meet([r['scope'] for r in p['rules']] + [f['scope'] for f in p['folds']])
+p['deps']['manifest.json'] = E.sha_file(os.path.join(OUT, 'manifest.json'))
 p['answers_hash'] = E.H([a['self'] for a in c['answers']])
 c['self'] = E.H({k: v for k, v in c.items() if k != 'self'})
 open(cp, 'w').write(E.canon(c) + '\n')
-r = subprocess.run([sys.executable, os.path.join(HERE, 'p3a_replay.py'), cp, '--dag', DAG, '--map', MAP, '--registry', REG, '--tvlib', TV], capture_output=True, text=True)
+r = subprocess.run([sys.executable, os.path.join(HERE, 'p3a_replay.py'), cp, '--dag', DAG, '--map', MAP, '--registry', REG, '--tvlib', TV, '--manifest', os.path.join(OUT, 'manifest.json')], capture_output=True, text=True)
 print(r.stdout.strip())
 rows = []
 for a in c['answers']:
