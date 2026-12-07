@@ -14,6 +14,8 @@
 #        RUNS=RUNS_AFTER (probation + warm rounds: routing per round)
 # after each arm, its replay file is timed WARMN times (warm replay: what a HIT serves): p2e's capture-built replay; p2g's put
 # replay (the rebuilt-capture replay when REBUILD ok) and p2g's synthesized answer replay (what P2F stored and served).
+# nsha in warm.tsv: sha256 of the replay with the arm's own state dir replaced by STATE (the replay names its export files by
+# absolute path), so a p2g put replay rebuilt from a full capture can be compared with p2e's capture-built replay.
 # Logs: OUT/run.log, OUT/gen.tsv (every candidate: verdicts), OUT/vK.ARM/ (log.txt, o/ small files), OUT/warm.tsv.
 set -u
 H=$(cd $(dirname $0) && pwd); ROOT=$(cd $H/../../.. && pwd)
@@ -30,7 +32,7 @@ warm() { # warm ARM VERSION LABEL FILE: time FILE (a replay of the current versi
   ms=""; rcs=""; i=0; while [ $i -lt $WN ]; do set -- $(plain $X/acc_$W.replay.metta $OUT/.warm); rcs="$rcs$1"; ms="$ms $2"; i=$((i+1)); done
   med=$(echo $ms | tr ' ' '\n' | sort -n | awk '{a[NR]=$1} END {print a[int((NR+1)/2)]}')
   eq=-; [ -f $OUT/$wv.$wa/plain.ref ] && { cmp -s $OUT/.warm.out $OUT/$wv.$wa/plain.ref && eq=EQ || eq=DIFF; }
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' $W $wv $wa $wl $med "$(echo $ms | tr ' ' ,)" "rc=$rcs out_vs_plain=$eq sha=$(sha256sum $X/acc_$W.replay.metta | cut -c1-16)" >> $OUT/warm.tsv
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' $W $wv $wa $wl $med "$(echo $ms | tr ' ' ,)" "rc=$rcs out_vs_plain=$eq sha=$(sha256sum $X/acc_$W.replay.metta | cut -c1-16) nsha=$(sed "s#$WST#STATE#g" $X/acc_$W.replay.metta | sha256sum | cut -c1-16)" >> $OUT/warm.tsv
   cp $OUT/.warm_keep $X/acc_$W.replay.metta 2>/dev/null; true; }
 snap() { # snap STATEDIR DEST: the arm's log and the small per-program files (no large outputs)
   mkdir -p $2/o $2/x; mv $1/log.txt $2/log.txt 2>/dev/null
@@ -41,10 +43,10 @@ snap() { # snap STATEDIR DEST: the arm's log and the small per-program files (no
 runarm() { # runarm ARM VERSION
   if [ $1 = p2e ]; then O=$OUT/$2.p2e.state; rm -rf $O; cp -a $S $O; rm -f $O/log.txt
     P2E_COLD_ONLY=1 sh $H/accept_p2e.sh $O $W > $OUT/$2.p2e.out 2>&1; rc=$?; snap $O $OUT/$2.p2e
-    warm p2e $2 capture_replay $X/acc_$W.replay.metta; rm -rf $O
+    WST=$O; warm p2e $2 capture_replay $X/acc_$W.replay.metta; rm -rf $O
   else if [ $RA = 0 ]; then CO="P2E_COLD_ONLY=1"; else CO=""; fi
     env P2F_EDIT=1 RUNS=$RA $CO P2G_GENINC_CHECK=1 sh $H/accept_p2f.sh $S $W > $OUT/$2.p2g.out 2>&1; rc=$?; snap $S $OUT/$2.p2g
-    warm p2g $2 put_replay $X/acc_$W.replay.metta
+    WST=$S; warm p2g $2 put_replay $X/acc_$W.replay.metta
     [ -f $S/o/$W.synth.replay.metta ] && warm p2g $2 synth_replay $S/o/$W.synth.replay.metta; fi
   log "$2 $1 rc=$rc $(grep '^COLD ' $OUT/$2.$1/log.txt | tail -1 | sed 's/.*\( p2f=[^ ]*\).*\( p2f_why=[^ ]*\).*\(capture_rc=[^ ]*\).*\(plain_cold_rc=[^ ]*\).*\(cold_wall_ms=[0-9]*\).*\(verify_state=[A-Z]*\).*/\1\2 \3 \4 \5 \6/') $(grep '^COLD ' $OUT/$2.$1/log.txt | tail -1 | grep -o 'p2g_rebuild=[^ ]* p2g_rebuild_ms=[^ ]* p2g_put_src=[^ ]*') $(grep '^FINAL ' $OUT/$2.$1/log.txt | tail -1)"; }
 S=$OUT/state
