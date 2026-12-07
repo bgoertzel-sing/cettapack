@@ -1,0 +1,2 @@
+CLOSEDQ 0 rq=0 evKb (Implication (A $x) (D $x)) FALLBACK kernel has no answer
+CLOSEDQ 1 rq=1 sharedKb (D m) FALLBACK kernel has no answer

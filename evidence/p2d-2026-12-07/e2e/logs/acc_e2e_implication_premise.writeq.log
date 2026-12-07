@@ -1,0 +1,26 @@
+WRITEQ closed rq=0 implicationPremiseKb@q0 (Implication (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=1 implicationPremiseKb@q1 (C) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid,ctxid) effect=replayable
+WRITEQ closed rq=2 implicationPremiseKb@q2 (Implication
+            (Not (Dog))
+            (Dog)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=3 implicationPremiseKb@q3 (Implication
+            (Not (Dog))
+            (Not (Dog))) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=4 multiPremiseImplicationQueryKb@q4 (Implication (And (A) (B)) (C)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=5 implicationPremiseKb@q5 (Implication
+            (And
+               (Implication (A) (B))
+               (A))
+            (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=6 kbRelativeImplicationQueryKb@q6 (Implication (A) (C)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=7 kbRelativeImplicationQueryKb@q7 (B) writer=no no cross-query write
+WRITEQ closed rq=8 contextualFactsKb (LocalFact) writer=no no cross-query write
+WRITEQ closed rq=10 biImplicationKb@q10 (B) writer=no no cross-query write
+WRITEQ closed rq=11 biImplicationKb@q11 (A2) writer=no no cross-query write
+WRITEQ closed rq=12 biImplicationKb@q12 (BiImplication
+            (A)
+            (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=13 implicationPremiseKb@q13 (Implication (A) (B)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid,ctxid)
+WRITEQ closed rq=14 negConclusionKb@q14 (B) writer=no no cross-query write
+WRITEQ closed rq=15 negConclusionKb@q15 (Not (B)) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=16 oneWayBiImplicationKb@q16 (OneWayA current) writer=no no cross-query write

@@ -1,0 +1,6 @@
+CLOSEDQ 0 rq=0 kbpys10t3@q0 (AcceptContract contractReliable) FALLBACK kernel has no answer
+CLOSEDQ 1 rq=1 kbpys10t3@q1 (AcceptContract contractFast) FALLBACK kernel has no answer
+CLOSEDQ 2 rq=2 kbpys10t3@q2 (AcceptContract contractCheap) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 kbpys10t3@q3 (AcceptContract contractLocal) FALLBACK kernel has no answer
+CLOSEDQ 4 rq=4 kbpys10t3@q4 (AcceptContract contractHighVolume) FALLBACK kernel has no answer
+CLOSEDQ 5 rq=5 kbpys10t3@q5 (AcceptContract contractFragile) SERVE native answers equal the chainer answers

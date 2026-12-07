@@ -1,0 +1,1 @@
+WRITEQ closed rq=0 kb@q0 (And A B C) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

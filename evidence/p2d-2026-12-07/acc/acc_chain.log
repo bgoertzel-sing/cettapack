@@ -1,0 +1,7 @@
+start 00:32:06 load=3.08 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=ea84135
+accept rc=0 00:44:22
+summ rc=0
+fb rc=0 00:45:48
+tveq rc=0 00:46:24
+proof rc=0 00:46:29
+ACC_CHAIN_DONE

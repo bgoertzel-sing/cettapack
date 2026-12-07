@@ -1,0 +1,1 @@
+WRITEQ open rq=0 kb@q0 (XYZSample $sample) writer=no no cross-query write

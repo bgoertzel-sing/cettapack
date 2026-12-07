@@ -1,0 +1,26 @@
+CLOSEDQ 0 rq=0 implicationPremiseKb@q0 (Implication (A) (B)) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 1 rq=1 implicationPremiseKb@q1 (C) FALLBACK kernel has no answer
+CLOSEDQ 2 rq=2 implicationPremiseKb@q2 (Implication
+            (Not (Dog))
+            (Dog)) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 implicationPremiseKb@q3 (Implication
+            (Not (Dog))
+            (Not (Dog))) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 4 rq=4 multiPremiseImplicationQueryKb@q4 (Implication (And (A) (B)) (C)) FALLBACK kernel has no answer
+CLOSEDQ 5 rq=5 implicationPremiseKb@q5 (Implication
+            (And
+               (Implication (A) (B))
+               (A))
+            (B)) FALLBACK kernel has no answer
+CLOSEDQ 6 rq=6 kbRelativeImplicationQueryKb@q6 (Implication (A) (C)) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 7 rq=7 kbRelativeImplicationQueryKb@q7 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 8 rq=8 contextualFactsKb (LocalFact) FALLBACK kernel has no answer
+CLOSEDQ 9 rq=10 biImplicationKb@q10 (B) FALLBACK kernel has no answer
+CLOSEDQ 10 rq=11 biImplicationKb@q11 (A2) FALLBACK kernel has no answer
+CLOSEDQ 11 rq=12 biImplicationKb@q12 (BiImplication
+            (A)
+            (B)) FALLBACK kernel has no answer
+CLOSEDQ 12 rq=13 implicationPremiseKb@q13 (Implication (A) (B)) FALLBACK native join or pattern unify gave no answer
+CLOSEDQ 13 rq=14 negConclusionKb@q14 (B) SERVE native answers equal the chainer answers
+CLOSEDQ 14 rq=15 negConclusionKb@q15 (Not (B)) FALLBACK proof differs (statement and TV equal)
+CLOSEDQ 15 rq=16 oneWayBiImplicationKb@q16 (OneWayA current) FALLBACK kernel has no answer

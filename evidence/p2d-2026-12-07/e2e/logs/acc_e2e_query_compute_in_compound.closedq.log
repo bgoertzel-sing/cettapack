@@ -1,0 +1,1 @@
+CLOSEDQ 0 rq=1 queryNotCompoundKb@q1 (And (Not (Tall alice)) (Female alice)) FALLBACK kernel has no answer

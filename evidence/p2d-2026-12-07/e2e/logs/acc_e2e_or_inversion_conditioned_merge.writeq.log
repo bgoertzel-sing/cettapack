@@ -1,0 +1,5 @@
+WRITEQ closed rq=0 orInversionConditionedMergeKb@q0 (Or
+            (LocalProblem current)
+            (ProblemDependency current)) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ closed rq=1 orInversionConditionedMergeKb@q1 (Problem current) writer=yes writes cross-query state read later: &base_rate_cache effect=replayable
+WRITEQ closed rq=2 orInversionConditionedMergeKb@q2 (LocalProblem current) writer=no no cross-query write

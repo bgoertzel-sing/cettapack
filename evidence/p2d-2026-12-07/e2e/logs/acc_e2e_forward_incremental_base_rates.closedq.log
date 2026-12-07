@@ -1,0 +1,4 @@
+CLOSEDQ 0 rq=0 forwardBackwardDedupKb@q0 (P alice) SERVE native answers equal the chainer answers; writer, effect replayed: writes cross-query state read later: &base_rate_cache
+CLOSEDQ 1 rq=1 forwardBaseRateKb@q1 (P alice) FALLBACK query not evaluated on capture
+CLOSEDQ 2 rq=2 forwardApproxRefineKb@q2 (P alice) FALLBACK query not evaluated on capture
+CLOSEDQ 3 rq=3 forwardInheritanceBaseRateKb@q3 (Inheritance Raven Penguin) FALLBACK query not evaluated on capture

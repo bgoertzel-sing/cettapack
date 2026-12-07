@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 3
+query in a definition: no
+open queries kept on the chainer: 0
+p2d: deferred compileadds inline (no import!): yes (12)
+p2d: 19 directives ingest the deferred compileadds first [d5 cached-base-rate] [d8 cached-base-rate] [d10 cached-base-rate] [d11 set-base-rate] [d12 set-base-rate] [d15 cached-base-rate] [d16 store-computed-base-rate!] [d18 cached-base-rate] [d19 clear-base-rate] [d20 clear-base-rate] [d21 cached-base-rate] [d22 set-base-rate] [d23 cached-base-rate] [d24 clear-base-rate] [d25 cached-base-rate] [d29 store-computed-base-rate!] [d31 cached-base-rate] [d35 store-computed-base-rate!] [d37 cached-base-rate]; 6 routed queries instrumented for writes
+queries 6 groups 6 deferred 12 snapshot True

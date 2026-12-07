@@ -1,0 +1,3 @@
+WRITEQ closed rq=0 materializeKb@q0 (Goal) writer=no no cross-query write
+WRITEQ closed rq=1 materializeKb@q1 (B) writer=no no cross-query write
+WRITEQ closed rq=2 materializeKb@q2 (Goal) writer=no no cross-query write

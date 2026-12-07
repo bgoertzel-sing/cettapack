@@ -1,0 +1,6 @@
+denied 0 proof facts dropped 0 kept 1
+query in a definition: no
+open queries: 1 (1 checked against the chainer on capture, rest kept on the chainer)
+p2d: deferred compileadds inline (no import!): yes (5)
+p2d: 0 directives ingest the deferred compileadds first; 3 routed queries instrumented for writes
+queries 3 groups 2 deferred 5 snapshot True

@@ -1,0 +1,6 @@
+WRITEQ open rq=0 kb1@q0 (And (A $e bob) (P $e dinner) (M $e cook)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ open rq=1 kb1@q1 (And (A $e bob) (M $e cook)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ open rq=2 kb2@q2 (And (Permitted $e) (M $e leave) (A $e rex)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ open rq=3 kb2@q3 (And (Name $r "Rex") (M $e leave) (A $e $r) (Permitted $e)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)
+WRITEQ open rq=4 kb3@q4 (And (Past $e) (M $e bark) (A $e fido)) writer=yes writes cross-query state read later: &base_rate_cache (id counters advanced: bwd_tmp_ruleid) effect=replayable
+WRITEQ open rq=5 kb4@q5 (And (P $e) (R $e)) writer=no no cross-query write (id counters advanced: bwd_tmp_ruleid)

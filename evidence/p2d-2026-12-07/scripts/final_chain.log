@@ -1,0 +1,8 @@
+00:32:06 start head=ea84135 dirty=0
+00:46:29 acc_chain rc=0 ACC_CHAIN_DONE
+00:57:13 served_run rc=0 kernel-exact ids: 91; live-served natively: 46
+00:57:53 fe rc=0 fe_edits rc=0
+00:58:02 adv rc=0 fe_adv rc=0
+00:58:15 joint rc=1 FAILED (errors=2)
+00:58:16 joint_bounds rc=0 OK
+00:58:16 FINAL_CHAIN_DONE
