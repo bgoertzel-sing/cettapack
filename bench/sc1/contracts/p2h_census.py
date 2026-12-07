@@ -36,7 +36,8 @@ def check_pln(e, reg):
     if sha(raw) != s.get('decl_sha'): bad.append('decl_sha mismatch')
     if not P.valid_contract(d.get('contract', '')): bad.append('contract invalid: %r' % d.get('contract'))
     if d.get('weight') not in P.WEIGHTS: bad.append('weight invalid: %r' % d.get('weight'))
-    if d.get('scope') not in ('any', 'closed', 'unknown'): bad.append('pack scope missing')
+    if d.get('scope') not in ('any', 'closed', 'unknown', 'vacuous'): bad.append('pack scope missing')
+    if (d.get('scope') == 'vacuous') != (not d.get('rules') and not d.get('folds')): bad.append('vacuous scope iff empty pack violated')   # p3a
     if d.get('scope') == 'unknown': bad.append('pack scope unknown (%s)' % d.get('scope_by'))
     for r in d.get('rules', []):
         if not r.get('scope') or r['scope'] == 'unknown': bad.append('rule without a registered scope: %s %s' % (r.get('op'), r.get('match')))
