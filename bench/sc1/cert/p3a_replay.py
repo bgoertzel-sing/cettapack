@@ -17,7 +17,10 @@ prints a verdict line:
        P3A_REPLAY REJECT reason=CODE where=... detail=...  exit 1     (the first failing check; checks run in a fixed order)
 reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMATCH RESIDUAL_MISMATCH METRIC_INVALID
               RULE_ID_MISMATCH SCOPE_VIOLATION DAG_MISMATCH FOLD_ORDER SIDE_CONDITION_MISSING SIDE_CONDITION_FALSE
-              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH
+              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH CONTEXT_MISSING
+--standalone: recompute from the certificate alone (no DAG, registry or dependency files): TVs, side conditions and the
+       P9/KB order rules are checked; rule IDs, scopes against the registry, dependency hashes and the DAG binding of
+       DAG-ordered folds are not. The router and every acceptance run use the full context.
 """
 import sys, os, json, hashlib, time, struct
 from fractions import Fraction
@@ -514,6 +517,10 @@ def aw(a):
 
 
 def check(cert, ctx):
+    if not ctx.get('standalone'):
+        for key in ('dag', 'map', 'registry', 'tvlib'):
+            if not ctx.get(key):
+                raise Reject('CONTEXT_MISSING', key, 'the binding checks need the pack files (or run with --standalone)')
     if not isinstance(cert, dict) or cert.get('cert') != CERT_VERSION:
         raise Reject('SCHEMA_INVALID', 'cert', 'not a %s certificate' % CERT_VERSION)
     need(cert, ('pack', 'answers', 'self'), 'cert')
@@ -797,6 +804,10 @@ def main(argv):
             as_json = True
             i += 1
             continue
+        if k == '--standalone':
+            ctx['standalone'] = True
+            i += 1
+            continue
         if i + 1 >= len(argv) or (k not in keys and k != '--entry'):
             print('P3A_REPLAY REJECT reason=SCHEMA_INVALID where=argv detail=bad_option_%s' % k)
             return 2
@@ -812,9 +823,10 @@ def main(argv):
             cert = json.load(f)
         nn = check(cert, ctx)
         ms = (time.time() - t0) * 1000.0
-        out = {'verdict': 'ACCEPT', 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2)}
-        line = 'P3A_REPLAY ACCEPT answers=%d nodes=%d ms=%.1f' % (out['answers'], nn, ms)
-        rc = 0
+        v = 'ACCEPT_STANDALONE' if ctx.get('standalone') else 'ACCEPT'   # standalone is never an acceptance (exit 3)
+        out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2)}
+        line = 'P3A_REPLAY %s answers=%d nodes=%d ms=%.1f' % (v, out['answers'], nn, ms)
+        rc = 3 if ctx.get('standalone') else 0
     except Reject as e:
         ms = (time.time() - t0) * 1000.0
         out = {'verdict': 'REJECT', 'reason': e.reason, 'where': e.where, 'detail': e.detail, 'ms': round(ms, 2)}
