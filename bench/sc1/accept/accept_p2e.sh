@@ -25,7 +25,7 @@
 #       answer waits for it; put after the cold gate.
 # Cost gate (after the verification finished EQ): probation pairs (plain, then replay + key check, order alternating), each
 #   also gated (replay output == plain output, same rc; any difference keeps the file). p2e_cost.py decides after each pair:
-#   ROUTE / KEEP / MORE (3..9 pairs). In a live router these are the program's first warm requests, served alternately by the
+#   ROUTE / KEEP / MORE (3..9 pairs; enter on median - 2 se >= 1 + H, H = 0.05). In a live router these are the program's first warm requests, served alternately by the
 #   chainer and the verified replay; here they run before the timed rounds so the rounds measure the decided state.
 #   Every timed round that serves the replay adds a sample; a routed file whose median falls below 1.00x leaves (KEEP).
 set -u
@@ -56,7 +56,7 @@ vcommit() { # background (bg) or next-request (next) verification of $n: printed
   fi; }
 inlist() { for x in $2; do [ "$x" = "$1" ] && return 0; done; return 1; }
 CO=$(grep -v '^#' $ROOT/bench/s2/inproc/chainer_only.txt)
-echo "# accept_p2e.sh $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut -d' ' -f1-3 /proc/loadavg) RUNS=$RUNS verify=$VERIFY nmin=${P2E_COST_NMIN:-3} nmax=${P2E_COST_NMAX:-9} cetta=$(sha256sum $KERN | cut -c1-16) tcc=$(sha256sum $TCC | cut -c1-16) head=$(git -C $ROOT rev-parse --short HEAD) dirty=$(git -C $ROOT status --porcelain | grep -v '^??' | wc -l)" | tee -a $OUT/log.txt
+echo "# accept_p2e.sh $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut -d' ' -f1-3 /proc/loadavg) RUNS=$RUNS verify=$VERIFY nmin=${P2E_COST_NMIN:-3} nmax=${P2E_COST_NMAX:-9} h=${P2E_COST_H:-0.05} cetta=$(sha256sum $KERN | cut -c1-16) tcc=$(sha256sum $TCC | cut -c1-16) head=$(git -C $ROOT rev-parse --short HEAD) dirty=$(git -C $ROOT status --porcelain | grep -v '^??' | wc -l)" | tee -a $OUT/log.txt
 for n in "$@"; do
   co=0; for c in $CO; do [ $c = $n ] && co=1; done
   FGC=$OUT/o/$n.fgcpu; BGC=$OUT/o/$n.bgcpu; : > $FGC; rm -f $BGC $OUT/o/$n.fgdone $OUT/o/$n.coldplain.rcms $OUT/o/$n.vdone $OUT/o/$n.vlog $VST/$n $COST/$n.json

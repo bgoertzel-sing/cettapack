@@ -9,24 +9,30 @@ State file (JSON, one per program version, kept in the cache next to the key ent
   p2e_cost.py STATE add P_MS R_MS KEY_MS [SRC]   append a sample
   p2e_cost.py STATE decide                       print and store the decision
 
-Every threshold is the break-even ratio 1.00 (none is widened); stability comes from the number of samples and from
-hysteresis (a different test to enter than to leave):
+Hysteresis: a file enters the router only when it is clearly faster by more than one sample's noise, and leaves it as soon
+as its median falls under break-even. Entering and leaving use different bars:
+  enter (probation -> route):  m - 2 se >= 1 + H   (confidence bound above the band)
+  leave (route -> keep):       m < 1.00            (the no-regression rule; the break-even point itself)
+H (P2E_COST_H, default 0.05) is the noise of one paired sample, measured: the median robust CV (1.4826 MAD / median)
+of the paired ratios over all files of two full repeats was 0.047 (evidence/p2e-2026-12-07/e2e/noise.txt). Rule v1
+(enter on m - 2 se >= 1.00, no band) let explicit_exists and forward_backward_compose (true ratio 1.02 to 1.04) route in
+one repeat and not in the other; v1's runs are kept as evidence.
   m  = median of the ratios, n = number of samples
   se = 1.2533 * s / sqrt(n) (standard error of a median), s = max(1.4826 * MAD, sample stdev, 0.01 * m): the larger of
        the robust and the plain spread, because with 3 samples the MAD alone can be near 0
   state 'probation' (a new program version)
     n < NMIN               -> MORE
-    m - 2 se >= 1.00       -> ROUTE  (clearly faster; the band 2 se shrinks as samples are added)
-    m + 2 se <  1.00       -> KEEP   (clearly slower)
+    m - 2 se >= 1 + H      -> ROUTE  (clearly faster than the band; 2 se shrinks as samples are added)
+    m + 2 se <  1 + H      -> KEEP   (clearly not above the band)
     n < NMAX               -> MORE   (undecided: take another sample)
     else                   -> KEEP   (still undecided at NMAX: stay on the chainer)
   state 'route'            -> KEEP if m < 1.00 (no-regression rule: the routed median fell below 1.00x of the
                               chainer), else ROUTE. A routed file is not re-tested against m - 2 se.
   state 'keep'             -> KEEP until the program's next version (a new key, a new state file)
-env: P2E_COST_NMIN (3), P2E_COST_NMAX (9).
+env: P2E_COST_NMIN (3), P2E_COST_NMAX (9), P2E_COST_H (0.05).
 """
 import sys, json, os, statistics as st, math
-NMIN = int(os.environ.get('P2E_COST_NMIN', '3')); NMAX = int(os.environ.get('P2E_COST_NMAX', '9'))
+H = float(os.environ.get('P2E_COST_H', '0.05')); NMIN = int(os.environ.get('P2E_COST_NMIN', '3')); NMAX = int(os.environ.get('P2E_COST_NMAX', '9'))
 path, cmd = sys.argv[1], sys.argv[2]
 S = json.load(open(path)) if os.path.exists(path) else {'samples': [], 'state': 'probation', 'history': []}
 def save():
@@ -42,11 +48,11 @@ m = st.median(x); mad = st.median([abs(v - m) for v in x]); s = max(1.4826 * mad
 lcb, ucb = m - 2 * se, m + 2 * se; old = S['state']
 if old == 'probation':
     if n < NMIN: d = 'MORE'
-    elif lcb >= 1.0: d = 'ROUTE'
-    elif ucb < 1.0: d = 'KEEP'
+    elif lcb >= 1.0 + H: d = 'ROUTE'
+    elif ucb < 1.0 + H: d = 'KEEP'
     elif n < NMAX: d = 'MORE'
     else: d = 'KEEP'
-    why = {'MORE': 'undecided' if n >= NMIN else 'n<nmin', 'ROUTE': 'lcb>=1', 'KEEP': 'ucb<1' if ucb < 1.0 else 'undecided_at_nmax'}[d]
+    why = {'MORE': 'undecided' if n >= NMIN else 'n<nmin', 'ROUTE': 'lcb>=1+H', 'KEEP': 'ucb<1+H' if ucb < 1.0 + H else 'undecided_at_nmax'}[d]
 elif old == 'route':
     d = 'KEEP' if m < 1.0 else 'ROUTE'; why = 'median<1_no_regression_exit' if d == 'KEEP' else 'median>=1_stay'
 else: d = 'KEEP'; why = 'kept_until_next_version'
