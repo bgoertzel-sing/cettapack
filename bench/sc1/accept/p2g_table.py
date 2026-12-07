@@ -58,6 +58,8 @@ for cd in dirs:
         pp = (lines(gl, 'PENDINGPROBE') or ['-'])[-1]; ppst = kv(pp).get('sigst', '-')
         gid = (lines(gl, 'GENINC_IDENTITY') or [''])[-1].split(' ')[2:3]; gid = gid[0] if gid else '-'
         fin = kv((lines(gl, 'FINAL ') or [''])[-1]).get('state', '-')
+        if fin == 'chainer' and keep:
+            m = re.search(r'KEEP \S+ (.*)$', keep[-1]); fin = 'chainer: ' + (m.group(1) if m else '?')
         working = g.get('plain_cold_rc') == '0' and (rb.get('capture_rc') == '0' or (e or {}).get('capture_rc') == '0')
         served = g.get('p2f') == 'yes'
         eq = g.get('verify_state') == 'EQ'
