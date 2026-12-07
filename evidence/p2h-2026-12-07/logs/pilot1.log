@@ -1,0 +1,8 @@
+accept direct rc=0
+accept negated_facts rc=0
+accept base_rate_cache rc=0
+E2E_DONE
+
+real	0m34.885s
+user	0m36.072s
+sys	0m1.844s

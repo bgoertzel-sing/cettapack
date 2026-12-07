@@ -1,0 +1,34 @@
+| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |
+|---|---|---|---|---|---|---|---|---|
+| base_rate_acceptance_game_pettachainer | 6195 | 5929 | 1.04 | PASS PASS PASS | no (cost) | 6195 | 1.00 | 0,0,0/0,0,0 |
+| deductionrevision | 2433 | 2389 | 1.02 | PASS PASS PASS | no (cost) | 2433 | 1.00 | 0,0,0/0,0,0 |
+| direct | 686 | 74 | 9.27 | PASS PASS PASS | yes | 74 | 9.27 | 0,0,0/0,0,0 |
+| existential_residual | 1262 | 79 | 15.97 | PASS PASS PASS | yes | 79 | 15.97 | 0,0,0/0,0,0 |
+| flyingraven | 7172 | 7359 | 0.97 | PASS PASS PASS | no (cost) | 7172 | 1.00 | 0,0,0/0,0,0 |
+| machine_failure_inversion | 895 | 214 | 4.18 | PASS PASS PASS | yes | 214 | 4.18 | 0,0,0/0,0,0 |
+| raveninduction | 2685 | 82 | 32.74 | PASS PASS PASS | yes | 82 | 32.74 | 0,0,0/0,0,0 |
+| raveninduction_implication_pettachainer | 770 | 76 | 10.13 | PASS PASS PASS | yes | 76 | 10.13 | 0,0,0/0,0,0 |
+| s0_w2_wmtm | 19590 | 19238 | 1.02 | PASS PASS PASS | no (cost) | 19590 | 1.00 | 0,0,0/0,0,0 |
+| s0_w3_benchgen | 59324 | 344 | 172.45 | PASS PASS PASS | yes | 344 | 172.45 | 0,0,0/0,0,0 |
+| smokes | 13140 | 75 | 175.20 | PASS PASS PASS | yes | 75 | 175.20 | 0,0,0/0,0,0 |
+| stationops_fold_inverse | 472 | 490 | 0.96 | PASS PASS PASS | no (cost) | 472 | 1.00 | 0,0,0/0,0,0 |
+| toothbrush | 1173 | 80 | 14.66 | PASS PASS PASS | yes | 80 | 14.66 | 0,0,0/0,0,0 |
+
+Signature check in the router column: per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)
+Sum of medians: chainer 115797 ms, router 36886 ms -> 3.14x
+
+| workload | key miss ms | proofs ms | gen ms | capture ms | mk_replay ms | gate ms | put ms | plain (concurrent) ms | cold wall ms | B ms | E ms | K runs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base_rate_acceptance_game_pettachainer | 188 | 16 | 98 | 6678 | 22 | 17 | bg | 6650 | 7047 | 6195 | 5929 | n/a |
+| deductionrevision | 2 | 16 | 177 | 2479 | 21 | 15 | bg | 2487 | 2736 | 2433 | 2389 | n/a |
+| direct | 2 | 16 | 51 | 727 | 21 | 17 | bg | 694 | 860 | 686 | 74 | 1.41 |
+| existential_residual | 2 | 16 | 58 | 1512 | 22 | 16 | bg | 1417 | 1653 | 1262 | 79 | 1.40 |
+| flyingraven | 3 | 16 | 53 | 8358 | 25 | 16 | bg | 8110 | 8499 | 7172 | 7359 | n/a |
+| machine_failure_inversion | 3 | 15 | 45 | 1010 | 23 | 17 | bg | 963 | 1144 | 895 | 214 | 1.68 |
+| raveninduction | 3 | 25 | 77 | 3059 | 23 | 18 | bg | 2952 | 3238 | 2685 | 82 | 1.24 |
+| raveninduction_implication_pettachainer | 2 | 16 | 50 | 897 | 34 | 25 | bg | 875 | 1058 | 770 | 76 | 1.52 |
+| s0_w2_wmtm | 273 | 19 | 38 | 21594 | 0 | 19 | bg | 21961 | 21957 | 19590 | 19238 | n/a |
+| s0_w3_benchgen | 62 | 19 | 138 | 66730 | 265 | 18 | bg | 64643 | 67590 | 59324 | 344 | 1.15 |
+| smokes | 2 | 16 | 50 | 17501 | 48 | 19 | bg | 17728 | 17679 | 13140 | 75 | 1.35 |
+| stationops_fold_inverse | 2 | 16 | 48 | 505 | 21 | 16 | bg | 492 | 632 | 472 | 490 | n/a |
+| toothbrush | 14 | 27 | 85 | 1317 | 22 | 16 | bg | 1315 | 1514 | 1173 | 80 | 1.39 |

@@ -42,9 +42,11 @@ Where the values come from:
 - **Why counting for every PLN pack, and Bool for none**: a PLN pack's answers combine by revision, and revision is not
   idempotent (two copies of one proof are more evidence than one), and MeTTa's result streams are bags whose multiplicities
   a caller can observe (collapse). Nothing we run proves idempotence, so a dedup pass is never legal on these packs. The
-  proof-fact index the replay joins against is a set (gen_lazy.py deduplicates (KB, statement, proof) facts), and that is
-  required, not a merge: pln-join-k matches every kernel answer against the index, so a duplicated index fact would double
-  an answer; with a set index the printed multiplicity is exactly the kernel's (seen in the merge fixture, M3).
+  proof-fact index the replay joins against is read by existence (pln-guard-k) and by join (pln-join-k matches every
+  kernel answer against it). Without snapshot keys gen_lazy.py deduplicates it; with snapshot keys (kb@qN, the usual case)
+  it holds one fact per kernel answer entry. So a kernel list with d copies of one answer prints d x d answers (the merge
+  fixture seeded 3 and got 9). Today's exporter lists each answer node once per query, so this does not arise, and the
+  census fails any counting pack whose Q line lists a node twice.
 - **M1 packs**: contract bag (the kernel returns generic CeTTa's answer bag with its multiplicities), weight counting
   (multiplicity_source = space_records), scope any (one rule, the compiled conjunctive match; guarded at every instantiation
   by dependency vector, schema and region hash), no folds. Their "support" demand is the caller's Bool observation: the
@@ -58,7 +60,7 @@ t_cc --decl REGISTRY adds key component "decl" = sha256(sha(registry) "\n" sha(o
 the program (NAME.metta -> NAME.decl; absent = sha("")). So editing the registry or a program's override is a key change: the
 old entry is never reused under a new declaration. The derived parts (which rules and folds occur) are a function of the
 export, which is itself a function of the other key components (kb, exporter, kernel, tvlib, deny, chainer). sigcache.py
---decl computes the same component (checked: the signature JSON's decl, kb and dyn equal t_cc's). Without --decl nothing
+--decl computes the same component (checked on 3 programs: the signature JSON's decl, kb and dyn equal t_cc's). Without --decl nothing
 changes: t_cc built from this branch writes the same entries and keys as before apart from its own executable hash, which
 is a key component by design.
 
@@ -86,7 +88,7 @@ decl.json) compares a closed query's native answers with the chainer's under the
 observation:final-stv (each answer's statement and STV, in order; proof terms not compared, contracts/p2h_decl.py observe)
 a query whose native proof term differs but whose statement and TV are equal is served natively. Such a pack's replay
 output differs from the plain run in bytes, matches it under the observation, and is refused wherever ordered-stream is
-required. That is the 2/2 fixture (section 6).
+required. That is the 2/2 fixture (RESULT.md, acceptance 1).
 
 ## 4. Merge legality (weight domain)
 
@@ -112,10 +114,21 @@ constants without a label. contracts/p2h_brag_order.py writes their order record
 order against r1u.dag bit-exact (6/6), and in two other orders, which differ in 5 of 6 folds (Fragile has only false
 children): the order is load-bearing.
 
+## 5b. What the fixtures showed about weaker contracts
+
+A weaker contract is only right for a program that itself observes no more than the contract promises. negated_facts
+wraps its queries in !(test (query ..) EXPECTED), which compares the whole answer including the proof term; declared
+observation:final-stv, its native proof made its own test fail, and the comparison under the observation caught it. The
+fixtures therefore use printing variants (p2h_unwrap_tests.py). A declaration is a claim about the consumer as well as the
+pack, which is why weaker contracts stay opt-in per program.
+
 ## 6. Answer-path cost and the slowest added step
 
-See RESULT.md for the measured table. Design: the answer path reads only the manifest summary and hashes decl.json (on a
-HIT), or derives the declaration in C from the export it has just made (on a MISS). The expensive check, an independent
+Measured (evidence overhead/, 39 suite programs, medians): the load check inside t_cc 12.6 us; the warm lookup 1047 us
+without and 1061 us with the checks (difference within noise); the cold key build +117 us; mk_replay on a cold version
++2.4 ms (the slowest added step on the answer path, once per version); the background re-derivation 19 ms per pack (23-25
+ms on w4). Design: the answer path reads only the manifest summary and hashes decl.json (on a HIT), or derives the
+declaration in C from the export it has just made (on a MISS). The expensive check, an independent
 re-derivation of decl.json in Python from kb.dag/kb.map + registry + override (contracts/p2h_decl.py verify), runs in the
 background verification job (vcommit, nice 19) after the plain run's EQ and before put. A mismatch drops the replay and the
 key exactly as a verification DIFF does (P2H_DECL_MISMATCH). Since a HIT needs put, no request is served from a pack whose

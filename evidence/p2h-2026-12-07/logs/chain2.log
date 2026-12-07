@@ -1,0 +1,7 @@
+chain2 queued 2026-12-07T16:49:45Z
+chain2 start 2026-12-07T17:08:06Z head=2e04e99 load=3.59 3.71 3.43
+fixtures rc=0 17:08:26
+pre-suite load=3.49 3.68 3.42
+suite rep2 rc=0 17:25:55
+phase2 rc=0 17:26:50
+CHAIN2_DONE

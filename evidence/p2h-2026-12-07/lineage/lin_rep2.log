@@ -1,0 +1,7 @@
+17:26:36 chain existential_residual K=2 head=0ac4a39 dirty=0 RUNS_AFTER=1 WORKCHECK=1 load=2.89
+17:26:39 v0 base cold_wall_ms=1864 verify=EQ LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=121
+17:26:39 v1 deleted=2 (form 2) tries=1
+17:26:45 v1 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=333 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=580 p2g_put_src=rebuild FINAL existential_residual state=routed verify=EQ
+17:26:45 v2 deleted=2,8 (form 8) tries=1
+17:26:50 v2 p2g rc=0  p2f=yes p2f_why=covered capture_rc=0 plain_cold_rc=0 cold_wall_ms=291 verify_state=EQ p2g_rebuild=ok p2g_rebuild_ms=533 p2g_put_src=rebuild FINAL existential_residual state=routed verify=EQ
+17:26:50 DONE

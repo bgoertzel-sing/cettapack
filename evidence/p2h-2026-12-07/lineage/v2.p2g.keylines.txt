@@ -1,0 +1,8 @@
+P2H_VERIFY OK entry=abecb44395738c15d5d175fcacc6bbbd-850042636b84b66c contract=ordered-stream weight=counting scope=closed folds=0 rules=4
+REBUILD existential_residual result=ok capture_rc=0 capture_ms=533 capture_cpu_ms=520 capw_lines=7 synth_capw_lines=7
+PUTREPLAY existential_residual src=rebuild sha=3b078b138fe5de37 synth_sha=3b078b138fe5de37
+VERIFY existential_residual result=EQ bytes=1562 rc=0 put=PUT
+LINEAGE existential_residual ok forms=8 queries=5 flags=ok 1;merge 0; ms=106
+COLD existential_residual chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=23 answer_run_ms=152 answer_rc=0 synth={"ok":true,"forms":8,"hit":8,"tvpatch":0,"compile":0,"compile_ms":0,"deleted_names":1,"q_dep_dropped":0,"queries":5,"q_carried":5,"q_unmatched":0,"q_native_unchecked":0,"w_carried":5,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"ms":2} key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.13 proofs_ms=16 gen_ms=42 capture_ms=0 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=491 plain_cold_rc=0 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=291 fg_cpu_ms=210 bg_cpu_ms=480 verify_done_ms=1007 verify_state=EQ harness_bgwait_ms=708 p2g_rebuild=ok p2g_rebuild_ms=533 p2g_put_src=rebuild p2g_capexp=eq_printed gen_inc=inc p2h_load=OK p2h_load_us=11.7 p2h_verify=OK geninc_identity=SAME
+GATE existential_residual r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL existential_residual state=routed verify=EQ

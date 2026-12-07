@@ -1,0 +1,5 @@
+CLOSEDQ 0 rq=0 negatedFactKb@q0 (P a) FALLBACK kernel has no answer
+CLOSEDQ 1 rq=1 negatedFactKb@q1 (Not (P a)) FALLBACK proof differs (statement and TV equal)
+CLOSEDQ 2 rq=2 negatedFactKb@q2 (P a) FALLBACK kernel has no answer
+CLOSEDQ 3 rq=3 negatedFactKb@q3 (Not (P a)) FALLBACK answer count differs (native 1, chainer 0)
+CLOSEDQ 4 rq=4 negatedBaseRateKb (P current) FALLBACK kernel has no answer

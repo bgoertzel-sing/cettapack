@@ -1,0 +1,5 @@
+P2H_VERIFY OK entry=db92871195ca690994d20fc88bccbfee-850042636b84b66c contract=ordered-stream weight=counting scope=closed folds=0 rules=5
+VERIFY existential_residual result=EQ bytes=3690 rc=0 put=PUT
+LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=121
+COLD existential_residual chainer_only=0 verify=bg p2f=no p2f_why=no_lineage fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=179 key_sig_inner_ms=177.26 cexport_inner_ms=0.22 proofs_ms=17 gen_ms=51 capture_ms=1550 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=1403 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=bg cold_wall_ms=1864 fg_cpu_ms=1790 bg_cpu_ms=1390 verify_done_ms=2040 verify_state=EQ harness_bgwait_ms=168 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc=full p2h_load=OK p2h_load_us=13.4 p2h_verify=OK
+FINAL existential_residual state=cold_only verify=EQ

@@ -33,7 +33,8 @@ Results: RESULT.md. The host's `date -u` is used for every time stamp here.
   p2h_overhead.py.
 
 ## Commands (scripts/ holds copies)
-- unit: t_cc vs p2h_decl.py on all 40 suite programs (scratch/p2h/t1; logs/unit.txt).
+- unit: t_cc --decl on all 40 suite programs (scratch/p2h/t1): C decl.json == p2h_decl.py re-derivation 40/40, closed lookups
+  accepted 40/40, open lookups refused 40/40, load check 10-30 us; census over those entries: unit/census_unit_t1.out.
 - pilot: `sh e2e_run.sh pilot1 1 direct negated_facts base_rate_cache` (router, RUNS=1).
 - chain.sh rep1: served_run.sh e2e_rep1 3 (suite); acc_chain.sh with CETTA=scratch/p2d/cetta-p2c-final TAG=acc_rep1 (1a);
   flagsoff.sh MODE=same and MODE=maint; joint_bounds and joint unittests (make; python3 -m unittest).
@@ -58,6 +59,8 @@ Results: RESULT.md. The host's `date -u` is used for every time stamp here.
 5. Ledger: this README and RESULT.md (checks that ran, expected, observed).
 
 ## Layout
-acceptance/ (suite and 1a summaries, tables, key log lines), fixtures/ (results, router key lines, lookups, decisions),
-census/, overhead/, flagsoff/, tests/, brag/, lineage/, logs/, scripts/. No .metta program text and no printed outputs
+acceptance/ (suite rep1, rep2 and 1a summaries, tables, served counts, key log lines, lookup statuses), fixtures/fx1 (first
+round, wrapped test programs) and fx2 (printing variants: results, router key lines, lookups, closedq/openq decisions, output
+sha256 and line counts), census/ (rep2: every acceptance pack + M1; fx2: the fixtures, negative control), overhead/ (table,
+samples, w4), flagsoff/, tests/, brag/, lineage/ (P2F lineage with P2H on), unit/, logs/, scripts/. No .metta program text and no printed outputs
 except the fixtures' decision lines and line counts; printed outputs appear only as sha256.
