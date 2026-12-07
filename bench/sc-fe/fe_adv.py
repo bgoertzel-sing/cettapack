@@ -19,6 +19,8 @@ IMP = '!(import! &self ../petta_chainer)'
 S, E, M, R = rd('smokes'), rd('existential_residual'), rd('machine_failure_inversion'), rd('raveninduction')
 BASES = {'smokes': S, 'existential_residual': E, 'machine_failure_inversion': M, 'raveninduction': R}
 FAB = '!(compileadd smokesKb (: friendAnnaBob'
+ERK = '(query 300 existentialExampleKb\n   (: $proof (KnownWitnessDisjunction fido) $tv))'
+ERO = '(query 300 existentialExampleKb\n   (: $proof (OtherWitnessEstimate fido) $tv))'
 VARR = '\n!(compileadd smokesKb (: fxaVarRule (Implication ($r $x) (Inheritance $x (IntSet cancerous))) (STV 0.5 0.5)))\n'
 DUPR = '!(compileadd smokesKb (: fxaRule (Implication (Inheritance $x (IntSet smokes)) (Inheritance $x (IntSet cancerous))) (STV 0.5771 0.4388)))\n'
 LIBS = {'sci_fxa_speclib': '!(set-specializing-predicate Symmetric)\n',
@@ -40,6 +42,11 @@ CASES = [  # name, base text, edited text, expected verdict
  ('parallel_rule_add', S, sub1(S, FAB, DUPR + FAB), 'not_covered'),                 # F1: second derivation of a concluded atom
  ('query_budget_change', S, sub1(S, '(query 500 smokesKb', '(query 5 smokesKb'), 'not_covered'),   # review-1 F9: budget changes the search
  ('tv_at_merge', R, None, 'not_covered'),                                           # F1: raveninduction e1 (base has merge/revision)
+ # sc-fe-followups Do 1 (review finding 1): any budget change on an existing query is refused; reuse rule for new queries only
+ ('er_query_budget_300_to_200', E, sub1(E, ERK, ERK.replace('300', '200')), 'not_covered'),   # 200 is used by another query
+ ('er_query_budget_300_to_301', E, sub1(E, ERK, ERK.replace('300', '301')), 'not_covered'),   # unused value (refused in v2 too)
+ ('er_query_pattern_and_budget', E, sub1(E, ERK, ERK.replace('300', '200').replace('KnownWitnessDisjunction', 'OtherWitnessEstimate')), 'not_covered'),
+ ('er_new_query_reused_budget', E, sub1(E, ERO, ERO + '\n!(query 300 existentialExampleKb\n   (: $proof (KnownWitnessDisjunction luna) $tv))'), 'covered'),
  ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'covered'),
 ]
 def fill(c):

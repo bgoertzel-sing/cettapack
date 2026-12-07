@@ -96,6 +96,23 @@ static int form_heads(N *f, const char **kb, HS *s){
 static const char *qbudget(N *f){ /* budget literal of the query inside f, NULL if not a plain symbol */
   N *x=f; int guard=0; while(x&&!is(x,"query")){ if(!x->list||x->nk<2||++guard>4) return NULL; x=x->kid[1]; }
   return x&&x->nk>1&&!x->kid[1]->list?x->kid[1]->sym:NULL; }
+static N *qnode(N *f){ N *x=f; int g=0; while(x&&!is(x,"query")){ if(!x->list||x->nk<2||++g>4) return NULL; x=x->kid[1]; } return x&&x->nk>1?x:NULL; }
+static int same_but_budget(N *x, N *y){ /* x and y equal as forms once the query budget is ignored */
+  N *qx=qnode(x), *qy=qnode(y); if(!qx||!qy) return 0; N *s=qx->kid[1]; qx->kid[1]=qy->kid[1]; int r=neq(x,y); qx->kid[1]=s; return r; }
+/* sc-fe-followups Do 1 (review finding 1): a budget change on an EXISTING query is refused, whatever the new value.
+   Existing = the edit's removed base range has a query on the same KB. Its partner is the removed query that equals x
+   once the budget is ignored; with no such partner, x must keep the budget of every removed query on that KB.
+   Returns 1 (and fills why) when x changes an existing query's budget; 0 when x is a new query or keeps the budget. */
+static int budget_changed(N *x, const char *kb, const char *B, Span *bs, long i0, long i1, char *why, size_t wn){
+  N *qx=qnode(x); if(!qx) return 0; int any=0, partner=0, differ=0; char old[200]="";
+  for(long k=i0;k<i1;k++){ if(B[bs[k].a]!='!') continue; N *y=readf(B,bs[k].a,bs[k].b); const char *kb2; HS h2;
+    if(form_heads(y,&kb2,&h2)==2&&kb2&&!strcmp(kb2,kb)){ N *qy=qnode(y);
+      if(qy){ any=1; int eqb=neq(qx->kid[1],qy->kid[1]);
+        if(same_but_budget(x,y)){ if(!partner){ partner=1; differ=!eqb; if(!eqb&&!qy->kid[1]->list) snprintf(old,sizeof old,"%s",qy->kid[1]->sym); } }
+        else if(!partner&&!eqb){ differ=1; if(!qy->kid[1]->list) snprintf(old,sizeof old,"%s",qy->kid[1]->sym); } } }
+    nfree(y); }
+  if(!any||!differ) return 0;
+  snprintf(why,wn,"query_budget_change:%s:%s->%s",kb,*old?old:"?",!qx->kid[1]->list?qx->kid[1]->sym:"?"); return 1; }
 static int mentions_spec(const char *t, size_t a, size_t b){ /* any specializing-predicate token except the reader specializing-predicate? */
   const char *k="specializing-predicate"; size_t L=strlen(k);
   for(size_t i=a;i+L<=b;i++) if(t[i]=='s'&&!memcmp(t+i,k,L)&&!(i+L<b&&t[i+L]=='?')) return 1; return 0; }
@@ -171,6 +188,7 @@ static int check(const char *rec, const char *prog){
     if(kd<0){ nfree(x); NO("form_not_understood"); }
     if(T[s.a]!='!'){ nfree(x); NO("not_executed_form"); } /* (compileadd ..)/(query ..) without ! is data, not run (review-1 F4) */
     if(sshas(&ms,"!opaque",kb)||sshas(&ms,"!var",kb)||h.var){ snprintf(why,sizeof why,"var_or_opaque_kb:%s",kb?kb:"-"); cov=0; nfree(x); goto out; } /* format before nfree: kb points into x (review-1 F5) */
+    if(ed&&kd==2&&budget_changed(x,kb,B,bs,i0,i1,why,sizeof why)){ cov=0; nfree(x); goto out; }   /* existing query: any budget change */
     if(ed&&kd==2){ char kbb[600]; const char *bu=qbudget(x); snprintf(kbb,sizeof kbb,"%s %s",kb,bu?bu:"?");   /* review-1 F9: a new  */
       if(!bu||!sshas(&ms,"!budget",kbb)){ snprintf(why,sizeof why,"query_budget:%s",kbb); cov=0; nfree(x); goto out; } }  /* budget changes the search */
     for(int u=0;u<h.n;u++) if(!sshas(&ms,kb,h.v[u])){ snprintf(why,sizeof why,"unmapped_functor:%s:%s",kb,h.v[u]); cov=0; nfree(x); goto out; }

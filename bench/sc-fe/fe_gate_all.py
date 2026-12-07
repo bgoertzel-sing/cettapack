@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """sc-fe Do 5: for every COVERED edit in VERDICTS (fe_edits.py output): fast route (fe_check ms + fe_rebuild ms),
 first answer (the chainer kernel runs the fast replay file), then the background gate fe_verify.py (one at a time).
-FE_NOGATE=1: fast route + first answer only (w4: one gate is a ~1300 s chainer run).
+FE_NOGATE=1: fast route + first answer only (w4: one gate is a ~1300 s chainer run). FE_EVICT=1: cold memo per rebuild. FE_PRESEEDED=1: the memo is already seeded from the base capture.
 usage: fe_gate_all.py VERDICTS RECDIR MEMO LEDGER OUT.jsonl [WORKLOAD ...]
 Base memo seed per workload: BASECAP_DIR/<w>.capture.out (1a whole-file capture of the unedited base)."""
-import sys, os, json, time, subprocess
+import sys, os, json, time, subprocess, shutil
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sc-inc'))
 import edits
 from capdiff import IMG, wait_load
@@ -15,6 +15,14 @@ done = set()
 if os.path.exists(out): done = {(j['workload'], j['id']) for j in map(json.loads, open(out))}
 env = dict(os.environ, CETTA_PETTA_SEARCH_MACHINE='1', LD_LIBRARY_PATH=os.environ.get('FE_LD_LIBRARY_PATH', os.environ.get('LD_LIBRARY_PATH', '')))
 seeded = set()
+def evict(d):
+    """FE_EVICT=1 (sc-fe-followups): drop the memo's files from the page cache (posix_fadvise DONTNEED) before a
+    rebuild, so b1 is measured cold, the state a long gate run leaves it in (the r2 w4 b1 regression)."""
+    n = 0
+    for e in os.scandir(d):
+        if e.is_file():
+            fd = os.open(e.path, os.O_RDONLY); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd); n += 1
+    return n
 for r in rows:
     w, i, verdict = r[0], int(r[1]), r[4]
     if verdict != 'covered' or (only and w not in only) or (w, i) in done: continue
@@ -24,11 +32,12 @@ for r in rows:
     c = subprocess.run([FC, 'check', os.path.join(rec, w), src], capture_output=True, text=True, errors='replace').stdout.split()
     R['verdict'] = c[1]; R['check_ms'] = float(dict(x.split('=', 1) for x in c[2:] if '=' in x)['ms'])
     rb = [sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo]
-    if w not in seeded: rb += ['--seed', edits.X + w + '.metta', os.path.join(BASECAP_DIR, w + '.capture.out')]; seeded.add(w)
+    if w not in seeded and os.environ.get('FE_PRESEEDED') != '1': rb += ['--seed', edits.X + w + '.metta', os.path.join(BASECAP_DIR, w + '.capture.out')]; seeded.add(w)
+    if os.environ.get('FE_EVICT') == '1': R['evicted'] = evict(memo)   # cold memo, as after a long gate run
     wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True, errors='replace')
     try: j = json.loads(q.stdout.strip().split('\n')[-1])
     except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
-    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'b1_ms', 'memo_miss', 'forms', 'ok') if k in j})
+    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok') if k in j})
     if j.get('ok'):
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)
@@ -41,5 +50,8 @@ for r in rows:
          R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
          if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
+    keep = os.path.splitext(out)[0] + '.keep'   # sc-fe-followups Do 3: the gate's whole-file capture, kept for the per-query check
+    if os.environ.get('FE_KEEP', '1') == '1' and os.path.exists(pref + '.capout'):
+        os.makedirs(keep, exist_ok=True); shutil.copyfile(pref + '.capout', os.path.join(keep, '%s_e%d.capout' % (w, i)))
     for f in os.listdir(edits.X):
         if f.startswith('sci_fe_%s_e%d.' % (w, i)): os.remove(os.path.join(edits.X, f))

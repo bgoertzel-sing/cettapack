@@ -34,7 +34,7 @@ def main():
     r = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.capture.metta'],
                        cwd=IMG, stdout=open(p + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
     R['gate_ms'] = round((time.time() - t0) * 1000); R['gate_rc'] = r.returncode
-    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=rb.FE_ENV)   # same P2C=0 as the fast replay (fe_rebuild.FE_ENV)
     if r.returncode == 0 and mk.returncode == 0:
         R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
     else:
@@ -54,11 +54,8 @@ def main():
     if not R['agree']:
         fc, gc = caps(p + '.partcap'), caps(p + '.capout')
         diff = sorted(j for j in set(fc) | set(gc) if fc.get(j) != gc.get(j)) if gc else sorted(fc)   # no gate caps: revoke every entry used
-        pre, ca = rb.split(rb.forms(a.prog)); iid = rb.imgid(); gone = 0
-        for j in diff:
-            if j < len(ca):
-                kp = os.path.join(a.memo, rb.key(iid, pre, ca[j]))
-                if os.path.exists(kp): os.remove(kp); gone += 1
+        pre, ca = rb.split(rb.forms(a.prog)); iid = rb.imgid(); pid = rb.preid(pre)
+        gone = rb.revoke(a.memo, [rb.key(iid, pre, ca[j], pid) for j in diff if j < len(ca)])   # memo.pack: '-key' lines
         for x in (p + '.serve.replay.metta', p + '.replay.metta'):   # review-1 F6: the served copy goes too
             if os.path.exists(x): os.remove(x)
         open(os.path.join(a.memo, 'revoked'), 'a').write(psha + '\n'); R.update(diff_caps=diff[:20], n_diff=len(diff), revoked_memo=gone)

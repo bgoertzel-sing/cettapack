@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sc-fe fe_base.py: fast edit check, base side (offline, once per routed base): the coverage signature of a base program.
 usage: fe_base.py PROGRAM OUTDIR --img IMG --capture BASE_CAPTURE_OUT --entry BASE_CACHE_ENTRY [--memo MEMODIR] [--routed 0|1]
-writes OUTDIR/fesig.txt (query relevance, for the rebuild) and fills the per-form cap memo (b1) from the base's 1a capture.
+writes OUTDIR/fesig.txt (query relevance, for the rebuild) and with --memo, fills fe_rebuild's b1 memo (MEMO/memo.pack) from the base's 1a capture.
 fesig.txt lines:
   FESIG1 | img IMGID | routed 0/1 | spec 0/1 REASON | pre PREID | entry DIR | prog PATH
   D path size mtime_ns      every file the base result depends on outside the program: the program's import closure
@@ -110,19 +110,8 @@ def main():
     open(os.path.join(a.out, 'deps.txt'), 'w').write(''.join('%s %d %d %s\n' % (sha(open(p, 'rb').read()), os.stat(p).st_size, os.stat(p).st_mtime_ns, p) for p in dict.fromkeys(deps)))
     import subprocess; subprocess.run([a.fe_check, 'record', prog, a.out], check=True, stdout=subprocess.DEVNULL)
     n = 0
-    if a.capture and a.memo:   # b1 memo: key = sha256(img id | preamble id | form text) -> the form's cap line
-        ca = [f for f, k in zip(ft, kinds) if k == 'c']
-        for l in open(a.capture):
-            if l.startswith('(cap '):
-                j, rest = l[5:].split(' ', 1); put(a.memo, imgid, preid, ca[int(j)], rest.rstrip('\n')[:-1]); n += 1
+    if a.capture and a.memo:   # sc-fe-followups (review finding 7): seed the memo fe_rebuild reads (MEMO/memo.pack, its own
+        import fe_rebuild as rb    # image id and key), not the old sharded per-key layout that nothing read
+        rb.IMG = a.img; n = rb.seed(a.memo, rb.imgid(), prog, a.capture)
     print('fesig %s forms=%d queries=%d kbs=%d deps=%d spec=%d memo_put=%d%s' % (os.path.basename(prog), len(ft), qi, len(kbs), len(deps), 1 if why else 0, n, (' why=' + why[0]) if why else ''))
-def mkey(imgid, preid, form): return sha(('%s|%s|' % (imgid, preid)).encode() + form.encode())
-def put(memo, imgid, preid, form, line):
-    k = mkey(imgid, preid, form); d = os.path.join(memo, k[:2]); os.makedirs(d, exist_ok=True)
-    p = os.path.join(d, k)
-    if not os.path.exists(p):
-        tp = p + '.%d' % os.getpid(); open(tp, 'w').write(line); os.rename(tp, p)
-def get(memo, imgid, preid, form):
-    k = mkey(imgid, preid, form); p = os.path.join(memo, k[:2], k)
-    return open(p).read() if os.path.exists(p) else None
 if __name__ == '__main__': main()
