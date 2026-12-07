@@ -82,4 +82,4 @@ On the small S2 programs, the remaining time is the replay run, which is the ans
 - w4 is a subset: 4 guarded and 3 unguarded edits, 2 capture-path samples, and two parallel streams, so the absolute times are inflated by load.
 - Each covered edit had one run per arm, so the ratios for small programs carry run-to-run noise of about 10%.
 - fe_check now calls 10 S2 edits covered that v2's verdicts_r2.tsv calls not covered (base_rate_acceptance_game, deductionrevision, flyingraven, stationops). All 10 answered correctly.
-- Not pushed: this host has no GitHub credentials (see push note in the README); the order says no push is needed.
+- Not pushed: git fetch --prune origin ok, origin/main (a4a538f) is an ancestor of HEAD; git push -u origin hive/t-2026-12-07-cettapack-sc-p2f-edit-capture-skip failed with "could not read Username for 'https://github.com'" (this host has no GitHub credentials). The order says no push is needed; the branch is committed locally in wt/p2f.
