@@ -11,13 +11,25 @@ The DAG file (kb.dag), the map (kb.map) and the registry are read as data, to bi
 
 usage: p3a_replay.py CERT [--dag F] [--map F] [--registry F] [--override F] [--tvlib F] [--decl F] [--manifest F]
                           [--entry DIR] [--replay F] [--served-out F] [--use closed|open] [--json]
+                          [--coverage replay|all] [--refs served,chainer|none]
        --entry DIR = --dag DIR/kb.dag --map DIR/kb.map --decl DIR/decl.json --manifest DIR/manifest.json
+P3B (t-2026-12-07-cettapack-sc-p3b-cert-coverage-fixtures):
+  coverage   the certificate must hold a record for every DAG root of every query the pack serves natively. The list of
+             those queries is read here, from the residual replay file itself (--replay; its hash is the certificate's
+             residual): every (pln-qi STEPS KB NK PAT STMT PS) and (pln-qi-eff RQ G LAST EFFS STEPS KB NK PAT STMT PS) call
+             in it, parsed by this file's own s-expression reader, bound to a DAG query through kb.map (NK and STMT).
+             --coverage all (packs served without a router replay: w1/w3/w4, brag) requires every query of kb.dag.
+             The full context needs one of the two (--coverage replay is the default when --replay is given);
+             without either the verdict is CONTEXT_MISSING. A query absent from the certificate -> COVERAGE_MISSING.
+  references every non-empty certified answer must carry both references, 'served' (what the router printed from the
+             kernel) and 'chainer' (the chainer's value); a missing one is REFERENCE_MISSING, not a skipped comparison.
+             --refs none disables this for diagnostics only (never in the router or an acceptance run).
 prints a verdict line:
        P3A_REPLAY ACCEPT answers=N nodes=M ms=T            exit 0
        P3A_REPLAY REJECT reason=CODE where=... detail=...  exit 1     (the first failing check; checks run in a fixed order)
 reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMATCH RESIDUAL_MISMATCH METRIC_INVALID
               RULE_ID_MISMATCH SCOPE_VIOLATION DAG_MISMATCH FOLD_ORDER SIDE_CONDITION_MISSING SIDE_CONDITION_FALSE
-              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH CONTEXT_MISSING
+              EMPTY_CHILD TV_MISMATCH ANSWER_LIST_MISMATCH CONTEXT_MISSING COVERAGE_MISSING REFERENCE_MISSING
 --standalone: recompute from the certificate alone (no DAG, registry or dependency files): TVs, side conditions and the
        P9/KB order rules are checked; rule IDs, scopes against the registry, dependency hashes and the DAG binding of
        DAG-ordered folds are not. The router and every acceptance run use the full context.
@@ -522,6 +534,12 @@ def phase(name, t):
 
 def check(cert, ctx):
     tp = time.perf_counter()
+    refs = ctx.get('refs', 'served,chainer')
+    if isinstance(refs, str):
+        refs = () if refs == 'none' or ctx.get('standalone') else tuple(x for x in refs.split(',') if x)
+    if any(x not in ('served', 'chainer') for x in refs):
+        raise Reject('SCHEMA_INVALID', 'argv', 'unknown reference kind in %r' % (refs,))
+    ctx['refs'] = refs
     if not ctx.get('standalone'):
         for key in ('dag', 'map', 'registry', 'tvlib'):
             if not ctx.get(key):
@@ -684,6 +702,10 @@ def check(cert, ctx):
                 fold_order_rule(n, byid, 'q%s node %s' % (a['qi'], n['id']))
 
     tp = phase('dag_order', tp)
+    # 7b. coverage (P3B): the native queries come from the replay file (or every DAG query), never from the certificate
+    if not ctx.get('standalone'):
+        coverage(cert, ctx)
+    tp = phase('coverage', tp)
     # 8 + 9. recompute every node in the certified order from the leaves: side conditions (present, and equal to the
     #    recomputed branch), then the value (bit-exact against the certified witness), then the answer
     nn = 0
@@ -726,6 +748,8 @@ def check(cert, ctx):
                 raise Reject('TV_MISMATCH', where, 'answer recomputed %s, certified %s' % (show(root), a['tv']))
             for src in ('served', 'chainer'):
                 ref = a.get(src)
+                if ref is None and src in ctx.get('refs', ()):
+                    raise Reject('REFERENCE_MISSING', where, 'no %s reference: the comparison is required, not optional' % src)
                 if ref and not tv_same(root, (fx(ref['tv'][0]), fx(ref['tv'][1]))):
                     raise Reject('TV_MISMATCH', where, '%s value (%s) %s != recomputed %s' % (src, ref.get('src'), ref['tv'], show(root)))
         flags = a['query_roots']
@@ -747,6 +771,114 @@ def check(cert, ctx):
                 raise Reject('ANSWER_LIST_MISMATCH', 'answer q%s' % a['qi'], 'root %s emptiness flag differs from its record' % r)
     phase('recompute', tp)
     return nn
+
+
+# ---------------------------------------------------------------- coverage (P3B): which queries the pack serves natively
+def sexp_read(text):
+    """the replay file's top-level forms: lists of atoms (str) and lists; ';' comments, '"..."' strings kept as atoms"""
+    forms, stack, i, n = [], [[]], 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch in ' \t\r\n':
+            i += 1
+        elif ch == ';':
+            j = text.find('\n', i)
+            i = n if j < 0 else j + 1
+        elif ch == '(':
+            stack.append([])
+            i += 1
+        elif ch == ')':
+            if len(stack) < 2:
+                raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ) in the replay file at %d' % i)
+            done = stack.pop()
+            stack[-1].append(done)
+            i += 1
+        elif ch == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == '\\' else 1
+            stack[-1].append(text[i:j + 1])
+            i = j + 1
+        else:
+            j = i
+            while j < n and text[j] not in ' \t\r\n()";':
+                j += 1
+            stack[-1].append(text[i:j])
+            i = j
+    if len(stack) != 1:
+        raise Reject('COVERAGE_MISSING', 'replay', 'unbalanced ( in the replay file')
+    forms = stack[0]
+    return forms
+
+
+def sexp_show(x):
+    return '(' + ' '.join(sexp_show(y) for y in x) + ')' if isinstance(x, list) else x
+
+
+# argument positions of NK and STMT in the two native call forms of the router's replay programs
+NATIVE_CALLS = {'pln-qi': (7, 3, 5), 'pln-qi-eff': (11, 7, 9)}
+
+
+def native_calls(forms):
+    """every (pln-qi ..) / (pln-qi-eff ..) call with a concrete NK (definitions have the variable $nk there)"""
+    out, todo = [], list(forms)
+    while todo:
+        x = todo.pop()
+        if not isinstance(x, list):
+            continue
+        todo.extend(x)
+        if x and isinstance(x[0], str) and x[0] in NATIVE_CALLS:
+            size, at_nk, at_stmt = NATIVE_CALLS[x[0]]
+            if len(x) != size:
+                raise Reject('COVERAGE_MISSING', 'replay', '%s call with %d fields: %s' % (x[0], len(x), sexp_show(x)[:120]))
+            nk, stmt = x[at_nk], x[at_stmt]
+            if isinstance(nk, str) and nk.startswith('$'):
+                continue
+            out.append((x[0], nk, sexp_show(stmt)))
+    return out
+
+
+def coverage(cert, ctx):
+    """every root of every natively served query has a certified record (the records themselves are checked above)"""
+    mode = ctx.get('coverage') or ('replay' if ctx.get('replay') else None)
+    if mode not in ('replay', 'all'):
+        raise Reject('CONTEXT_MISSING', 'coverage', 'the full context needs --replay (or --coverage all): which queries are native')
+    dag, dq = parse_dag(ctx['dag'])
+    _labels, mq = parse_map(ctx['map'])
+    if mode == 'all':
+        required = sorted(dq)
+    else:
+        if not ctx.get('replay') or not os.path.exists(ctx['replay']):
+            raise Reject('CONTEXT_MISSING', 'replay', '--coverage replay needs the replay file')
+        if pack_residual(cert) != file_sha(ctx['replay']):
+            raise Reject('RESIDUAL_MISMATCH', 'replay', 'coverage is read from a replay file the certificate does not bind')
+        with open(ctx['replay'], errors='replace') as f:
+            calls = native_calls(sexp_read(f.read()))
+        by_nk = {}
+        for qi, (nk, stmt) in mq.items():
+            by_nk.setdefault(nk, []).append((qi, stmt))
+        required = []
+        for head, nk, stmt in calls:
+            hits = by_nk.get(nk, [])
+            if not hits:
+                raise Reject('COVERAGE_MISSING', 'replay %s' % nk, 'served natively (%s) but the pack has no such query' % head)
+            match = [qi for qi, st in hits if sexp_show(sexp_read(st)[0]) == stmt]
+            if len(match) != 1:
+                raise Reject('COVERAGE_MISSING', 'replay %s' % nk, 'statement %s does not bind one pack query' % stmt[:80])
+            required.append(match[0])
+    have = {(a['qi'], a['root']) for a in cert['answers']}
+    for qi in sorted(set(required)):
+        if qi not in dq:
+            raise Reject('COVERAGE_MISSING', 'q%s' % qi, 'a native query with no DAG query line')
+        for root in dq[qi]:
+            if (qi, root) not in have:
+                raise Reject('COVERAGE_MISSING', 'q%s root %s' % (qi, root),
+                             'the pack serves this query natively (%s) and the certificate has no record for it' % mode)
+    ctx['covered'] = len(set(required))
+
+
+def pack_residual(cert):
+    return (cert.get('pack', {}).get('residual') or {}).get('replay')
 
 
 def fold_order_rule(n, byid, where):
@@ -802,10 +934,20 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    line, rc = run(argv)
+    print(line)
+    return rc
+
+
+def run(argv):
+    """one check, as the command line gives it: (the verdict line, the exit code). The long-lived checker
+    (p3b_checkd.py) calls exactly this per request; nothing is kept between calls but the imported code."""
+    PHASES.clear()
     path = argv[1]
     ctx = {}
     keys = {'--dag': 'dag', '--map': 'map', '--registry': 'registry', '--override': 'override', '--tvlib': 'tvlib',
-            '--decl': 'decl', '--manifest': 'manifest', '--replay': 'replay', '--served-out': 'served_out', '--use': 'use'}
+            '--decl': 'decl', '--manifest': 'manifest', '--replay': 'replay', '--served-out': 'served_out', '--use': 'use',
+            '--coverage': 'coverage', '--refs': 'refs'}
     as_json = False
     i = 2
     while i < len(argv):
@@ -819,8 +961,7 @@ def main(argv):
             i += 1
             continue
         if i + 1 >= len(argv) or (k not in keys and k != '--entry'):
-            print('P3A_REPLAY REJECT reason=SCHEMA_INVALID where=argv detail=bad_option_%s' % k)
-            return 2
+            return 'P3A_REPLAY REJECT reason=SCHEMA_INVALID where=argv detail=bad_option_%s' % k, 2
         if k == '--entry':
             for key, fn in (('dag', 'kb.dag'), ('map', 'kb.map'), ('decl', 'decl.json'), ('manifest', 'manifest.json')):
                 ctx[key] = os.path.join(argv[i + 1], fn)
@@ -837,8 +978,8 @@ def main(argv):
         if os.environ.get('P3A_PROFILE'):   # phase times (ms) to stderr: load = read + parse the JSON, check = the rest
             sys.stderr.write('P3A_PROFILE replay load_ms=%.2f %s\n' % ((t1 - t0) * 1000.0, ' '.join('%s_ms=%.2f' % kv for kv in PHASES.items())))
         v = 'ACCEPT_STANDALONE' if ctx.get('standalone') else 'ACCEPT'   # standalone is never an acceptance (exit 3)
-        out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2)}
-        line = 'P3A_REPLAY %s answers=%d nodes=%d ms=%.1f' % (v, out['answers'], nn, ms)
+        out = {'verdict': v, 'answers': len(cert['answers']), 'nodes': nn, 'ms': round(ms, 2), 'covered': ctx.get('covered', -1)}
+        line = 'P3A_REPLAY %s answers=%d nodes=%d covered=%d ms=%.1f' % (v, out['answers'], nn, out['covered'], ms)
         rc = 3 if ctx.get('standalone') else 0
     except Reject as e:
         ms = (time.perf_counter() - t0) * 1000.0
@@ -850,8 +991,7 @@ def main(argv):
         out = {'verdict': 'REJECT', 'reason': 'SCHEMA_INVALID', 'where': 'parse', 'detail': repr(e), 'ms': round(ms, 2)}
         line = 'P3A_REPLAY REJECT reason=SCHEMA_INVALID where=parse detail=%s ms=%.1f' % (repr(e).replace(' ', '_')[:200], ms)
         rc = 1
-    print(json.dumps(out, sort_keys=True) if as_json else line)
-    return rc
+    return (json.dumps(out, sort_keys=True) if as_json else line), rc
 
 
 if __name__ == '__main__':
