@@ -1,0 +1,277 @@
+[
+ {
+  "fixture": "hadamard2",
+  "case": "H1",
+  "what": "coherent, signed merge of the 4 paths",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK/OK",
+  "served": [
+   4,
+   0
+  ],
+  "exact": [
+   4,
+   0
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "hadamard2",
+  "case": "H2",
+  "what": "measured, counting merge of the probability configurations",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK/OK",
+  "served": [
+   2,
+   2
+  ],
+  "exact": [
+   2,
+   2
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "hadamard2",
+  "case": "H3",
+  "what": "coherent, dedup pass (one path per basis state)",
+  "expect": "REFUSE",
+  "verdict": "REFUSE",
+  "why": "dedup on a signed-domain pack (a+a != a)",
+  "served": null,
+  "exact": [
+   4,
+   0
+  ],
+  "counterfactual": [
+   2,
+   2
+  ],
+  "correct": null,
+  "ok": true
+ },
+ {
+  "fixture": "hadamard2",
+  "case": "H4",
+  "what": "coherent pack declared counting (amplitudes taken as multiplicities)",
+  "expect": "REFUSE",
+  "verdict": "REFUSE",
+  "why": "negative weight in a counting-domain pack (signed amplitudes are not multiplicities)",
+  "served": null,
+  "exact": [
+   4,
+   0
+  ],
+  "counterfactual": [
+   4,
+   4
+  ],
+  "correct": null,
+  "ok": true
+ },
+ {
+  "fixture": "ancilla",
+  "case": "A1",
+  "what": "clean ancilla (|0>, prepared by this program): drop CX(a->d), closed use",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK",
+  "served": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "exact": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "ancilla",
+  "case": "A2",
+  "what": "dirty ancilla (|+>, supplied by the caller): reuse of the same rewrite, open use",
+  "expect": "REFUSE",
+  "verdict": "REFUSE",
+  "why": "scope:closed:rule:anc-drop:*:clean-ancilla",
+  "served": null,
+  "exact": [
+   1,
+   0,
+   0,
+   1
+  ],
+  "counterfactual": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "correct": null,
+  "ok": true
+ },
+ {
+  "fixture": "ancilla",
+  "case": "A3",
+  "what": "control: CX;CX = I on the dirty ancilla, open use",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK",
+  "served": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "exact": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "bell",
+  "case": "B1",
+  "what": "marginal readout: replace the Bell state by the product of its marginals",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK",
+  "served": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "exact": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "bell",
+  "case": "B2",
+  "what": "joint distribution required: the same projection pass",
+  "expect": "REFUSE",
+  "verdict": "REFUSE",
+  "why": "scope-observation:marginals",
+  "served": null,
+  "exact": [
+   2,
+   0,
+   0,
+   2
+  ],
+  "counterfactual": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "correct": null,
+  "ok": true
+ },
+ {
+  "fixture": "godel",
+  "case": "G1",
+  "what": "compile 1, with a measurement: readout-only rewrite drop U",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK",
+  "served": [
+   1,
+   1
+  ],
+  "exact": [
+   1,
+   1
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "godel",
+  "case": "G2",
+  "what": "compile 2, without a measurement: first accepted candidate rewrite (U=-I)",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "drop-U:scope-observation:readout U=-I:OK",
+  "served": [
+   -1,
+   -1
+  ],
+  "exact": [
+   -1,
+   -1
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ },
+ {
+  "fixture": "godel",
+  "case": "G3",
+  "what": "reuse of compile 1's readout-only rewrite under coherent control",
+  "expect": "REFUSE",
+  "verdict": "REFUSE",
+  "why": "scope-observation:readout",
+  "served": null,
+  "exact": [
+   0,
+   4
+  ],
+  "counterfactual": [
+   4,
+   0
+  ],
+  "correct": null,
+  "ok": true
+ },
+ {
+  "fixture": "godel-control",
+  "case": "GC",
+  "what": "control (not counted): compile 2's exact rewrite reused under coherent control",
+  "expect": "ACCEPT",
+  "verdict": "ACCEPT",
+  "why": "OK",
+  "served": [
+   0,
+   4
+  ],
+  "exact": [
+   0,
+   4
+  ],
+  "counterfactual": null,
+  "correct": true,
+  "ok": true
+ }
+]

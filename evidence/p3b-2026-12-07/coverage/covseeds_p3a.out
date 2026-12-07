@@ -1,0 +1,13 @@
+review_0 e2e_direct P3A-replayer: P3A_REPLAY ACCEPT answers=2 nodes=20 ms=1.1
+review_1 e2e_existential_residual P3A-replayer: P3A_REPLAY ACCEPT answers=4 nodes=38 ms=1.4
+review_2 e2e_direct P3A-replayer: P3A_REPLAY ACCEPT answers=0 nodes=0 ms=0.5
+own_00_one e2e_machine_failure_inversion P3A-replayer: P3A_REPLAY ACCEPT answers=3 nodes=15 ms=1.0
+own_01_last e2e_query_materialize P3A-replayer: P3A_REPLAY ACCEPT answers=2 nodes=5 ms=0.6
+own_02_all e2e_existential_residual P3A-replayer: P3A_REPLAY ACCEPT answers=0 nodes=0 ms=0.5
+own_03_binder e2e_machine_failure_inversion P3A-replayer: P3A_REPLAY ACCEPT answers=3 nodes=20 ms=1.2
+own_04_dup e2e_idealized_confidence P3A-replayer: P3A_REPLAY ACCEPT answers=2 nodes=10 ms=0.8
+own_05_one e2e_query_adds P3A-replayer: P3A_REPLAY ACCEPT answers=4 nodes=11 ms=0.9
+own_06_eff e2e_foldall_merged_outputs P3A-replayer: P3A_REPLAY ACCEPT answers=0 nodes=0 ms=0.4
+own_07_binder_all e2e_raveninduction_implication_pettachainer P3A-replayer: P3A_REPLAY ACCEPT answers=0 nodes=0 ms=0.5
+own_08_two e2e_query_materialize P3A-replayer: P3A_REPLAY ACCEPT answers=1 nodes=3 ms=0.6
+own_09_first e2e_base_rate_cache P3A-replayer: P3A_REPLAY ACCEPT answers=2 nodes=10 ms=1.0

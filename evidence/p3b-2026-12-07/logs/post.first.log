@@ -1,0 +1,18 @@
+post start 2026-12-07T20:35:36Z head=4dd1792 dirty=0
+router certificates: 52
+REFS_CENSUS certificates=52 nonempty_answers=87 missing_served=0 missing_chainer=0 certificates_without_both=0 []
+router P3A_CERT lines: 52 accept=52 reject=0 via_checkd_emit=52 via_checkd_replay=52 via_process=0
+recheck: head ACCEPT 52/52; 22aaa93 ACCEPT 52; covered queries 84
+covseeds rc=0 COVSEED_VERDICT seeds=13 rejected_coverage=13 review=3/3 own=10/10 null_accept=39/39
+covseeds 1a: COVSEED_1A_VERDICT seeds=12 rejected_coverage=12
+coverage drops under P3A's replayer: ACCEPT 13/13
+refseeds rc=0 REFSEED_VERDICT seeds=10 rejected_reference_missing=10
+w134 rc=0 P3B_W134 total=40 accepted_bit_exact=40 (targets 38 + extra 2)
+brag rc=0 P3B_BRAG answers=6 accepted_bit_exact=6
+w2 rc=0 P3B_W2 answers=14 certifiable_with_skip_semantics=5 not=9
+independence rc=0 1 ok lines
+checkd modules: CHECKD_MODULES replay __main__=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3b_checkd.py p3a_replay=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3a_replay.py sitecustomize=/usr/lib/python3.10/sitecustomize.py CHECKD_MODULES emit __main__=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3b_checkd.py p3a_emit=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3a_emit.py sitecustomize=/usr/lib/python3.10/sitecustomize.py 
+timing rc=143 Terminated
+P3A seeds under P3B replayer: {'null': [62, 62], 'tv_ulp': [10, 10], 'rule_id': [10, 10], 'side_missing': [10, 10], 'fold_perm': [10, 10], 'sig_hash': [10, 10], 'scope': [10, 10]}
+partial-stream: 
+POST_DONE

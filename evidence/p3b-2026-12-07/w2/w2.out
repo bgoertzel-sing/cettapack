@@ -1,0 +1,18 @@
+EMIT P3A_EMIT ok answers=14 nodes=474 empty_roots=0 ms=14.5
+REPLAY_strict P3A_REPLAY REJECT reason=EMPTY_CHILD where=node_18 detail=op_X_has_an_empty_child:_the_reference_semantics_gives_no_value_for_it ms=11.6
+REPLAY_skip P3A_REPLAY REJECT reason=EMPTY_CHILD where=node_39 detail=op_W:_consistent_inversion_over_an_empty_premise ms=11.8
+W2 q0 (Inheritance e_nested c_tower) | 0.999957 0.015075 | empty=3 | ACCEPT   | 
+W2 q1 (Inheritance e_savings c_soil) | 0.663975 0.0813587 | empty=7 | EMPTY_CHILD node 39 op W: consistent inversion over an empty premise | kernel computed op W = (0.0, 1e-06) over empty child(ren) [38]
+W2 q2 (Inheritance e_item c_noisy) | 0.717551 0.884614 | empty=2 | ACCEPT   | 
+W2 q3 (Inheritance e_percent c_noisy) | 0.717551 0.884718 | empty=2 | ACCEPT   | 
+W2 q4 (Inheritance e_resets c_tower) | 0.99996 0.0183305 | empty=4 | ACCEPT   | 
+W2 q5 (Inheritance e_turning c_tower) | 0.999963 0.0181138 | empty=4 | EMPTY_CHILD node 179 op M has an empty child: the reference semantics gives no value for it | kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [178]
+W2 q6 (Inheritance e_with c_fermentation) | 0.999977 0.0258889 | empty=5 | EMPTY_CHILD node 212 op C has an empty child: the reference semantics gives no value for it | kernel computed op C = (0.9999340572919901, 0.00737727608540829) over empty child(ren) [211]
+W2 q7 (Inheritance e_similar c_tower) | 0.999956 0.0154464 | empty=4 | EMPTY_CHILD node 247 op M has an empty child: the reference semantics gives no value for it | kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [246]
+W2 q8 (Inheritance e_equatorial c_noisy) | 0.717553 0.885257 | empty=2 | ACCEPT   | 
+W2 q9 (Inheritance e_kestrels c_tower) | 0.999992 0.0801738 | empty=4 | EMPTY_CHILD node 315 op M has an empty child: the reference semantics gives no value for it | kernel computed op M = (0.0, 0.0005178572799659368) over empty child(ren) [314]
+W2 q10 (Inheritance e_nested c_carbon) | 0.64951 0.0589291 | empty=6 | EMPTY_CHILD node 349 op C has an empty child: the reference semantics gives no value for it | kernel computed op C = (0.9998032390024698, 0.0036887623477468924) over empty child(ren) [348]
+W2 q11 (Inheritance e_savings c_panel) | 0.449976 0.0544782 | empty=7 | EMPTY_CHILD node 380 op W: consistent inversion over an empty premise | kernel computed op W = (0.0, 1e-06) over empty child(ren) [379]
+W2 q12 (Inheritance e_item c_five) | 0.709161 0.0737646 | empty=5 | EMPTY_CHILD node 414 op W: consistent inversion over an empty premise | kernel computed op W = (0.0, 1e-06) over empty child(ren) [413]
+W2 q13 (Inheritance e_percent c_telescope) | 0.999803 0.00368876 | empty=7 | SIDE_CONDITION_MISSING answer q13/0 node 453 max.choice (op X) | kernel computed op X = (0.0, 0.0) over empty child(ren) [449, 452]
+P3B_W2 answers=14 certifiable_with_skip_semantics=5 not=9

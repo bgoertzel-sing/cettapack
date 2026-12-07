@@ -1,0 +1,88 @@
+| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |
+|---|---|---|---|---|---|---|---|---|
+| e2e_base_rate_cache | 1554 | 1098 | 1.42 | PASS PASS PASS | yes | 1098 | 1.42 | 0,0,0/0,0,0 |
+| e2e_best_first_runtime | 1252 | 1310 | 0.96 | PASS PASS PASS | no (cost) | 1252 | 1.00 | 0,0,0/0,0,0 |
+| e2e_deductionrevision | 2399 | 2421 | 0.99 | PASS PASS PASS | no (cost) | 2399 | 1.00 | 0,0,0/0,0,0 |
+| e2e_direct | 620 | 78 | 7.95 | PASS PASS PASS | yes | 78 | 7.95 | 0,0,0/0,0,0 |
+| e2e_direct_compound_fact | 99 | 76 | 1.30 | PASS PASS PASS | yes | 76 | 1.30 | 0,0,0/0,0,0 |
+| e2e_evidence_semantics | 1051 | 1027 | 1.02 | PASS PASS PASS | no (cost) | 1051 | 1.00 | 0,0,0/0,0,0 |
+| e2e_existential_residual | 1340 | 74 | 18.11 | PASS PASS PASS | yes | 74 | 18.11 | 0,0,0/0,0,0 |
+| e2e_experimental_toothbrush_member | 576 | 79 | 7.29 | PASS PASS PASS | yes | 79 | 7.29 | 0,0,0/0,0,0 |
+| e2e_explicit_exists | 2562 | 2385 | 1.07 | PASS PASS PASS | no (cost) | 2562 | 1.00 | 0,0,0/0,0,0 |
+| e2e_foldall_merged_outputs | 479 | 310 | 1.55 | PASS PASS PASS | yes | 310 | 1.55 | 0,0,0/0,0,0 |
+| e2e_forward_backward_compose | 1814 | 1893 | 0.96 | PASS PASS PASS | no (cost) | 1814 | 1.00 | 0,0,0/0,0,0 |
+| e2e_forward_incremental_base_rates | 422 | 437 | n/a (replay rc!=0) | PASS PASS PASS | no (cost) | 422 | 1.00 | 1,1,1/1,1,1 |
+| e2e_frontier_pooling | 1226 | 608 | 2.02 | PASS PASS PASS | yes | 608 | 2.02 | 0,0,0/0,0,0 |
+| e2e_idealized_confidence | 604 | 79 | 7.65 | PASS PASS PASS | yes | 79 | 7.65 | 0,0,0/0,0,0 |
+| e2e_implication_inversion | 390 | 77 | 5.06 | PASS PASS PASS | yes | 77 | 5.06 | 0,0,0/0,0,0 |
+| e2e_implication_premise | 1376 | 1342 | 1.03 | PASS PASS PASS | no (cost) | 1376 | 1.00 | 0,0,0/0,0,0 |
+| e2e_inheritance_aggregate_cycle | 1041 | 78 | 13.35 | PASS PASS PASS | yes | 78 | 13.35 | 0,0,0/0,0,0 |
+| e2e_lifting_merge | 1641 | 1340 | 1.22 | PASS PASS PASS | yes | 1340 | 1.22 | 0,0,0/0,0,0 |
+| e2e_logic_config | 643 | 463 | 1.39 | PASS PASS PASS | yes | 463 | 1.39 | 0,0,0/0,0,0 |
+| e2e_machine_failure_inversion | 964 | 228 | 4.23 | PASS PASS PASS | yes | 228 | 4.23 | 0,0,0/0,0,0 |
+| e2e_math | 847 | 159 | 5.33 | PASS PASS PASS | yes | 159 | 5.33 | 0,0,0/0,0,0 |
+| e2e_member_compat | 815 | 699 | 1.17 | PASS PASS PASS | no (cost) | 815 | 1.00 | 0,0,0/0,0,0 |
+| e2e_merged_subgoal_rule_application | 660 | 154 | 4.29 | PASS PASS PASS | yes | 154 | 4.29 | 0,0,0/0,0,0 |
+| e2e_module_boundaries | 97 | 73 | 1.33 | PASS PASS PASS | yes | 73 | 1.33 | 0,0,0/0,0,0 |
+| e2e_nary_conjuction | 169 | 73 | 2.32 | PASS PASS PASS | yes | 73 | 2.32 | 0,0,0/0,0,0 |
+| e2e_negated_evidence_merge | 460 | 371 | 1.24 | PASS PASS PASS | yes | 371 | 1.24 | 0,0,0/0,0,0 |
+| e2e_negated_facts | 521 | 551 | 0.95 | PASS PASS PASS | no (cost) | 521 | 1.00 | 0,0,0/0,0,0 |
+| e2e_numeric_pattern_dist | 412 | 453 | 0.91 | PASS PASS PASS | no (cost) | 412 | 1.00 | 0,0,0/0,0,0 |
+| e2e_or_inversion_conditioned_merge | 1663 | 1237 | 1.34 | PASS PASS PASS | yes | 1237 | 1.34 | 0,0,0/0,0,0 |
+| e2e_py_acceptance_s10_t2 | 5995 | 5271 | 1.14 | PASS PASS PASS | yes | 5271 | 1.14 | 0,0,0/0,0,0 |
+| e2e_py_acceptance_s10_t3 | 5837 | 5334 | 1.09 | PASS PASS PASS | yes | 5334 | 1.09 | 0,0,0/0,0,0 |
+| e2e_query_adds | 412 | 77 | 5.35 | PASS PASS PASS | yes | 77 | 5.35 | 0,0,0/0,0,0 |
+| e2e_query_compute_in_compound | 879 | 261 | 3.37 | PASS PASS PASS | yes | 261 | 3.37 | 0,0,0/0,0,0 |
+| e2e_query_materialize | 335 | 221 | 1.52 | PASS PASS PASS | yes | 221 | 1.52 | 0,0,0/0,0,0 |
+| e2e_raveninduction | 2672 | 76 | 35.16 | PASS PASS PASS | yes | 76 | 35.16 | 0,0,0/0,0,0 |
+| e2e_raveninduction_implication_pettachainer | 810 | 76 | 10.66 | PASS PASS PASS | yes | 76 | 10.66 | 0,0,0/0,0,0 |
+| e2e_smokes | 12726 | 82 | 155.20 | PASS PASS PASS | yes | 82 | 155.20 | 0,0,0/0,0,0 |
+| e2e_test | 733 | 295 | 2.48 | PASS PASS PASS | yes | 295 | 2.48 | 0,0,0/0,0,0 |
+| e2e_toothbrush | 1072 | 80 | 13.40 | PASS PASS PASS | yes | 80 | 13.40 | 0,0,0/0,0,0 |
+| e2e_var_head | 760 | 573 | 1.33 | PASS PASS PASS | yes | 573 | 1.33 | 0,0,0/0,0,0 |
+
+Signature check in the router column: per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)
+Sum of medians: chainer 59928 ms, router 31625 ms -> 1.89x
+
+| workload | key miss ms | proofs ms | gen ms | capture ms | mk_replay ms | gate ms | put ms | plain (concurrent) ms | cold wall ms | B ms | E ms | K runs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e2e_base_rate_cache | 176 | 16 | 50 | 1643 | 22 | 17 | bg | 1587 | 1952 | 1554 | 1098 | 4.28 |
+| e2e_best_first_runtime | 2 | 16 | 47 | 1463 | 25 | 17 | bg | 1323 | 1597 | 1252 | 1310 | n/a |
+| e2e_deductionrevision | 2 | 16 | 48 | 2414 | 22 | 16 | bg | 2415 | 2545 | 2399 | 2421 | n/a |
+| e2e_direct | 2 | 16 | 48 | 686 | 20 | 16 | bg | 660 | 813 | 620 | 78 | 1.50 |
+| e2e_direct_compound_fact | 2 | 16 | 47 | 112 | 22 | 17 | bg | 98 | 241 | 99 | 76 | 10.48 |
+| e2e_evidence_semantics | 2 | 16 | 49 | 1116 | 20 | 16 | bg | 1105 | 1244 | 1051 | 1027 | n/a |
+| e2e_existential_residual | 2 | 16 | 47 | 1436 | 21 | 16 | bg | 1409 | 1565 | 1340 | 74 | 1.24 |
+| e2e_experimental_toothbrush_member | 2 | 16 | 50 | 682 | 21 | 16 | bg | 664 | 813 | 576 | 79 | 1.64 |
+| e2e_explicit_exists | 2 | 16 | 52 | 2791 | 24 | 16 | bg | 2602 | 2931 | 2562 | 2385 | n/a |
+| e2e_foldall_merged_outputs | 2 | 16 | 58 | 519 | 22 | 15 | bg | 556 | 658 | 479 | 310 | 3.89 |
+| e2e_forward_backward_compose | 2 | 16 | 48 | 2211 | 27 | 18 | bg | 1972 | 2353 | 1814 | 1893 | n/a |
+| e2e_forward_incremental_base_rates | 2 | 16 | 54 | 487 | 64 | 16 | bg | 474 | 719 | 422 | 437 | n/a |
+| e2e_frontier_pooling | 2 | 16 | 46 | 1265 | 24 | 17 | bg | 1198 | 1398 | 1226 | 608 | 2.26 |
+| e2e_idealized_confidence | 2 | 17 | 50 | 650 | 22 | 17 | bg | 628 | 785 | 604 | 79 | 1.50 |
+| e2e_implication_inversion | 2 | 16 | 51 | 411 | 21 | 16 | bg | 408 | 542 | 390 | 77 | 1.73 |
+| e2e_implication_premise | 2 | 16 | 49 | 1582 | 23 | 16 | bg | 1444 | 1715 | 1376 | 1342 | n/a |
+| e2e_inheritance_aggregate_cycle | 4 | 29 | 92 | 1052 | 21 | 16 | bg | 1167 | 1251 | 1041 | 78 | 1.30 |
+| e2e_lifting_merge | 2 | 19 | 54 | 2023 | 24 | 17 | bg | 2063 | 2167 | 1641 | 1340 | 7.20 |
+| e2e_logic_config | 2 | 17 | 52 | 797 | 20 | 15 | bg | 728 | 931 | 643 | 463 | 5.17 |
+| e2e_machine_failure_inversion | 2 | 16 | 46 | 1005 | 22 | 15 | bg | 962 | 1131 | 964 | 228 | 1.54 |
+| e2e_math | 2 | 17 | 52 | 1101 | 23 | 16 | bg | 993 | 1238 | 847 | 159 | 1.80 |
+| e2e_member_compat | 2 | 16 | 62 | 800 | 24 | 17 | bg | 757 | 948 | 815 | 699 | n/a |
+| e2e_merged_subgoal_rule_application | 2 | 16 | 49 | 714 | 22 | 17 | bg | 699 | 846 | 660 | 154 | 1.67 |
+| e2e_module_boundaries | 2 | 16 | 47 | 108 | 21 | 17 | bg | 99 | 235 | 97 | 73 | 9.79 |
+| e2e_nary_conjuction | 2 | 16 | 45 | 181 | 21 | 15 | bg | 170 | 305 | 169 | 73 | 3.18 |
+| e2e_negated_evidence_merge | 2 | 16 | 46 | 515 | 38 | 17 | bg | 459 | 661 | 460 | 371 | 7.43 |
+| e2e_negated_facts | 2 | 15 | 46 | 574 | 22 | 17 | bg | 535 | 701 | 521 | 551 | n/a |
+| e2e_numeric_pattern_dist | 3 | 17 | 50 | 454 | 22 | 16 | bg | 476 | 589 | 412 | 453 | n/a |
+| e2e_or_inversion_conditioned_merge | 3 | 19 | 56 | 2586 | 25 | 22 | bg | 2480 | 2745 | 1663 | 1237 | 6.44 |
+| e2e_py_acceptance_s10_t2 | 6 | 28 | 59 | 7329 | 25 | 17 | bg | 7375 | 7496 | 5995 | 5271 | 10.35 |
+| e2e_py_acceptance_s10_t3 | 4 | 17 | 65 | 7022 | 25 | 16 | bg | 6838 | 7179 | 5837 | 5334 | 14.27 |
+| e2e_query_adds | 2 | 16 | 49 | 460 | 20 | 16 | bg | 428 | 588 | 412 | 77 | 1.76 |
+| e2e_query_compute_in_compound | 2 | 17 | 45 | 990 | 20 | 16 | bg | 974 | 1116 | 879 | 261 | 1.81 |
+| e2e_query_materialize | 2 | 16 | 45 | 351 | 20 | 16 | bg | 324 | 476 | 335 | 221 | 4.18 |
+| e2e_raveninduction | 2 | 16 | 51 | 3160 | 22 | 17 | bg | 3030 | 3294 | 2672 | 76 | 1.27 |
+| e2e_raveninduction_implication_pettachainer | 2 | 16 | 49 | 858 | 23 | 17 | bg | 831 | 992 | 810 | 76 | 1.35 |
+| e2e_smokes | 3 | 15 | 46 | 14762 | 26 | 17 | bg | 15083 | 14900 | 12726 | 82 | 1.18 |
+| e2e_test | 2 | 16 | 51 | 803 | 22 | 17 | bg | 747 | 937 | 733 | 295 | 2.14 |
+| e2e_toothbrush | 2 | 16 | 46 | 1272 | 22 | 16 | bg | 1239 | 1401 | 1072 | 80 | 1.41 |
+| e2e_var_head | 2 | 16 | 47 | 840 | 23 | 17 | bg | 808 | 972 | 760 | 573 | 5.20 |

@@ -1,0 +1,13 @@
+{
+ "components": {
+  "decl": "73dea6716da4d78074dadc6d2c6979d4d7c44f641be0b44de7446b438076e028",
+  "exporter": "706122c16165ec755c383c63cf72108c30b7fb59d7982d96b1aa14285cbb6907",
+  "kb": "21eb1b4faf534e1be3fe77b8373e69322bc76c45184c2678bd70c93d64d365f4",
+  "kernel": "40a16c29db2c14b52866fc93e9020899b9372388b8ca3d846037fd6fade0e9a2",
+  "tvlib": "47cc63d87fafa144ae9db05e48fd1718342256ba675aa964682a0f8f5c5a7d92"
+ },
+ "dyn": "1eb912ea75bcdaeac76ef94772debfc3b70e864ecdd6778f4508f442012081b6",
+ "exporter_impl": "export_kb3s2_R1U.py (S2 f2 artifact r1u.dag)",
+ "program": "/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/s2/eq/f2/brag_q.metta",
+ "sig": "4f342fd59e6601ef262cca42becf0230820ca8a99b98f8d2c67a66d521e4e2fb"
+}

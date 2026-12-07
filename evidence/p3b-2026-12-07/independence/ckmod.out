@@ -1,0 +1,6 @@
+CHECKD_STARTED /home/openclaw/research-agent/projects/cettapack/scratch/p3b/ckmod replay=2590986 emit=2590989
+P3A_REPLAY ACCEPT answers=3 nodes=18 covered=3 ms=1.9
+via=checkd
+CHECKD_MODULES replay __main__=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3b_checkd.py p3a_replay=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3a_replay.py sitecustomize=/usr/lib/python3.10/sitecustomize.py
+CHECKD_MODULES emit __main__=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3b_checkd.py p3a_emit=/home/openclaw/research-agent/projects/cettapack/wt/p3b/bench/sc1/cert/p3a_emit.py sitecustomize=/usr/lib/python3.10/sitecustomize.py
+CHECKD_STOPPED /home/openclaw/research-agent/projects/cettapack/scratch/p3b/ckmod

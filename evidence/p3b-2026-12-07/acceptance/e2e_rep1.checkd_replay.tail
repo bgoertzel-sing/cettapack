@@ -1,0 +1,5 @@
+CHECKD replay n=36 ms=4.31 delivered=True P3A_REPLAY ACCEPT answers=1 nodes=8 covered=1 ms=4.2
+CHECKD replay n=37 ms=8.17 delivered=True P3A_REPLAY ACCEPT answers=4 nodes=10 covered=4 ms=8.0
+CHECKD replay n=38 ms=3.49 delivered=True P3A_REPLAY ACCEPT answers=1 nodes=16 covered=1 ms=3.4
+CHECKD replay n=39 ms=4.22 delivered=True P3A_REPLAY ACCEPT answers=1 nodes=2 covered=1 ms=4.1
+CHECKD replay stopped after 39 requests

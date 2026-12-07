@@ -1,0 +1,4 @@
+(fx bell bell joint (2 0 0 2) 4)
+(fx bell bell marginals (1 1) (1 1) 2)
+(fx bell product joint (1 1 1 1) 4)
+(fx bell product marginals (2 2) (2 2) 4)

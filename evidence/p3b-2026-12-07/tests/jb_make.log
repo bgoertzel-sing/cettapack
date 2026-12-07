@@ -1,0 +1,4 @@
+mkdir -p build
+cc -O2 -Wall -Wextra -fPIC -shared -o build/libjb.so jb_lp.c jb_vertex.c jb_exact.c -lm
+mkdir -p build
+cc -O2 -Wall -Wextra -fPIC -o build/jb_bench jb_bench.c jb_lp.c jb_vertex.c jb_exact.c -lm

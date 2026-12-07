@@ -1,0 +1,6 @@
+P3B_W134 w1 targets=17 bit_exact_vs_reference=17 replay_accept=17
+P3B_W134 w3 targets=3 bit_exact_vs_reference=3 replay_accept=3
+P3B_W134 w4 targets=20 bit_exact_vs_reference=20 replay_accept=20
+P3B_W134 w1 targets matched to an answer already matched (S2 counted it twice): 2 [('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))'), ('machine_failure_inversion', '(Or (Defective press) (UpstreamFailure press))')]
+P3B_W134 answers beyond the 38 targets (CTV j>0), certified with their reference: 2 [('deductionrevision', 1, 1), ('raveninduction_implication_pettachainer', 0, 1)]
+P3B_W134 total=40 accepted_bit_exact=40 (targets 38 + extra 2)

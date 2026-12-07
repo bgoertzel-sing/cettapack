@@ -1,0 +1,3 @@
+(fx godel measured exact-vs-readout-rewrite (1 1) (1 1) 2)
+(fx godel unmeasured exact-vs-exact-rewrite-vs-readout-rewrite (-1 -1) (-1 -1) (1 1) 1)
+(fx godel controlled exact-vs-readout-rewrite-vs-exact-rewrite (0 4) (4 0) (0 4) 4)

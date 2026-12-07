@@ -1,0 +1,23 @@
+{
+ "0": [
+  [
+   1.0,
+   0.05085472120822434,
+   "bench/s2/eq/timing/w3_chainer_answers.txt"
+  ]
+ ],
+ "1": [
+  [
+   1.0,
+   0.05706801292975959,
+   "bench/s2/eq/timing/w3_chainer_answers.txt"
+  ]
+ ],
+ "2": [
+  [
+   1.0,
+   0.04436822887274694,
+   "bench/s2/eq/timing/w3_chainer_answers.txt"
+  ]
+ ]
+}
