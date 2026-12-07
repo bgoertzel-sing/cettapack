@@ -6,7 +6,7 @@ The v2 review asked for two follow-ups. First, tighten the budget rule and gate 
 
 **Budget rule (finding 1).** fe_check now refuses any change to an existing query's budget. The verdict is `query_budget_change:KB:OLD->NEW`, including 300->200 where 200 is another query's budget. Run end to end through route1a with the fast path on, existential_residual 300->200 now takes the full 1a rebuild, and its answer is byte-equal to the plain chainer's. Main's fe_check still calls the edit covered and serves it fast; its gate happened to agree on this edit. The full verdict table (294 rows) is unchanged from r2, and the adversarial set passes 18/18 (v2's 14 plus 4 budget fixtures).
 
-**w4 b1 regression (finding 2).** The cause: b1 read the memo as 39,920 separate per-key files, each a cold read. That cost 849 s median in r2 (profiled cold at 1,053 s of reads). The memo is now one append-only memo.pack, and cold b1 takes 1.3-3.4 s. The w4 first answer dropped from 893 s median (r2) to about 65 s. Most of what remains is the KB export at about 52 s, so the next speed-up is the C export that accept_p2d already uses, not a per-query gate.
+**w4 b1 regression (finding 2).** The cause: b1 read the memo as 39,920 separate per-key files, each a cold read. That cost 849 s median in r2 (profiled cold at 1,053 s of reads). The memo is now one append-only memo.pack, and cold b1 takes 1.3-3.5 s (median 1.6 s). The w4 first answer dropped from 901 s median (r2) to 65 s (max 99 s). Most of what remains is the KB export at about 54 s, so the next speed-up is the C export that accept_p2d already uses, not a per-query gate.
 
 **Regression found on main.** Since PR 33, P2C/P2D are on by default. They add capw/capqc capture lines that the fast path cannot produce, so every fast replay differed from its gate and the w4 first answer timed out. The fast path and its gate now pin CETTAPACK_P2C=0.
 
@@ -33,3 +33,107 @@ Router end to end (out/budget_e2e.txt; existential_residual, the first KnownWitn
 | main | covered | fe_fast, total 3.6 s | background gate agrees (replay_bytes, 3.1 s) |
 
 The main rule's gate agreed on this edit. The divergence source the review named is not triggered here, but the new rule no longer relies on that.
+
+## 2. w4 b1 regression (review finding 2)
+
+I profiled b1 alone on the w4 base (`fe_b1prof.py`; 39,920 static compileadd forms, all memo hits):
+
+| memo layout | run | key | exists | read | lookups > 50 ms | max lookup |
+|---|---|---|---|---|---|---|
+| per-key files (v2) | cold | 0.8 s | 5.3 s | 1,053 s | 2,665 | 1.35 s |
+| per-key files (v2) | immediate re-run | 0.8 s | 1.0 s | 775 s | 846 | 0.16 s |
+| memo.pack (new) | cold, evicted | 0.04 s | 0.02 s | 0.85 s | 0 | - |
+
+So the time goes into opening and reading 39,920 small files, about 19-26 ms each on this host under load 8-13, and a re-run barely helps. It is not KB export and not memo misses (0-1 per edit). r1's 1.9-2.6 s for the same step is not reproduced on this host. My guess (not verified) is that r1 ran while the memo files were still in page cache and the host load was lower. The fix removes the per-file cost either way: the memo is read with one sequential read of memo.pack, appends are made under a lock, and revoking an entry appends a tombstone line.
+
+w4 fast set (out/fast_w4.jsonl; all covered w4 edits; cold memo before each rebuild (FE_EVICT); no gate):
+
+### A second regression on main: P2C/P2D replay lines
+
+The first w4 run on main 04497e2 timed out at 600 s (rc 124) for the first answer of edit 0, against 4 s in v2. In
+the adversarial run, 3 of 4 covered gates disagreed. Cause: P2C/P2D (merged in PR 33, on by default) make
+gen_lazy/mk_replay emit writer-effect and closed-query capture lines (`capw`, `capqc`), which only a whole-file
+capture produces. The fast path builds its replay from static compileadd cap lines only, so every fast replay
+differed from its gate's replay. Every covered edit would have been revoked, and on w4 the replay had no
+precomputed answers left, so it ran into the timeout.
+Fix: fe_rebuild.py and fe_verify.py pin `CETTAPACK_P2C=0` (`FE_ENV`) for their own gen_lazy and mk_replay calls, so
+the fast replay and its gate's replay are both built the v2 way. The full 1a path (route1a.sh step 3,
+accept.sh, accept_p2d.sh) is untouched and keeps P2C/P2D. With the pin, w4 edit 0 answers in 2.8-7.6 s, and all 4
+covered adversarial gates agree.
+
+## 4. Slowest remaining step on the edit path, and its replacement
+
+After the b1 fix, a w4 first answer is about 58-72 s at load 12-13. Of that, export_kb3.py (the python export of
+the whole 7 MB edited program into dag/map) takes 48-65 s (median 52 s). gen_lazy takes 3-6 s, mk_replay 1.5-4 s,
+b1 1.3-3.4 s, the answer 2.4-6.2 s, the check under 0.4 s and proof_proto2 under 0.1 s. So **the slowest step is
+the python re-export**.
+
+Proposed replacement: the C export already in main (`t_cc cc`, cpx_exp.c, used by accept_p2d.sh's cold path) as
+the cheap foreground step, and export_kb3.py in the background next to the gate as the check:
+- Measured on the w4 edit 0 program: `t_cc cc` gives export_ms=1138 and sig_ms=1262, 2.5 s wall, against 58 s for
+  export_kb3.py on the same file. Its kb.dag is byte-equal to the python dag. With the r1 t_cc binary used here,
+  kb.map differs only in the query lines: `Q 0 kb ...` instead of P2A's per-query snapshot names `Q 0 kb@q0 ...`.
+  That binary predates P2A. accept_p2d.sh's EXPORTCMP line is main's check that its current t_cc build matches the
+  python export byte for byte. A first w4 answer would then be about 15 s at this load instead of about 65 s.
+- The check is never dropped. The background job runs export_kb3.py on the same program and compares dag and map
+  bytes. On any difference it revokes exactly as a gate mismatch does: program sha, memo entries and served
+  replay, then the full path. It runs before or with the whole-file gate, under the same flock.
+- Not built here: it needs main's t_cc rebuilt in the image, and the export call sits next to the P2E files
+  (accept_p2d.sh) that protocosmopopos owns.
+
+The background whole-file gate (about 31 min on w4) stays the longest step overall, but it is off the answer path.
+Section 3 covers what a per-query gate could save on it.
+
+| edit | class | check ms | export s | gen s | b1 s | mk_replay s | rebuild s | answer s | first answer s | r2 b1 s | r2 first answer s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | tv | 24.6 | 58.1 | 6.4 | 1.3 | 4.1 | 70.1 | 2.8 | 72.9 | 3 | 47 |
+| 1 | tv | 190.9 | 65.2 | 2.9 | 1.8 | 1.5 | 71.6 | 5.6 | 77.2 | 311 | 358 |
+| 2 | tv | 12.2 | 48.6 | 4.7 | 3.4 | 1.5 | 58.3 | 2.4 | 60.7 | 989 | 1019 |
+| 3 | tv | 41.4 | 50.9 | 3.5 | 1.8 | 1.5 | 58.0 | 2.4 | 60.4 | 920 | 968 |
+| 4 | tv | 85.8 | 48.3 | 3.8 | 3.2 | 2.4 | 58.2 | 3.4 | 61.6 | 830 | 867 |
+| 9 | fact_rm | 314.2 | 52.0 | 2.7 | 1.4 | 3.4 | 60.3 | 2.7 | 63.0 | 1115 | 1169 |
+| 10 | fact_rm | 139.1 | 52.3 | 4.2 | 1.6 | 2.5 | 61.1 | 3.7 | 64.8 | 318 | 363 |
+| 11 | fact_rm | 11.4 | 55.9 | 2.6 | 1.5 | 3.0 | 63.2 | 2.9 | 66.1 | 1103 | 1147 |
+| 12 | fact_rm | 13.2 | 60.2 | 2.7 | 1.4 | 1.6 | 66.0 | 4.4 | 70.4 | 985 | 1029 |
+| 16 | rule_rm | 373.6 | 64.6 | 4.5 | 1.4 | 1.5 | 72.6 | 4.5 | 77.0 | 852 | 909 |
+| 17 | rule_rm | 13.5 | 49.5 | 4.3 | 1.8 | 1.5 | 57.3 | 2.4 | 59.7 | 555 | 597 |
+| 18 | rule_rm | 190.6 | 47.8 | 3.0 | 1.2 | 1.5 | 53.7 | 5.2 | 58.8 | 300 | 347 |
+| 19 | query_add | 70.9 | 59.0 | 3.7 | 1.3 | 1.5 | 65.9 | 6.2 | 72.1 | 1056 | 1099 |
+| 20 | query_add | 162.7 | 76.4 | 6.3 | 3.5 | 3.8 | 91.0 | 8.1 | 99.1 | 846 | 893 |
+
+Medians over 14 edits: export 54.1 s, b1 1.6 s (r2: 849 s), rebuild 62.1 s, first answer 65.4 s (max 99.1 s; r2: median 901 s, max 1169 s). answer_rc 0 on all; memo_miss max 1.
+
+Where the time goes now: export_kb3 (python) about 54 s of the about 62 s rebuild (medians) at load 12-14. accept_p2d.sh already does this export in C inside t_cc cc and checks it byte-equal to export_kb3; switching fe_rebuild to it is the next step for the w4 first answer. A per-query gate does not address this cost.
+
+## 3. Regression on main: P2C/P2D lines break the fast path
+
+On main 04497e2, P2C/P2D are on by default (PR 33). With them on, gen_lazy/mk_replay emit writer-effect and closed-query capture lines (`capw`, `capqc`), and only a whole-file capture produces those. The fast path builds its replay from the static compileadd caps alone, so it cannot produce them. Two effects showed up. On w4, edit 0's first answer from the fast replay timed out at 600 s (rc 124; that run was discarded and redone after the fix). On the adversarial set, every fast replay differed from its gate, which would revoke every covered edit. The fix: fe_rebuild runs gen_lazy and mk_replay with `CETTAPACK_P2C=0` (`FE_ENV`), and fe_verify's gate mk_replay does the same. That gives the same replay format as at v2's base. After the fix, w4 edit 0 answers in 2.8-7.6 s, and the 4 covered adversarial gates agree. The flag-off router path (route1a without CETTAPACK_FAST_EDIT) and accept_p2d.sh are untouched. Making the fast path produce P2C/P2D lines is separate work and is not done here.
+
+## Review findings 3-7
+
+- 3 (summary figures not from the table): every number in this report comes from a committed file in out/ or from the profile logs quoted above.
+- 4: out/r1/README.txt states that verdicts_run4.tsv is an r2-rule run and not the r1 verdicts.
+- 5 (the forced mismatch is detected through the prepended test): not changed here.
+- 6 (flag-off acceptance at HEAD): no production-path file changed (all edits are under bench/sc-fe), so flag off is still main's behaviour.
+- 7: fe_base --memo now seeds memo.pack through fe_rebuild.seed. Checked on existential_residual: 10 entries put, and the b200 rebuild has memo_miss 0. route1a still does not seed FE_MEMO itself; the operator seeds it once with fe_base --memo.
+
+## 3. Per-query gate
+
+The v2 proposal: re-run the plain chainer only on the queries an edit can reach in the base's relevance map, and keep
+the verified base answers for the others. Its precondition is that a query's search stays inside its relevance
+cone, shown against whole-file gate results before switching.
+
+Reach, computed by fe_pq_check.py from the base fesig.txt (functor-level R(q)) and each covered edit's head
+functors:
+- w4, 14 covered edits:
+  - 8 reach **0 of 20 queries**: e0-2, e4 and e9-12. They change meta facts (BenchNoiseForwardRule,
+    BenchNoiseBackRule, BenchPLNAtom) that no query's cone contains.
+  - 4 reach **all 20**: e3 (BenchFact), e16-18 (NoiseForward/NoiseDeadEnd rules).
+  - 2 add a query: e19-20.
+- On w4 a per-query gate would therefore skip the 31 min gate entirely for 8 of 14 edits. It would save nothing on
+  the other 6, because all 20 query cones are the same 7 functors of the one KB and cover every rule.
+- All 93 covered edits (out/pq_reach_fu.txt): 18 reach no query (8 on w4, 9 of 14 on w3, 1 elsewhere) and 75
+  reach every query of their file. None reaches only some queries: on these programs the functor-level cones of all
+  queries in a file coincide.
+
+PQ_STATUS_PLACEHOLDER
