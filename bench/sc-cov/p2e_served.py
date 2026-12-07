@@ -168,7 +168,7 @@ for n in NAMES:
                     # p2e: (pln-qraw STEPS KB (: PROOF STMT TV) ...): keep the statement so the query can be tied to its id
                     a = args(f, i, 3); pt = a[2]; st_ = None
                     if pt.startswith('(:'):
-                        try: st_ = args(pt[1:-1], 1, 3)[2]
+                        try: st_ = args(pt[1:-1], 1, 2)[1]   # (: PROOF STMT TV) -> STMT
                         except Exception: st_ = None
                     rq.append(('qraw', a[1], None, st_))
     # proto2 / openq reasons
