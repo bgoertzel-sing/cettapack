@@ -45,7 +45,7 @@ still catches it before any HIT.
 
 p2g (t-2026-12-07-cettapack-sc-p2g-edit-fixes), P2G_DEPDROP (default 1; 0 = P2F's behaviour): a carried capq/capqc line is
 the previous version's evidence that the kernel and the chainer agreed on that query. When a deleted form's proof name
-(the NAME of !(compileadd KB (: NAME ...))) occurs as a token in that line (in the kernel's or the chainer's answers, i.e. the
+(the NAME of !(compileadd KB (: NAME ...)), an atom or a compound term) occurs in that line (as a whole token sequence) (in the kernel's or the chainer's answers, i.e. the
 previous answer was derived from the deleted form), the evidence says nothing about the new version: the line and the
 query's capw lines are not carried, so mk_replay keeps that query on the chainer inside the replay (the answer path still
 runs no capture and no whole-program plain run). Found on the P2G lineage sets: existential_residual, deleting
@@ -235,10 +235,20 @@ def main(lin, npref, nprog, img, outp):
                 p = tvpatch(pforms[k], nforms[j], pcap[k])
                 if p is not None: lines[j] = p; stale.append((j, pcap[k])); unused.remove(k); miss.remove(j); R['tvpatch'] += 1; break
     # p2g: proof names of the previous forms the new version no longer has (deleted forms)
+    # a name is an atom (fidoDog) or a compound term ((bench-base-fact s1Bench 1 3)): kept as its space-joined token sequence
     DELN = set()
     for k in unused:
         tk = tokens(pforms[k])
-        if ':' in tk and tk.index(':') + 1 < len(tk): DELN.add(tk[tk.index(':') + 1])
+        if ':' not in tk or tk.index(':') + 1 >= len(tk): continue
+        i0 = tk.index(':') + 1; i1 = i0 + 1
+        if tk[i0] == '(':
+            d = 0; i1 = i0
+            while i1 < len(tk):
+                d += 1 if tk[i1] == '(' else -1 if tk[i1] == ')' else 0
+                i1 += 1
+                if d == 0: break
+        DELN.add(' '.join(tk[i0:i1]))
+    def cites(l): t = ' ' + ' '.join(tokens(l)) + ' '; return any(' ' + n + ' ' in t for n in DELN)
     DEP = os.environ.get('P2G_DEPDROP', '1') != '0'
     G = os.environ.get('P2F_GUARD', 'deletes')
     if G != 'none' and (R['tvpatch'] or miss): R['why'] = 'guard:changed_form(tvpatch=%d,compile=%d)' % (R['tvpatch'], len(miss)); return 3
@@ -289,7 +299,7 @@ def main(lin, npref, nprog, img, outp):
         if kind in ('closed', 'open'):
             tag = 'capqc' if kind == 'closed' else 'capq'
             CL = PQX.get((tag, p['qx']), [])
-            if DEP and DELN and any(t in DELN for l in CL for t in tokens(l)):
+            if DEP and DELN and any(cites(l) for l in CL):
                 R['q_dep_dropped'] += 1; DQ.append('%s%d' % (tag, q['qx'])); continue   # p2g: kept on the chainer in the replay
             R['q_carried'] += 1
             for l in CL: out.append('(%s %d %s' % (tag, q['qx'], l.split(' ', 2)[2]))
