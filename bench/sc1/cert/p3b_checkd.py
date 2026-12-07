@@ -86,6 +86,12 @@ def serve(d, mode):
             parts = line.decode().split()
             if len(parts) == 1 and parts[0] == 'STOP':
                 return served
+            if len(parts) == 2 and parts[0] == 'MODULES':   # independence probe: every loaded module from outside the Python installation
+                base = (os.path.realpath(sys.base_prefix), os.path.realpath(sys.prefix))
+                own = sorted('%s=%s' % (k, getattr(m, '__file__', None)) for k, m in list(sys.modules.items())
+                             if getattr(m, '__file__', None) and not os.path.realpath(m.__file__).startswith(base))
+                respond(parts[1], 'CHECKD_MODULES %s %s' % (mode, ' '.join(own)))
+                continue
             if len(parts) != 2:
                 continue
             rq, rp = parts
