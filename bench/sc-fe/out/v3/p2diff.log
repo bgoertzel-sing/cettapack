@@ -1,0 +1,8 @@
+FE fast /hive/protomega2/work/tmp/scp1/img2/examples/sci_fediff_s0_w3_benchgen_e0.serve.replay.metta 1.499 2511
+route1_ms=2594 serve_exists=1
+{"prog": "sci_fediff_s0_w3_benchgen_e0.src.metta", "sha": "dcc13a49ec989634", "lock_wait_ms": 0, "gate_ms": 99573, "gate_rc": 0, "carried": true, "mode": "replay_bytes", "agree": false, "diff_caps": [], "n_diff": 0, "revoked_memo": 0}
+FE-GATE MISMATCH sci_fediff_s0_w3_benchgen_e0.src.metta sha=dcc13a49ec989634 diff_caps=[] -> revoked, full path next
+after gate: serve_exists=0 replay_exists=0 revoked=1
+FE full revoked
+FE-GATE sci_fediff_s0_w3_benchgen_e0.src.metta MISMATCH gate_ms=99573 at=2026-12-07T15:46:18Z fe_mismatch_total=1
+DIFF_DONE

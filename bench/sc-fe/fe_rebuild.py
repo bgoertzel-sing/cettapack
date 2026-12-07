@@ -73,14 +73,25 @@ def main():
     t0 = time.time(); iid = imgid(); R = dict(prog=os.path.basename(a.prog), imgid=iid[:12], imgid_ms=round((time.time() - t0) * 1000))
     if a.seed: R['seeded'] = seed(a.memo, iid, *a.seed)
     p = a.pref; t0 = time.time()
-    subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'), a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
-    R['export_ms'] = round((time.time() - t0) * 1000); t1 = time.time()
+    # sc-fe-v3 Do 4: FE_CEXPORT=<t_exp binary> (bench/sc1/cpx/t_exp.c, as accept_p2d's in-process C export) exports dag/map
+    # instead of export_kb3.py. FE_EXPORT_CMP=1 also runs the Python export afterwards (outside export_ms) and records
+    # export_cmp = EQ / DIFF_DAG / DIFF_MAP (byte compare of both files).
+    CX = os.environ.get('FE_CEXPORT'); PYX = [sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py')]
+    subprocess.run(([CX] if CX else PYX) + [a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
+    R['export_ms'] = round((time.time() - t0) * 1000); R['exporter'] = 'c' if CX else 'py'
+    tc = time.time()
+    if CX and os.environ.get('FE_EXPORT_CMP') == '1':
+        subprocess.run(PYX + [a.prog, p + '.pymap'], stdout=open(p + '.pydag', 'w'), stderr=subprocess.DEVNULL, check=True)
+        e = [] if open(p + '.dag', 'rb').read() == open(p + '.pydag', 'rb').read() else ['DIFF_DAG']
+        if open(p + '.map', 'rb').read() != open(p + '.pymap', 'rb').read(): e.append('DIFF_MAP')
+        R['export_cmp'] = ' '.join(e) or 'EQ'; os.remove(p + '.pydag'); os.remove(p + '.pymap')
+    cmp_s = time.time() - tc; t1 = time.time()   # cmp_s: the untimed compare, kept out of common_ms
     # (P2A's snap(kb, new) gives every query, test/collapse too, its own KB snapshot; the old CETTAPACK_FE_SNAP flag is gone)
     subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s2/inproc/proof_proto2.py'), p + '.dag', p + '.map'], stdout=open(p + '.p2', 'w'), stderr=subprocess.DEVNULL, check=True)
     R['proofs_ms'] = round((time.time() - t1) * 1000); t1 = time.time()
     subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, env=FE_ENV)
     R['gen_ms'] = round((time.time() - t1) * 1000)
-    R['common_ms'] = round((time.time() - t0) * 1000)
+    R['common_ms'] = round((time.time() - t0 - cmp_s) * 1000)
     import capdiff; w0 = capdiff.WAITED_MS[0]; t0 = time.time()
     pre, ca = split(forms(a.prog)); lines = []; miss = 0; bad = None; pid = preid(pre); memo = load(a.memo)
     for j, f in enumerate(ca):
