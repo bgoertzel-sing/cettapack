@@ -852,19 +852,33 @@ static int needs_floor(int x){
 }
 /* ---- per-query state ---- */
 static PMap IDS, BUSY, SRCS; static IVec *srcv; static int nsrcv, csrcv;
-/* p4b cycle-cut memo (= export_kb3.py MEMO/DEP): a node built while a demand-stack key K was busy (K's edge cut as a
-   cycle) is valid only where K is still busy. Per key, the entries in build order (MEMO -> first, MLAST -> last,
-   me[].nx -> next; values stored +1): D = the busy keys its sub-DAG cut (its own key excluded; sorted, unique), the node,
-   and its sources (hs=0: none recorded, the P7 cpu leaf). An entry is reused only if every key of D is busy. */
+/* p4b cycle-cut memo (= export_kb3.py MEMO/DEP/USE; the rule and why it is exact are stated there). Per key, the entries
+   in build order (MEMO -> first, MLAST -> last, me[].nx -> next; values stored +1): D = the busy keys its construction
+   cut (its own key excluded), U = the keys of the non-empty node() results it took (its own key included), both sorted
+   and unique, the node, and its sources (hs=0: none recorded, the P7 cpu leaf). An entry is reused only if every key of
+   D is busy and no busy key is in U. dep / use: one D / U accumulator per open node() call; bstk: the busy keys in push
+   order (= BUSY, which also keeps the keys of calls a Refuse unwound). */
 typedef struct { uint64_t *a; int n, c; } U64V;
-typedef struct { uint64_t *d; int nd; int i, nx, hs; IVec src; } MEnt;
+typedef struct { uint64_t *d, *u; int nd, nu; int i, nx, hs; IVec src; } MEnt;
 static PMap MEMO, MLAST; static MEnt *me; static int nme, cme; static U64V *dep; static int ndep, cdep;
+static U64V *use; static int nuse, cuse; static U64V bstk;
 static uint64_t pkey(int kb, T a){ return ((uint64_t)(uint32_t)kb<<32)|(uint32_t)a; }
 static void dep_push(void);
 static void dep_add(uint64_t k){ if(!ndep) dep_push(); U64V *f=&dep[ndep-1]; GROW(f->a,f->n,f->c); f->a[f->n++]=k; }
 static void dep_push(void){ GROW(dep,ndep,cdep); memset(&dep[ndep],0,sizeof(U64V)); ndep++; }
-static void dep_reset(void){ for(int j=0;j<ndep;j++) XF(dep[j].a); ndep=0; dep_push(); }
-static void memo_reset(void){ for(int j=0;j<nme;j++){ XF(me[j].d); XF(me[j].src.a); } nme=0; pmap_clear(&MEMO); pmap_clear(&MLAST); }
+static int u64cmp(const void *x, const void *y);
+static void use_push(void){ GROW(use,nuse,cuse); memset(&use[nuse],0,sizeof(U64V)); nuse++; }
+static void use_add(uint64_t k){ if(!nuse) use_push(); U64V *f=&use[nuse-1]; GROW(f->a,f->n,f->c); f->a[f->n++]=k; }
+static void dep_reset(void){ for(int j=0;j<ndep;j++) XF(dep[j].a); ndep=0; dep_push(); for(int j=0;j<nuse;j++) XF(use[j].a); nuse=0; use_push(); }
+static void memo_reset(void){ for(int j=0;j<nme;j++){ XF(me[j].d); XF(me[j].u); XF(me[j].src.a); } nme=0; pmap_clear(&MEMO); pmap_clear(&MLAST); }
+static void bstk_push(uint64_t k){ GROW(bstk.a,bstk.n,bstk.c); bstk.a[bstk.n++]=k; }
+static void bstk_del(uint64_t k){ for(int j=bstk.n-1;j>=0;j--) if(bstk.a[j]==k){ memmove(bstk.a+j,bstk.a+j+1,(bstk.n-j-1)*sizeof(uint64_t)); bstk.n--; return; } }
+static int u64_has(const uint64_t *a, int n, uint64_t k){ int lo=0, hi=n-1; while(lo<=hi){ int m=(lo+hi)/2; if(a[m]==k) return 1; if(a[m]<k) lo=m+1; else hi=m-1; } return 0; }
+/* pop the top U frame: sort, unique, add self; the caller merges it into the new top only for a non-empty result */
+static U64V use_pop(uint64_t self){
+  U64V f=use[--nuse]; GROW(f.a,f.n,f.c); f.a[f.n++]=self; qsort(f.a,f.n,sizeof(uint64_t),u64cmp);
+  int w=0; for(int j=0;j<f.n;j++) if(!w||f.a[w-1]!=f.a[j]) f.a[w++]=f.a[j]; f.n=w; return f;
+}
 static int u64cmp(const void *x, const void *y){ uint64_t a=*(const uint64_t*)x, b=*(const uint64_t*)y; return a<b?-1:a>b; }
 /* pop the top frame: sort, unique, drop self, merge into the new top; returns the frame (caller owns a) */
 static U64V dep_pop(uint64_t self){
@@ -872,9 +886,10 @@ static U64V dep_pop(uint64_t self){
   int w=0; for(int j=0;j<f.n;j++) if(f.a[j]!=self&&(!w||f.a[w-1]!=f.a[j])) f.a[w++]=f.a[j]; f.n=w;
   for(int j=0;j<f.n;j++) dep_add(f.a[j]); return f;
 }
-static void memo_add(int kb, T a, const uint64_t *d, int nd, int i, const IVec *src){
-  GROW(me,nme,cme); MEnt *e=&me[nme]; memset(e,0,sizeof(MEnt)); e->nd=nd; e->i=i; e->nx=0;
+static void memo_add(int kb, T a, const uint64_t *d, int nd, const uint64_t *u, int nu, int i, const IVec *src){
+  GROW(me,nme,cme); MEnt *e=&me[nme]; memset(e,0,sizeof(MEnt)); e->nd=nd; e->nu=nu; e->i=i; e->nx=0;
   if(nd){ e->d=XM(nd*sizeof(uint64_t)); memcpy(e->d,d,nd*sizeof(uint64_t)); }
+  if(nu){ e->u=XM(nu*sizeof(uint64_t)); memcpy(e->u,u,nu*sizeof(uint64_t)); }
   if(src){ e->hs=1; for(int j=0;j<src->n;j++) ivec_push(&e->src,src->a[j]); }
   int last=pmap_get(&MLAST,kb,a,0); if(last) me[last-1].nx=nme+1; else pmap_put(&MEMO,kb,a,nme+1);
   pmap_put(&MLAST,kb,a,nme+1); nme++;
@@ -1071,17 +1086,20 @@ static int node(int kb, T a){
   if(pmap_get(&BUSY,kb,a,0)){ dep_add(pkey(kb,a)); return -1; }
   for(int x=pmap_get(&MEMO,kb,a,0);x;x=me[x-1].nx){ MEnt *e=&me[x-1]; int ok=1;
     for(int j=0;j<e->nd&&ok;j++) if(!pmap_get(&BUSY,(int)(uint32_t)(e->d[j]>>32),(T)(uint32_t)e->d[j],0)) ok=0;
+    for(int j=0;j<bstk.n&&ok;j++) if(u64_has(e->u,e->nu,bstk.a[j])) ok=0;
     if(!ok) continue;
-    for(int j=0;j<e->nd;j++) dep_add(e->d[j]);
+    for(int j=0;j<e->nd;j++) dep_add(me[x-1].d[j]);
+    for(int j=0;j<me[x-1].nu;j++) use_add(me[x-1].u[j]);
     if(e->hs) srcs_set(kb,a,&me[x-1].src);
     return me[x-1].i; }
-  pmap_put(&BUSY,kb,a,1); IVec src={0}; char t[64];
+  pmap_put(&BUSY,kb,a,1); bstk_push(pkey(kb,a)); IVec src={0}; char t[64];
   if(P7_ON&&(is_compute(a)||is_fcpu(a))){
-    pmap_put(&BUSY,kb,a,0); Ev e0={NULL,0}; int i=new_node("L @ 1.0 1.0",e0,"cpu"); pmap_put(&IDS,kb,a,i); memo_add(kb,a,NULL,0,i,NULL); map_eq(i,a); USED57=1; N57v[i]=1;
+    pmap_put(&BUSY,kb,a,0); bstk_del(pkey(kb,a)); Ev e0={NULL,0}; int i=new_node("L @ 1.0 1.0",e0,"cpu"); pmap_put(&IDS,kb,a,i);
+    { uint64_t k1=pkey(kb,a); memo_add(kb,a,NULL,0,&k1,1,i,NULL); use_add(k1); } map_eq(i,a); USED57=1; N57v[i]=1;
     if(P2C&&is_fcpu(a)){ GROW(CPUF,ncpuf,ccpuf); CPUF[ncpuf].i=i; CPUF[ncpuf].kb=kb; CPUF[ncpuf].ps=cpx_at(a,1); ncpuf++; }
     return i;
   }
-  dep_push();
+  dep_push(); use_push();
   KBs *k=&KB[kb]; Fact *F=fact_get(k,a);
   if(F){ Ev e={NULL,0}; if(!hypnm(F->nm)) e=ev_name(F->nm); ivec_push(&src,leaf_node(F->s,F->c,e,cpx_name(F->nm))); }
   if(!F&&cpx_is_tup(a)&&(cpx_at(a,0)==s_and||cpx_at(a,0)==s_or)&&cpx_len(a)>2){
@@ -1098,14 +1116,15 @@ static int node(int kb, T a){
   if(!(cpx_is_tup(a)&&cpx_len(a)&&cpx_at(a,0)==s_not)){ T na=tup2(s_not,a);
     if(dm_get(&KB[kb].der,na)){ int x=node(kb,na); if(x>=0){ snprintf(t,sizeof t,"G @ 1 %d",x); ivec_push(&src,new_node(t,EV[x],"negated")); } } }
   srcs_set(kb,a,&src);
-  pmap_put(&BUSY,kb,a,0);
-  U64V D=dep_pop(pkey(kb,a));
-  if(!src.n){ XF(src.a); XF(D.a); return -1; }
+  pmap_put(&BUSY,kb,a,0); bstk_del(pkey(kb,a));
+  U64V D=dep_pop(pkey(kb,a)), Uk=use_pop(pkey(kb,a));
+  if(!src.n){ XF(src.a); XF(D.a); XF(Uk.a); return -1; }
   int i;
   if(src.n==1) i=src.a[0];
   else { int disj=1; for(int x=0;x<src.n&&disj;x++) for(int y=x+1;y<src.n;y++) if(!ev_disj(&EV[src.a[x]],&EV[src.a[y]])){ disj=0; break; }
     Buf o={0}; snprintf(t,sizeof t,"%s @ %d ",disj?"R":"X",src.n); buf_puts(&o,t); ids_join(&o,src.a,src.n); i=new_node(o.p,ev_of(src.a,src.n),"rev"); buf_free(&o); }
-  if(pmap_get(&IDS,kb,a,-1)<0) pmap_put(&IDS,kb,a,i); memo_add(kb,a,D.a,D.n,i,&src); XF(src.a); XF(D.a); map_eq(i,a);
+  if(pmap_get(&IDS,kb,a,-1)<0) pmap_put(&IDS,kb,a,i); memo_add(kb,a,D.a,D.n,Uk.a,Uk.n,i,&src);
+  for(int j=0;j<Uk.n;j++) use_add(Uk.a[j]); XF(src.a); XF(D.a); XF(Uk.a); map_eq(i,a);
   return i;
 }
 /* ---- P5 And-statement queries ---- */
@@ -1319,7 +1338,7 @@ static void state_zero(void){
   Z(fbmemo); fbv=NULL; nfbv=cfbv=0; Z(IX); JSTOP=0;
   Z(foldg); fgv=NULL; nfgv=cfgv=0; Z(FOLDW);
   Z(OUT); nout=cnode=0; EV=NULL; mpl=NULL; LOFF=NULL; TVCv=NULL; TVCok=N57v=NULL; U57v=NULL; JS_S=NULL; JS_j=JS_leaf=NULL;
-  Z(IDS); Z(BUSY); Z(SRCS); srcv=NULL; nsrcv=csrcv=0; Z(MEMO); Z(MLAST); me=NULL; nme=cme=0; dep=NULL; ndep=cdep=0; USED57=0; curq=0; BUD=NULL; CPUF=NULL; ncpuf=ccpuf=0; Z(FCACHE);
+  Z(IDS); Z(BUSY); Z(SRCS); srcv=NULL; nsrcv=csrcv=0; Z(MEMO); Z(MLAST); me=NULL; nme=cme=0; dep=NULL; ndep=cdep=0; use=NULL; nuse=cuse=0; Z(bstk); USED57=0; curq=0; BUD=NULL; CPUF=NULL; ncpuf=ccpuf=0; Z(FCACHE);
   gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB);
 }
 static int uscmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(char*const*)y); }

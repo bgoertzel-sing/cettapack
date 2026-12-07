@@ -738,10 +738,14 @@ def shape(kb,subj):
             an=('Inheritance','$x',a[1]); R2.append(dict(nm='ii:'+nm,kind='one',ant=an,parts=[an],head=('Inheritance','$x',a[2]),ctv=None,stv=(sv,cv)))
     KB[key]={'facts':F,'rules':R2,'br':k['br'],'base':kb,'subj':subj}; LIFT[key]=L; ground(key,KB[key],D); return key
 out=[]; mp=[]; ids={}; ev={}; busy=set(); qs=[]; qm=[]
-# p4b cycle-cut memo: a node built while a demand-stack key K was busy (K's edge cut as a cycle) is valid only where K is
-# still busy. MEMO[key] = [(D, node, srcs)] in build order, D = the busy keys its sub-DAG cut (its own key excluded);
-# an entry is reused only if D <= busy (D empty: everywhere, as before). DEP = one D accumulator per open node() call.
-MEMO={}; DEP=[set()]
+# p4b cycle-cut memo. node(kb,a) stands for the proofs of a that repeat no goal of the demand stack (busy), as the
+# chainer's cycle check builds them. A node built while a busy key K was cut is valid only where K is still busy, and a
+# node whose proofs pass through a key is not valid where that key is busy (the proof would repeat a goal on its path).
+# MEMO[key] = [(D, U, node, srcs)] in build order: D = the busy keys its construction cut (its own key excluded), U = the
+# keys of every non-empty node() result its construction took (its own key included; an over-approximation of the keys
+# its proofs use; Uk in the code). Reused only if D <= busy and U is disjoint from busy; then a rebuild would cut exactly D and keep every
+# proof, so it would build the same proofs. DEP / USE = one D / U accumulator per open node() call.
+MEMO={}; DEP=[set()]; USE=[set()]
 def new(line,e,lab):
     i=len(out); out.append(line.replace('@',str(i))); ev[i]=e; mp.append('%d %s'%(i,lab)); return i
 def U(ch): return set().union(*[ev[c] for c in ch])
@@ -843,18 +847,18 @@ def p9_side(kb,pat,ga,stored,inst):
 def node(kb,a):
     key=(kb,a)
     if key in busy: DEP[-1].add(key); return None
-    for D,i,sr in MEMO.get(key,()):
-        if D<=busy:
-            DEP[-1].update(D)
+    for D,Uk,i,sr in MEMO.get(key,()):
+        if D<=busy and busy.isdisjoint(Uk):
+            DEP[-1].update(D); USE[-1].update(Uk)
             if sr is not None: SRCS[key]=list(sr)
             return i
     busy.add(key); src=[]; F=KB[kb]['facts']
     if P7_ON[0] and (is_compute(a) or (isinstance(a,tuple) and a[:1]==('foldall-cpu',))):
         # p2b P7 (b), (c): a cpu premise (Compute, or a FoldAll evaluated at export) is an AND part with TV (1, 1)
-        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; MEMO.setdefault(key,[]).append((frozenset(),i,None)); mp[i]+=' = '+S(a); USED57[0]=True; N57.add(i)
+        busy.discard(key); i=new('L @ 1.0 1.0',set(),'cpu'); ids[key]=i; MEMO.setdefault(key,[]).append((frozenset(),frozenset([key]),i,None)); USE[-1].add(key); mp[i]+=' = '+S(a); USED57[0]=True; N57.add(i)
         if P2C and a[:1]==('foldall-cpu',): CPUF.append((i,kb,a[1]))
         return i
-    DEP.append(set())
+    DEP.append(set()); USE.append(set())
     if a in F: nm,s,c=F[a]; src.append(new('L @ %r %r'%(s,c),set() if nm.startswith('hyp') else {nm},nm))
     if a not in F and isinstance(a,tuple) and a[0] in ('And','Or') and len(a)>2:
         ch=[node(kb,x) for x in a[1:]]
@@ -915,16 +919,16 @@ def node(kb,a):
         x=node(kb,na)
         if x is not None: src.append(new('G @ 1 %d'%x,ev[x],'negated'))
     SRCS[key]=list(src); busy.discard(key)
-    D=DEP.pop(); D.discard(key); DEP[-1].update(D)
+    D=DEP.pop(); D.discard(key); DEP[-1].update(D); Uk=USE.pop(); Uk.add(key)
     if not src: return None
     if len(src)==1: i=src[0]
     else:
         disj=all(not(ev[x]&ev[y]) for j,x in enumerate(src) for y in src[j+1:])
         i=new('%s @ %d %s'%('R' if disj else 'X',len(src),' '.join(map(str,src))),U(src),'rev')
-    ids.setdefault(key,i); MEMO.setdefault(key,[]).append((frozenset(D),i,list(src))); mp[i]+=' = '+S(a); return i
+    ids.setdefault(key,i); MEMO.setdefault(key,[]).append((frozenset(D),frozenset(Uk),i,list(src))); USE[-1].update(Uk); mp[i]+=' = '+S(a); return i
 tests_q=[]
 for qi,(kb,pat,exp) in enumerate(tests):
-    ids.clear(); MEMO.clear(); DEP[:]=[set()]; REFUSE.clear(); tests_q.append(qi); SRCS.clear(); USED57[0]=False; CPUF.clear()
+    ids.clear(); MEMO.clear(); DEP[:]=[set()]; USE[:]=[set()]; REFUSE.clear(); tests_q.append(qi); SRCS.clear(); USED57[0]=False; CPUF.clear()
     if kb in KBREF and kbref_hits(kb,pat): REFUSE.append(KBREF[kb])
     if kb not in KB: unsup.add('query-kb '+kb); ans=[]
     elif isinstance(pat,tuple) and pat[0]=='Implication' and len(pat)==3:
