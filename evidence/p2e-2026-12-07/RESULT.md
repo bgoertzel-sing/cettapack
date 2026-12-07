@@ -173,4 +173,7 @@ path.
   A kept file is not re-sampled until its next version (no periodic re-probe is implemented).
 - The band trades 2 served ids (explicit_exists) for stability; see section 2.
 - The P2D-mode and next-mode cold runs ran at the v1 cost rule (the cold path is identical in v2).
-- Repeats 1 and 2 were counted by p2e_served before the pln-qraw statement fix (reason text of math#7 and test#37 only).
+- Repeats 1 and 2 were counted by p2e_served before the pln-qraw statement fix (reason text of math#7 and test#37 only);
+  repeat 3 was recounted at the branch head (e2e/rep3.served_final.*): same 55 ids.
+- Not pushed: this host has no GitHub credentials (git push: could not read Username). The order says no push is needed;
+  the branch is committed locally in projects/cettapack/wt/p2e (repository projects/cettapack/repos/cettapack).
