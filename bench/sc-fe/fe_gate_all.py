@@ -33,11 +33,13 @@ for r in rows:
     R['verdict'] = c[1]; R['check_ms'] = float(dict(x.split('=', 1) for x in c[2:] if '=' in x)['ms'])
     rb = [sys.executable, os.path.join(H, 'fe_rebuild.py'), src, pref, '--memo', memo]
     if w not in seeded and os.environ.get('FE_PRESEEDED') != '1': rb += ['--seed', edits.X + w + '.metta', os.path.join(BASECAP_DIR, w + '.capture.out')]; seeded.add(w)
+    CB = os.environ.get('FE_CARRY_BASE')   # sc-fe-v3 Do 2: P2C base dir (route1a with P2C on: CB/W/o/W.capture.out, CB/W/pref/acc_W.*)
+    if CB: rb += ['--carry', edits.X + w + '.metta', os.path.join(CB, w, 'pref', 'acc_' + w), os.path.join(CB, w, 'o', w + '.capture.out'), os.path.join(rec, w, 'fesig.txt')]
     if os.environ.get('FE_EVICT') == '1': R['evicted'] = evict(memo)   # cold memo, as after a long gate run
     wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True, errors='replace')
     try: j = json.loads(q.stdout.strip().split('\n')[-1])
     except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
-    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok') if k in j})
+    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok', 'carry', 'carry_why', 'carried_lines') if k in j})
     if j.get('ok'):
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)
@@ -47,7 +49,7 @@ for r in rows:
          wait_load(); v = subprocess.run([sys.executable, os.path.join(H, 'fe_verify.py'), src, pref, '--memo', memo, '--ledger', led], capture_output=True, text=True, errors='replace')
          try: vj = json.loads(v.stdout.strip().split('\n')[-1])
          except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
-         R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'])
+         R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'], carried=vj.get('carried'), p2c_dropped=vj.get('p2c_dropped'))
          if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
     keep = os.path.splitext(out)[0] + '.keep'   # sc-fe-followups Do 3: the gate's whole-file capture, kept for the per-query check

@@ -34,7 +34,15 @@ def main():
     r = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.capture.metta'],
                        cwd=IMG, stdout=open(p + '.capout', 'w'), stderr=subprocess.DEVNULL, env=env)
     R['gate_ms'] = round((time.time() - t0) * 1000); R['gate_rc'] = r.returncode
-    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.capout'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=rb.FE_ENV)   # same P2C=0 as the fast replay (fe_rebuild.FE_ENV)
+    # sc-fe-v3 Do 2: P2C/P2D on, as in fe_rebuild. Keep the full capture's capq/capqc/capw lines only where the fast path
+    # carried the base's (PREF.carried = 1); otherwise drop them, so both replays send every query to the chainer and the
+    # byte compare checks the cap lines. Dropped lines are counted (queries the full path could have served natively).
+    import fe_carry; cin = p + '.capout'; car = open(p + '.carried').read().strip() == '1' if os.path.exists(p + '.carried') else False
+    if not car:
+        ls = open(cin).readlines(); keep = [l for l in ls if not l.startswith(fe_carry.P2C_TAGS)]; R['p2c_dropped'] = len(ls) - len(keep)
+        cin = p + '.capout.nop2c'; open(cin, 'w').write(''.join(keep))
+    R['carried'] = car
+    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, cin], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=rb.FE_ENV)
     if r.returncode == 0 and mk.returncode == 0:
         R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
     else:

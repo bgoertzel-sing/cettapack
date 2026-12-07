@@ -19,7 +19,9 @@ ROOT = os.path.abspath(os.path.join(H, '..', '..')); SC1 = os.path.join(ROOT, 'b
 # default since PR 33) add writer-effect and closed-query capture lines (capw/capqc) that only a whole-file capture
 # produces, so with them on every fast replay differed from its gate (all covered edits revoked) and the w4 first
 # answer timed out at 600 s. The fast path and its gate therefore pin CETTAPACK_P2C=0 for gen_lazy and mk_replay.
-FE_ENV = dict(os.environ, CETTAPACK_P2C='0')
+# sc-fe-v3 Do 2: main's P2C/P2D stay on (as in the full path). Their capq/capqc/capw lines come only from a whole-file
+# capture; fe_carry decides when the base capture's lines carry over, and every query without lines goes to the chainer.
+FE_ENV = dict(os.environ)
 def sha(b): return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 def forms(p): t = open(p).read(); return [t[a:b] for a, b in spans(t)]
 def split(fs):
@@ -66,7 +68,8 @@ def seed(memo, iid, prog, cap):
     put_many(memo, kvs); return len(kvs)
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('pref'); ap.add_argument('--memo', required=True)
-    ap.add_argument('--seed', nargs=2, default=None); a = ap.parse_args(); os.makedirs(a.memo, exist_ok=True)
+    ap.add_argument('--seed', nargs=2, default=None)
+    ap.add_argument('--carry', nargs=4, default=None, metavar=('BASEPROG', 'BASEPREF', 'BASECAPOUT', 'FESIG')); a = ap.parse_args(); os.makedirs(a.memo, exist_ok=True)
     t0 = time.time(); iid = imgid(); R = dict(prog=os.path.basename(a.prog), imgid=iid[:12], imgid_ms=round((time.time() - t0) * 1000))
     if a.seed: R['seeded'] = seed(a.memo, iid, *a.seed)
     p = a.pref; t0 = time.time()
@@ -91,6 +94,11 @@ def main():
     R['b1_ms'] = round((time.time() - t0) * 1000 - (capdiff.WAITED_MS[0] - w0)); R['memo_miss'] = miss; R['forms'] = len(ca)
     if bad: R.update(ok=False, why=bad)
     else:
+        R['carry'] = False; R['carry_why'] = 'no --carry'
+        if a.carry:
+            import fe_carry; bp, bpref, bcap, fs = a.carry; R['carry'], R['carry_why'] = fe_carry.decide(bp, a.prog, fs, bpref, p)
+            if R['carry']: cl = fe_carry.p2c_lines(bcap); lines += cl; R['carried_lines'] = len(cl)
+        open(p + '.carried', 'w').write('1\n' if R['carry'] else '0\n')   # fe_verify filters the full capture the same way
         open(p + '.partcap', 'w').write('\n'.join(lines) + '\n')
         t1 = time.time()
         subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=FE_ENV)
