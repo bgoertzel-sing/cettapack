@@ -1,0 +1,9 @@
+05:15:38 base machine_failure_inversion head=e6e3f97 dirty=0 load=2.86
+05:15:39 e0 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=977 verify_state=REFUSED
+05:15:40 e1 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1042 verify_state=REFUSED
+05:15:41 e2 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=546 verify_state=REFUSED
+05:15:42 e3 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=906 verify_state=REFUSED
+05:15:44 e4 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1199 verify_state=REFUSED
+05:15:46 e19 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1249 verify_state=EQ
+05:15:47 e20 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1370 verify_state=EQ
+05:15:47 DONE

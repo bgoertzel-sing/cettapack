@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T06:08:19Z host=pop-os nproc=8 load=2.86 3.00 3.12 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=e6e3f97 dirty=0
+COLDGATE direct struct=OK plain=NA printed=capture
+PENDINGPROBE direct verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY direct result=EQ bytes=3845 rc=0 put=PUT
+COLD direct chainer_only=0 verify=bg key_miss_ms=170 key_sig_inner_ms=167.76 cexport_inner_ms=0.12 proofs_ms=19 gen_ms=52 capture_ms=798 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=654 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1094 fg_cpu_ms=1000 bg_cpu_ms=650 verify_done_ms=1126 verify_state=EQ harness_bgwait_ms=28
+EXPORTCMP direct c_vs_py=EQ
+FINAL direct state=cold_only verify=EQ
+ACCEPT_DONE

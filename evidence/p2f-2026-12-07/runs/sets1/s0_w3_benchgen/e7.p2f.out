@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:43:04Z host=pop-os nproc=8 load=3.61 3.70 3.66 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=8b4937c dirty=1
+COLDGATE s0_w3_benchgen struct=OK plain=NA printed=capture
+PENDINGPROBE s0_w3_benchgen verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY s0_w3_benchgen result=EQ bytes=1529911 rc=0 put=PUT
+LINEAGE s0_w3_benchgen ok forms=3958 queries=3 flags=ok 1;merge 0; ms=434
+COLD s0_w3_benchgen chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_fact_7 fe_ms=2 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=54 key_sig_inner_ms=9.04 cexport_inner_ms=42.11 proofs_ms=18 gen_ms=562 capture_ms=66041 capture_rc=0 mkreplay_ms=246 mkreplay_rc=0 plain_cold_ms=63316 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=67274 fg_cpu_ms=67150 bg_cpu_ms=63260 verify_done_ms=67770 verify_state=EQ harness_bgwait_ms=479
+EXPORTCMP s0_w3_benchgen c_vs_py=EQ
+FINAL s0_w3_benchgen state=cold_only verify=EQ
+ACCEPT_DONE

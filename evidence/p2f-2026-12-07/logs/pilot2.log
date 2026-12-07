@@ -1,0 +1,20 @@
+04:07:17 base smokes head=a4a538f dirty=0 load=2.73
+04:07:31 base rc=0 cold_wall_ms=13685 verify=EQ LINEAGE smokes ok forms=10 queries=1 flags=ok 1;merge 1; ms=104
+04:07:53 e19 p2e rc=0 COLD smokes chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.46 proofs_ms=16 gen_ms=34 capture_ms=21902 capture_rc=0 mkreplay_ms=25 mkreplay_rc=0 plain_cold_ms=22113 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=22025 fg_cpu_ms=21940 bg_cpu_ms=22100 verify_done_ms=22128 verify_state=EQ harness_bgwait_ms=99
+04:08:15 e19 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=220 verify_state=EQ
+04:08:15 DONE
+04:08:15 base existential_residual head=a4a538f dirty=0 load=3.21
+04:08:17 base rc=0 cold_wall_ms=1669 verify=EQ LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=98
+04:08:18 e0 p2e rc=0 COLD existential_residual chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.23 proofs_ms=16 gen_ms=33 capture_ms=1371 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1324 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1478 fg_cpu_ms=1410 bg_cpu_ms=1310 verify_done_ms=1504 verify_state=EQ harness_bgwait_ms=22
+04:08:20 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=203 verify_state=EQ
+04:08:22 e1 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=980 verify_state=MISMATCH
+04:08:24 e1 p2e rc=0 COLD existential_residual chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=0.82 cexport_inner_ms=0.25 proofs_ms=17 gen_ms=34 capture_ms=1459 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1572 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1572 fg_cpu_ms=1490 bg_cpu_ms=1560 verify_done_ms=1586 verify_state=EQ harness_bgwait_ms=10
+04:08:24 DONE
+04:08:24 base machine_failure_inversion head=a4a538f dirty=0 load=3.19
+04:08:26 base rc=0 cold_wall_ms=1302 verify=EQ LINEAGE machine_failure_inversion ok forms=10 queries=4 flags=ok 1;merge 0; ms=107
+04:08:27 e0 p2e rc=0 COLD machine_failure_inversion chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.18 proofs_ms=16 gen_ms=35 capture_ms=800 capture_rc=1 mkreplay_ms=61 mkreplay_rc=1 plain_cold_ms=777 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=955 fg_cpu_ms=880 bg_cpu_ms=770 verify_done_ms=966 verify_state=REFUSED harness_bgwait_ms=5
+04:08:28 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=340 verify_state=EQ
+04:08:30 e19 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=348 verify_state=MISMATCH
+04:08:31 e19 p2e rc=0 COLD machine_failure_inversion chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.19 proofs_ms=17 gen_ms=34 capture_ms=1158 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1089 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1273 fg_cpu_ms=1200 bg_cpu_ms=1080 verify_done_ms=1291 verify_state=EQ harness_bgwait_ms=14
+04:08:31 DONE
+PILOT2_DONE

@@ -1,0 +1,10 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T05:15:43Z host=pop-os nproc=8 load=2.95 3.86 4.01 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=e6e3f97 dirty=0
+P2F_FALLBACK machine_failure_inversion synth=3,mk_replay=- (P2E cold path follows)
+COLDGATE machine_failure_inversion struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP machine_failure_inversion after cold (cold gate)
+PENDINGPROBE machine_failure_inversion verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY machine_failure_inversion result=NA (structural check failed; plain output printed)
+COLD machine_failure_inversion chainer_only=0 verify=bg p2f=fallback p2f_why=synth=3,mk_replay=- fe_ms=1 synth_ms=23 answer_run_ms=0 answer_rc=- synth={"ok":false,"forms":10,"hit":9,"tvpatch":1,"compile":0,"compile_ms":0,"why":"guard:changed_form(tvpatch=1,compile=0)","ms":1} key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=35 capture_ms=1013 capture_rc=1 mkreplay_ms=63 mkreplay_rc=1 plain_cold_ms=979 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=1199 fg_cpu_ms=1110 bg_cpu_ms=970 verify_done_ms=1209 verify_state=REFUSED harness_bgwait_ms=6
+EXPORTCMP machine_failure_inversion c_vs_py=EQ
+FINAL machine_failure_inversion state=cold_only verify=REFUSED
+ACCEPT_DONE

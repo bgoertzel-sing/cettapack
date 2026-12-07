@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:24:24Z host=pop-os nproc=8 load=3.69 3.99 3.45 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE toothbrush struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP toothbrush after cold (cold gate)
+PENDINGPROBE toothbrush verify_state_before=REFUSED sigst=KEEP verify_state_after=REFUSED served=chainer violation=no
+VERIFY toothbrush result=NA (structural check failed; plain output printed)
+COLD toothbrush chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_rule_14 fe_ms=2 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.56 cexport_inner_ms=0.19 proofs_ms=17 gen_ms=37 capture_ms=1754 capture_rc=1 mkreplay_ms=58 mkreplay_rc=1 plain_cold_ms=1744 plain_cold_rc=1 plain_wait_ms=1 gate_ms=15 put_ms=bg cold_wall_ms=1914 fg_cpu_ms=1810 bg_cpu_ms=1730 verify_done_ms=1913 verify_state=REFUSED harness_bgwait_ms=0
+EXPORTCMP toothbrush c_vs_py=EQ
+FINAL toothbrush state=cold_only verify=REFUSED
+ACCEPT_DONE

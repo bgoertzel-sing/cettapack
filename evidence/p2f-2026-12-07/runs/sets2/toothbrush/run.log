@@ -1,0 +1,9 @@
+05:16:44 base toothbrush head=e6e3f97 dirty=0 load=3.55
+05:16:45 e0 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1516 verify_state=REFUSED
+05:16:47 e1 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1456 verify_state=REFUSED
+05:16:49 e2 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1552 verify_state=REFUSED
+05:16:51 e3 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1487 verify_state=REFUSED
+05:16:53 e4 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1446 verify_state=REFUSED
+05:16:55 e19 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1830 verify_state=EQ
+05:16:57 e20 p2f rc=0  p2f=fallback p2f_why=synth=3,mk_replay=- cold_wall_ms=1773 verify_state=EQ
+05:16:57 DONE

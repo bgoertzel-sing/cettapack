@@ -1,0 +1,9 @@
+04:25:40 base base_rate_acceptance_game_pettachainer head=7ced786 dirty=1 load=3.54
+04:25:47 base rc=0 cold_wall_ms=6654 verify=EQ LINEAGE base_rate_acceptance_game_pettachainer ok forms=0 queries=0 flags=ok 1;merge 0; ms=119
+04:25:54 e0 p2e rc=0 COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.57 cexport_inner_ms=0.26 proofs_ms=15 gen_ms=29 capture_ms=6395 capture_rc=1 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=6124 plain_cold_rc=1 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=6495 fg_cpu_ms=6420 bg_cpu_ms=6090 verify_done_ms=6500 verify_state=REFUSED harness_bgwait_ms=0
+04:26:00 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=5760 verify_state=EQ
+04:26:07 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=6773 verify_state=EQ
+04:26:14 e9 p2e rc=0 COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.68 cexport_inner_ms=0.30 proofs_ms=17 gen_ms=30 capture_ms=6329 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=6477 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=6436 fg_cpu_ms=6370 bg_cpu_ms=6460 verify_done_ms=6492 verify_state=EQ harness_bgwait_ms=52
+04:26:15 e16 p2e rc=0 COLD base_rate_acceptance_game_pettachainer chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.57 cexport_inner_ms=0.25 proofs_ms=15 gen_ms=29 capture_ms=404 capture_rc=1 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=402 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=509 fg_cpu_ms=440 bg_cpu_ms=390 verify_done_ms=508 verify_state=REFUSED harness_bgwait_ms=0
+04:26:16 e16 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=530 verify_state=EQ
+04:26:16 DONE

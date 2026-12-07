@@ -62,4 +62,29 @@ and cross-checks the p2f arm's printed answer against the p2e arm's plain run.
 
 ## 4. Results, guard, slowest step
 
-See evidence/p2f-2026-12-07/RESULT.md.
+Full numbers: evidence/p2f-2026-12-07/RESULT.md and tables/.
+
+Why the guard. sets1 ran the first version of the code (7ced786, no guard), trusting fe_check's covered verdict as is. 83 of
+89 covered edits answered correctly from the synthesized replay; 6 did not: two TV edits of existential_residual (the chainer
+orders disjunction witnesses by TV and prints different last float digits than the kernel's patched line) and four added
+queries (machine_failure_inversion e19 e20, raveninduction e19 e20: the kernel answers, the chainer finds nothing). Each was
+caught by the background verification (DIFF, replay and key dropped, no HIT), but each was a wrong first answer printed to the
+user. The capture's own check (kernel answer next to chainer answer, per query) is what P2E relies on, and that evidence is
+only carried over safely when the edit leaves every surviving form and query as it was. So the default guard
+(P2F_GUARD=deletes) admits only edits whose synthesized version has no TV-patched or compiled form and no unmatched routed
+query, i.e. pure deletions of facts or rules; everything else takes P2E's cold path. P2F_GUARD=none restores the unguarded
+behaviour for experiments. With the guard, 58 of the 89 covered S2 edits (65%) skip the capture and 89/89 first answers equal
+the plain run; on w4 the 4 covered deletions measured all skip it.
+
+Slowest remaining step. On the small S2 programs the answer path is dominated by the replay run itself (the answer); where
+P2F gives about 1.0x (base_rate_acceptance_game, deductionrevision, flyingraven, s0_w3_benchgen) the replay keeps most queries
+on the chainer inside the replay, as P2E's warm path does for those programs, so there is nothing left to skip. On w4 (39919
+forms), where P2F matters most, the first answer (median 26.6 s against 2091 s for the capture path) is spread over: gen_lazy
+about 5.4-9.0 s, p2f_synth 4.1-6.1 s, the replay run 2.8-4.6 s, the C export in the key check about 3.0-4.5 s, mk_replay
+2.6-3.4 s. The slowest is gen_lazy (with proof_proto2 at 41 ms), which regenerates the lazy program for all forms although a
+covered deletion removes a few. Proposed replacement: a per-form memo of gen_lazy's output keyed by the form's tokens and the
+export ids it uses (the same idea as p2f_synth's cap-line memo), regenerating only the forms the edit touches; and in
+p2f_synth, take the changed-form list from the fast-edit check's diff instead of re-tokenizing all forms. Not implemented: gen_lazy's
+output carries cross-form state (P2D deferred compileadds, query instrumentation, closed/open query tables), so an
+incremental version needs its own identity check against the full one on every suite program and a w4 re-measurement whose
+background verification alone takes about 20 min per edit; that is well over the order's 2-hour bound.

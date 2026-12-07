@@ -1,0 +1,9 @@
+04:25:01 base flyingraven head=7ced786 dirty=1 load=3.55
+04:25:10 base rc=0 cold_wall_ms=8168 verify=EQ LINEAGE flyingraven ok forms=6 queries=3 flags=ok 1;merge 1; ms=108
+04:25:15 e0 p2e rc=0 COLD flyingraven chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.46 proofs_ms=16 gen_ms=35 capture_ms=4829 capture_rc=1 mkreplay_ms=66 mkreplay_rc=1 plain_cold_ms=4736 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=4992 fg_cpu_ms=4910 bg_cpu_ms=4720 verify_done_ms=5009 verify_state=REFUSED harness_bgwait_ms=12
+04:25:20 e0 p2f rc=0  p2f=no p2f_why=not_covered:tv_at_merge cold_wall_ms=4848 verify_state=REFUSED
+04:25:23 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=2369 verify_state=EQ
+04:25:26 e9 p2e rc=0 COLD flyingraven chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.27 proofs_ms=16 gen_ms=36 capture_ms=2479 capture_rc=1 mkreplay_ms=66 mkreplay_rc=1 plain_cold_ms=2289 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=2641 fg_cpu_ms=2549 bg_cpu_ms=2270 verify_done_ms=2644 verify_state=REFUSED harness_bgwait_ms=0
+04:25:30 e16 p2e rc=0 COLD flyingraven chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.41 proofs_ms=17 gen_ms=36 capture_ms=3385 capture_rc=1 mkreplay_ms=107 mkreplay_rc=1 plain_cold_ms=3321 plain_cold_rc=1 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=3591 fg_cpu_ms=3530 bg_cpu_ms=3309 verify_done_ms=3598 verify_state=REFUSED harness_bgwait_ms=2
+04:25:34 e16 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=3592 verify_state=EQ
+04:25:34 DONE

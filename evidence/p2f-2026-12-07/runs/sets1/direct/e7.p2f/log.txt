@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:09:21Z host=pop-os nproc=8 load=2.84 2.73 2.45 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=0
+COLDGATE direct struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP direct after cold (cold gate)
+PENDINGPROBE direct verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY direct result=NA (structural check failed; plain output printed)
+COLD direct chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_fact_7 fe_ms=1 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.18 proofs_ms=16 gen_ms=33 capture_ms=452 capture_rc=1 mkreplay_ms=61 mkreplay_rc=1 plain_cold_ms=423 plain_cold_rc=1 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=607 fg_cpu_ms=540 bg_cpu_ms=410 verify_done_ms=614 verify_state=REFUSED harness_bgwait_ms=1
+EXPORTCMP direct c_vs_py=EQ
+FINAL direct state=cold_only verify=REFUSED
+ACCEPT_DONE

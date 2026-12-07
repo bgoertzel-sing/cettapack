@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:24:18Z host=pop-os nproc=8 load=3.84 4.02 3.46 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE toothbrush struct=OK plain=NA printed=capture
+PENDINGPROBE toothbrush verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY toothbrush result=EQ bytes=13779 rc=0 put=PUT
+LINEAGE toothbrush ok forms=12 queries=1 flags=ok 1;merge 0; ms=105
+COLD toothbrush chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_rule_13 fe_ms=1 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.17 proofs_ms=16 gen_ms=36 capture_ms=1444 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1431 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=1560 fg_cpu_ms=1490 bg_cpu_ms=1420 verify_done_ms=1715 verify_state=EQ harness_bgwait_ms=147
+EXPORTCMP toothbrush c_vs_py=EQ
+FINAL toothbrush state=cold_only verify=EQ
+ACCEPT_DONE

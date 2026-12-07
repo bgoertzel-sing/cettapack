@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:12:03Z host=pop-os nproc=8 load=3.65 3.17 2.66 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE raveninduction struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP raveninduction after cold (cold gate)
+PENDINGPROBE raveninduction verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY raveninduction result=NA (structural check failed; plain output printed)
+COLD raveninduction chainer_only=0 verify=bg p2f=no p2f_why=not_covered:tv_at_merge fe_ms=1 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.13 proofs_ms=16 gen_ms=35 capture_ms=3359 capture_rc=1 mkreplay_ms=68 mkreplay_rc=1 plain_cold_ms=3440 plain_cold_rc=1 plain_wait_ms=1 gate_ms=21 put_ms=bg cold_wall_ms=3533 fg_cpu_ms=3459 bg_cpu_ms=3429 verify_done_ms=3548 verify_state=REFUSED harness_bgwait_ms=9
+EXPORTCMP raveninduction c_vs_py=EQ
+FINAL raveninduction state=cold_only verify=REFUSED
+ACCEPT_DONE

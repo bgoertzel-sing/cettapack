@@ -1,0 +1,8 @@
+# accept_p2e.sh 2026-12-07T06:08:50Z host=pop-os nproc=8 load=3.26 3.08 3.15 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=e6e3f97 dirty=0
+COLDGATE machine_failure_inversion struct=OK plain=NA printed=capture
+PENDINGPROBE machine_failure_inversion verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY machine_failure_inversion result=EQ bytes=7304 rc=0 put=PUT
+COLD machine_failure_inversion chainer_only=0 verify=bg key_miss_ms=205 key_sig_inner_ms=203.07 cexport_inner_ms=0.17 proofs_ms=17 gen_ms=35 capture_ms=931 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1013 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=1243 fg_cpu_ms=1150 bg_cpu_ms=1010 verify_done_ms=1256 verify_state=EQ harness_bgwait_ms=9
+EXPORTCMP machine_failure_inversion c_vs_py=EQ
+FINAL machine_failure_inversion state=cold_only verify=EQ
+ACCEPT_DONE

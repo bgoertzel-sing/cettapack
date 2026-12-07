@@ -10,7 +10,12 @@ for lg in sorted(glob.glob(os.path.join(D, '*', 'e*.p2f', 'log.txt'))):
     case = lg.split(os.sep)[-3]; e = lg.split(os.sep)[-2].split('.')[0]
     L = [l.rstrip('\n') for l in open(lg, errors='replace')]
     g = lambda p: [l for l in L if l.startswith(p)]
-    fm = g('FORCED_MISMATCH'); inj = re.search(r'"injected":"([^"]*)"', fm[0]) if fm else None
+    # the FORCED_MISMATCH log line is cut at 200 chars; the full synth json is o/<name>.p2f.json
+    fm = g('FORCED_MISMATCH'); inj = None
+    for js in glob.glob(os.path.join(os.path.dirname(lg), 'o', '*.p2f.json')):
+        try: inj = re.search(r'"injected": ?"([^"]*)"', open(js).read())
+        except OSError: pass
+    if inj is None and fm: inj = re.search(r'"injected":"([^"]*)"', fm[0])
     cold = g('COLD '); c = dict(x.split('=', 1) for x in cold[-1].split()[2:]) if cold else {}
     v = g('VERIFY '); vm = g('VERIFY_MISMATCH'); pp = g('PENDINGPROBE')
     probes = [re.search(r'sigst=(\S+)', l).group(1) for l in g('PROBE ')]

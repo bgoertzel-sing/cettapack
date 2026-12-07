@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:13:36Z host=pop-os nproc=8 load=3.74 3.39 2.80 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE raveninduction_implication_pettachainer struct=OK plain=NA printed=capture
+PENDINGPROBE raveninduction_implication_pettachainer verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY raveninduction_implication_pettachainer result=EQ bytes=6694 rc=0 put=PUT
+LINEAGE raveninduction_implication_pettachainer ok forms=5 queries=1 flags=ok 1;merge 1; ms=103
+COLD raveninduction_implication_pettachainer chainer_only=0 verify=bg p2f=no p2f_why=not_covered:adds_derivation:inc_rule_15 fe_ms=1 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.12 proofs_ms=17 gen_ms=33 capture_ms=1091 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1058 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=bg cold_wall_ms=1205 fg_cpu_ms=1120 bg_cpu_ms=1040 verify_done_ms=1341 verify_state=EQ harness_bgwait_ms=128
+EXPORTCMP raveninduction_implication_pettachainer c_vs_py=EQ
+FINAL raveninduction_implication_pettachainer state=cold_only verify=EQ
+ACCEPT_DONE

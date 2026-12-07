@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T04:25:38Z host=pop-os nproc=8 load=3.42 3.84 3.45 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE stationops_fold_inverse struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP stationops_fold_inverse after cold (cold gate)
+PENDINGPROBE stationops_fold_inverse verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+VERIFY stationops_fold_inverse result=NA (structural check failed; plain output printed)
+COLD stationops_fold_inverse chainer_only=0 verify=bg key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.03 proofs_ms=16 gen_ms=31 capture_ms=197 capture_rc=1 mkreplay_ms=67 mkreplay_rc=1 plain_cold_ms=180 plain_cold_rc=1 plain_wait_ms=0 gate_ms=16 put_ms=bg cold_wall_ms=353 fg_cpu_ms=280 bg_cpu_ms=170 verify_done_ms=370 verify_state=REFUSED harness_bgwait_ms=12
+EXPORTCMP stationops_fold_inverse c_vs_py=EQ
+FINAL stationops_fold_inverse state=cold_only verify=REFUSED
+ACCEPT_DONE

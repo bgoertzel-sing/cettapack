@@ -1,0 +1,9 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-07T04:25:37Z host=pop-os nproc=8 load=3.42 3.84 3.45 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=1
+COLDGATE stationops_fold_inverse struct=OK plain=NA printed=p2f_replay replay_rc=1
+PENDINGPROBE stationops_fold_inverse verify_state_before=PENDING sigst=NOREPLAY verify_state_after=PENDING served=chainer violation=no
+VERIFY stationops_fold_inverse result=EQ bytes=25 rc=1 put=PUT
+LINEAGE stationops_fold_inverse ok forms=6 queries=3 flags=ok 1;merge 0; ms=95
+COLD stationops_fold_inverse chainer_only=0 verify=bg p2f=yes p2f_why=covered fe_ms=1 synth_ms=24 answer_run_ms=179 answer_rc=1 synth={"ok":true,"forms":6,"hit":6,"tvpatch":0,"compile":0,"compile_ms":0,"queries":3,"q_carried":3,"q_unmatched":0,"q_native_unchecked":0,"w_carried":3,"w_carried_prefix":0,"w_dropped":0,"w_none":0,"ms":2} key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.04 proofs_ms=16 gen_ms=36 capture_ms=0 capture_rc=1 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=187 plain_cold_rc=1 plain_wait_ms=0 gate_ms=0 put_ms=bg cold_wall_ms=302 fg_cpu_ms=220 bg_cpu_ms=180 verify_done_ms=440 verify_state=EQ harness_bgwait_ms=130
+EXPORTCMP stationops_fold_inverse c_vs_py=EQ
+FINAL stationops_fold_inverse state=cold_only verify=EQ
+ACCEPT_DONE

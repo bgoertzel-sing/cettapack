@@ -1,0 +1,5 @@
+set	id	cls	v2	fe	fe_reason	p2f	why	p2e_ms	p2f_ms	p2e_cpu	p2f_cpu	p2e_cap_rc	p2e_vs	vs	verify	probe	viol	correct	synth	replay	hit	tvpatch	compile	compile_ms	q_unmatched	w_dropped	fe_ms	synth_ms	ans_ms	key_ms	gen_ms	mk_ms	vdone
+s1_w4	9	fact_rm	covered	covered	ok	yes	covered	2091095	24562	2086580	24409	0	EQ	EQ	EQ;EQ	NOREPLAY	False	True	EQ	DIFF	39919	0	0	0	0	0	11	5707	4243	3242	5449	2932	1246064
+s1_w4	10	fact_rm	covered	covered	ok	yes	covered	None	28559	None	28430	None	None	EQ	EQ;EQ	NOREPLAY	False	True	-	-	39919	0	0	0	0	0	11	4144	4594	3169	9061	3387	1217313
+s1_w4	16	rule_rm	covered	covered	ok	yes	covered	None	30059	None	29910	None	None	EQ	EQ;EQ	NOREPLAY	False	True	-	-	39919	0	0	0	0	0	10	6138	3851	4608	8017	3208	1237946
+s1_w4	17	rule_rm	covered	covered	ok	yes	covered	None	22137	None	21939	None	None	EQ	EQ;EQ	NOREPLAY	False	True	-	-	39919	0	0	0	0	0	9	4422	2842	3107	5910	2647	1112374

@@ -1,0 +1,17 @@
+05:25:32 base existential_residual head=e6e3f97 dirty=0 load=4.19
+05:25:34 base rc=0 cold_wall_ms=1952 verify=EQ LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=106
+05:25:49 e0 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=207 verify_state=MISMATCH
+05:25:49 DONE
+05:25:49 base smokes head=e6e3f97 dirty=0 load=3.86
+05:26:03 base rc=0 cold_wall_ms=13806 verify=EQ LINEAGE smokes ok forms=10 queries=1 flags=ok 1;merge 1; ms=109
+05:27:08 e9 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=215 verify_state=EQ
+05:27:08 DONE
+05:27:08 base existential_residual head=e6e3f97 dirty=0 load=3.49
+05:27:10 base rc=0 cold_wall_ms=1703 verify=EQ LINEAGE existential_residual ok forms=10 queries=5 flags=ok 1;merge 0; ms=107
+05:27:24 e1 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=754 verify_state=MISMATCH
+05:27:24 DONE
+05:27:24 base smokes head=e6e3f97 dirty=0 load=3.38
+05:27:39 base rc=0 cold_wall_ms=14707 verify=EQ LINEAGE smokes ok forms=10 queries=1 flags=ok 1;merge 1; ms=103
+05:28:59 e10 p2f rc=0  p2f=yes p2f_why=covered cold_wall_ms=215 verify_state=EQ
+05:28:59 DONE
+MM_DONE

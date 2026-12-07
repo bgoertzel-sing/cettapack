@@ -1,0 +1,5 @@
+FLAGSOFF direct files=7 DIFF:acc_direct.skel.metta
+FLAGSOFF smokes files=6 DIFF:acc_smokes.skel.metta
+FLAGSOFF machine_failure_inversion files=6 DIFF:acc_machine_failure_inversion.skel.metta
+FLAGSOFF toothbrush files=6 DIFF:acc_toothbrush.skel.metta
+FLAGSOFF_DONE

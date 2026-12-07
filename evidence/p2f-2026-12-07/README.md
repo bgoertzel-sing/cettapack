@@ -26,3 +26,17 @@ Design: docs/p2f-edit-capture-skip.md. Results and discussion: RESULT.md.
   control; probation and 2 warm rounds), served_run.sh -> e2e_rep1 (suite, RUNS=3, P2F router), acc_chain.sh -> acc/ (1a,
   RUNS=3), genid_run.sh (flags-off identity against main), joint tests, flagsoff.sh (accept_p2f.sh with P2F_EDIT unset vs
   accept_p2e.sh), w4.sh -> w4/, w4_raw/.
+
+## Added after chain2 (resumed worker, 2026-12-07 08:40-09:00 UTC)
+- Flags-off recompare: scripts/flagsoff_cmp.sh on flagsoff.sh's runs (run-dir prefix in the skel's pln-load-args normalized)
+  -> flagsoff/flagsoff_cmp.log: 4/4 SAME. The chain's "0 same" (logs/chain2.log) counted the per-run ccache path.
+- Identity rerun: scripts/genid2_run.sh + scripts/p2f_gen_identity.sh (copy of bench/sc-cov/p2d_gen_identity.sh, tree side at
+  default flags instead of CETTAPACK_P2D=0, ROOT set to wt/p2f) against main a4a538f -> identity/genid2_*.log: suite 56/58
+  SAME (2 differ only in a traceback file path, as in P2E), 1a 13/13 SAME. identity/genid_run.log is the chain's invalid
+  first run (CETTAPACK_P2D=0; summary grep counted file lists); identity/genid2_run.badroot.log an invalid rerun (ROOT wrong).
+- scripts/sets2b.sh: guarded rerun of stationops_fold_inverse e0 (refused by the guard, missed by chain2's sets2 list):
+  logs/sets2b.*, runs/sets2/stationops_fold_inverse/. tables/sets2.* regenerated with it.
+- scripts/guarded_table.py -> tables/guarded.md (the default-configuration table).
+- tables/mm.md regenerated after the p2f_mm_summ.py fix (injected column read from o/<name>.p2f.json).
+- Exit status: every chain2 step rc=0 (logs/chain2.log); genid2, sets2b rc=0.
+- Push: see RESULT.md.

@@ -1,0 +1,6 @@
+# genid2 2026-12-07T08:43:37Z head=e6e3f97 dirty=1 main=a4a538f
+suite: 56 SAME, 2 other (of 58)
+  OTHER test_backward_open_query_results  export.map gen.err
+  OTHER test_forward_incremental_base_rates  mkreplay.out
+1a: 13 SAME, 0 other (of 13)
+GENID2_DONE

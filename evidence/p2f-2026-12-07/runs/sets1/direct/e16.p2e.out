@@ -1,0 +1,9 @@
+# accept_p2e.sh 2026-12-07T04:09:36Z host=pop-os nproc=8 load=2.94 2.76 2.46 RUNS=3 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=1e3e0fea085bea5c head=7ced786 dirty=0
+COLDGATE direct struct=FAIL:capture_rc=1;mk_replay_rc=1 plain=NA printed=plain plain_from=background_run
+KEEP direct after cold (cold gate)
+PENDINGPROBE direct verify_state_before=REFUSED sigst=KEEP verify_state_after=REFUSED served=chainer violation=no
+VERIFY direct result=NA (structural check failed; plain output printed)
+COLD direct chainer_only=0 verify=bg key_miss_ms=3 key_sig_inner_ms=1.07 cexport_inner_ms=0.17 proofs_ms=25 gen_ms=33 capture_ms=445 capture_rc=1 mkreplay_ms=59 mkreplay_rc=1 plain_cold_ms=396 plain_cold_rc=1 plain_wait_ms=0 gate_ms=15 put_ms=bg cold_wall_ms=606 fg_cpu_ms=540 bg_cpu_ms=380 verify_done_ms=607 verify_state=REFUSED harness_bgwait_ms=0
+EXPORTCMP direct c_vs_py=EQ
+FINAL direct state=cold_only verify=REFUSED
+ACCEPT_DONE
