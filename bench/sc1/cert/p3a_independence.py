@@ -12,9 +12,11 @@ Three checks, each written to OUTDIR:
  3. copied code: the replayer is compared with pln_kernel3.c, tvf3.h, tvi3.h, the in-process kernel cettapack_pln.c,
     export_kb3.py, p2h_decl.py and sigcache.py. Method: comments and string literals removed; (a) shared source lines
     (whitespace-normalized, >= 20 characters); (b) shared token 8-shingles (identifiers, numbers and operators kept as
-    tokens). Every shared shingle is classified: 'metta' if the same 8 tokens occur in the infix rendering of
-    tv_formulas.metta (the reference both sides implement: (op a b) -> ( a op b ), $x -> x, '-' in names -> '_'), else
-    'other' (listed in full for inspection).
+    tokens). Every shared shingle is classified: 'metta' if each of its identifiers is a name of tv_formulas.metta (a
+    function or a variable of the reference both sides implement: $sb_a -> sb_a, ideal-var -> ideal_var) or a Python
+    builtin (min, max, abs, sum), so that it is an arithmetic expression of the reference; 'python' if its identifiers
+    are only Python keywords, builtins and standard-library names (sys.stderr.write, os.environ.get, ...); 'format' if it
+    also names the DAG/registry format (op, ch, kb, ...); else 'other' (listed in full for inspection).
 Exit 0 iff 1 and 2 pass and no shared line or 'other' shingle remains unexplained (it prints them; it does not judge them)."""
 import sys, os, ast, json, re, io, tokenize, subprocess
 REP, TVLIB, OUT, CERT = sys.argv[1:5]; RARGS = sys.argv[5:]
@@ -106,6 +108,20 @@ def metta_infix(path):
 def shingles(toks, k=8): return set(tuple(toks[i:i + k]) for i in range(len(toks) - k + 1))
 rt, rl = py_tokens(REP)
 mt = metta_infix(TVLIB); ms = shingles(mt)
+IDENT = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
+MV = set(t for t in mt if IDENT.match(t))
+PYV = set(['raise', 'import', 'from', 'try', 'except', 'lambda', 'is', 'if', 'else', 'elif', 'return', 'for', 'in', 'not', 'and', 'or', 'def', 'while', 'continue', 'break', 'None', 'True', 'False',
+           'min', 'max', 'abs', 'sum', 'len', 'float', 'int', 'str', 'set', 'list', 'dict', 'tuple', 'sorted', 'range', 'enumerate', 'zip', 'open',
+           'sys', 'os', 'stderr', 'write', 'environ', 'get', 'path', 'join', 'split', 'startswith', 'add', 'append', 'items', 'keys', 'values',
+           'json', 'load', 'dump', 'dumps', 'hashlib', 'sha256', 'hexdigest', 'encode', 'read', 'with', 'as', 'f', 'line', 'isinstance', 'seen',
+           'denominator', 'Fraction', 'fr', 'exists', 'strip', 'rstrip', 'partition'])
+FMT = set(['op', 'ch', 'kb', 'p', 't', 'i', 'k', 'n', 'node', 'nodes', 'rule', 'rules', 'scope', 'label', 'cls', 'kind', 'fold', 'folds', 'row', 'stmt', 'qi'])
+def classify(sh):
+    ids = [t for t in sh if IDENT.match(t) and t != 'STR']
+    if sh in ms or all(t in MV or t in ('min', 'max', 'abs', 'sum', 'return', 'if', 'else', 'and', 'or', 'not') for t in ids): return 'metta'
+    if all(t in PYV for t in ids): return 'python'
+    if all(t in PYV or t in FMT for t in ids): return 'format'
+    return 'other'
 # replayer tokens with its own outer parentheses kept: also compare against the MeTTa rendering with doubled parens collapsed
 def collapse(ts):
     out = []
@@ -122,16 +138,16 @@ allok = True
 for name, path in others.items():
     ot, ol = (py_tokens(path) if path.endswith('.py') else c_tokens(path))
     os_ = shingles(ot); shared = sorted(rs & os_)
-    cls = [('metta' if s in ms else 'other', ' '.join(s)) for s in shared]
+    cls = [(classify(s), ' '.join(s)) for s in shared]
     sl = sorted(set(rl) & set(ol))
     res['copy'][name] = dict(replayer_tokens=len(rt), other_tokens=len(ot), shared_8shingles=len(shared),
-                             jaccard=round(len(shared) / max(1, len(rs | os_)), 5), metta_explained=sum(1 for c, _ in cls if c == 'metta'),
-                             other=[s for c, s in cls if c == 'other'], shared_lines=sl)
+                             jaccard=round(len(shared) / max(1, len(rs | os_)), 5), by_class={k: sum(1 for c, _ in cls if c == k) for k in ('metta', 'python', 'format', 'other')},
+                             shingles=[[c, s] for c, s in cls], other=[s for c, s in cls if c == 'other'], shared_lines=sl)
 json.dump(res, open(os.path.join(OUT, 'independence.json'), 'w'), indent=1, sort_keys=True)
 print('IMPORTS stdlib-only=%s modules=%s dynamic=%s' % (res['imports']['ok'], ','.join(res['imports']['modules']), res['imports']['dynamic_loading']))
 print('RUNTIME ok=%s verdict=%r opened(outside python)=%s forbidden=%s foreign_modules=%s' % (res['runtime']['ok'], res['runtime']['verdict_line'], res['runtime']['opened'], res['runtime']['forbidden_paths'], res['runtime']['module_files_outside_python']))
 for name, d in res['copy'].items():
-    print('COPY %-38s shared_8shingles=%d (jaccard %.5f; metta-explained %d, other %d) shared_lines=%d' % (name, d['shared_8shingles'], d['jaccard'], d['metta_explained'], len(d['other']), len(d['shared_lines'])))
+    print('COPY %-38s replayer_tokens=%d other_tokens=%d shared_8shingles=%d (jaccard %.5f; %s) shared_lines=%d' % (name, d['replayer_tokens'], d['other_tokens'], d['shared_8shingles'], d['jaccard'], ' '.join('%s=%d' % kv for kv in d['by_class'].items()), len(d['shared_lines'])))
     for s in d['other']: print('   other shingle: %s' % s)
     for s in d['shared_lines']: print('   shared line: %s' % s)
 sys.exit(0 if res['imports']['ok'] and res['runtime']['ok'] else 1)

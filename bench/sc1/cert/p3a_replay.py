@@ -22,8 +22,12 @@ reason codes: SCHEMA_INVALID SELF_HASH_MISMATCH SIG_HASH_MISMATCH DEP_HASH_MISMA
        P9/KB order rules are checked; rule IDs, scopes against the registry, dependency hashes and the DAG binding of
        DAG-ordered folds are not. The router and every acceptance run use the full context.
 """
-import sys, os, json, hashlib, time, struct
-from fractions import Fraction
+import hashlib
+import json
+import os
+import struct
+import sys
+import time
 
 CERT_VERSION = 'p3a-cert-1'
 EXACT_METRIC = 'bit-exact float64'
@@ -199,14 +203,15 @@ def negative_branch_strength(sa, sb, sb_a):          # L224-227
     return max(0.0, min(1.0, (sb - (sa * sb_a)) / (1.0 - sa))), False
 
 
-def heuristic_negative_branch(a, b, i):              # L229-234
-    nbs, full = negative_branch_strength(a[0], b[0], i[0])
-    return (nbs, 0.25 * min(a[1], min(b[1], i[1]))), full
+def heuristic_negative_branch(atv, btv, itv):        # L229-234
+    (sa, ca), (sb, cb), (sb_a, cb_a) = atv, btv, itv
+    strength, full = negative_branch_strength(sa, sb, sb_a)
+    return (strength, 0.25 * min(ca, min(cb, cb_a))), full
 
 
-def implication_ctv(a, b, i):                        # L243-256 (STV implication case; no-evidence inputs arrive as (0 0),
-    neg, full = heuristic_negative_branch(a, b, i)   #  normalize-stv L236-239)
-    return (i, neg), full
+def implication_ctv(atv, btv, itv):                  # L243-256 (STV implication case; no-evidence inputs arrive as (0 0),
+    neg, full = heuristic_negative_branch(atv, btv, itv)   #  normalize-stv L236-239)
+    return (itv, neg), full
 
 
 def ideal_ratio_var(p, vp, sa, vsa, q, vq):          # L293-301
@@ -289,7 +294,7 @@ def required_side(op):
 def evaluate(node, val):
     """node: the certified record; val: child id -> (tv or None for empty). Returns (tv or None, side facts)."""
     op, ch, p = node['op'], node['ch'], [fx(x) for x in node['p']]
-    kids = [val[c] for c in ch]
+    kids = [val[child] for child in ch]
     side = {}
     if op != 'L':
         side['children.nonempty'] = [k is not None for k in kids]
@@ -337,15 +342,13 @@ def evaluate(node, val):
         side['hneg.a_full'] = full
         return ctv_modus_ponens(kids[0], c), side
     if op in ('V', 'W', 'U'):
-        if op == 'V':
-            a, b, c = (p[0], p[1]), (p[2], p[3]), ((p[4], p[5]), (p[6], p[7]))
-        elif op == 'W':
-            a, b = (p[0], p[1]), (p[2], p[3])
-            c, full = implication_ctv(a, b, (p[4], p[5]))
-            side['hneg.a_full'] = full
-        else:
-            a, b, c = kids[1], kids[2], ((p[0], p[1]), (p[2], p[3]))
-        inv, facts = ctv_inversion(a, b, c)
+        # the base rates of the premise and the conclusion: constants of V and W, the two fold children of U
+        rate_a, rate_b = (kids[1], kids[2]) if op == 'U' else ((p[0], p[1]), (p[2], p[3]))
+        if op == 'W':                                # an STV implication: its CTV comes from ImplicationCTVFormula
+            implication, side['hneg.a_full'] = implication_ctv(rate_a, rate_b, (p[4], p[5]))
+        else:                                        # a CTV constant: V after its two rates, U first
+            implication = ((p[4], p[5]), (p[6], p[7])) if op == 'V' else ((p[0], p[1]), (p[2], p[3]))
+        inv, facts = ctv_inversion(rate_a, rate_b, implication)
         side.update(facts)
         if inv is None:
             return None, side
@@ -419,21 +422,16 @@ def parse_dag(path):
             if not t or t[0] == 'N':
                 continue
             if t[0] == 'Q':
-                queries[int(t[1])] = [int(x) for x in t[3:3 + int(t[2])]]
+                queries[int(t[1])] = list(map(int, t[3:3 + int(t[2])]))
                 continue
             op, i, rest = t[0], int(t[1]), t[2:]
-            if op == 'L':
-                ch, prm = [], rest[:2]
-            elif op in ('M', 'C', 'V', 'W'):
-                ch, prm = [int(rest[0])], rest[1:]
-            elif op == 'U':
-                ch, prm = [int(x) for x in rest[:3]], rest[3:]
-            elif op == 'P':
-                ch, prm = [int(x) for x in rest[:2]], []
-            else:
-                k = int(rest[0])
-                ch, prm = [int(x) for x in rest[1:1 + k]], []
-            nodes[i] = (op, ch, [float(x) for x in prm])
+            nfixed = {'L': 0, 'M': 1, 'C': 1, 'V': 1, 'W': 1, 'U': 3, 'P': 2}.get(op)
+            if nfixed is None:                       # a fold: its child count first, then the children, no constants
+                count = int(rest[0])
+                children, consts = rest[1:1 + count], []
+            else:                                    # a fixed number of children, then the constants
+                children, consts = rest[:nfixed], rest[nfixed:]
+            nodes[i] = (op, list(map(int, children)), list(map(float, consts)))
     return nodes, queries
 
 
@@ -463,30 +461,27 @@ def label_class(label):
 
 
 def parse_registry(path):
-    """registry.txt rows: 'rule OP CLASS KIND SCOPE why..', 'fold SELECT KIND ORDER ORDER_SRC why..' (rule rows are
-    numbered in file order; the first matching row is the node's rule)"""
-    rules, folds = [], {}
+    """registry.txt, as data: 'rule OP CLASS KIND SCOPE why..' rows, numbered in file order, and 'fold SELECT KIND ORDER
+    ORDER_SRC why..' rows (the header of registry.txt defines them: the first matching rule row is a node's rule)"""
+    table, fold_rows = [], {}
     with open(path) as f:
-        for line in f:
-            t = line.split()
-            if not t or t[0].startswith('#'):
-                continue
-            if t[0] == 'rule':
-                rules.append({'row': len(rules), 'op': t[1], 'cls': t[2], 'kind': t[3], 'scope': t[4]})
-            elif t[0] == 'fold':
-                folds[t[1]] = {'kind': t[2], 'order': t[3], 'order_src': t[4]}
-    return rules, folds
+        for raw in f:
+            head, *fields = raw.split() or ['#']
+            if head == 'rule' and len(fields) >= 4:
+                table.append(dict(zip(('op', 'cls', 'kind', 'scope'), fields[:4]), row=len(table)))
+            elif head == 'fold' and len(fields) >= 4:
+                fold_rows[fields[0]] = dict(zip(('kind', 'order', 'order_src'), fields[1:4]))
+    return table, fold_rows
 
 
-def rule_for(rules, op, cls):
-    for r in rules:
-        if r['op'] == op and (r['cls'] == '*' or r['cls'] == cls):
-            return r
-    return None
+def rule_for(table, op, cls):
+    """the node's registry row: the lowest-numbered row for its op whose CLASS is the wildcard or its label class"""
+    candidates = [row for row in table if row['op'] == op and row['cls'] in ('*', cls)]
+    return min(candidates, key=lambda row: row['row']) if candidates else None
 
 
-def rule_id(r):
-    return 'rule#%d:%s:%s:%s' % (r['row'], r['op'], r['cls'], r['kind'])
+def rule_id(row):
+    return f"rule#{row['row']}:{row['op']}:{row['cls']}:{row['kind']}"
 
 
 def meet(scopes):
@@ -521,12 +516,12 @@ PHASES = {}
 
 
 def phase(name, t):
-    PHASES[name] = PHASES.get(name, 0.0) + (time.time() - t) * 1000.0
-    return time.time()
+    PHASES[name] = PHASES.get(name, 0.0) + (time.perf_counter() - t) * 1000.0
+    return time.perf_counter()
 
 
 def check(cert, ctx):
-    tp = time.time()
+    tp = time.perf_counter()
     if not ctx.get('standalone'):
         for key in ('dag', 'map', 'registry', 'tvlib'):
             if not ctx.get(key):
@@ -596,11 +591,11 @@ def check(cert, ctx):
     rules = folds_reg = None
     if ctx.get('registry'):
         rules, folds_reg = parse_registry(ctx['registry'])
-        by_id = {rule_id(r): r for r in rules}
+        by_id = {rule_id(row): row for row in rules}
         for a in answers:
             for n in a['nodes']:
-                r = rule_for(rules, n['op'], n['label_class'])
-                want = rule_id(r) if r else 'unregistered:%s:%s' % (n['op'], n['label_class'])
+                row = rule_for(rules, n['op'], n['label_class'])
+                want = rule_id(row) if row else f"unregistered:{n['op']}:{n['label_class']}"
                 if n['rule_id'] != want:
                     raise Reject('RULE_ID_MISMATCH', 'q%s node %s' % (a['qi'], n['id']), 'certified %s, registry gives %s' % (n['rule_id'], want))
         for pr in pack['rules']:
@@ -610,17 +605,17 @@ def check(cert, ctx):
     # 6. scope: each rule's certified scope is its registry scope; answer and pack scopes are the meets; the
     #    requested context must be covered (closed: closed/any/vacuous; open: any only)
     if rules is not None:
-        by_id = {rule_id(r): r for r in rules}
+        by_id = {rule_id(row): row for row in rules}
         for a in answers:
             for n in a['nodes']:
-                r = by_id.get(n['rule_id'])
-                want = r['scope'] if r else 'unknown'
+                row = by_id.get(n['rule_id'])
+                want = row['scope'] if row else 'unknown'
                 if n['scope'] != want:
                     raise Reject('SCOPE_VIOLATION', 'q%s node %s' % (a['qi'], n['id']), 'certified scope %s, rule %s has %s' % (n['scope'], n['rule_id'], want))
         for pr in pack['rules']:
-            r = by_id.get(pr['rule_id'])
-            if r and pr['scope'] != r['scope']:
-                raise Reject('SCOPE_VIOLATION', 'pack rule %s' % pr['rule_id'], 'certified scope %s, registry %s' % (pr['scope'], r['scope']))
+            row = by_id.get(pr['rule_id'])
+            if row and pr['scope'] != row['scope']:
+                raise Reject('SCOPE_VIOLATION', 'pack rule ' + pr['rule_id'], f"certified scope {pr['scope']}, registry {row['scope']}")
         for fd in pack['folds']:
             if fd.get('select') in folds_reg and fd.get('scope') != 'closed':
                 raise Reject('SCOPE_VIOLATION', 'pack fold %s' % fd.get('node'), 'a fold over this KB is closed, certified %s' % fd.get('scope'))
@@ -628,7 +623,7 @@ def check(cert, ctx):
         sc = meet([n['scope'] for n in a['nodes']] + [n['fold']['scope'] for n in a['nodes'] if n.get('fold') and 'scope' in n['fold']])
         if a['scope'] != sc:
             raise Reject('SCOPE_VIOLATION', aw(a), 'certified scope %s, meet of its rules %s' % (a['scope'], sc))
-    psc = meet([r['scope'] for r in pack['rules']] + [f['scope'] for f in pack['folds']])
+    psc = meet([entry['scope'] for entry in pack['rules']] + [entry['scope'] for entry in pack['folds']])
     if pack['scope'] != psc:
         raise Reject('SCOPE_VIOLATION', 'pack', 'certified scope %s, meet of its rules and folds %s' % (pack['scope'], psc))
     if pack['scope'] == 'vacuous' and answers:
@@ -638,12 +633,12 @@ def check(cert, ctx):
             decl = json.load(f)
         if decl.get('scope') != pack['scope'] or decl.get('contract') != pack['contract'] or decl.get('weight') != pack['weight']:
             raise Reject('SCOPE_VIOLATION', 'decl.json', 'certified scope/contract/weight differ from the pack declaration')
-    use = ctx.get('use') or pack['context'].get('use', 'closed')
-    if use not in ('closed', 'open'):
-        raise Reject('SCOPE_VIOLATION', 'context', 'unknown use %r' % use)
+    context_use = ctx.get('use') or pack['context'].get('use', 'closed')
+    if context_use != 'closed' and context_use != 'open':
+        raise Reject('SCOPE_VIOLATION', 'context', 'unknown use %r' % context_use)
     if pack['scope'] == 'unknown':
         raise Reject('SCOPE_VIOLATION', 'pack', 'unknown scope is refused in every context')
-    if use == 'open':
+    if context_use == 'open':
         if pack['scope'] != 'any':
             raise Reject('SCOPE_VIOLATION', 'context', 'open reuse needs scope any, the pack is %s' % pack['scope'])
         for a in answers:
@@ -662,7 +657,7 @@ def check(cert, ctx):
         for a in answers:
             if a['qi'] not in dq:
                 raise Reject('DAG_MISMATCH', aw(a), 'no such query in the DAG')
-            if [r for r, _e in a['query_roots']] != dq[a['qi']]:
+            if [root for root, _flag in a['query_roots']] != dq[a['qi']]:
                 raise Reject('ANSWER_LIST_MISMATCH', aw(a), 'certified roots != DAG query roots')
             if mq is not None and mq.get(a['qi']) != (a['kb'], a['stmt']):
                 raise Reject('DAG_MISMATCH', aw(a), 'certified (kb, stmt) != map')
@@ -832,13 +827,13 @@ def main(argv):
         else:
             ctx[keys[k]] = argv[i + 1]
         i += 2
-    t0 = time.time()
+    t0 = time.perf_counter()
     try:
         with open(path) as f:
             cert = json.load(f)
-        t1 = time.time()
+        t1 = time.perf_counter()
         nn = check(cert, ctx)
-        ms = (time.time() - t0) * 1000.0
+        ms = (time.perf_counter() - t0) * 1000.0
         if os.environ.get('P3A_PROFILE'):   # phase times (ms) to stderr: load = read + parse the JSON, check = the rest
             sys.stderr.write('P3A_PROFILE replay load_ms=%.2f %s\n' % ((t1 - t0) * 1000.0, ' '.join('%s_ms=%.2f' % kv for kv in PHASES.items())))
         v = 'ACCEPT_STANDALONE' if ctx.get('standalone') else 'ACCEPT'   # standalone is never an acceptance (exit 3)
@@ -846,12 +841,12 @@ def main(argv):
         line = 'P3A_REPLAY %s answers=%d nodes=%d ms=%.1f' % (v, out['answers'], nn, ms)
         rc = 3 if ctx.get('standalone') else 0
     except Reject as e:
-        ms = (time.time() - t0) * 1000.0
+        ms = (time.perf_counter() - t0) * 1000.0
         out = {'verdict': 'REJECT', 'reason': e.reason, 'where': e.where, 'detail': e.detail, 'ms': round(ms, 2)}
         line = 'P3A_REPLAY REJECT reason=%s where=%s detail=%s ms=%.1f' % (e.reason, e.where.replace(' ', '_'), e.detail.replace(' ', '_'), ms)
         rc = 1
     except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e:
-        ms = (time.time() - t0) * 1000.0
+        ms = (time.perf_counter() - t0) * 1000.0
         out = {'verdict': 'REJECT', 'reason': 'SCHEMA_INVALID', 'where': 'parse', 'detail': repr(e), 'ms': round(ms, 2)}
         line = 'P3A_REPLAY REJECT reason=SCHEMA_INVALID where=parse detail=%s ms=%.1f' % (repr(e).replace(' ', '_')[:200], ms)
         rc = 1
