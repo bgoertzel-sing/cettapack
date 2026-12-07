@@ -113,6 +113,15 @@ static int budget_changed(N *x, const char *kb, const char *B, Span *bs, long i0
     nfree(y); }
   if(!any||!differ) return 0;
   snprintf(why,wn,"query_budget_change:%s:%s->%s",kb,*old?old:"?",!qx->kid[1]->list?qx->kid[1]->sym:"?"); return 1; }
+/* sc-fe-v3 Do 1 (P2F result s2): an ADDED query (no equal form in the edit's removed base range) has no base capture of
+   its own: no P2C closed-query check (capqc) and no P2D write capture (capw) for it. Two classes are refused, by cause:
+   query_add_connective:G - the goal is an Or/And/Not. The native kernel builds connectives itself, the chainer only
+     through the compiled connective rules (machine_failure_inversion e19/e20: kernel answers, chainer finds nothing).
+   query_add_ctx_ids:KB  - the base answers carry (ctx ..) ids, which the chainer numbers in run order across queries
+     (raveninduction e19/e20: chainer ctx 2,3, kernel route 0,1). 'ctxids ?' or no line = unknown = refused. */
+static int new_query(N *x, const char *B, Span *bs, long i0, long i1){
+  for(long k=i0;k<i1;k++){ N *y=readf(B,bs[k].a,bs[k].b); int e=neq(x,y); nfree(y); if(e) return 0; } return 1; }
+static const char *qgoal_head(N *x){ N *q=qnode(x); if(!q||q->nk<4) return NULL; N *p=q->kid[3]; return is(p,":")&&p->nk>2?hsym(p->kid[2]):NULL; }
 static int mentions_spec(const char *t, size_t a, size_t b){ /* any specializing-predicate token except the reader specializing-predicate? */
   const char *k="specializing-predicate"; size_t L=strlen(k);
   for(size_t i=a;i+L<=b;i++) if(t[i]=='s'&&!memcmp(t+i,k,L)&&!(i+L<b&&t[i+L]=='?')) return 1; return 0; }
@@ -142,10 +151,14 @@ static int record(const char *prog, const char *rec){
 static int file_sha(const char *p, char out[65]){ size_t n; char *b=slurp(p,&n); if(!b) return -1; sha_str(b,n,out); free(b); return 0; }
 #define MAXFORMS 64   /* larger edits take the full rebuild: compiling many forms alone is no longer fast */
 static int check(const char *rec, const char *prog){
-  double t0=now_ms(); char p[4200], why[600]="ok", line[8400]; int cov=1, nomerge=0, ntv=0; long i0=0,i1=0,nnew=0; size_t S=0,Eb=0,Ee=0; char kbs[512]="";
+  double t0=now_ms(); char p[4200], why[600]="ok", line[8400]; int cov=1, nomerge=0, ntv=0, orfu=1; char orf[16384]="|", tvor[300]=""; int ctx0=0; long i0=0,i1=0,nnew=0; size_t S=0,Eb=0,Ee=0; char kbs[512]="";
 #define NO(...) do{ if(cov){ cov=0; snprintf(why,sizeof why,__VA_ARGS__); } goto out; }while(0)
   snprintf(p,sizeof p,"%s/flags.txt",rec); FILE *f=fopen(p,"r"); if(!f) NO("no_flags");
-  while(fgets(line,sizeof line,f)){ line[strcspn(line,"\n")]=0; if(!strcmp(line,"merge 0")) nomerge=1; if(strncmp(line,"ok ",3)||strcmp(line,"ok 1")){ if(!strncmp(line,"ok ",3)){ fclose(f); NO("base:%s",line+3); } } }
+  while(fgets(line,sizeof line,f)){ line[strcspn(line,"\n")]=0; if(!strcmp(line,"merge 0")) nomerge=1;
+    /* sc-fe-v3 Do 1: 'orfold KB F' (fe_base) = functors feeding an OrFormula fold, whose witnesses the chainer orders
+       by TV; no orfold line (old record) or 'orfold ?' = unknown = every TV edit refused. */
+    if(!strcmp(line,"ctxids 0")) ctx0=1;
+    if(!strncmp(line,"orfold ",7)){ if(!strcmp(line+7,"?")||!strncmp(line+7,"* ",2)) orfu=2; else { if(orfu==1) orfu=0; if(strlen(orf)+strlen(line)<sizeof orf-2){ strcat(orf,line+7); strcat(orf,"|"); } } } if(strncmp(line,"ok ",3)||strcmp(line,"ok 1")){ if(!strncmp(line,"ok ",3)){ fclose(f); NO("base:%s",line+3); } } }
   fclose(f);
   snprintf(p,sizeof p,"%s/deps.txt",rec); f=fopen(p,"r"); if(!f) NO("no_deps");
   /* deps.txt: sha256 size mtime_ns path. Same stat tuple (size, mtime_ns) -> trusted without rehash (the cpx_cache
@@ -177,7 +190,8 @@ static int check(const char *rec, const char *prog){
     if(!is(x,"compileadd")||x->nk<3||!is(x->kid[2],":")||x->kid[2]->nk<3){ nfree(x); continue; } N *g=x->kid[2]; int found=0;
     for(long k=i0;k<i1&&!found;k++){ if(B[bs[k].a]!='!') continue; N *y=readf(B,bs[k].a,bs[k].b);
       if(is(y,"compileadd")&&y->nk>=3&&is(y->kid[2],":")&&y->kid[2]->nk>=3&&neq(y->kid[1],x->kid[1])&&neq(y->kid[2]->kid[1],g->kid[1])){
-        N *h=y->kid[2]; found=1; if(!neq(h->kid[2],g->kid[2])) found=2; else if(!neq(h,g)) ntv++; }
+        N *h=y->kid[2]; found=1; if(!neq(h->kid[2],g->kid[2])) found=2; else if(!neq(h,g)){ ntv++; const char *fh=g->nk>2?hsym(g->kid[2]):NULL;   /* (: NAME TYPE TV): the type's head */ char kf[600]; snprintf(kf,sizeof kf,"|%s %s|",x->kid[1]->list?"-":x->kid[1]->sym,fh?fh:"-");
+          if(!*tvor&&(orfu||!fh||strstr(orf,kf))) snprintf(tvor,sizeof tvor,"%s",orfu?"unknown":(fh?fh:"-")); } }
       nfree(y); }
     if(found!=1){ snprintf(why,sizeof why,"%s:%s",found?"changes_derivation":"adds_derivation",!g->kid[1]->list&&g->kid[1]->sym?g->kid[1]->sym:"-"); cov=0; nfree(x); goto out; }
     nfree(x); }
@@ -191,10 +205,14 @@ static int check(const char *rec, const char *prog){
     if(ed&&kd==2&&budget_changed(x,kb,B,bs,i0,i1,why,sizeof why)){ cov=0; nfree(x); goto out; }   /* existing query: any budget change */
     if(ed&&kd==2){ char kbb[600]; const char *bu=qbudget(x); snprintf(kbb,sizeof kbb,"%s %s",kb,bu?bu:"?");   /* review-1 F9: a new  */
       if(!bu||!sshas(&ms,"!budget",kbb)){ snprintf(why,sizeof why,"query_budget:%s",kbb); cov=0; nfree(x); goto out; } }  /* budget changes the search */
+    if(ed&&kd==2&&new_query(x,B,bs,i0,i1)){ const char *gh=qgoal_head(x);
+      if(gh&&(!strcmp(gh,"Or")||!strcmp(gh,"And")||!strcmp(gh,"Not"))){ snprintf(why,sizeof why,"query_add_connective:%s",gh); cov=0; nfree(x); goto out; }
+      if(!ctx0){ snprintf(why,sizeof why,"query_add_ctx_ids:%s",kb); cov=0; nfree(x); goto out; } }
     for(int u=0;u<h.n;u++) if(!sshas(&ms,kb,h.v[u])){ snprintf(why,sizeof why,"unmapped_functor:%s:%s",kb,h.v[u]); cov=0; nfree(x); goto out; }
     if(!strstr(kbs,kb)&&strlen(kbs)+strlen(kb)+2<sizeof kbs){ if(*kbs) strcat(kbs,","); strcat(kbs,kb); }
     nfree(x); }
   if(ntv&&!nomerge) NO("tv_at_merge");
+  if(*tvor) NO("tv_in_or_fold:%s",tvor);   /* sc-fe-v3 Do 1 (P2F existential_residual e1/e4): witness order follows TV */
   if(i1==i0&&nnew==0) snprintf(why,sizeof why,"comment_only");
 out:
   printf("FE %s reason=%s ms=%.3f base=[%ld,%ld) new=%ld S=%zu Eb=%zu Ee=%zu kbs=%s\n",cov?"covered":"not_covered",why,now_ms()-t0,i0,i1,nnew,S,Eb,Ee,*kbs?kbs:"-");

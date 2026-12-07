@@ -26,6 +26,8 @@ DUPR = '!(compileadd smokesKb (: fxaRule (Implication (Inheritance $x (IntSet sm
 LIBS = {'sci_fxa_speclib': '!(set-specializing-predicate Symmetric)\n',
         'sci_fxa_specdef': '(= (fxa-helper $p) (set-specializing-predicate $p))\n',
         'sci_fxa_plainlib': '(= (fxa-plain) 1)\n'}
+def ED(w, i):   # sc-inc edit script i of workload w, as text
+    import edits, tempfile; f = tempfile.NamedTemporaryFile('r', suffix='.metta', delete=False); edits.apply(w, i, f.name); t = open(f.name).read(); os.unlink(f.name); return t
 def tv(t, name, old, new): return sub1(t, re.search(r'\(: %s\b[^!]*?%s' % (name, re.escape(old)), t).group(0), re.search(r'\(: %s\b[^!]*?%s' % (name, re.escape(old)), t).group(0).replace(old, new))
 CASES = [  # name, base text, edited text, expected verdict
  ('imported_spec', sub1(S, IMP, IMP + '\n!(import! &self sci_fxa_speclib)'), None, 'not_covered'),
@@ -47,7 +49,17 @@ CASES = [  # name, base text, edited text, expected verdict
  ('er_query_budget_300_to_301', E, sub1(E, ERK, ERK.replace('300', '301')), 'not_covered'),   # unused value (refused in v2 too)
  ('er_query_pattern_and_budget', E, sub1(E, ERK, ERK.replace('300', '200').replace('KnownWitnessDisjunction', 'OtherWitnessEstimate')), 'not_covered'),
  ('er_new_query_reused_budget', E, sub1(E, ERO, ERO + '\n!(query 300 existentialExampleKb\n   (: $proof (KnownWitnessDisjunction luna) $tv))'), 'covered'),
- ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'covered'),
+ ('exists_body_functor_fact', E, sub1(E, '(Chases fido luna) (STV 0.03 0.9)', '(Chases fido luna) (STV 0.3 0.9)'), 'not_covered'),   # v3: Chases feeds the
+     # KnownWitness OrFormula fold (tv_in_or_fold); covered in v2, the class of P2F's existential_residual e4
+ # sc-fe-v3 Do 1: P2F result s2, the 6 covered verdicts that did not hold for the kernel route, and controls
+ ('p2f_er_e1_tv_or_witness', E, ED('existential_residual', 1), 'not_covered'),    # tv_in_or_fold:Cat (lunaCat)
+ ('p2f_er_e4_tv_or_witness', E, ED('existential_residual', 4), 'not_covered'),    # tv_in_or_fold:Chases (fidoRarelyChasesMilo)
+ ('p2f_mfi_e19_query_add_or', M, ED('machine_failure_inversion', 19), 'not_covered'),   # query_add_connective:Or
+ ('p2f_mfi_e20_query_add_or', M, ED('machine_failure_inversion', 20), 'not_covered'),
+ ('p2f_raven_e19_query_add_ctx', R, ED('raveninduction', 19), 'not_covered'),    # query_add_ctx_ids
+ ('p2f_raven_e20_query_add_ctx', R, ED('raveninduction', 20), 'not_covered'),
+ ('ctl_er_e2_tv_rule_premise', E, ED('existential_residual', 2), 'covered'),     # Dog: premise of an ExistentialClaim rule, not a witness
+ ('ctl_mfi_query_add_atom', M, M + '\n!(collapse (query 300 machineInverseKb (: $proof (Defective feeder) $tv)))\n', 'covered'),   # atom goal, no ctx ids
 ]
 def fill(c):
     n, b, e, x = c
