@@ -10,7 +10,11 @@ The v2 review asked for two follow-ups. First, tighten the budget rule and gate 
 
 **Regression found on main.** Since PR 33, P2C/P2D are on by default. They add capw/capqc capture lines that the fast path cannot produce, so every fast replay differed from its gate and the w4 first answer timed out. The fast path and its gate now pin CETTAPACK_P2C=0.
 
-Still open: the w4 fast set ran without gates (one w4 gate is a 24-38 min chainer run); a gated sample is reported below. Fast-path support for P2C/P2D is a separate piece of work.
+**Acceptance (section 6).** With the flag off, accept.sh passes 13 of 13 files in each of 3 runs. With the fast path on, every covered edit was re-gated against the plain chainer: 79 of 79 non-w4 and 14 of 14 w4 agree.
+
+**Per-query gate (section 3).** Of 93 covered edits, 17 reach no query and 76 reach every query of their file; none reach only some. So a per-query gate can only skip the gate entirely, for the no-reach edits (8 of 14 on w4, about 31 min each); it saves nothing on the rest, because on w4 all 20 queries reach the same 7 functors (the whole KB). Its precondition, that a no-reach edit leaves the base output unchanged, held on all 17 no-reach edits (9 non-w4, 8 w4).
+
+Still open: fast-path support for P2C/P2D (a separate piece of work), and the push (the deploy key has no write access).
 
 ## Commits (on 04497e2)
 
@@ -80,18 +84,37 @@ median export s after: 54.1; answer rc after: [0]
 b1 drops from a median 849 s to 1.6 s. The median first answer drops from 901 s (15 min) to 65.5 s, and every
 answer has rc 0. The remaining time is export_kb3 (section 4).
 
-### A second regression on main: P2C/P2D replay lines
+A second regression on main (P2C/P2D replay lines) also affected w4; see section 5.
 
-The first w4 run on main 04497e2 timed out at 600 s (rc 124) for the first answer of edit 0, against 4 s in v2. In
-the adversarial run, 3 of 4 covered gates disagreed. Cause: P2C/P2D (merged in PR 33, on by default) make
-gen_lazy/mk_replay emit writer-effect and closed-query capture lines (`capw`, `capqc`), which only a whole-file
-capture produces. The fast path builds its replay from static compileadd cap lines only, so every fast replay
-differed from its gate's replay. Every covered edit would have been revoked, and on w4 the replay had no
-precomputed answers left, so it ran into the timeout.
-Fix: fe_rebuild.py and fe_verify.py pin `CETTAPACK_P2C=0` (`FE_ENV`) for their own gen_lazy and mk_replay calls, so
-the fast replay and its gate's replay are both built the v2 way. The full 1a path (route1a.sh step 3,
-accept.sh, accept_p2d.sh) is untouched and keeps P2C/P2D. With the pin, w4 edit 0 answers in 2.8-7.6 s, and all 4
-covered adversarial gates agree.
+## 3. Per-query gate
+
+The v2 proposal: re-run the plain chainer only on the queries an edit can reach in the base's relevance map, and keep
+the verified base answers for the others. Its precondition is that a query's search stays inside its relevance
+cone, shown against whole-file gate results before switching.
+
+Reach, computed by fe_pq_check.py from the base fesig.txt (functor-level R(q)) and each covered edit's head
+functors:
+- w4, 14 covered edits:
+  - 8 reach **0 of 20 queries**: e0-2, e4 and e9-12. They change meta facts (BenchNoiseForwardRule,
+    BenchNoiseBackRule, BenchPLNAtom) that no query's cone contains.
+  - 4 reach **all 20**: e3 (BenchFact), e16-18 (NoiseForward/NoiseDeadEnd rules).
+  - 2 add a query: e19-20.
+- On w4 a per-query gate would therefore skip the 31 min gate entirely for 8 of 14 edits. It would save nothing on
+  the other 6, because all 20 query cones are the same 7 functors of the one KB and cover every rule.
+- All 93 covered edits (out/pq_reach_fu.txt): 17 reach no query (8 on w4, 9 on w3) and 76 reach every query of
+  their file. None reaches only some queries: on these programs the functor-level cones of all
+  queries in a file coincide.
+
+**Precondition on data.** For each edit that reaches no query, fe_pq_check.py compares the kept whole-file gate
+output (FE_KEEP captures) with the base capture: the output must be unchanged, or a per-query gate would have kept a
+stale answer.
+- Non-w4, 79 covered edits: the 9 no-reach edits (all on w3) are checked, and the precondition holds on all 9.
+- w4, 14 covered edits (out/pq_w4.log): the precondition holds on all 8 no-reach edits (e0-e2, e4, e9-e12).
+- A first run reported one break, existential_residual e16 (delete the dogChasesCat rule). It was a bug in
+  fe_pq_check.py, not in the precondition: head() took `Exists` as the rule's head, but fe_check.c unwraps an Exists
+  conclusion to its body (Cat, Chases). Both of those are in every query's cone. Fixed by using the same unwrapping
+  as fe_check.c's prem_heads. (Pre-fix run kept as out/pq_nonw4_prefix.log.) Now e16 reaches 5/5 queries and is not a no-reach edit. This is the precondition's
+  main risk: the reach computation must use exactly the functor rules the relevance map was built with.
 
 ## 4. Slowest remaining step on the edit path, and its replacement
 
@@ -137,7 +160,7 @@ Medians over 14 edits: export 54.1 s, b1 1.6 s (r2: 849 s), rebuild 62.1 s, firs
 
 Where the time goes now: export_kb3 (python) about 54 s of the about 62 s rebuild (medians) at load 12-14. accept_p2d.sh already does this export in C inside t_cc cc and checks it byte-equal to export_kb3; switching fe_rebuild to it is the next step for the w4 first answer. A per-query gate does not address this cost.
 
-## 3. Regression on main: P2C/P2D lines break the fast path
+## 5. Regression on main: P2C/P2D lines break the fast path
 
 On main 04497e2, P2C/P2D are on by default (PR 33). With them on, gen_lazy/mk_replay emit writer-effect and closed-query capture lines (`capw`, `capqc`), and only a whole-file capture produces those. The fast path builds its replay from the static compileadd caps alone, so it cannot produce them. Two effects showed up. On w4, edit 0's first answer from the fast replay timed out at 600 s (rc 124; that run was discarded and redone after the fix). On the adversarial set, every fast replay differed from its gate, which would revoke every covered edit. The fix: fe_rebuild runs gen_lazy and mk_replay with `CETTAPACK_P2C=0` (`FE_ENV`), and fe_verify's gate mk_replay does the same. That gives the same replay format as at v2's base. After the fix, w4 edit 0 answers in 2.8-7.6 s, and the 4 covered adversarial gates agree. The flag-off router path (route1a without CETTAPACK_FAST_EDIT) and accept_p2d.sh are untouched. Making the fast path produce P2C/P2D lines is separate work and is not done here.
 
@@ -149,32 +172,12 @@ On main 04497e2, P2C/P2D are on by default (PR 33). With them on, gen_lazy/mk_re
 - 6 (flag-off acceptance at HEAD): no production-path file changed (all edits are under bench/sc-fe), so flag off is still main's behaviour.
 - 7: fe_base --memo now seeds memo.pack through fe_rebuild.seed. Checked on existential_residual: 10 entries put, and the b200 rebuild has memo_miss 0. route1a still does not seed FE_MEMO itself; the operator seeds it once with fe_base --memo.
 
-## 3. Per-query gate
+## 6. Acceptance
 
-The v2 proposal: re-run the plain chainer only on the queries an edit can reach in the base's relevance map, and keep
-the verified base answers for the others. Its precondition is that a query's search stays inside its relevance
-cone, shown against whole-file gate results before switching.
+| Check | Data | Result |
+|---|---|---|
+| Flag off (accept.sh, RUNS=3, HEAD of this branch) | out/acc_off.log | 13 of 13 files PASS in each of 3 runs (39/39 replay_vs_plain=PASS, capture_expanded_vs_plain=EQ) |
+| Non-w4 covered edits, whole-file gate vs fast path | out/gate_fu_nonw4.jsonl | 79 of 79 agree |
+| w4 covered edits, whole-file gate vs fast path | out/gate_fu_w4.jsonl | 14 of 14 agree (chain.sh finished 11:19) |
+| Per-query precondition (no-reach edits keep the base output) | out/pq_nonw4.log, out/pq_w4.log | non-w4 9 of 9 held; w4 8 of 8 held (17 of 17 overall) |
 
-Reach, computed by fe_pq_check.py from the base fesig.txt (functor-level R(q)) and each covered edit's head
-functors:
-- w4, 14 covered edits:
-  - 8 reach **0 of 20 queries**: e0-2, e4 and e9-12. They change meta facts (BenchNoiseForwardRule,
-    BenchNoiseBackRule, BenchPLNAtom) that no query's cone contains.
-  - 4 reach **all 20**: e3 (BenchFact), e16-18 (NoiseForward/NoiseDeadEnd rules).
-  - 2 add a query: e19-20.
-- On w4 a per-query gate would therefore skip the 31 min gate entirely for 8 of 14 edits. It would save nothing on
-  the other 6, because all 20 query cones are the same 7 functors of the one KB and cover every rule.
-- All 93 covered edits (out/pq_reach_fu.txt): 17 reach no query (8 on w4, 9 on w3) and 76 reach every query of
-  their file. None reaches only some queries: on these programs the functor-level cones of all
-  queries in a file coincide.
-
-**Precondition on data.** For each edit that reaches no query, fe_pq_check.py compares the kept whole-file gate
-output (FE_KEEP captures) with the base capture: the output must be unchanged, or a per-query gate would have kept a
-stale answer.
-- Non-w4, 79 covered edits: the 9 no-reach edits (all on w3) are checked, and the precondition holds on all 9.
-- w4: holds on every no-reach edit gated so far (w4_PQ_PROGRESS).
-- A first run reported one break, existential_residual e16 (delete the dogChasesCat rule). It was a bug in
-  fe_pq_check.py, not in the precondition: head() took `Exists` as the rule's head, but fe_check.c unwraps an Exists
-  conclusion to its body (Cat, Chases). Both of those are in every query's cone. Fixed by using the same unwrapping
-  as fe_check.c's prem_heads. Now e16 reaches 5/5 queries and is not a no-reach edit. This is the precondition's
-  main risk: the reach computation must use exactly the functor rules the relevance map was built with.
