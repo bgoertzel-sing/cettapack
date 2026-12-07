@@ -353,6 +353,7 @@ def main(argv=None):
                        "backend_schema": "pathmap-candidate-native-rematch-v1"},
             "demand": {"default": "bag", "supported": ["bag", "support"]},
             "certificate": os.path.relpath(os.path.join(a.out_dir, "certificate.metta"), ROOT),
+            "p2h": p2h_decl(c),
         },
     }
     with open(os.path.join(a.out_dir, "manifest.json"), "w") as fh:
@@ -360,6 +361,28 @@ def main(argv=None):
         fh.write("\n")
     print(f"compiled {c['site']}: order={c['order']} meta_expanded_region_hash={manifest['identity']['meta_expanded_region_hash'][:16]}")
     return 0
+
+
+def p2h_decl(c):
+    """P2H (t-2026-12-07-cettapack-sc-p2h-contracts): the pack's contract, validity scope and weight domain.
+    contract bag: the kernel returns generic CeTTa's answer bag with its multiplicities (A.9), order not promised.
+    weight counting: multiplicities come from the space's records (spaces[].multiplicity_source = space_records) and are
+    part of the answer; the support demand is the caller's Bool observation, the image of the counting result under the
+    homomorphism n -> [n > 0] (bag_support after the kernel), not a dedup inside the kernel.
+    scope any: one rule, the compiled conjunctive match (join order fixed by the plan); it is a function of its space
+    argument and is guarded at every instantiation (dependency vector, schema, region hash), so it is valid in any program
+    context that passes the guard. No folds."""
+    return {
+        "decl": "p2h-decl-1",
+        "contract": "bag",
+        "weight": "counting",
+        "observations": {"support": {"weight": "bool", "projection": "counting->Bool homomorphism n -> [n>0] applied by the support demand after the kernel; no dedup inside the kernel"}},
+        "scope": "any",
+        "scope_by": "",
+        "obs": "",
+        "rules": [{"op": "site", "match": c["site"], "kind": "match-join", "n": 1, "scope": "any", "join_order": c["order"]}],
+        "folds": [],
+    }
 
 
 if __name__ == "__main__":
