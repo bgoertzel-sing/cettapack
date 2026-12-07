@@ -94,7 +94,7 @@ O.append('|' + '---|' * 22)
 for r in rows:
     O.append('| %s | v%d | %s %s | %s | %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %d (%s) | %s |' % (r['w'], r['v'], r['form'], r['kind'], r['working'], r['path'], fmt(r['p2e_first']), r['p2g_first'], fmt(r['ratio'], 1) + ('x' if r['ratio'] else ''), r['eq'], r['rebuild'], r['put'], fmt(r['warm_p2e']), fmt(r['warm_put']), fmt(r['put_vs_p2e'], 2), r['put_eq_p2e_replay'], fmt(r['warm_synth']), r['rounds'], r['gates'], r['final'], r['probe'], r['gen_ms'], r['geninc'], r['gid']))
 O.append('\n### Per program (working covered edits only)\n')
-O.append('| program | versions | P2F-served | P2E first median ms | P2G first median ms | median ratio | warm put/P2E median | worst put/P2E | all rounds HIT | first==plain |')
+O.append('| program | versions | P2F-served | P2E first median ms | P2G first median ms | median ratio | warm put/P2E median | worst put/P2E | routing after EQ (rounds measured) | first==plain |')
 O.append('|---|---|---|---|---|---|---|---|---|---|')
 tot = dict(n=0, served=0)
 for w in sorted({r['w'] for r in rows}):
@@ -102,8 +102,10 @@ for w in sorted({r['w'] for r in rows}):
     if not R: O.append('| %s | 0 | - | - | - | - | - | - | - | - |' % w); continue
     tot['n'] += len(R); tot['served'] += sum(1 for r in R if r['path'] == 'P2F')
     rr = [r['ratio'] for r in R if r['ratio']]; pv = [r['put_vs_p2e'] for r in R if r['put_vs_p2e']]
-    allhit = all(r['rounds'].split('/')[0] == r['rounds'].split('/')[1] for r in R)
-    O.append('| %s | %d | %d | %s | %s | %s | %s | %s | %s | %d/%d |' % (w, len(R), sum(1 for r in R if r['path'] == 'P2F'), fmt(med([r['p2e_first'] for r in R])), fmt(med([r['p2g_first'] for r in R])), fmt(med(rr), 1) + 'x' if rr else '-', fmt(med(pv), 2) if pv else '-', fmt(max(pv), 2) if pv else '-', 'yes' if allhit else 'NO', sum(1 for r in R if r['eq'] == 'EQ'), len(R)))
+    ro = [r for r in R if r['final'] == 'routed']; ok = all(r['rounds'].split('/')[0] == r['rounds'].split('/')[1] for r in ro)
+    kc = sum(1 for r in R if 'cost' in r['final']); kn = sum(1 for r in R if 'no native' in r['final']); co = sum(1 for r in R if r['final'] == 'cold_only')
+    allhit = ('cold path only (w4: no warm rounds)' if co == len(R) else '%d routed%s, %d kept by the cost gate, %d no native answer possible' % (len(ro), ' (HIT in every round)' if ok else ' (NOT all rounds HIT)', kc, kn))
+    O.append('| %s | %d | %d | %s | %s | %s | %s | %s | %s | %d/%d |' % (w, len(R), sum(1 for r in R if r['path'] == 'P2F'), fmt(med([r['p2e_first'] for r in R])), fmt(med([r['p2g_first'] for r in R])), fmt(med(rr), 1) + 'x' if rr else '-', fmt(med(pv), 2) if pv else '-', fmt(max(pv), 2) if pv else '-', allhit, sum(1 for r in R if r['eq'] == 'EQ'), len(R)))
 nw = sum(1 for r in rows if r['working'] != 'yes')
 O.append('\nall: %d working covered edits measured (%d P2F-served); %d versions not classified working (listed above with working=NO)' % (tot['n'], tot['served'], nw))
 O.append('\n## Broken-program edits (covered by fe_check, the plain run exits non-zero: the program\'s own test fails). Not speedups on working programs.\n')
