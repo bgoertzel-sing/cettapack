@@ -1,0 +1,42 @@
+chain start 2026-12-07T21:54:39Z head=896285e dirty=0 load=2.37 2.17 2.11
+build pln_kernel4 rc=0
+build t_cc rc=0
+binaries pln_kernel4=755a16e634f5b485 t_cc=edc5ad8553bbc0d8 t_cc_main33f6af8=b3cd45f4945f5597 t_cert=1dd658e3291757eb cetta=40a16c29db2c14b5 tvlib=47cc63d87fafa144
+pilot rc=0 21:56:22
+pilot gate direct_accept=1 badcert_reject=1
+pre-suite load=4.46 3.10 2.46
+suite rep1 rc=0 22:16:05
+suite_x snapshot 723 files
+pre-1a load=3.43 4.00 3.61
+1a rc=0 22:35:19
+acc_x snapshot 220 files
+flagsoff same rc=0 22:36:05 5 SAME
+flagsoff maint rc=0 22:36:59 5 SAME
+p2h fixtures rc=0 22:37:29
+quantum fixtures rc=0 QFIX_VERDICT PASS cases=13 pass=13 checks_disabled=False
+quantum fixtures, checks disabled rc=1 QFIX_VERDICT FAIL cases=13 pass=7 checks_disabled=True
+partial-stream fixture rc=0 22:38:37
+joint_bounds rc=0
+joint rc=0
+contract test rc=0 15 loads
+serve s0_w2_wmtm cold+verify ms=885 P4A_VERIFY s0_w2_wmtm ACCEPT contract=observation:full-closure-interval 
+serve s0_w2_wmtm warm1 SAME_AS_COLD
+serve s0_w2_wmtm warm2 SAME_AS_COLD
+serve p4a_w2_exact cold+verify ms=513 P4A_VERIFY p4a_w2_exact ACCEPT contract=observation:full-closure-tv 
+serve p4a_w2_exact warm1 SAME_AS_COLD
+serve p4a_w2_exact warm2 SAME_AS_COLD
+default (P4A_W2 unset): chainer output SAME as the plain b100 output
+badcert forced: P4A_VERIFY s0_w2_wmtm REJECT contract=observation:full-closure-interval | P3A_EMIT ok answers=14 nodes=202 empty_roots=2 ms=17.1 metric=p4a-iv-1 FORCED_BADCERT q0_s_hi_minus_1ulp | P3A_REPLAY REJECT reason=IV_NOT_CONTAINED where=answer_q0/0 detail=certified_in
+badcert next request: no-accepted-cert lookup=NOREPLAY
+oracle s0_w2_wmtm P4A_ORACLE_CHECK contained=14/14 metric=full-closure interval float64 outward-rounded p4a-iv-1
+oracle p4a_w2_exact P4A_ORACLE_CHECK contained=14/14 metric=bit-exact float64
+P4A_RATIO answers=14 intervals=3
+seeds P4A_SEEDS seeds=36 rejected_with_matching_reason=36 kinds=18 null_accept=2/2
+eps table rc=0
+zero change P4A_ZERO_CHANGE packs=63 cert_answers=131 cert_same=131 roots=226 same_tcert=220 same_k3=220 diff=6 diff_empty_child=6
+recheck old certificates: 4 lines, fails=0
+independence s0_w2_wmtm rc=0
+independence p4a_w2_exact rc=0
+fifo test rc=0 4 lines
+timing rc=0 22:40:54
+CHAIN_DONE

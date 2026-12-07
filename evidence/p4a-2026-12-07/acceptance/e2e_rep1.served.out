@@ -1,0 +1,15 @@
+UNMATCHED evidence_semantics router query 0 (qc evKb (Implication (A $x) (D $x))): no exporter id
+UNMATCHED explicit_exists router query 5 (qc explicitExistsConclusionKb (HasGenerated alice)): no exporter id
+UNMATCHED foldall_merged_outputs router query 1 (qo foldMergedKb (FoldAll (Score $x $n) $n 0 (|-> ($acc $elem) (+ $acc $elem)) -> $result)): no exporter id
+UNMATCHED forward_backward_compose router query 11 (qc composeKb (Goal)): no exporter id
+UNMATCHED forward_backward_compose router query 12 (qc composeKbShort (Goal)): no exporter id
+UNMATCHED implication_premise router query 9 (qraw (contextualFactsKb LOCAL Nil) (LocalFact)): no exporter id
+UNMATCHED logic_config router query 6 (qo predicateLogicOpenOrKb (Or (P $x) (Q $x))): no exporter id
+UNMATCHED negated_facts router query 4 (qc negatedBaseRateKb (P current)): no exporter id
+kernel-exact ids: 91; live-served natively: 55
+  gap P5       exact  12 served  12
+  gap P5+P7    exact   1 served   1
+  gap P7       exact   6 served   4
+  gap P9       exact   8 served   2
+  gap base     exact  64 served  36
+served ids that are not kernel-exact in the suite table: 0 

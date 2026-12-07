@@ -128,7 +128,8 @@ def collapse(ts):
     for t in ts:
         out.append(t)
     return out
-others = {'pln_kernel3.c': os.path.join(ROOT, 'bench/s1/kernel/pln_kernel3.c'), 'tvf3.h': os.path.join(ROOT, 'bench/s1/kernel/tvf3.h'),
+others = {'pln_kernel4.c': os.path.join(ROOT, 'bench/s1/kernel/pln_kernel4.c'), 'p4a_iv.h': os.path.join(ROOT, 'bench/s1/kernel/p4a_iv.h'),   # p4a
+          'pln_kernel3.c': os.path.join(ROOT, 'bench/s1/kernel/pln_kernel3.c'), 'tvf3.h': os.path.join(ROOT, 'bench/s1/kernel/tvf3.h'),
           'tvi3.h': os.path.join(ROOT, 'bench/s1/kernel/tvi3.h'), 'export_kb3.py': os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'),
           'p2h_decl.py': os.path.join(ROOT, 'bench/sc1/contracts/p2h_decl.py'), 'sigcache.py': os.path.join(ROOT, 'bench/sc1/sigcache.py')}
 pln = '/home/openclaw/research-agent/projects/cettapack/scratch/p2c/build/cetta-sc1/src/cettapack_pln.c'

@@ -1,0 +1,7 @@
+variant	run	Cs_export_ms	Tij_kernel_ms	Vs_oracle_ms	Vs_emit_ms	Vs_replay_ms	Di_lookup_ms	verdict
+s0_w2_wmtm	1	470	4	38	42	307	1	P3A_REPLAY ACCEPT
+s0_w2_wmtm	2	439	4	38	43	320	1	P3A_REPLAY ACCEPT
+s0_w2_wmtm	3	478	4	37	42	263	1	P3A_REPLAY ACCEPT
+p4a_w2_exact	1	423	1	38	42	49	1	P3A_REPLAY ACCEPT
+p4a_w2_exact	2	467	1	39	39	48	1	P3A_REPLAY ACCEPT
+p4a_w2_exact	3	475	1	42	42	46	1	P3A_REPLAY ACCEPT

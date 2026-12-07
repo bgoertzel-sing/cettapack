@@ -18,6 +18,12 @@ usage: p3a_emit.py --tcert BIN --registry REG --tvlib TV --out CERT (--entry DIR
                   answers; with --qprefix (acc_NAME: its closedq/openq json and logs) the router's SERVE decisions
   --answers native  certify only queries the router serves natively (pln-qi in --replay); default all
 prints: P3A_EMIT ok answers=N nodes=M empty_roots=E ms=T
+P4A (t-2026-12-07-cettapack-sc-p4a-w2-intervals): --tcert-mode exact runs the witness binary with --exact (pln_kernel4,
+the fixed kernel: no proof propagates); --p4a-kernel BIN --p4a-eps 'EPS_S EPS_C' builds interval answers from
+'BIN DAG MAP --iv EPS_S EPS_C' (metric p4a-iv-1, eps {s, c}); --oracle F / --served-iv F (JSON per query: {"tv": [s, c]},
+{"iv": [sl, sh, cl, ch]} or {"empty": true}) add the oracle and served references; --chainer-info F adds chainer_b100
+(information only). Side conditions follow the propagate semantics (X/R over their non-empty children; an inversion's
+consistency from its constants), which equals P3A's on every node without an empty child.
 """
 import sys, os, json, hashlib, re, subprocess, time
 
@@ -102,8 +108,8 @@ def scope_meet(xs):
     return 'any' if all(x == 'any' for x in xs) else 'unknown'
 
 
-def run_tcert(tcert, dag, mp, every=False):
-    out = subprocess.run([tcert, dag, mp] + (['--all'] if every else []), capture_output=True, text=True)
+def run_tcert(tcert, dag, mp, every=False, mode=None):
+    out = subprocess.run([tcert, dag, mp] + (['--exact'] if mode == 'exact' else ['--all'] if every else []), capture_output=True, text=True)
     if out.returncode != 0: raise SystemExit('t_cert rc=%d %s' % (out.returncode, out.stdout[-300:] + out.stderr[-300:]))
     W, R = {}, {}
     for line in out.stdout.split('\n'):
@@ -155,7 +161,7 @@ def side_of(n, W, i, skip_empty=False):
     s = {}
     if op != 'L': s['children.nonempty'] = [not W[c]['empty'] for c in ch]
     cs = [W[c]['c'] for c in ch]
-    if skip_empty and op in ('X', 'R'): cs = [W[c]['c'] for c in ch if not W[c]['empty']]   # p3b --empty-proofs skip: empty children are no proofs
+    if op in ('X', 'R'): cs = [W[c]['c'] for c in ch if not W[c]['empty']]   # p3b skip / p4a propagate: empty children are no proofs (identical without one)
     if op in ('A', 'B'): s['fold.zero_conf_step'] = [any(x <= 0.0 for x in cs[:j + 1]) for j in range(1, len(ch))]
     if op == 'O': s['fold.zero_conf_step'] = [any(x <= 0.0 for x in cs[:j + 1]) for j in range(len(ch))]
     if op == 'R': s['rev.zero_count_step'] = [all(x <= 0.0 for x in cs[:j + 1]) for j in range(1, len(cs))]
@@ -164,13 +170,18 @@ def side_of(n, W, i, skip_empty=False):
         for j in range(1, len(cs)):
             if cs[j] > b: b, k = cs[j], j
         s['max.choice'] = k
+    elif op == 'X': s['max.choice'] = -1          # p4a: every proof empty, no choice
     if op in ('C', 'W'): s['hneg.a_full'] = p[0] >= 1.0
     if op in ('V', 'W', 'U'):
         if op == 'U': a_s, b_s = W[ch[1]]['s'], W[ch[2]]['s']
         else: a_s, b_s = p[0], p[2]
         deg = b_s <= 0.0 or b_s >= 1.0
         s['inv.b_degenerate'] = deg; s['inv.a_positive'] = a_s > 0.0
-        s['inv.consistent'] = True if (deg or a_s <= 0.0) else (not W[i]['empty'])
+        if op == 'U': s['inv.consistent'] = True if (deg or a_s <= 0.0) else (not W[i]['empty'])
+        else:   # p4a: from the constants (the node may be empty because its premise is), InversionConsistency
+            sab = p[4]
+            if op == 'W': sab = p[4]                  # the implication's strength is the CTV's positive strength
+            s['inv.consistent'] = True if (deg or a_s <= 0.0) else (max(0.0, ((a_s + b_s) - 1.0) / a_s) <= sab and sab <= min(1.0, b_s / a_s))
     if op == 'F':
         s['fold.csum_positive'] = sum(cs) > 0.0
         s['fold.order_free'] = True      # proven at export (P9 refuses a fold whose sums depend on the order)
@@ -250,6 +261,106 @@ def native_queries(replay):
     return set(int(m.group(1)) for m in re.finditer(r'\(pln-qi(?:-eff)? [^\n]*?@q(\d+) ', open(replay, errors='replace').read()))
 
 
+P4A_METRIC = 'full-closure interval float64 outward-rounded p4a-iv-1'
+
+
+def p4a_load_refs(path):
+    return {int(k): v for k, v in json.load(open(path)).items()} if path else {}
+
+
+def p4a_ref(r, src):
+    if r is None: return None
+    if r.get('empty'): return dict(src=src, empty=True)
+    if 'iv' in r: return dict(src=src, iv=[float(x).hex() for x in r['iv']])
+    return dict(src=src, tv=[float(x).hex() for x in r['tv']])
+
+
+def p4a_refs(a, ans, qi):
+    """p4a: the oracle (exact full-closure value) and served references, and the chainer's budgeted value as information"""
+    if a.get('oracle'):
+        o = p4a_ref(p4a_load_refs(a['oracle']).get(qi), 'full-closure oracle (pln_kernel4 --exact, bench/sc1/p4a/p4a_oracle.py)')
+        if o: ans['oracle'] = o
+    if a.get('served_iv'):
+        s = p4a_ref(p4a_load_refs(a['served_iv']).get(qi), 'served output (bench/sc1/p4a/p4a_serve.sh)')
+        if s: ans['served'] = s
+    if a.get('chainer_info'):
+        c = p4a_ref(p4a_load_refs(a['chainer_info']).get(qi), 'chainer at budget 100 (information only, never compared)')
+        if c: ans['chainer_b100'] = c
+
+
+def run_p4a(kernel, dag, mp, eps):
+    out = subprocess.run([kernel, dag, mp, '--iv'] + eps.split(), capture_output=True, text=True)
+    if out.returncode != 0: raise SystemExit('p4a kernel rc=%d %s' % (out.returncode, out.stderr[-300:]))
+    head, ans = None, []
+    for line in out.stdout.split('\n'):
+        t = line.split()
+        if not t: continue
+        if t[0] == 'P4A': head = t
+        elif t[0] == 'A':
+            ans.append(dict(qi=int(t[1]), j=int(t[2]), root=int(t[3]), kind=t[4], k=int(t[5]), tau=t[6], mass=t[7], E_s=t[8], nprune=int(t[9]), nbox=int(t[10]), nodes=[]))
+        elif t[0] == 'R': ans[-1]['iv'] = t[5:9]
+        elif t[0] == 'N': ans[-1]['nodes'].append(dict(id=int(t[1]), op=t[2], kind=t[3], iota=t[4], box=t[5:9], wxs=t[9], wxc=t[10]))
+    return head, ans
+
+
+def emit_p4a(a, t0, nodes, qs, qorder, lab, qmap, info, prules, pfolds, pscope, rec, subdag, W, R):
+    """p4a: an interval certificate (metric p4a-iv-1) from pln_kernel4 --iv; exact nodes carry the kernel's exact witness"""
+    eps = a['p4a_eps']
+    head, ivs = run_p4a(a['p4a_kernel'], a['dag'], a['map'], eps)
+    es, ec = [float.fromhex(x) if x.startswith(('0x', '-0x')) else float(x) for x in eps.split()]
+    man = json.load(open(a['manifest'])) if a.get('manifest') and os.path.exists(a['manifest']) else None
+    sig = dict(static=man['components'], dyn=man['dyn'], sig=man['sig']) if man else dict(static={}, dyn='', sig='')
+    sig['binders'] = [[q, qmap[q][0], qmap[q][1]] for q in sorted(qmap)]
+    sig_hash = H(sig)
+    byq = {}
+    for x in ivs: byq.setdefault(x['qi'], []).append(x)
+    answers, nn, emp = [], 0, 0
+    for qi in qorder:
+        if qi not in qmap: continue
+        roots = R.get(qi, [])
+        flags = [[r['root'], r['empty']] for r in roots]
+        j = 0
+        for r, x in zip(roots, byq.get(qi, [])):
+            if x['root'] != r['root']: raise SystemExit('p4a: root order differs for q%d' % qi)
+            recs = []
+            for nd in x['nodes']:
+                i = nd['id']; base = rec(i)
+                base['p4a_kind'] = nd['kind']; base['iota'] = nd['iota']
+                if nd['kind'] == 'B': base['box'] = nd['box']; base['tv'] = None; base['side'] = {}
+                elif nd['kind'] == 'P': base['tv'] = None; base['side'] = {}; base['empty'] = False
+                elif nd['kind'] == 'E': base['empty'] = True
+                recs.append(base)
+            nn += len(recs)
+            kind = x['kind']
+            ans = dict(qi=qi, kb=qmap[qi][0], stmt=qmap[qi][1], root=r['root'], j=j, empty=(kind == 'E'), query_roots=flags, nodes=recs,
+                       tv=[r['s'].hex(), r['c'].hex()] if kind == 'X' else None, iv=x.get('iv') if kind != 'E' else None,
+                       p4a=dict(kind=kind, k=x['k'], tau=x['tau'], mass=x['mass'], E_s=x['E_s'], C='0x0p+0', rho0=(2.0 ** -48).hex(), nprune=x['nprune'], nbox=x['nbox']),
+                       scope=scope_meet([y['scope'] for y in recs] + [y['fold']['scope'] for y in recs if y.get('fold') and 'scope' in y['fold']]),
+                       pack_sig=sig_hash, native=True, bound=None)
+            p4a_refs(a, ans, qi)
+            ans['self'] = H(ans)
+            answers.append(ans)
+            if kind == 'E': emp += 1
+            else: j += 1
+    ovr = a.get('override')
+    deps = {'kb.dag': sha_file(a['dag']), 'kb.map': sha_file(a['map']), 'registry': sha_file(a['registry']),
+            'override': sha_file(ovr), 'tv_formulas.metta': sha_file(a['tvlib'])}
+    if a.get('decl'): deps['decl.json'] = sha_file(a['decl'])
+    if a.get('manifest'): deps['manifest.json'] = sha_file(a['manifest'])
+    decl = json.load(open(a['decl'])) if a.get('decl') and os.path.exists(a['decl']) else {}
+    pack = dict(name=a.get('name') or 'pack', signature=sig, sig_hash=sig_hash, contract=decl.get('contract', 'observation:full-closure-interval'),
+                weight=decl.get('weight', 'counting'), context=dict(require=decl.get('contract', 'observation:full-closure-interval'), use='closed'),
+                scope=pscope, rules=prules, folds=pfolds, metric=P4A_METRIC, eps=dict(s=es.hex(), c=ec.hex()),
+                p4a=dict(spec='p4a-iv-1', K=32, ladder='tau = 2^-k, k = 1..60, first k whose answer meets the budget; k = 0: no pruning',
+                         semantics='empty-propagate', kernel_head=' '.join(head or [])),
+                residual=dict(replay=sha_file(a['replay']) if a.get('replay') else None, served_out=sha_file(a['served_out']) if a.get('served_out') else None),
+                deps=deps, tvlib_ref='PeTTaChainer tv_formulas.metta sha256 %s' % deps['tv_formulas.metta'], answers_hash=H([x['self'] for x in answers]))
+    cert = dict(cert=CERT_VERSION, pack=pack, answers=answers)
+    cert['self'] = H(cert)
+    with open(a['out'], 'w') as f: f.write(canon(cert) + '\n')
+    return 'P3A_EMIT ok answers=%d nodes=%d empty_roots=%d ms=%.1f metric=p4a-iv-1' % (len(answers), nn, emp, (time.time() - t0) * 1000)
+
+
 def emit(a):
     t0 = time.time()
     if a.get('entry'):
@@ -259,7 +370,7 @@ def emit(a):
     lab, qmap = read_map(a['map'])
     rules, freg = read_registry(a['registry'])
     t1 = time.time()
-    W, R = run_tcert(a['tcert'], a['dag'], a['map'], every=a.get('tcert_all') == '1')   # p3b: --tcert-all 1 = a witness for every node
+    W, R = run_tcert(a['tcert'], a['dag'], a['map'], every=a.get('tcert_all') == '1', mode=a.get('tcert_mode'))   # p3b: --tcert-all 1 = a witness for every node
     t_tcert = (time.time() - t1) * 1000
     # the KB order of facts is needed only for P9 fold members; scanning the program is the emitter's slowest step
     # (0.99 s of 1.07 s on w4, which has no P9 fold), so it is done only for a pack with an F node
@@ -312,6 +423,8 @@ def emit(a):
                 for c in reversed(nodes[i]['ch']): st.append((c, 0))
             else: order.append(i)
         return order
+    if a.get('p4a_kernel'):
+        return emit_p4a(a, t0, nodes, qs, qorder, lab, qmap, info, prules, pfolds, pscope, rec, subdag, W, R)
     cap = capture_values(a.get('capture'), a.get('qprefix'))
     nat = native_queries(a.get('replay'))
     man = json.load(open(a['manifest'])) if a.get('manifest') and os.path.exists(a['manifest']) else None
@@ -349,6 +462,7 @@ def emit(a):
             if a.get('refs') and qi in a['refs'] and not r['empty']:
                 rs = a['refs'][qi]
                 if j < len(rs): ans['chainer'] = dict(src=rs[j][2], tv=[float(rs[j][0]).hex(), float(rs[j][1]).hex()])
+            p4a_refs(a, ans, qi)
             ans['self'] = H(ans)
             answers.append(ans)
             if r['empty']: emp += 1
@@ -361,7 +475,7 @@ def emit(a):
     decl = json.load(open(a['decl'])) if a.get('decl') and os.path.exists(a['decl']) else {}
     pack = dict(name=a.get('name') or os.path.basename(os.path.dirname(a['dag'].rstrip('/'))), signature=sig, sig_hash=sig_hash,
                 contract=decl.get('contract', 'ordered-stream'), weight=decl.get('weight', 'counting'),
-                context=dict(require='ordered-stream', use='closed'), scope=pscope, rules=prules, folds=pfolds,
+                context=dict(require=decl.get('contract', 'ordered-stream') if decl.get('contract', '').startswith('observation:full-closure') else 'ordered-stream', use='closed'), scope=pscope, rules=prules, folds=pfolds,
                 metric='bit-exact float64', eps=0,
                 residual=dict(replay=sha_file(a['replay']) if a.get('replay') else None, served_out=sha_file(a['served_out']) if a.get('served_out') else None),
                 deps=deps, tvlib_ref='PeTTaChainer tv_formulas.metta sha256 %s' % deps['tv_formulas.metta'],

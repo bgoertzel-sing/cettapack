@@ -1,0 +1,7 @@
+RECHECK router mode=propagate accept=52/52
+RECHECK w134+brag mode=propagate accept=10/10
+RECHECK router mode=reject accept=52/52
+RECHECK w134+brag mode=reject accept=10/10
+{'null': [62, 62], 'tv_ulp': [10, 10], 'rule_id': [10, 10], 'side_missing': [10, 10], 'fold_perm': [10, 10], 'sig_hash': [10, 10], 'scope': [10, 10]}
+[]
+RECHECK_DONE

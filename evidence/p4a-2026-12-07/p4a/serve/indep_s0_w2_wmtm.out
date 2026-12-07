@@ -1,0 +1,45 @@
+IMPORTS stdlib-only=True modules=fractions,hashlib,json,math,os,re,struct,sys,time dynamic=[]
+RUNTIME ok=True verdict='P3A_REPLAY ACCEPT answers=14 nodes=202 covered=14 ms=303.1' opened(outside python)=['/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/indep_s0_w2_wmtm/audit_events.json', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/decl.json', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/kb.dag', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/kb.map', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/e3522286ece4856103979410c766902b-a15cc6f01a3ead31/manifest.json', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/ev/serve/p4a/s0_w2_wmtm.cert.json', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/img/examples/s0_w2_wmtm.decl', '/home/openclaw/research-agent/projects/cettapack/scratch/p4a/img/tv_formulas.metta', '/home/openclaw/research-agent/projects/cettapack/wt/p4a/bench/sc1/cert/p3a_replay.py', '/home/openclaw/research-agent/projects/cettapack/wt/p4a/bench/sc1/contracts/registry.txt'] forbidden=[] foreign_modules=[]
+COPY pln_kernel4.c                          replayer_tokens=14025 other_tokens=6831 shared_8shingles=10 (jaccard 0.00060; metta=8 python=0 format=0 other=2) shared_lines=0
+   other shingle: ( sh , sl ) , mws )
+   other shingle: sh , sl ) , mws ) )
+COPY p4a_iv.h                               replayer_tokens=14025 other_tokens=1719 shared_8shingles=1 (jaccard 0.00008; metta=0 python=0 format=1 other=0) shared_lines=0
+COPY pln_kernel3.c                          replayer_tokens=14025 other_tokens=2324 shared_8shingles=0 (jaccard 0.00000; metta=0 python=0 format=0 other=0) shared_lines=0
+COPY tvf3.h                                 replayer_tokens=14025 other_tokens=1556 shared_8shingles=45 (jaccard 0.00347; metta=41 python=0 format=0 other=4) shared_lines=0
+   other shingle: ( bsa - bsn ) * ( bsa
+   other shingle: - bsn ) * ( bsa - bsn
+   other shingle: bsa - bsn ) * ( bsa -
+   other shingle: bsn ) * ( bsa - bsn )
+COPY tvi3.h                                 replayer_tokens=14025 other_tokens=3233 shared_8shingles=0 (jaccard 0.00000; metta=0 python=0 format=0 other=0) shared_lines=0
+COPY export_kb3.py                          replayer_tokens=14025 other_tokens=17605 shared_8shingles=117 (jaccard 0.00443; metta=85 python=19 format=4 other=9) shared_lines=1
+   other shingle: ( bsa - bsn ) * ( bsa
+   other shingle: , r [ 2 ] ) ) ,
+   other shingle: - bsn ) * ( bsa - bsn
+   other shingle: 0 ] , x [ 1 ] )
+   other shingle: [ 0 ] , x [ 1 ]
+   other shingle: ] , r [ 2 ] ) )
+   other shingle: ] , x [ 1 ] ) )
+   other shingle: bsa - bsn ) * ( bsa -
+   other shingle: bsn ) * ( bsa - bsn )
+   shared line: from fractions import Fraction
+COPY p2h_decl.py                            replayer_tokens=14025 other_tokens=3373 shared_8shingles=49 (jaccard 0.00339; metta=9 python=24 format=9 other=7) shared_lines=0
+   other shingle: ( STR ) . lower ( ) .
+   other shingle: ) . lower ( ) . startswith (
+   other shingle: . lower ( ) . startswith ( STR
+   other shingle: . lstrip ( STR ) . lower (
+   other shingle: STR ) . lower ( ) . startswith
+   other shingle: lower ( ) . startswith ( STR )
+   other shingle: lstrip ( STR ) . lower ( )
+COPY sigcache.py                            replayer_tokens=14025 other_tokens=1780 shared_8shingles=11 (jaccard 0.00084; metta=4 python=5 format=2 other=0) shared_lines=0
+COPY cettapack_pln.c (in-process kernel)    replayer_tokens=14025 other_tokens=2790 shared_8shingles=0 (jaccard 0.00000; metta=0 python=0 format=0 other=0) shared_lines=0
+COPY cettapack_tvf3.h (in-process kernel)   replayer_tokens=14025 other_tokens=1556 shared_8shingles=45 (jaccard 0.00347; metta=41 python=0 format=0 other=4) shared_lines=0
+   other shingle: ( bsa - bsn ) * ( bsa
+   other shingle: - bsn ) * ( bsa - bsn
+   other shingle: bsa - bsn ) * ( bsa -
+   other shingle: bsn ) * ( bsa - bsn )
+COPY cpx_exp.c                              replayer_tokens=14025 other_tokens=41675 shared_8shingles=49 (jaccard 0.00109; metta=45 python=0 format=0 other=4) shared_lines=0
+   other shingle: ( bsa - bsn ) * ( bsa
+   other shingle: - bsn ) * ( bsa - bsn
+   other shingle: bsa - bsn ) * ( bsa -
+   other shingle: bsn ) * ( bsa - bsn )
+COPY cpx_cache.c                            replayer_tokens=14025 other_tokens=11019 shared_8shingles=0 (jaccard 0.00000; metta=0 python=0 format=0 other=0) shared_lines=0

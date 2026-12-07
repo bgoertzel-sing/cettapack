@@ -1,0 +1,9 @@
+SP_ARM d1 answers_vs_plain=EQ markers=1 fellback
+SP_ARM d2 answers_vs_plain=EQ markers=1 (partial 1 2)
+SP_ARM hd1 answers_vs_plain=EQ markers=1 fellback
+SP_ARM hd2 answers_vs_plain=EQ markers=1 (partial 1 2)
+SP_ARM hnone answers_vs_plain=DIFF markers=-
+SP_ARM none answers_vs_plain=DIFF markers=-
+SP_ARM old answers_vs_plain=DIFF markers=-
+SP_ARM plain answers_vs_plain=EQ markers=-
+SP_VERDICT PASS: partial-prefix arms ['d2', 'hd2'] == plain: True; full-fallback arms ['d1', 'hd1'] == plain: True; other arms differing from plain: ['hnone', 'none', 'old']
