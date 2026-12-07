@@ -1,0 +1,17 @@
+W4B arm=0 us=3363842 MISS 0212859d3efd061a45548cfccc03a479-1697058aaf86ea18 sig_ms=283.79 export_ms=3047.80 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c0/0212859d3efd061a45548cfcc
+W4B arm=1 us=2901704 MISS 0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 sig_ms=100.35 export_ms=2768.83 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c1/0f5ceeca906fdbe1d5d927706
+W4V us=24554 P2H_VERIFY OK entry=0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 contract=ordered-stream weight=counting scope=closed folds=0 rules=3
+W4B arm=0 us=2842899 MISS 0212859d3efd061a45548cfccc03a479-1697058aaf86ea18 sig_ms=89.51 export_ms=2722.94 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c0/0212859d3efd061a45548cfccc
+W4B arm=1 us=2881094 MISS 0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 sig_ms=85.30 export_ms=2754.31 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c1/0f5ceeca906fdbe1d5d9277062
+W4V us=23188 P2H_VERIFY OK entry=0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 contract=ordered-stream weight=counting scope=closed folds=0 rules=3
+W4B arm=0 us=2858458 MISS 0212859d3efd061a45548cfccc03a479-1697058aaf86ea18 sig_ms=88.17 export_ms=2739.80 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c0/0212859d3efd061a45548cfccc
+W4B arm=1 us=2965520 MISS 0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 sig_ms=84.64 export_ms=2850.06 /home/openclaw/research-agent/projects/cettapack/scratch/p2h/w4/c1/0f5ceeca906fdbe1d5d9277062
+W4V us=23372 P2H_VERIFY OK entry=0f5ceeca906fdbe1d5d92770622feb6f-1697058aaf86ea18 contract=ordered-stream weight=counting scope=closed folds=0 rules=3
+total 252
+drwx------+ 2 openclaw openclaw   4096 Dec  7 10:26 .
+drwx------+ 3 openclaw openclaw   4096 Dec  7 10:26 ..
+-rw-rw-r--+ 1 openclaw openclaw    488 Dec  7 10:26 decl.json
+-rw-rw-r--+ 1 openclaw openclaw      0 Dec  7 10:26 export.err
+-rw-rw-r--+ 1 openclaw openclaw  70949 Dec  7 10:26 kb.dag
+-rw-rw-r--+ 1 openclaw openclaw 164196 Dec  7 10:26 kb.map
+-rw-rw-r--+ 1 openclaw openclaw   1113 Dec  7 10:26 manifest.json

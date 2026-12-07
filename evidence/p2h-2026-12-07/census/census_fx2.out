@@ -1,0 +1,3 @@
+CENSUS_FAIL tcc /home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/mcc/5d28cbdc6f4ae6ba9893875cc4d3d638-9cfa38887f8bb4ae Q 0 lists an answer node twice (counting pack)
+CENSUS_FAIL tcc /home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/mcc/f64d68952420453e5cf46c956cf658e2-9cfa38887f8bb4ae Q 0 lists an answer node twice (counting pack)
+CENSUS packs=10 pass=8 fail=2 (contract=bag=1 contract=observation:final-stv=2 contract=ordered-stream=5 contract=set=2 pln-sigcache=2 pln-tcc=8 scope=closed=10 weight=bool=1 weight=counting=9 with_folds=2 with_trace_fitted_fold=1) dropped_entries=0 -> NOT 100%

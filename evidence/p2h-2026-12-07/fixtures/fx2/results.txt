@@ -1,0 +1,25 @@
+# p2h fixtures 2026-12-07T17:08:06Z head=2e04e99 tcc=ffc98c4cb9420d24 cetta=40a16c29db2c14b5
+C1a router cold, fx_neg_O (contract observation:final-stv), context ordered-stream: refused at load, chainer, printed == plain, gate PASS: PASS
+C0 control fx_neg_D (no override, ordered-stream): accepted at load (p2h_load=OK): PASS
+closedq decisions: 1 SERVE, 1 of them by the O contract; replay vs plain bytes: DIFF; final-stv observation: EQ
+C2 O context, same entry: lookup --require observation:final-stv = HIT (OK), --require ordered-stream = REFUSED (contract:observation:final-stv<ordered-stream): PASS; O-served output's final-stv == plain's, ordered-stream consumer's bytes == plain: PASS; replay verified under O: VERIFIED
+C1b router warm (entry holds the verified O replay): refused again at load, chainer, gate PASS: PASS
+CONTRACT_TEST 2/2: refused where ordered-stream is required (C1a, C1b) and accepted where observation:final-stv is declared and required (C2): PASS
+fx_dir_bag_counting: CLOSEDQ 0 rq=0 directKb@q0 (Grandfather a c) FALLBACK p2h contract bag: multisets differ (kernel 9, chainer 1)
+  fx_dir_bag_counting capture line of query 0 (N K): (capqc 0 3 3 
+  fx_dir_bag_counting decl verify: P2H_VERIFY OK entry=5d28cbdc6f4ae6ba9893875cc4d3d638-9cfa38887f8bb4ae contract=bag weight=counting scope=closed folds=0 
+fx_dir_set_counting: CLOSEDQ 0 rq=0 directKb@q0 (Grandfather a c) FALLBACK MERGE_REFUSED dedup on a counting-domain pack (a+a != a)
+  fx_dir_set_counting capture line of query 0 (N K): (capqc 0 3 3 
+  fx_dir_set_counting decl verify: P2H_VERIFY OK entry=f64d68952420453e5cf46c956cf658e2-9cfa38887f8bb4ae contract=set weight=counting scope=closed folds=0 
+fx_dir_set_bool: CLOSEDQ 0 rq=0 directKb@q0 (Grandfather a c) SERVE p2h contract set: same support (dedup legal: weight bool)
+  fx_dir_set_bool capture line of query 0 (N K): (capqc 0 3 3 
+  fx_dir_set_bool decl verify: P2H_VERIFY OK entry=f350bfb18ee6d702058367ae12329c6e-9cfa38887f8bb4ae contract=set weight=bool scope=closed folds=0 rule
+M1 counting pack, contract bag, seeded duplicate: multiplicities kept (multiset compare 2 vs 1 -> FALLBACK), replay output == plain: PASS
+M2 counting pack, contract set: dedup pass refused (MERGE_REFUSED), query on the chainer, replay output == plain: PASS
+M3 control, bool pack, contract set: dedup allowed (SERVE); replay prints the duplicate (lines naming (Grandfather a c): replay 10, plain 2); as a set of lines equal to plain: PASS
+MERGE_TEST 1/1 (counting keeps multiplicities, dedup refused): PASS; control (bool dedup allowed): PASS
+S base_rate_cache: use open -> REFUSED (scope:closed:fold:p9-fold#2:p9-fitted:trace-fitted); use closed -> HIT: PASS
+S test: use open -> REFUSED (scope:closed:fold:ground_fold#0:export-pool:export); use closed -> HIT: PASS
+S direct: use open -> REFUSED (scope:closed:rule:L:*:fact); use closed -> HIT: PASS
+SCOPE_FIXTURE 3/3 (closed-program packs refused in an open context, accepted in their closed program)
+FIXTURES_DONE

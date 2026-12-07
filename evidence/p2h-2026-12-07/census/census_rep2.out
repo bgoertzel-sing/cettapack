@@ -1,0 +1,1 @@
+CENSUS packs=198 pass=198 fail=0 (contract=ordered-stream=194 m1=4 pln-sigcache=97 pln-tcc=97 scope=any=4 scope=closed=190 weight=counting=194 with_folds=38 with_trace_fitted_fold=20) dropped_entries=0 -> 100% carry contract, scope and weight domain

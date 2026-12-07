@@ -1,0 +1,11 @@
+kind	entry	status	contract	weight	scope	rules	folds	problems
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/mcc/f350bfb18ee6d702058367ae12329c6e-9cfa38887f8bb4ae	OK	set	bool	closed	5	0	
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/mcc/5d28cbdc6f4ae6ba9893875cc4d3d638-9cfa38887f8bb4ae	FAIL	bag	counting	closed	5	0	Q 0 lists an answer node twice (counting pack)
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/mcc/f64d68952420453e5cf46c956cf658e2-9cfa38887f8bb4ae	FAIL	set	counting	closed	5	0	Q 0 lists an answer node twice (counting pack)
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/router1/ccache/b6bddc5e616d5510cf5f8ae4f65df986-87477c41366cee7e	OK	observation:final-stv	counting	closed	1	0	
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/router1/ccache/35282c48687e6011be1adb880eb5c7ac-87477c41366cee7e	OK	ordered-stream	counting	closed	1	0	
+sigcache	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/router1/cache/995f6e21db05fb2e104025f5a709b03e-87477c41366cee7e	OK	observation:final-stv	counting	closed	1	0	
+sigcache	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/router1/cache/0d2b99dc76b3adeabe25f3ae5cd59495-87477c41366cee7e	OK	ordered-stream	counting	closed	1	0	
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/scc/6c294aee4f84d209b5a08ab9f2b26401-4f93fa4c58a26f2e	OK	ordered-stream	counting	closed	6	4	
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/scc/03c35f76b1b668c92910424a71465f51-c94cb6d572902ce9	OK	ordered-stream	counting	closed	5	6	
+tcc	/home/openclaw/research-agent/projects/cettapack/scratch/p2h/fx2/scc/49523502d24b7df5f8ba68292dd60631-5a1177bc6806f782	OK	ordered-stream	counting	closed	5	0	

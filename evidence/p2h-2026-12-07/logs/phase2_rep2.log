@@ -1,0 +1,7 @@
+phase2 start 2026-12-07T17:25:55Z head=0ac4a39 load=3.05 3.07 3.14
+overhead rc=0 17:26:18
+w4 rc=0 17:26:36
+lineage rc=0 17:26:50
+census rc=0 CENSUS packs=198 pass=198 fail=0 (contract=ordered-stream=194 m1=4 pln-sigcache=97 pln-tcc=97 scope=any=4 scope=closed=190 weight=counting=194 with_folds=38 with_trace_fitted_fold=20) dropped_entries=0 -> 100% carry contract, scope and weight domain
+census fixtures rc=1 CENSUS packs=10 pass=8 fail=2 (contract=bag=1 contract=observation:final-stv=2 contract=ordered-stream=5 contract=set=2 pln-sigcache=2 pln-tcc=8 scope=closed=10 weight=bool=1 weight=counting=9 with_folds=2 with_trace_fitted_fold=1) dropped_entries=0 -> NOT 100%
+PHASE2_DONE

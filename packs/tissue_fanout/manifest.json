@@ -123,6 +123,34 @@
         "support"
       ]
     },
-    "certificate": "packs/tissue_fanout/certificate.metta"
+    "certificate": "packs/tissue_fanout/certificate.metta",
+    "p2h": {
+      "decl": "p2h-decl-1",
+      "contract": "bag",
+      "weight": "counting",
+      "observations": {
+        "support": {
+          "weight": "bool",
+          "projection": "counting->Bool homomorphism n -> [n>0] applied by the support demand after the kernel; no dedup inside the kernel"
+        }
+      },
+      "scope": "any",
+      "scope_by": "",
+      "obs": "",
+      "rules": [
+        {
+          "op": "site",
+          "match": "cpk-site-tissue_fanout",
+          "kind": "match-join",
+          "n": 1,
+          "scope": "any",
+          "join_order": [
+            0,
+            1
+          ]
+        }
+      ],
+      "folds": []
+    }
   }
 }

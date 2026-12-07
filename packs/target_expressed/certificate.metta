@@ -28,7 +28,7 @@
      (he-comparison "PASS A.9-16 kernel vs HE 0.2.10  same_bag=37/37 answers=355 kb=build/kb-small.metta")
      (kb-sha256 "8097f2f4ad2990cdf096cdcf428cf719397f4695536b6f51416fe9e3d5439f5c")
      (kb-generator "bench/gen_kb.py --seed 20261106")
-     (manifest-sha256 "37ac660cc040a7f99e0c3bd8f03afd394c04dc499da63945fc95f4234acdee04")
+     (manifest-sha256 "654be5f1f7d07b97a41a82cb3286fb5a285564f11ba0accbf549e26717e07d21")
      (cettapack-commit "29287d35ba2b2831d6a59ddc939b1387b4b11d21")
      (cetta-commit "a9b3a81186529fd99649e437809bdb6f58fce2fd"))
   :open-obligations

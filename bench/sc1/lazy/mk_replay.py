@@ -45,6 +45,31 @@ P2C = os.environ.get('CETTAPACK_P2C', '1') != '0'
 # (capw-end RQ). Not program output. CETTAPACK_P2D=0 restores main 1a50f24's behaviour.
 P2D = P2C and os.environ.get('CETTAPACK_P2D', '1') != '0'
 CAPW = {}; CAPWEND = {}
+# p2h (t-2026-12-07-cettapack-sc-p2h-contracts): the pack's declaration (decl.json of its cache entry; the router passes
+# P2H_DECL with the checks on; unset: nothing below changes). The declared contract says how a native answer list may be
+# compared with the chainer's before the query is served natively: ordered-stream (default) as a sequence (as before);
+# bag as a multiset (multiplicity-preserving: legal in counting and Bool); set after a dedup pass, which
+# contracts/p2h_decl.py refuses unless the weight domain is Bool (MERGE_REFUSED, the query stays on the chainer);
+# observation:final-stv statements and TVs in order, proof terms not compared.
+P2H = None
+if os.environ.get('P2H_DECL'):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'contracts')); import p2h_decl
+    P2H = p2h_decl.load_decl()
+def p2h_relax(ks, cs, sts=None, tvs=None):
+    # (decision, why) for answer lists that are not equal as sequences, or None (the default rule decides)
+    if not P2H: return None
+    c, w = P2H.get('contract'), P2H.get('weight')
+    if c == 'bag':
+        if p2h_decl.bag_equal(ks, cs): return 'SERVE', 'p2h contract bag: same multiset (multiplicities kept)'
+        return 'FALLBACK', 'p2h contract bag: multisets differ (kernel %d, chainer %d)' % (len(ks), len(cs))
+    if c == 'set':
+        try:
+            if p2h_decl.set_equal(w, ks, cs): return 'SERVE', 'p2h contract set: same support (dedup legal: weight %s)' % w
+            return 'FALLBACK', 'p2h contract set: supports differ'
+        except p2h_decl.MergeRefused as e: return 'FALLBACK', 'MERGE_REFUSED %s' % e
+    if c == 'observation:final-stv' and sts is not None and len(ks) == len(cs) and sts[0] == sts[1] and tvs[0] == tvs[1]:
+        return 'SERVE', 'p2h observation final-stv: statements and TVs equal (proof terms not observed)'
+    return None
 for l in open(capout):
     l = l.rstrip('\n')
     if P2D and l.startswith('(capw '): e = elems(l); CAPW.setdefault(int(e[1]), []).append(tuple(e[2:6])); continue
@@ -134,6 +159,8 @@ def openq_decide(q, lines):
     if not ks: return 'FALLBACK', 'no kernel answer', 0, len(cs)
     if len(ks) > 64: return 'FALLBACK', 'more than 64 kernel answers', len(ks), len(cs)
     if ks == cs: return 'SERVE', 'bound atoms equal in order', len(ks), len(cs)
+    r_ = p2h_relax(ks, cs)
+    if r_: return r_[0], r_[1], len(ks), len(cs)
     if sorted(ks) == sorted(cs): return 'FALLBACK', 'same bound atoms, different order', len(ks), len(cs)
     return 'FALLBACK', 'bound atoms differ (kernel %d, chainer %d, common %d)' % (len(ks), len(cs), len(set(ks) & set(cs))), len(ks), len(cs)
 if P2C and os.path.exists(pref + '.openq.json'):
@@ -171,6 +198,11 @@ def closedq_decide(q, lines):
     # from $V0, so compare answers element by element with per-element numbering (canon), as the expanded capture does
     ne = [canon(a) for a in elems(nat)]; ce = [canon(a) for a in elems(ch)] if ch.startswith('(') else []
     if ne == ce: return 'SERVE', 'native answers equal the chainer answers (variables renumbered per answer)'
+    if P2H:
+        st_ = lambda a: elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a
+        tv_ = lambda a: elems(a)[3] if a.startswith('(') and len(elems(a)) == 4 else a
+        r_ = p2h_relax(ne, ce, ([st_(a) for a in ne], [st_(a) for a in ce]), ([tv_(a) for a in ne], [tv_(a) for a in ce]))
+        if r_: return r_
     if sorted(ne) == sorted(ce): return 'FALLBACK', 'same answers, different order'
     nst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ne]
     cst = [elems(a)[2] if a.startswith('(') and len(elems(a)) == 4 else a for a in ce]
