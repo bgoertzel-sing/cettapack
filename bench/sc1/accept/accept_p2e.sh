@@ -4,7 +4,8 @@
 #   item 2  a cost gate from several paired samples with hysteresis and a no-regression exit (p2e_cost.py),
 #   CPU accounting of the cold path (foreground and background, /usr/bin/time user+sys).
 # usage: accept_p2e.sh OUTDIR NAME...   env: RUNS (3), IMG, TCC, TMO (1200 s per run), P2E_COLD_VERIFY (bg|par),
-#        P2E_FORCE_MISMATCH (names, test only), P2E_VERIFY_DELAY_S (test only), P2E_COST_NMIN/NMAX, P2D_MEMO
+#        P2E_FORCE_MISMATCH (names, test only), P2E_VERIFY_DELAY_S (test only), P2E_COST_NMIN/NMAX, P2D_MEMO,
+#        P2E_COLD_ONLY (1: cold path only, no probation or rounds; for the cold tables)
 # Cold path on a key MISS:
 #   bg  (default): the plain program starts at the miss under nice 19 as the background verification. The foreground runs
 #       key + export (t_cc cc), proof_proto2, gen_lazy, the capture program, mk_replay and the structural checks
@@ -15,6 +16,11 @@
 #       replay is deleted, the cache entry is moved aside (key dropped), a KEEP marker holds this program version on the
 #       chainer, and VERIFY_MISMATCH is logged loudly (log.txt and stderr). If a structural check fails, the foreground
 #       waits for the plain run and prints its output (KEEP, no put), as P2D did.
+#   next (opt-in, item 4): no plain run on the miss. The program's next request finds the key without a replay sha
+#       (NOREPLAY), so it runs on the chainer, as it would while bg verification is pending; that chainer run is the
+#       verification (its output is compared with the printed cold output, then put or drop as in bg). A miss then costs
+#       one chainer run of CPU in total; the price is that the second request is never served by the replay. If a
+#       structural check fails, the foreground runs the plain program itself (a second run) and prints its output.
 #   par (P2D's default, kept for the P2D-vs-P2E comparison): the plain run is concurrent at normal priority and the
 #       answer waits for it; put after the cold gate.
 # Cost gate (after the verification finished EQ): probation pairs (plain, then replay + key check, order alternating), each
@@ -40,6 +46,14 @@ crun() { # crun TAG FILE -> rc ms into $OUT/o/TAG.{out,err}
 fgt() { $TM -f '%U %S' -a -o $FGC "$@"; }   # foreground cold step with its CPU (user+sys) appended to $FGC
 cpums() { [ -s "$1" ] && awk '/^[0-9.]+ [0-9.]+$/ {t+=$1+$2} END {printf "%d", t*1000}' $1 || echo 0; }
 loud() { echo "$*" | tee -a $OUT/log.txt; echo "!!! $*" >&2; }
+vcommit() { # background (bg) or next-request (next) verification of $n: printed cold output vs the plain run, then put or drop
+  set -- $(cat $OUT/o/$n.coldplain.rcms); v=$(python3 $H/p2e_verify.py $n $OUT/o/$n.cold.out $(cat $OUT/o/$n.caprc) $OUT/o/$n.coldplain.out $1); vrc=$?
+  if [ $vrc = 0 ]; then echo EQ > $VST/$n; $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta > $OUT/o/$n.put.out; echo "$v put=$(cut -c1-3 $OUT/o/$n.put.out)" >> $OUT/o/$n.vlog
+  else echo MISMATCH > $VST/$n; mkdir -p $KEEP; touch $KEEP/$n
+    k=$(cat $OUT/o/$n.key); [ -d $CCACHE/$k ] && mv $CCACHE/$k $CCACHE/$k.dropped-$(date +%s)
+    for a in replay route skel load; do [ -f $X/acc_$n.$a.metta ] && mv $X/acc_$n.$a.metta $OUT/o/$n.dropped.$a.metta; done
+    echo "$v DROPPED replay+key KEEP until next version" >> $OUT/o/$n.vlog; echo "!!! VERIFY_MISMATCH $n: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer" >&2
+  fi; }
 inlist() { for x in $2; do [ "$x" = "$1" ] && return 0; done; return 1; }
 CO=$(grep -v '^#' $ROOT/bench/s2/inproc/chainer_only.txt)
 echo "# accept_p2e.sh $(date -u +%FT%TZ) host=$(hostname) nproc=$(nproc) load=$(cut -d' ' -f1-3 /proc/loadavg) RUNS=$RUNS verify=$VERIFY nmin=${P2E_COST_NMIN:-3} nmax=${P2E_COST_NMAX:-9} cetta=$(sha256sum $KERN | cut -c1-16) tcc=$(sha256sum $TCC | cut -c1-16) head=$(git -C $ROOT rev-parse --short HEAD) dirty=$(git -C $ROOT status --porcelain | grep -v '^??' | wc -l)" | tee -a $OUT/log.txt
@@ -50,21 +64,14 @@ for n in "$@"; do
   s0=$(now); echo PENDING > $VST/$n
   NICE=""; [ $VERIFY = bg ] && NICE="nice -n 19"
   # the plain run (bg: background verification at low priority; par: P2D's concurrent check)
-  ( [ $VERIFY = bg ] && [ -n "${P2E_VERIFY_DELAY_S:-}" ] && sleep $P2E_VERIFY_DELAY_S
+  PP=""; [ $VERIFY = next ] || { ( [ $VERIFY = bg ] && [ -n "${P2E_VERIFY_DELAY_S:-}" ] && sleep $P2E_VERIFY_DELAY_S
     s=$(now); (cd $IMG && CETTA_PETTA_SEARCH_MACHINE=1 $TM -f '%U %S' -o $BGC $NICE timeout $TMO ./cetta --lang petta --profile extended --space-engine native $X/$n.metta > $OUT/o/$n.coldplain.out 2> $OUT/o/$n.coldplain.err); prc=$?
     echo "$prc $(ms $s)" > $OUT/o/$n.coldplain.rcms.t; mv $OUT/o/$n.coldplain.rcms.t $OUT/o/$n.coldplain.rcms
     [ $VERIFY = bg ] || exit 0
     while [ ! -f $OUT/o/$n.fgdone ]; do sleep 0.02; done
-    if [ "$(cat $OUT/o/$n.fgdone)" = OK ]; then
-      set -- $(cat $OUT/o/$n.coldplain.rcms); v=$(python3 $H/p2e_verify.py $n $OUT/o/$n.cold.out $(cat $OUT/o/$n.caprc) $OUT/o/$n.coldplain.out $1); vrc=$?
-      if [ $vrc = 0 ]; then echo EQ > $VST/$n; $TCC put $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta > $OUT/o/$n.put.out; echo "$v put=$(cut -c1-3 $OUT/o/$n.put.out)" >> $OUT/o/$n.vlog
-      else echo MISMATCH > $VST/$n; mkdir -p $KEEP; touch $KEEP/$n
-        k=$(cat $OUT/o/$n.key); [ -d $CCACHE/$k ] && mv $CCACHE/$k $CCACHE/$k.dropped-$(date +%s)
-        for a in replay route skel load; do [ -f $X/acc_$n.$a.metta ] && mv $X/acc_$n.$a.metta $OUT/o/$n.dropped.$a.metta; done
-        echo "$v DROPPED replay+key KEEP until next version" >> $OUT/o/$n.vlog; echo "!!! VERIFY_MISMATCH $n: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer" >&2
-      fi
+    if [ "$(cat $OUT/o/$n.fgdone)" = OK ]; then vcommit
     else echo REFUSED > $VST/$n; echo "VERIFY $n result=NA (structural check failed; plain output printed)" >> $OUT/o/$n.vlog; fi
-    echo $(ms $s0) > $OUT/o/$n.vdone ) & PP=$!
+    echo $(ms $s0) > $OUT/o/$n.vdone ) & PP=$!; }
   s=$(now); r=$(fgt $TCC cc $X/$n.metta $CCACHE $KEYOPT); t_key=$(ms $s); set -- $r; kst=$1; echo $2 > $OUT/o/$n.key
   [ "$kst" = MISS ] || echo "WARN $n first C lookup was $kst"
   DAG=$5; MAP=$(dirname $DAG)/kb.map; exp_c=$(echo $r | sed 's/.*export_ms=\([0-9.]*\).*/\1/'); sig_c=$(echo $r | sed 's/.*sig_ms=\([0-9.]*\).*/\1/')
@@ -86,6 +93,10 @@ for n in "$@"; do
     s=$(now); g=$(fgt python3 $H/p2d_coldgate.py $n $X/$n.metta $OUT/o/$n.capture.out $cap_rc $mk_rc $OUT/o/$n.capexp.out $OUT/o/$n.cold.out $OUT/o/$n.coldplain.out $pl_rc); grc=$?; t_gate=$(ms $s)
   else s=$(now); g=$(fgt python3 $H/p2d_coldgate.py $n $X/$n.metta $OUT/o/$n.capture.out $cap_rc $mk_rc $OUT/o/$n.capexp.out $OUT/o/$n.cold.out); grc=$?; t_gate=$(ms $s)
     if [ $grc = 0 ]; then echo OK > $OUT/o/$n.fgdone
+    elif [ $VERIFY = next ]; then echo FAIL > $OUT/o/$n.fgdone; echo REFUSED > $VST/$n; s=$(now)
+      (cd $IMG && CETTA_PETTA_SEARCH_MACHINE=1 $TM -f '%U %S' -a -o $FGC timeout $TMO ./cetta --lang petta --profile extended --space-engine native $X/$n.metta > $OUT/o/$n.coldplain.out 2> $OUT/o/$n.coldplain.err); prc=$?; t_wait=$(ms $s)
+      echo "$prc $t_wait" > $OUT/o/$n.coldplain.rcms; pl_rc=$prc; pl_ms=$t_wait; cp $OUT/o/$n.coldplain.out $OUT/o/$n.cold.out; g="$g plain_from=second_run"
+      echo "VERIFY $n result=NA (structural check failed; plain output printed)" >> $OUT/o/$n.vlog
     else echo FAIL > $OUT/o/$n.fgdone; s=$(now); while [ ! -f $OUT/o/$n.coldplain.rcms ]; do sleep 0.02; done; t_wait=$(ms $s)
       set -- $(cat $OUT/o/$n.coldplain.rcms); pl_rc=$1; pl_ms=$2; cp $OUT/o/$n.coldplain.out $OUT/o/$n.cold.out; g="$g plain_from=background_run"; fi
   fi
@@ -95,21 +106,26 @@ for n in "$@"; do
   echo "$g" | tee -a $OUT/log.txt
   if [ $grc != 0 ]; then mkdir -p $KEEP; touch $KEEP/$n; [ $VERIFY = bg ] || echo REFUSED > $VST/$n; echo "KEEP $n after cold (cold gate)" | tee -a $OUT/log.txt; fi
   # a lookup right after the answer (live-router race): served only if the key check says HIT, and a HIT requires EQ
-  if [ $VERIFY = bg ]; then
+  if [ $VERIFY != par ]; then
     vs0=$(cat $VST/$n); if [ -f $KEEP/$n ]; then pst=KEEP; else pr=$($TCC cc $X/$n.metta $CCACHE $KEYOPT --replay $X/acc_$n.replay.metta); pst=${pr%% *}; fi
     vs1=$(cat $VST/$n); viol=no; [ "$pst" = HIT ] && [ "$vs0" != EQ ] && [ "$vs1" != EQ ] && viol=YES
     echo "PENDINGPROBE $n verify_state_before=$vs0 sigst=$pst verify_state_after=$vs1 served=$([ "$pst" = HIT ] && echo replay || echo chainer) violation=$viol" | tee -a $OUT/log.txt
   fi
   # harness only: wait for the background job before the timed rounds, so that it cannot disturb their timings
-  s=$(now); wait $PP; t_bgwait=$(ms $s); set -- $(cat $OUT/o/$n.coldplain.rcms); pl_rc=$1; pl_ms=$2; bg_cpu=$(cpums $BGC)
+  if [ $VERIFY = next ] && [ "$(cat $VST/$n)" = PENDING ]; then
+    # the next request: served by the chainer (NOREPLAY above); its run is the verification
+    set -- $(crun $n.coldplain $X/$n.metta); echo "$1 $2" > $OUT/o/$n.coldplain.rcms; nx_ms=$2; vcommit; echo "NEXTREQ $n served=chainer ms=$nx_ms verify=$(cat $VST/$n)" | tee -a $OUT/log.txt
+  fi
+  s=$(now); [ -n "$PP" ] && wait $PP; t_bgwait=$(ms $s); [ -f $OUT/o/$n.coldplain.rcms ] && { set -- $(cat $OUT/o/$n.coldplain.rcms); pl_rc=$1; pl_ms=$2; }; bg_cpu=$(cpums $BGC)
   vdone=$(cat $OUT/o/$n.vdone 2>/dev/null || echo -)
-  if [ $VERIFY = bg ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi
+  if [ $VERIFY != par ]; then cat $OUT/o/$n.vlog | tee -a $OUT/log.txt; grep -q DROPPED $OUT/o/$n.vlog && loud "VERIFY_MISMATCH $n printed cold output != plain; replay and key DROPPED; KEEP $n until its next version"; fi
   echo "COLD $n chainer_only=$co verify=$VERIFY key_miss_ms=$t_key key_sig_inner_ms=$sig_c cexport_inner_ms=$exp_c proofs_ms=$t_proofs gen_ms=$t_gen capture_ms=$t_cap capture_rc=$cap_rc mkreplay_ms=$t_mk mkreplay_rc=$mk_rc plain_cold_ms=$pl_ms plain_cold_rc=$pl_rc plain_wait_ms=$t_wait gate_ms=$t_gate put_ms=$t_put cold_wall_ms=$t_cold fg_cpu_ms=$fg_cpu bg_cpu_ms=$bg_cpu verify_done_ms=$vdone verify_state=$(cat $VST/$n) harness_bgwait_ms=$t_bgwait" | tee -a $OUT/log.txt
   # evidence only (untimed): the C export equals the python export_kb3.py export
   r=$(python3 $SC1/sigcache.py $X/$n.metta --cache $CACHE --exporter $EXP --kernel $KERN --chainer $IMG --tvlib $TV --deny $OUT/deny.txt); set -- $r
   e=EQ; cmp -s $3 $DAG || e=DIFF_DAG; cmp -s $4 $MAP || e="$e DIFF_MAP"; echo "EXPORTCMP $n c_vs_py=$e" | tee -a $OUT/log.txt
   # ---------------- cost gate: probation pairs ----------------
   CS=$COST/$n.json
+  if [ -n "${P2E_COLD_ONLY:-}" ]; then echo "FINAL $n state=cold_only verify=$(cat $VST/$n)" | tee -a $OUT/log.txt; continue; fi
   if [ ! -f $KEEP/$n ]; then
     why=""; [ $co = 1 ] && why="chainer-only workload"; grep -Eq 'kept 0( |$)|queries 0( |$)' $OUT/o/$n.gen.log && why="no native answer possible"
     [ "$(cat $VST/$n)" = EQ ] || why="verification not EQ"
