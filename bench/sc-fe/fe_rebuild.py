@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """sc-fe Do 2: fast rebuild of a COVERED edit (fe_check said covered). No whole-file chainer run.
   common: edited program -> export_kb3 (dag, map) -> proof_proto2 -> gen_lazy (PREF.replay.tmpl)
-  b1    : one cap line per static compileadd from the per-form memo (MEMO/<key>, atomic rename);
-          key = sha256(image id, preamble id, form text) (the KB is in the form text). A miss is compiled
-          alone: preamble + that one form, one short chainer process, then stored.
+  b1    : one cap line per static compileadd from the per-form memo; key = sha256(image id, preamble id, form text)
+          (the KB is in the form text). A miss is compiled alone: preamble + that one form, one short chainer
+          process, then stored. The memo is ONE append-only file, MEMO/memo.pack ("key<TAB>cap\n" lines, a later
+          line wins, "-key" revokes), read once per rebuild. It used to be one file per key: 39,920 small files
+          on w4, which after a long gate run had left the page cache took 300-1115 s to read back (sc-fe-followups).
   mk_replay -> PREF.replay.metta (what the kernel answers from at once; fe_verify.py checks it in the background)
 usage: fe_rebuild.py PROG PREF --memo DIR [--seed BASEPROG BASECAP]  -> one JSON line
 --seed fills the memo from a base program's 1a whole-file capture ((cap J ...) <-> J-th static compileadd)."""
@@ -24,15 +26,39 @@ def imgid():
     fs = glob.glob(os.path.join(IMG, '*.metta')) + glob.glob(os.path.join(IMG, '*.pl')) + glob.glob(os.path.join(IMG, 'lib', '**', '*.metta'), recursive=True)
     for p in sorted(fs): h.update(p.encode() + b'\0' + open(p, 'rb').read())
     return h.hexdigest()
-def key(iid, pre, f): return sha('%s\0%s\0%s' % (iid, sha('\n'.join(pre)), f))
+def preid(pre): return sha('\n'.join(pre))
+def key(iid, pre, f, pid=None): return sha('%s\0%s\0%s' % (iid, pid or preid(pre), f))   # pid: preid(pre), hoisted by callers
+PACK = 'memo.pack'
+def _append(memo, lines):
+    """append whole lines under an exclusive lock (one write call), so concurrent rebuilds/gates never interleave"""
+    import fcntl
+    with open(os.path.join(memo, '.pack.lock'), 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        with open(os.path.join(memo, PACK), 'a') as f: f.write(''.join(lines)); f.flush(); os.fsync(f.fileno())
 def put(memo, k, v):
-    tmp = os.path.join(memo, '.%s.%d' % (k, os.getpid())); open(tmp, 'w').write(v); os.replace(tmp, os.path.join(memo, k))
+    assert '\n' not in v and '\t' not in k; _append(memo, ['%s\t%s\n' % (k, v)])
+def put_many(memo, kvs): _append(memo, ['%s\t%s\n' % (k, v) for k, v in kvs])
+def revoke(memo, keys):
+    """drop keys from the memo (fe_verify on a gate mismatch); returns how many were present"""
+    m = load(memo); gone = [k for k in set(keys) if k in m]
+    if gone: _append(memo, ['-%s\n' % k for k in gone])
+    return len(gone)
+def load(memo):
+    """the whole memo as a dict (one sequential read); a torn last line (no newline) is ignored"""
+    p = os.path.join(memo, PACK); m = {}
+    if not os.path.exists(p): return m
+    with open(p) as f: data = f.read()
+    for l in data.split('\n')[:-1]:
+        if l.startswith('-'): m.pop(l[1:], None)
+        else:
+            k, _, v = l.partition('\t'); m[k] = v
+    return m
 def seed(memo, iid, prog, cap):
-    pre, ca = split(forms(prog)); n = 0
+    pre, ca = split(forms(prog)); pid = preid(pre); kvs = []
     for l in open(cap):
         if l.startswith('(cap '):
-            j, rest = l[5:].split(' ', 1); put(memo, key(iid, pre, ca[int(j)]), rest.rstrip('\n')[:-1]); n += 1
-    return n
+            j, rest = l[5:].split(' ', 1); kvs.append((key(iid, pre, ca[int(j)], pid), rest.rstrip('\n')[:-1]))
+    put_many(memo, kvs); return len(kvs)
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('pref'); ap.add_argument('--memo', required=True)
     ap.add_argument('--seed', nargs=2, default=None); a = ap.parse_args(); os.makedirs(a.memo, exist_ok=True)
@@ -45,15 +71,15 @@ def main():
     subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     R['common_ms'] = round((time.time() - t0) * 1000)
     import capdiff; w0 = capdiff.WAITED_MS[0]; t0 = time.time()
-    pre, ca = split(forms(a.prog)); lines = []; miss = 0; bad = None
+    pre, ca = split(forms(a.prog)); lines = []; miss = 0; bad = None; pid = preid(pre); memo = load(a.memo)
     for j, f in enumerate(ca):
-        k = key(iid, pre, f); kp = os.path.join(a.memo, k)
-        if not os.path.exists(kp):
+        k = key(iid, pre, f, pid); v = memo.get(k)
+        if v is None:
             miss += 1; rc, o = runprog(['(= (pln-cap $j $rs) (cap $j $rs))'] + pre + ['!(pln-cap %d (collapse %s))' % (j, f[1:])], 'fe_%d_%d' % (os.getpid(), j))
             got = [l for l in open(o) if l.startswith('(cap %d ' % j)]
             if rc != 0 or len(got) != 1: bad = 'form %d not compilable alone' % j; break
-            put(a.memo, k, got[0].rstrip('\n')[len('(cap %d ' % j):-1])
-        lines.append('(cap %d %s)' % (j, open(kp).read()))
+            v = got[0].rstrip('\n')[len('(cap %d ' % j):-1]; put(a.memo, k, v); memo[k] = v
+        lines.append('(cap %d %s)' % (j, v))
     R['b1_ms'] = round((time.time() - t0) * 1000 - (capdiff.WAITED_MS[0] - w0)); R['memo_miss'] = miss; R['forms'] = len(ca)
     if bad: R.update(ok=False, why=bad)
     else:
