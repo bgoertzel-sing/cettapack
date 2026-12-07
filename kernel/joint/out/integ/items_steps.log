@@ -1,0 +1,2 @@
+OBSERVE per case us (median, 20 cases x3): index lines=2520.1 items=1371.5 | guard lines=1052.7 items=1066.3 | cold ask(None) per query lines=250.2 items=259.8 | lines/case=1201
+load1=7.91

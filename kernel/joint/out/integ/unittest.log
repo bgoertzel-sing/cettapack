@@ -1,0 +1,6 @@
+...................................EDITS sequences=40 modes={'copy': 40} steps=10 answers=1210 edits={'start': 40, 'drop': 64, 'flip': 122, 'tell': 61, 'soft': 91, 'add': 62} worst=0.000e+00 dirty_ops=2217 over 382 evals fails=0 -> PASS
+.........
+----------------------------------------------------------------------
+Ran 44 tests in 11.199s
+
+OK

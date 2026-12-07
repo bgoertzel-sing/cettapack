@@ -13,6 +13,7 @@ the scorer's posterior.  A declined key gets no belief, so it lowers
 coverage and is scored at 0.5 in learned_error; summary() lists every decline
 with its tag.
 """
+import os
 import time
 
 from pln import Kernel
@@ -29,8 +30,11 @@ def _bounded(p, lo, hi):
 class JointKernel:
     name = "joint-kernel"
 
-    def __init__(self, k=800, fan=0, degcap=0, fanin_split=6):
+    def __init__(self, k=800, fan=0, degcap=0, fanin_split=6, items=None):
         self.kernel = Kernel(k=k, fan=fan, degcap=degcap, fanin_split=fanin_split)
+        # jsg-integrate Do 1: hand observe the observation's structured evidence
+        # (observe_items) instead of its text.  JSG_ITEMS=0 restores the text path.
+        self.items = (os.environ.get("JSG_ITEMS", "1") != "0") if items is None else items
         self.statements = None          # the harness sets this (probes.statements or statements.nested)
         self.declined = []              # [case, key, tag, detail]
         self.bounded = 0                # keys answered Bounded by the S4 route
@@ -57,7 +61,18 @@ class JointKernel:
         # A repeated beliefs call for the same period re-observes, and observe
         # compares the lines with its copy, so a changed observation is never
         # answered from the old index.
-        self.kernel.observe(observation.period, st.observation_facts(observation))
+        if self.items and self._fact_renderer() is not None:
+            # the same facts as st.observation_facts(observation), filed from
+            # observation.seen {(pred, subj, case): bool}; a line is rendered
+            # by the statements module's own _fact, only when a query needs it
+            case, seen = observation.period, observation.seen
+            items = [(p, a, v) for (p, a, c), v in seen.items() if c == case]
+            if len(items) == len(seen):
+                self.kernel.observe_items(case, items, self._render)
+            else:                                   # facts of another case: the text path decides
+                self.kernel.observe(case, st.observation_facts(observation))
+        else:
+            self.kernel.observe(observation.period, st.observation_facts(observation))
         atoms = ["(%s %s %s)" % tuple(key) for key in keys]
         ans = self.kernel.ask(None, atoms, case=observation.period)
         out = {}
@@ -74,6 +89,18 @@ class JointKernel:
         self.qtime += dt; self.nkeys += len(keys); self.rounds += 1
         self.round_ms.append(round(1000 * dt / max(1, len(keys)), 4))
         return out
+
+    def _render(self, pred, subj, case, value):
+        return self._fact((pred, subj, case), value)
+
+    def _fact_renderer(self):
+        """The renderer the statements module's own observation_facts uses
+        (probes.statements._fact, also behind the nested namespace), or None:
+        then the text path."""
+        if not hasattr(self, "_fact"):
+            of = getattr(self._st(), "observation_facts", None)
+            self._fact = getattr(of, "__globals__", {}).get("_fact")
+        return self._fact
 
     def resolve(self, period, observation):
         st = self._st()

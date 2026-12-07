@@ -1,0 +1,31 @@
+# accept.sh 2026-12-06T21:26:08Z host=ec8713155fbf nproc=4 load=5.76 6.60 7.46 RUNS=3 cetta=06693ec07f3a35ac
+ROUTE cg_ea_s_s1 jsg
+cg_ea_s_s1 jsg r1 rc=0 ms=5223 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=38 rules=3 tier_s=0.025801 told=1320)
+cg_ea_s_s1 jsg r2 rc=0 ms=148 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=38 rules=3 tier_s=0.010116 told=1320)
+cg_ea_s_s1 jsg r3 rc=0 ms=156 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=38 rules=3 tier_s=0.009917 told=1320)
+ROUTE cg_lures_m_s1 jsg
+cg_lures_m_s1 jsg r1 rc=0 ms=235 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=2418 rules=419 tier_s=0.048481 told=3700)
+cg_lures_m_s1 jsg r2 rc=0 ms=355 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=2418 rules=419 tier_s=0.049704 told=3700)
+cg_lures_m_s1 jsg r3 rc=0 ms=279 lines=264 (tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=2418 rules=419 tier_s=0.043519 told=3700)
+ROUTE smokes jsg-decline why=unrouted_line:_!(compileadd_smokesKb
+PUT 0e8b99eaaf6b6e725843bcfd130e2a29-ba8507cd2928fcb4
+COLD smokes chainer_only=0 sig_miss_ms=1483 export_py_ms=461.0 sig_hit_ms=73 sig_hit_inner_ms=41.8 csig_miss_ms=202 cexport_run_ms=49 cexport_rc=0 empty_run_ms=6 proofs_ms=142 gen_ms=221 capture_ms=15943 capture_rc=0 mkreplay_ms=99
+smokes plain r1 rc=0 ms=15073 sig_ms=0 lines=39 sigst=-
+smokes replay r1 rc=0 ms=104 sig_ms=23 lines=39 sigst=HIT
+smokes route r1 rc=0 ms=175 sig_ms=0 lines=3 sigst=-
+smokes skel r1 rc=0 ms=241 sig_ms=0 lines=37 sigst=-
+smokes load r1 rc=0 ms=98 sig_ms=0 lines=38 sigst=-
+GATE smokes r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+smokes load r2 rc=0 ms=113 sig_ms=0 lines=38 sigst=-
+smokes skel r2 rc=0 ms=142 sig_ms=0 lines=37 sigst=-
+smokes route r2 rc=0 ms=116 sig_ms=0 lines=3 sigst=-
+smokes replay r2 rc=0 ms=122 sig_ms=3 lines=39 sigst=HIT
+smokes plain r2 rc=0 ms=13830 sig_ms=0 lines=39 sigst=-
+GATE smokes r2 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+smokes plain r3 rc=0 ms=13832 sig_ms=0 lines=39 sigst=-
+smokes replay r3 rc=0 ms=137 sig_ms=3 lines=39 sigst=HIT
+smokes route r3 rc=0 ms=79 sig_ms=0 lines=3 sigst=-
+smokes skel r3 rc=0 ms=77 sig_ms=0 lines=37 sigst=-
+smokes load r3 rc=0 ms=80 sig_ms=0 lines=38 sigst=-
+GATE smokes r3 replay_vs_plain=PASS capture_expanded_vs_plain=EQ
+ACCEPT_DONE

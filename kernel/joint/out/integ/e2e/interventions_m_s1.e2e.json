@@ -1,0 +1,1 @@
+{"run": "interventions_m_s1", "learned_error": 3.760754956718798e-17, "coverage": 1.0, "keys": 38, "routes": {"jsg": 38, "keys": 38, "answered": 38}, "rc": [0, 0, 0], "wall_ms": [375, 419, 470], "tier": "(tier-stats bounded=0 decline=0 jsg=38 keys=38 observed=164 rules=19 tier_s=0.054524 told=5280)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}

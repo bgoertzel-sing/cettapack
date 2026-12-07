@@ -1,0 +1,1 @@
+{"run": "treewidth_w3_s1", "learned_error": 4.9960036108132046e-17, "coverage": 1.0, "keys": 60, "routes": {"jsg": 60, "keys": 60, "answered": 60}, "rc": [0, 0, 0], "wall_ms": [209, 214, 274], "tier": "(tier-stats bounded=0 decline=0 jsg=60 keys=60 observed=60 rules=20 tier_s=0.05287 told=6380)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}

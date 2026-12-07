@@ -1,0 +1,6 @@
+explaining-away l lines [0.286, 0.262] items [0.262, 0.262] maxerr 7.4e-16 cov 1.0
+late-evidence l lines [0.05, 0.05] items [0.05, 0.075] maxerr 1.0e-17 cov 1.0
+lures l lines [3.5, 5.227] items [2.545, 2.045] maxerr 6.6e-17 cov 1.0
+lures m lines [0.273, 0.727] items [0.136, 0.227] maxerr 6.6e-17 cov 1.0
+shared-evidence l lines [0.217, 0.217] items [0.2, 0.2] maxerr 4.4e-17 cov 1.0
+treewidth w10 lines [0.4, 0.61] items [0.285, 0.48] maxerr 4.0e-16 cov 1.0

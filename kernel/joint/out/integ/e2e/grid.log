@@ -1,0 +1,36 @@
+21:07:01 e2e explaining-away s 1
+{"run": "explaining-away_s_s1", "learned_error": 6.560408781875925e-17, "coverage": 1.0, "keys": 22, "routes": {"jsg": 22, "keys": 22, "answered": 22}, "rc": [0, 0, 0], "wall_ms": [12944, 171, 178], "tier": "(tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=38 rules=3 tier_s=0.009858 told=1320)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:07:15 e2e explaining-away m 1
+{"run": "explaining-away_m_s1", "learned_error": 2.466896418940811e-16, "coverage": 1.0, "keys": 29, "routes": {"jsg": 29, "keys": 29, "answered": 29}, "rc": [0, 0, 0], "wall_ms": [413, 347, 178], "tier": "(tier-stats bounded=0 decline=0 jsg=29 keys=29 observed=71 rules=10 tier_s=0.01982 told=3300)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:08:10 master explaining-away m 1 done
+21:08:10 e2e interventions s 1
+{"run": "interventions_s_s1", "learned_error": 3.7133924407628527e-17, "coverage": 1.0, "keys": 32, "routes": {"jsg": 32, "keys": 32, "answered": 32}, "rc": [0, 0, 0], "wall_ms": [1818, 168, 237], "tier": "(tier-stats bounded=0 decline=0 jsg=32 keys=32 observed=69 rules=9 tier_s=0.016213 told=2640)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:08:51 master interventions s 1 done
+21:10:31 e2e interventions m 1
+{"run": "interventions_m_s1", "learned_error": 3.760754956718798e-17, "coverage": 1.0, "keys": 38, "routes": {"jsg": 38, "keys": 38, "answered": 38}, "rc": [0, 0, 0], "wall_ms": [375, 419, 470], "tier": "(tier-stats bounded=0 decline=0 jsg=38 keys=38 observed=164 rules=19 tier_s=0.054524 told=5280)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:11:16 master interventions m 1 done
+21:11:16 e2e late-evidence s 1
+{"run": "late-evidence_s_s1", "learned_error": 2.3245294578089216e-17, "coverage": 1.0, "keys": 20, "routes": {"jsg": 20, "keys": 20, "answered": 20}, "rc": [0, 0, 0], "wall_ms": [165, 159, 241], "tier": "(tier-stats bounded=0 decline=0 jsg=20 keys=20 observed=80 rules=8 tier_s=0.012813 told=1980)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:11:42 master late-evidence s 1 done
+21:11:42 e2e late-evidence m 1
+{"run": "late-evidence_m_s1", "learned_error": 1.2792992712265874e-17, "coverage": 1.0, "keys": 40, "routes": {"jsg": 40, "keys": 40, "answered": 40}, "rc": [0, 0, 0], "wall_ms": [435, 393, 517], "tier": "(tier-stats bounded=0 decline=0 jsg=40 keys=40 observed=240 rules=30 tier_s=0.04798 told=7040)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:12:17 master late-evidence m 1 done
+21:12:17 e2e lures s 1
+{"run": "lures_s_s1", "learned_error": 6.560408781875925e-17, "coverage": 1.0, "keys": 22, "routes": {"jsg": 22, "keys": 22, "answered": 22}, "rc": [0, 0, 0], "wall_ms": [159, 153, 275], "tier": "(tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=258 rules=41 tier_s=0.013192 told=1540)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:12:47 master lures s 1 done
+21:13:07 e2e lures m 1
+{"run": "lures_m_s1", "learned_error": 6.560408781875925e-17, "coverage": 1.0, "keys": 22, "routes": {"jsg": 22, "keys": 22, "answered": 22}, "rc": [0, 0, 0], "wall_ms": [265, 292, 278], "tier": "(tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=2418 rules=419 tier_s=0.044295 told=3700)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:13:39 master lures m 1 done
+21:13:39 e2e shared-evidence s 1
+{"run": "shared-evidence_s_s1", "learned_error": 2.0556473190325163e-17, "coverage": 1.0, "keys": 20, "routes": {"jsg": 20, "keys": 20, "answered": 20}, "rc": [0, 0, 0], "wall_ms": [409, 318, 359], "tier": "(tier-stats bounded=0 decline=0 jsg=20 keys=20 observed=65 rules=10 tier_s=0.01637 told=2420)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:14:10 master shared-evidence s 1 done
+21:14:50 e2e shared-evidence m 1
+{"run": "shared-evidence_m_s1", "learned_error": 4.5059442288497567e-17, "coverage": 1.0, "keys": 40, "routes": {"jsg": 40, "keys": 40, "answered": 40}, "rc": [0, 0, 0], "wall_ms": [235, 272, 314], "tier": "(tier-stats bounded=0 decline=0 jsg=40 keys=40 observed=160 rules=34 tier_s=0.045634 told=7920)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:15:25 master shared-evidence m 1 done
+21:16:25 e2e treewidth w3 1
+{"run": "treewidth_w3_s1", "learned_error": 4.9960036108132046e-17, "coverage": 1.0, "keys": 60, "routes": {"jsg": 60, "keys": 60, "answered": 60}, "rc": [0, 0, 0], "wall_ms": [209, 214, 274], "tier": "(tier-stats bounded=0 decline=0 jsg=60 keys=60 observed=60 rules=20 tier_s=0.05287 told=6380)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:17:08 master treewidth w3 1 done
+21:18:08 e2e treewidth w5 1
+{"run": "treewidth_w5_s1", "learned_error": 4.781765261530069e-17, "coverage": 1.0, "keys": 100, "routes": {"jsg": 100, "keys": 100, "answered": 100}, "rc": [0, 0, 0], "wall_ms": [413, 387, 406], "tier": "(tier-stats bounded=0 decline=0 jsg=100 keys=100 observed=100 rules=64 tier_s=0.084075 told=19580)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
+21:18:58 master treewidth w5 1 done
+21:18:58 GRID DONE

@@ -1,0 +1,10 @@
+2026-12-06 21:11:45,423 [INFO] Loading MeTTa library from /hive/protomega2/work/deps/PeTTaChainer/pettachainer/metta/petta_chainer.metta
+Warning: /hive/protomega2/work/deps/PeTTaChainer/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /hive/protomega2/work/deps/PeTTaChainer/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+rc=0
+wall_s=33

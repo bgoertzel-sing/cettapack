@@ -1,0 +1,1 @@
+{"run": "lures_m_s1", "learned_error": 6.560408781875925e-17, "coverage": 1.0, "keys": 22, "routes": {"jsg": 22, "keys": 22, "answered": 22}, "rc": [0, 0, 0], "wall_ms": [265, 292, 278], "tier": "(tier-stats bounded=0 decline=0 jsg=22 keys=22 observed=2418 rules=419 tier_s=0.044295 told=3700)", "replay": {"replayed_rounds": 20, "answers_rounds": 20, "unanswered_keys": 0}}
