@@ -48,6 +48,38 @@ So the time goes into opening and reading 39,920 small files, about 19-26 ms eac
 
 w4 fast set (out/fast_w4.jsonl; all covered w4 edits; cold memo before each rebuild (FE_EVICT); no gate):
 
+**Before and after on the w4 covered edit set** (fe_fu_w4table.py; before = v2's out/gate_r2_w4.jsonl, after =
+out/fast_w4_fu.jsonl). In the after run, fe_gate_all.py with FE_EVICT=1 evicts the memo from the page cache
+before every rebuild, the worst case, which is what a gate run leaves behind. FE_NOGATE=1 was set because the
+gates run separately (section 5). Load was 11-13 during the after run and 6-7 during v2's. On edit 0, after shows
+0 misses because the memo already held that form from an earlier aborted run.
+
+| edit | op | b1 before s | miss | b1 after s | miss | first answer before s | first answer after s | after: export / gen / mk_replay / answer s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | replace | 2.9 | 1 | 1.3 | 0 | 47 | 72.9 | 58.1 / 6.4 / 4.1 / 2.8 |
+| 1 | replace | 310.8 | 1 | 1.8 | 1 | 358 | 77.3 | 65.2 / 2.9 / 1.5 / 5.6 |
+| 2 | replace | 988.7 | 1 | 3.4 | 1 | 1019 | 60.7 | 48.6 / 4.7 / 1.5 / 2.4 |
+| 3 | replace | 920.2 | 1 | 1.8 | 1 | 968 | 60.4 | 50.9 / 3.5 / 1.5 / 2.4 |
+| 4 | replace | 829.9 | 1 | 3.2 | 1 | 868 | 61.7 | 48.3 / 3.8 / 2.4 / 3.4 |
+| 9 | delete | 1114.6 | 0 | 1.4 | 0 | 1169 | 63.3 | 52.0 / 2.7 / 3.4 / 2.7 |
+| 10 | delete | 317.6 | 0 | 1.6 | 0 | 363 | 64.9 | 52.3 / 4.2 / 2.5 / 3.7 |
+| 11 | delete | 1102.5 | 0 | 1.5 | 0 | 1147 | 66.1 | 55.9 / 2.6 / 3.0 / 2.9 |
+| 12 | delete | 984.8 | 0 | 1.4 | 0 | 1029 | 70.5 | 60.2 / 2.7 / 1.6 / 4.4 |
+| 16 | delete | 851.5 | 0 | 1.4 | 0 | 909 | 77.4 | 64.6 / 4.5 / 1.5 / 4.5 |
+| 17 | delete | 555.3 | 0 | 1.8 | 0 | 598 | 59.7 | 49.5 / 4.3 / 1.5 / 2.4 |
+| 18 | delete | 300.2 | 0 | 1.2 | 0 | 347 | 59.0 | 47.8 / 3.0 / 1.5 / 5.2 |
+| 19 | insert_after | 1055.6 | 0 | 1.3 | 0 | 1100 | 72.2 | 59.0 / 3.7 / 1.5 / 6.2 |
+| 20 | insert_after | 845.6 | 0 | 3.5 | 0 | 893 | 99.3 | 76.4 / 6.3 / 3.8 / 8.1 |
+
+median b1 s: before 848.6, after 1.6 (n=14)
+
+median first answer s: before 901.1, after 65.5 (n=14)
+
+median export s after: 54.1; answer rc after: [0]
+
+b1 drops from a median 849 s to 1.6 s. The median first answer drops from 901 s (15 min) to 65.5 s, and every
+answer has rc 0. The remaining time is export_kb3 (section 4).
+
 ### A second regression on main: P2C/P2D replay lines
 
 The first w4 run on main 04497e2 timed out at 600 s (rc 124) for the first answer of edit 0, against 4 s in v2. In
