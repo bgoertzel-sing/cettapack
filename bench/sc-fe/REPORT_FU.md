@@ -22,6 +22,10 @@ Still open: fast-path support for P2C/P2D (a separate piece of work), and the pu
 - 0baf0f4: the fast path (gen_lazy, mk_replay in fe_rebuild) and its gate (mk_replay in fe_verify) pin `CETTAPACK_P2C=0`. Also: rebuild sub-step timings (export/proofs/gen/b1/mkreplay), and the budget reason now has no spaces.
 - bf45577: `fe_budget_e2e.sh` (the reused-budget edit through route1a), `out/budget_e2e.txt`, and `out/adv_fu.jsonl`.
 - 1be217a: `fe_base --memo` now seeds the memo that fe_rebuild reads (finding 7: the sharded layout nothing read is removed), plus `out/r1/README.txt` (finding 4).
+- caf515e: budget end to end (fe_budget_e2e.sh, out/budget_e2e.txt), adversarial 18/18 (out/adv_fu.jsonl), b1 profile (out/b1_profile.txt).
+- c802b4e, 2e4415e, 3e4a68e: fe_gate_all keeps each gate capture (OUT.keep/) for the per-query check; w4 before/after (out/fast_w4.jsonl); fe_pq_check.py; report.
+- 12c4e89: fe_pq_check unwraps Exists conclusions as fe_check.c does (fixes a false BROKEN on existential_residual e16).
+- c964458: gate results (out/gate_fu_nonw4.jsonl 79/79, out/gate_fu_w4.jsonl 14/14), precondition logs (out/pq_*.log), flag-off acceptance (out/acc_off.*), acceptance table and Summary.
 
 ## 1. Budget rule (review finding 1)
 
