@@ -9,7 +9,7 @@
 set -u
 H=$(cd $(dirname $0) && pwd)
 case "$1" in
-start) D=$2; for m in replay emit; do mkdir -p $D/$m; rm -f $D/$m/stop $D/$m/ready; nice -n 19 python3 $H/p3b_checkd.py serve $D/$m $m 2> $D/$m.log & done
+start) D=$2; for m in replay emit; do mkdir -p $D/$m; rm -f $D/$m/stop $D/$m/ready; nice -n 19 python3 $H/p3b_checkd.py serve $D/$m $m < /dev/null > /dev/null 2> $D/$m.log & done
   i=0; while { [ ! -f $D/replay/ready ] || [ ! -f $D/emit/ready ]; } && [ $i -lt 250 ]; do sleep 0.02; i=$((i+1)); done
   [ -f $D/replay/ready ] && [ -f $D/emit/ready ] && echo "CHECKD_STARTED $D replay=$(cut -d' ' -f2 $D/replay/ready) emit=$(cut -d' ' -f2 $D/emit/ready)" || echo "CHECKD_START_FAILED $D";;
 stop) D=$2; for m in replay emit; do [ -f $D/$m/pid ] || continue; touch $D/$m/stop; p=$(cat $D/$m/pid)

@@ -797,10 +797,10 @@ def check(cert, ctx):
 
 
 # ---------------------------------------------------------------- coverage (P3B): which queries the pack serves natively
-TOKEN = re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\(|\)|[^\s()";]+')
-# a comment, a string, or the head of a native call; comments and strings are matched whole so that a call inside one is
-# never taken for a call
-CALL_START = re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\((?=(?:pln-qi|pln-qi-eff)[\s()])')
+# TOKEN: a comment, a string, a parenthesis or an atom. CALL_START: a comment, a string, or the parenthesis that opens a
+# native call; comments and strings are matched whole, so that a call written inside one is never taken for a call
+TOKEN, CALL_START = (re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\(|\)|[^\s()";]+'),
+                     re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\((?=(?:pln-qi|pln-qi-eff)[\s()])'))
 
 
 def sexp_at(text, pos):
@@ -836,8 +836,14 @@ def sexp_read(text):
     return ['']
 
 
-def sexp_show(x):
-    return '(' + ' '.join(sexp_show(y) for y in x) + ')' if isinstance(x, list) else x
+def sexp_show(form):
+    """canonical text of a parsed form: atoms as read, one space between the elements of a list"""
+    if isinstance(form, str):
+        return form
+    parts = []
+    for element in form:
+        parts.append(sexp_show(element))
+    return '(%s)' % ' '.join(parts)
 
 
 # argument positions of NK and STMT in the two native call forms of the router's replay programs
