@@ -368,44 +368,45 @@ def evaluate(node, val):
 
 
 def order_free(members, cap=200000):
-    """Is the fold's (wsum, csum) the same for every order of its members? (the P9 side condition, proven here anew)
-    1) exact: every term (s*c and c, as the fold computes them) is a multiple of the finest grain among them (a power of
-       two) and the total magnitude is below 2^53 grains, so no partial sum in any order rounds and all orders agree.
-    2) otherwise: explore every order. The fold state depends on the order, so search the distinct multiset orders
-       depth-first, memoizing (remaining multiset, state); all final states must agree. Gives up (False) beyond cap."""
+    """Do the fold's two running sums (BaseRateAcc: wsum += s*c, csum += c) end on the same bits in every order of its
+    members? (the P9 side condition, proven here anew from the certified members)
+    1) no rounding at all: every term is an integer multiple of a power of two (float.as_integer_ratio gives n / 2^k);
+       scaled to the finest of them, the terms are integers, and if their absolute values add up to less than 2^53,
+       every partial sum in every order is such an integer below 2^53, a double computed exactly, so all orders agree.
+    2) otherwise, search the orders: depth first over (members left, sums so far), each distinct state once; the fold
+       is order-free iff every complete order ends in one state. Gives up (False) beyond cap states."""
     terms = [(s * c, c) for s, c in members]
     if len(terms) <= 1:
         return True
-    exact = True
+    unrounded = 0
     for col in (0, 1):
-        fr = [Fraction(t[col]) for t in terms]
-        grain = max(f.denominator for f in fr)
-        if sum(abs(f) for f in fr) * grain >= 2 ** 53:
-            exact = False
-    if exact:
+        ratios = [t[col].as_integer_ratio() for t in terms]
+        finest = max(d for _n, d in ratios)
+        total = sum(abs(n) * (finest // d) for n, d in ratios)
+        if total < (1 << 53):
+            unrounded += 1
+    if unrounded == 2:
         return True
-    distinct = sorted(set(terms))
-    counts = tuple(terms.count(t) for t in distinct)
-    finals = set()
-    seen = set()
-    stack = [(counts, (0.0, 0.0))]
-    while stack:
-        rem, st = stack.pop()
-        if (rem, st) in seen:
+    kinds = sorted(set(terms))
+    left0 = tuple(terms.count(t) for t in kinds)
+    ends, visited, todo = set(), set(), [(left0, 0.0, 0.0)]
+    while todo:
+        left, w, c = todo.pop()
+        if (left, w, c) in visited:
             continue
-        seen.add((rem, st))
-        if len(seen) > cap:
+        visited.add((left, w, c))
+        if len(visited) > cap:
             return False
-        if not any(rem):
-            finals.add(st)
-            if len(finals) > 1:
+        if sum(left) == 0:
+            ends.add((w, c))
+            if len(ends) > 1:
                 return False
             continue
-        for i, n in enumerate(rem):
-            if n:
-                w, c = distinct[i]
-                stack.append((rem[:i] + (n - 1,) + rem[i + 1:], (st[0] + w, st[1] + c)))
-    return len(finals) == 1
+        for k, cnt in enumerate(left):
+            if cnt:
+                tw, tc = kinds[k]
+                todo.append((left[:k] + (cnt - 1,) + left[k + 1:], w + tw, c + tc))
+    return len(ends) == 1
 
 
 # ---------------------------------------------------------------- data files (read as data)
