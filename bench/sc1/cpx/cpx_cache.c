@@ -50,7 +50,12 @@ static int is_query(T f, T q, T col, T tst){
 /* ---- component ids (review 1): content sha256 of a file, memoised by its stat tuple (dev, ino, size, mtime_ns,
    ctime_ns). Any write to the file changes its ctime, and ctime can't be set from user space, so a memo entry
    can't hand back a stale hash; a new or changed file is hashed in full once. Same values as sigcache.py fileh/dirh. */
-typedef struct { const char *kernel, *chainer, *tvlib, *deny, *replay, *memo; } CpxOpt;
+typedef struct { const char *kernel, *chainer, *tvlib, *deny, *replay, *memo, *decl, *require, *use; } CpxOpt;
+/* p2h: decl = registry file (bench/sc1/contracts/registry.txt); with it the key gains component "decl" =
+   sha256(sha(registry) "\n" sha(override)), override = the program path with .metta replaced by .decl (absent: sha("")).
+   require/use = the requesting context checked at load (cpx_compile): contract required, closed|open use. */
+static char g_ovr[4200];
+static void ovr_path(const char *program){ size_t n=strlen(program); if(n>=6&&!strcmp(program+n-6,".metta")) snprintf(g_ovr,sizeof g_ovr,"%.*s.decl",(int)(n-6),program); else snprintf(g_ovr,sizeof g_ovr,"%s.decl",program); }
 static const char *g_memo=NULL;
 static void id_hash(const char *path, char out[65]){
   struct stat st; if(!path||!*path||stat(path,&st)){ sha_str("",0,out); return; }
@@ -88,9 +93,13 @@ static void dir_hash(const char *root, char out[65]){
   free(l.v); sha_hex(&s,out);
 }
 static void exe_id(char out[65]){ char b[4096]; ssize_t n=readlink("/proc/self/exe",b,sizeof b-1); if(n<=0){ sha_str("unknown",7,out); return; } b[n]=0; id_hash(b,out); }
-typedef struct { char sig[65], dyn[65], kb[65], exporter[65], kernel[65], tvlib[65], deny[65], chainer[65]; int n_static, n_query, has_chainer; } Sig;
+typedef struct { char sig[65], dyn[65], kb[65], exporter[65], kernel[65], tvlib[65], deny[65], chainer[65], decl[65], reg_h[65], ovr_h[65]; int n_static, n_query, has_chainer, has_decl; } Sig;
 /* same JSON as sigcache.py json.dumps(components, sort_keys=True); chainer only when given (as in sigcache.py) */
 static void comp_json(const Sig *s, char *js, size_t n){
+  if(s->has_decl){ /* p2h: same JSON as sigcache.py with --decl (sorted keys: chainer, decl, deny, ...) */
+    if(s->has_chainer) snprintf(js,n,"{\"chainer\": \"%s\", \"decl\": \"%s\", \"deny\": \"%s\", \"exporter\": \"%s\", \"kb\": \"%s\", \"kernel\": \"%s\", \"tvlib\": \"%s\"}",s->chainer,s->decl,s->deny,s->exporter,s->kb,s->kernel,s->tvlib);
+    else snprintf(js,n,"{\"decl\": \"%s\", \"deny\": \"%s\", \"exporter\": \"%s\", \"kb\": \"%s\", \"kernel\": \"%s\", \"tvlib\": \"%s\"}",s->decl,s->deny,s->exporter,s->kb,s->kernel,s->tvlib);
+    return; }
   if(s->has_chainer) snprintf(js,n,"{\"chainer\": \"%s\", \"deny\": \"%s\", \"exporter\": \"%s\", \"kb\": \"%s\", \"kernel\": \"%s\", \"tvlib\": \"%s\"}",s->chainer,s->deny,s->exporter,s->kb,s->kernel,s->tvlib);
   else snprintf(js,n,"{\"deny\": \"%s\", \"exporter\": \"%s\", \"kb\": \"%s\", \"kernel\": \"%s\", \"tvlib\": \"%s\"}",s->deny,s->exporter,s->kb,s->kernel,s->tvlib);
 }
@@ -111,18 +120,180 @@ int cpx_signature(const char *text, const CpxOpt *o, Sig *s){
   free(fs); buf_free(&b);
   sha_hex(&st,s->kb); sha_hex(&dy,s->dyn); exe_id(s->exporter); id_hash(o->kernel,s->kernel); id_hash(o->tvlib,s->tvlib); id_hash(o->deny,s->deny);
   s->has_chainer=o->chainer&&*o->chainer; if(s->has_chainer) dir_hash(o->chainer,s->chainer);
+  s->has_decl=o->decl&&*o->decl;
+  if(s->has_decl){ char t[200]; id_hash(o->decl,s->reg_h); id_hash(g_ovr,s->ovr_h); snprintf(t,sizeof t,"%s\n%s",s->reg_h,s->ovr_h); sha_str(t,strlen(t),s->decl); }
   char js[800]; comp_json(s,js,sizeof js); sha_str(js,strlen(js),s->sig); s->n_static=ns; s->n_query=nq; return 0;
 }
 int cpx_sig_json(const char *program, const CpxOpt *o, char *out, size_t n){
-  g_memo=o->memo; size_t L; char *text=slurp(program,&L); if(!text) return -1; Sig s; cpx_signature(text,o,&s); free(text);
+  g_memo=o->memo; ovr_path(program); size_t L; char *text=slurp(program,&L); if(!text) return -1; Sig s; cpx_signature(text,o,&s); free(text);
   char js[800]; comp_json(&s,js,sizeof js);
   snprintf(out,n,"{\"components\": %s, \"dyn\": \"%s\", \"n_query\": %d, \"n_static\": %d, \"sig\": \"%s\"}",js,s.dyn,s.n_query,s.n_static,s.sig); return 0;
 }
+/* ---------------- p2h: pack declaration (contract, scope, weight domain, folds) ----------------
+   Derived here at export time (the MISS path) from the export's kb.dag/kb.map, the registry and the override, written
+   to the entry as decl.json (canonical JSON: the same bytes as bench/sc1/contracts/p2h_decl.py derive, which is the
+   independent re-derivation run as background verification) and summarised in manifest.json ("p2h"). At load
+   (every cc lookup with --require) only the manifest summary and the sha of decl.json are read: p2h_check. */
+typedef struct { char op[8], cls[96], kind[64], scope[96]; } RRow;
+typedef struct { char sel[96], kind[64], order[64], src[64]; } FRow;
+typedef struct { char version[96], contract[160], weight[48]; RRow r[160]; int nr; FRow f[16]; int nf; } Reg;
+static void reg_load(const char *path, Reg *R){
+  memset(R,0,sizeof *R); strcpy(R->version,"?"); strcpy(R->contract,"ordered-stream"); strcpy(R->weight,"counting");
+  size_t n; char *s=(path&&*path)?slurp(path,&n):NULL; if(!s) return;
+  char *save=NULL;
+  for(char *l=strtok_r(s,"\n",&save); l; l=strtok_r(NULL,"\n",&save)){
+    char a[5][200]; int k=sscanf(l,"%199s %199s %199s %199s %199s",a[0],a[1],a[2],a[3],a[4]);
+    if(k<1||a[0][0]=='#') continue;
+    if(!strcmp(a[0],"version")&&k>=2) snprintf(R->version,sizeof R->version,"%s",a[1]);
+    else if(!strcmp(a[0],"default")&&k>=3){ if(!strcmp(a[1],"contract")) snprintf(R->contract,sizeof R->contract,"%s",a[2]); else if(!strcmp(a[1],"weight")) snprintf(R->weight,sizeof R->weight,"%s",a[2]); }
+    else if(!strcmp(a[0],"rule")&&k>=5&&R->nr<160){ RRow *r=&R->r[R->nr++]; snprintf(r->op,sizeof r->op,"%s",a[1]); snprintf(r->cls,sizeof r->cls,"%s",a[2]); snprintf(r->kind,sizeof r->kind,"%s",a[3]); snprintf(r->scope,sizeof r->scope,"%s",a[4]); }
+    else if(!strcmp(a[0],"fold")&&k>=5&&R->nf<16){ FRow *f=&R->f[R->nf++]; snprintf(f->sel,sizeof f->sel,"%s",a[1]); snprintf(f->kind,sizeof f->kind,"%s",a[2]); snprintf(f->order,sizeof f->order,"%s",a[3]); snprintf(f->src,sizeof f->src,"%s",a[4]); }
+  }
+  free(s);
+}
+static int tokchar_ok(int c){ return (c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'||c==':'||c=='+'||c=='.'||c=='-'; }
+static int valid_contract(const char *c){
+  if(!strcmp(c,"ordered-stream")||!strcmp(c,"bag")||!strcmp(c,"set")) return 1;
+  if(strncmp(c,"observation:",12)||strlen(c)<=12) return 0;
+  for(const char *p=c;*p;p++) if(!tokchar_ok((unsigned char)*p)) return 0;
+  return 1;
+}
+static void ovr_load(const char *path, char *contract, size_t nc, char *weight, size_t nw){
+  size_t n; char *s=(path&&*path)?slurp(path,&n):NULL; if(!s) return; char *save=NULL;
+  for(char *l=strtok_r(s,"\n",&save); l; l=strtok_r(NULL,"\n",&save)){
+    char a[2][200]; int k=sscanf(l,"%199s %199s",a[0],a[1]); if(k<2||a[0][0]=='#') continue;
+    if(!strcmp(a[0],"contract")) snprintf(contract,nc,"%s",a[1]); else if(!strcmp(a[0],"weight")) snprintf(weight,nw,"%s",a[1]);
+  }
+  free(s);
+}
+typedef struct { char *p; size_t n, cap; } SB;
+static void sb_put(SB *b, const char *s, size_t n){ if(b->n+n+1>b->cap){ b->cap=(b->n+n+1)*2+256; b->p=realloc(b->p,b->cap); } memcpy(b->p+b->n,s,n); b->n+=n; b->p[b->n]=0; }
+static void sb_puts(SB *b, const char *s){ sb_put(b,s,strlen(s)); }
+static void sb_printf(SB *b, const char *fmt, ...) __attribute__((format(printf,2,3)));
+#include <stdarg.h>
+static void sb_printf(SB *b, const char *fmt, ...){ char t[1024]; va_list ap; va_start(ap,fmt); int k=vsnprintf(t,sizeof t,fmt,ap); va_end(ap); if(k<0) return; if((size_t)k<sizeof t){ sb_put(b,t,k); return; }
+  char *u=malloc(k+1); va_start(ap,fmt); vsnprintf(u,k+1,fmt,ap); va_end(ap); sb_put(b,u,k); free(u); }
+/* JSON string as Python json.dumps (ensure_ascii) writes it, for ASCII text */
+static void sb_jstr(SB *b, const char *s){ sb_puts(b,"\"");
+  for(const unsigned char *p=(const unsigned char*)s;*p;p++){ char t[8];
+    if(*p=='"') sb_puts(b,"\\\""); else if(*p=='\\') sb_puts(b,"\\\\"); else if(*p=='\n') sb_puts(b,"\\n"); else if(*p=='\r') sb_puts(b,"\\r");
+    else if(*p=='\t') sb_puts(b,"\\t"); else if(*p=='\b') sb_puts(b,"\\b"); else if(*p=='\f') sb_puts(b,"\\f");
+    else if(*p<0x20){ snprintf(t,sizeof t,"\\u%04x",*p); sb_puts(b,t); } else if(*p>=0x80) sb_puts(b,"?"); else sb_put(b,(const char*)p,1); }
+  sb_puts(b,"\""); }
+typedef struct { char op[8], match[112], kind[64], scope[96]; int n; } RAgg;
+typedef struct { int type, node, n, count, ch0; const FRow *f; } FRec;   /* type 0: F node, 1: cpu-foldall, 2: (foldall-proof */
+static int ragg_cmp(const void *a, const void *b){ const RAgg *x=a, *y=b; int c=strcmp(x->op,y->op); return c?c:strcmp(x->match,y->match); }
+typedef struct { char contract[160], weight[48], scope[16], scope_by[300], obs[128], decl_sha[65]; int found; } P2hSum;
+/* the declaration of one export: canonical JSON text (malloc'd) + summary */
+static char *p2h_derive(const char *dag, const char *map, const char *reg_path, const char *ovr_path_, const char *reg_h, const char *ovr_h, P2hSum *S){
+  static Reg R; reg_load(reg_path,&R);
+  char contract[160], weight[48]; snprintf(contract,sizeof contract,"%s",R.contract); snprintf(weight,sizeof weight,"%s",R.weight);
+  ovr_load(ovr_path_,contract,sizeof contract,weight,sizeof weight);
+  if(!valid_contract(contract)) strcpy(contract,"invalid");
+  if(strcmp(weight,"counting")&&strcmp(weight,"bool")) strcpy(weight,"invalid");
+  /* labels by node id (map lines "ID LABEL") */
+  int maxid=-1; const char **lab=NULL; int *labn=NULL;
+  for(const char *l=map; l&&*l; ){ const char *e=strchr(l,'\n'); size_t L=e?(size_t)(e-l):strlen(l);
+    size_t i=0; while(i<L&&l[i]>='0'&&l[i]<='9') i++;
+    if(i>0&&(i==L||l[i]==' ')){ long id=strtol(l,NULL,10);
+      if(id>maxid){ lab=realloc(lab,(id+1)*sizeof *lab); labn=realloc(labn,(id+1)*sizeof *labn); for(long j=maxid+1;j<=id;j++){ lab[j]=NULL; labn[j]=0; } maxid=(int)id; }
+      if(i<L){ lab[id]=l+i+1; labn[id]=(int)(L-i-1); } else { lab[id]=""; labn[id]=0; } }
+    l=e?e+1:NULL; }
+  RAgg *ag=NULL; int na=0, ca=0; FRec *fr=NULL; int nf=0, cf=0; int *chs=NULL; int nch=0, cch=0;
+  const FRow *fF=NULL, *fC=NULL, *fL=NULL;
+  for(int k=0;k<R.nf;k++){ if(!strcmp(R.f[k].sel,"op:F")&&!fF) fF=&R.f[k]; else if(!strcmp(R.f[k].sel,"class:cpu-foldall")&&!fC) fC=&R.f[k]; else if(!strcmp(R.f[k].sel,"label:(foldall-proof")&&!fL) fL=&R.f[k]; }
+  for(const char *l=dag; l&&*l; ){ const char *e=strchr(l,'\n'); size_t L=e?(size_t)(e-l):strlen(l);
+    char *line=malloc(L+1); memcpy(line,l,L); line[L]=0; l=e?e+1:NULL;
+    char *sv=NULL, *t0=strtok_r(line," \t\r\v\f",&sv), *t1=t0?strtok_r(NULL," \t\r\v\f",&sv):NULL;
+    if(!t0||!t1||!strcmp(t0,"N")||!strcmp(t0,"Q")){ free(line); continue; }
+    int id=atoi(t1); char label[4096]; label[0]=0;
+    if(id>=0&&id<=maxid&&lab[id]){ int m=labn[id]<4095?labn[id]:4095; memcpy(label,lab[id],m); label[m]=0; }
+    char cls[112]; if(strstr(label,"= (foldall-cpu")) strcpy(cls,"cpu-foldall"); else { const char *sp=strchr(label,' '); size_t m=sp?(size_t)(sp-label):strlen(label); if(m>100) m=100; memcpy(cls,label,m); cls[m]=0; }
+    const RRow *row=NULL; for(int k=0;k<R.nr;k++) if(!strcmp(R.r[k].op,t0)&&(!strcmp(R.r[k].cls,"*")||!strcmp(R.r[k].cls,cls))){ row=&R.r[k]; break; }
+    RAgg key; memset(&key,0,sizeof key); snprintf(key.op,sizeof key.op,"%s",t0);
+    if(row){ snprintf(key.match,sizeof key.match,"%s",row->cls); snprintf(key.kind,sizeof key.kind,"%s",row->kind); snprintf(key.scope,sizeof key.scope,"%s",row->scope); }
+    else { char sc[112]; size_t m=0; for(const char *p=cls;*p&&m<100;p++) sc[m++]=tokchar_ok((unsigned char)*p)?*p:'_'; sc[m]=0; snprintf(key.match,sizeof key.match,"?%s",sc); strcpy(key.kind,"unregistered"); strcpy(key.scope,"unknown"); }
+    int f=-1; for(int k=0;k<na;k++) if(!strcmp(ag[k].op,key.op)&&!strcmp(ag[k].match,key.match)&&!strcmp(ag[k].kind,key.kind)&&!strcmp(ag[k].scope,key.scope)){ f=k; break; }
+    if(f<0){ if(na==ca){ ca=ca?2*ca:32; ag=realloc(ag,ca*sizeof *ag); } ag[na]=key; ag[na].n=0; f=na++; }
+    ag[f].n++;
+    if(!strcmp(t0,"F")){ char *tn=strtok_r(NULL," \t\r\v\f",&sv); int n=tn?atoi(tn):0;
+      if(nf==cf){ cf=cf?2*cf:32; fr=realloc(fr,cf*sizeof *fr); } FRec *r=&fr[nf++]; r->type=0; r->node=id; r->n=n; r->count=0; r->ch0=nch; r->f=fF; int got=0;
+      for(int k=0;k<n;k++){ char *tc=strtok_r(NULL," \t\r\v\f",&sv); if(!tc) break; if(nch==cch){ cch=cch?2*cch:256; chs=realloc(chs,cch*sizeof *chs); } chs[nch++]=atoi(tc); got++; }
+      r->n=n; r->count=got; /* count = children actually present (Python slices p[3:3+n]) */ }
+    if(!strcmp(cls,"cpu-foldall")){ if(nf==cf){ cf=cf?2*cf:32; fr=realloc(fr,cf*sizeof *fr); } FRec *r=&fr[nf++]; r->type=1; r->node=id; r->n=0; r->count=0; r->ch0=0; r->f=fC; }
+    { int c=0; for(const char *p=label;(p=strstr(p,"(foldall-proof"));p+=14) c++;
+      if(c){ if(nf==cf){ cf=cf?2*cf:32; fr=realloc(fr,cf*sizeof *fr); } FRec *r=&fr[nf++]; r->type=2; r->node=id; r->n=0; r->count=c; r->ch0=0; r->f=fL; } }
+    free(line); }
+  qsort(ag,na,sizeof *ag,ragg_cmp);
+  /* pack scope */
+  int unk=0, clo=0; char obs[128]=""; int nobs=0; char sb_[300]="";
+  for(int k=0;k<nf;k++){ const char *s=fr[k].f?"closed":"unknown"; if(!strcmp(s,"unknown")) unk=1; else clo=1; }
+  for(int k=0;k<na;k++){ const char *s=ag[k].scope; if(!strcmp(s,"unknown")) unk=1; else if(!strcmp(s,"closed")) clo=1;
+    else if(!strncmp(s,"observation:",12)){ if(!nobs){ snprintf(obs,sizeof obs,"%s",s+12); nobs=1; } else if(strcmp(obs,s+12)){ nobs=2; } } }
+  const char *scope;
+  if(unk||nobs>1){ scope="unknown";
+    for(int k=0;k<nf&&!*sb_;k++) if(!fr[k].f) snprintf(sb_,sizeof sb_,"fold:unregistered#%d",fr[k].node);
+    for(int k=0;k<na&&!*sb_;k++) if(!strcmp(ag[k].scope,"unknown")) snprintf(sb_,sizeof sb_,"rule:%s:%s",ag[k].op,ag[k].match); }
+  else if(clo){ scope="closed";
+    for(int k=0;k<nf&&!*sb_;k++) snprintf(sb_,sizeof sb_,"fold:%s#%d:%s:%s",fr[k].f->kind,fr[k].node,fr[k].f->order,fr[k].f->src);
+    for(int k=0;k<na&&!*sb_;k++) if(!strcmp(ag[k].scope,"closed")) snprintf(sb_,sizeof sb_,"rule:%s:%s:%s",ag[k].op,ag[k].match,ag[k].kind); }
+  else scope="any";
+  char di[65], t[200]; snprintf(t,sizeof t,"%s\n%s",reg_h,ovr_h); sha_str(t,strlen(t),di);
+  /* canonical JSON, keys sorted as json.dumps(sort_keys=True) */
+  SB b={0}; sb_puts(&b,"{\"contract\": "); sb_jstr(&b,contract); sb_puts(&b,", \"decl_inputs\": "); sb_jstr(&b,di); sb_puts(&b,", \"folds\": [");
+  for(int k=0;k<nf;k++){ FRec *r=&fr[k]; const char *kd=r->f?r->f->kind:"unregistered", *od=r->f?r->f->order:"?", *os=r->f?r->f->src:"?", *sc=r->f?"closed":"unknown";
+    if(k) sb_puts(&b,", ");
+    if(r->type==0){ sb_puts(&b,"{\"children\": ["); for(int j=0;j<r->count;j++) sb_printf(&b,"%s%d",j?", ":"",chs[r->ch0+j]); sb_puts(&b,"], \"kind\": "); sb_jstr(&b,kd); sb_printf(&b,", \"n\": %d, \"node\": %d",r->n,r->node); }
+    else if(r->type==1){ sb_puts(&b,"{\"kind\": "); sb_jstr(&b,kd); sb_printf(&b,", \"node\": %d",r->node); }
+    else { sb_printf(&b,"{\"count\": %d, \"kind\": ",r->count); sb_jstr(&b,kd); sb_printf(&b,", \"node\": %d",r->node); }
+    sb_puts(&b,", \"order\": "); sb_jstr(&b,od); sb_puts(&b,", \"order_src\": "); sb_jstr(&b,os); sb_puts(&b,", \"scope\": "); sb_jstr(&b,sc); sb_puts(&b,"}"); }
+  sb_puts(&b,"], \"obs\": "); sb_jstr(&b,nobs==1?obs:""); sb_puts(&b,", \"p2h\": \"p2h-decl-1\", \"registry\": "); sb_jstr(&b,R.version); sb_puts(&b,", \"rules\": [");
+  for(int k=0;k<na;k++){ if(k) sb_puts(&b,", "); sb_puts(&b,"{\"kind\": "); sb_jstr(&b,ag[k].kind); sb_puts(&b,", \"match\": "); sb_jstr(&b,ag[k].match); sb_printf(&b,", \"n\": %d, \"op\": ",ag[k].n); sb_jstr(&b,ag[k].op); sb_puts(&b,", \"scope\": "); sb_jstr(&b,ag[k].scope); sb_puts(&b,"}"); }
+  sb_puts(&b,"], \"scope\": "); sb_jstr(&b,scope); sb_puts(&b,", \"scope_by\": "); sb_jstr(&b,sb_); sb_puts(&b,", \"weight\": "); sb_jstr(&b,weight); sb_puts(&b,"}\n");
+  memset(S,0,sizeof *S); snprintf(S->contract,sizeof S->contract,"%s",contract); snprintf(S->weight,sizeof S->weight,"%s",weight); snprintf(S->scope,sizeof S->scope,"%s",scope);
+  snprintf(S->scope_by,sizeof S->scope_by,"%s",sb_); snprintf(S->obs,sizeof S->obs,"%s",nobs==1?obs:""); sha_str(b.p,b.n,S->decl_sha); S->found=1;
+  free(lab); free(labn); free(ag); free(fr); free(chs);
+  return b.p;
+}
+/* manifest "p2h" summary -> S (the load path reads only this and decl.json's sha) */
+static int mget(const char *s, const char *key, char *out, size_t n){
+  char k[64]; snprintf(k,sizeof k,"\"%s\": \"",key); const char *p=strstr(s,k); out[0]=0; if(!p) return 0; p+=strlen(k);
+  const char *e=strchr(p,'"'); if(!e) return 0; size_t m=(size_t)(e-p); if(m>=n) m=n-1; memcpy(out,p,m); out[m]=0; return 1; }
+static int p2h_read_sum(const char *dir, P2hSum *S){
+  char p[4300]; memset(S,0,sizeof *S); snprintf(p,sizeof p,"%s/manifest.json",dir); size_t n; char *m=slurp(p,&n); if(!m) return 0;
+  const char *b=strstr(m,"\"p2h\": {"); if(!b){ free(m); return 0; } const char *e=strchr(b,'}'); if(!e){ free(m); return 0; }
+  char blk[2048]; size_t L=(size_t)(e-b); if(L>=sizeof blk) L=sizeof blk-1; memcpy(blk,b,L); blk[L]=0; free(m);
+  mget(blk,"contract",S->contract,sizeof S->contract); mget(blk,"weight",S->weight,sizeof S->weight); mget(blk,"scope",S->scope,sizeof S->scope);
+  mget(blk,"scope_by",S->scope_by,sizeof S->scope_by); mget(blk,"obs",S->obs,sizeof S->obs); mget(blk,"decl_sha",S->decl_sha,sizeof S->decl_sha); S->found=1; return 1; }
+/* does the declaration cover the requesting context? 1 yes, 0 refused (why) -- mirrors p2h_decl.py covers() */
+static int p2h_covers(const P2hSum *S, const char *req, const char *use, char *why, size_t n){
+  const char *c=S->contract, *w=S->weight, *s=S->scope;
+  if(!*c||!*w||!strcmp(c,"invalid")||!strcmp(w,"invalid")){ snprintf(why,n,"decl-invalid"); return 0; }
+  if(!*s||!strcmp(s,"unknown")){ snprintf(why,n,"scope-unknown:%s",S->scope_by); return 0; }
+  if(*S->obs){ char o[160]; snprintf(o,sizeof o,"observation:%s",S->obs);
+    if(strcmp(req,o)){ snprintf(why,n,"scope-observation:%s",S->obs); return 0; }
+    if(strcmp(c,o)){ snprintf(why,n,"decl-inconsistent:obs=%s,contract=%s",S->obs,c); return 0; } }
+  if(!(!strcmp(c,req)||!strcmp(c,"ordered-stream")||(!strcmp(c,"bag")&&!strcmp(req,"set")))){ snprintf(why,n,"contract:%s<%s",c,req); return 0; }
+  if(!strcmp(use,"open")&&strcmp(s,"any")){ snprintf(why,n,"scope:%s:%s",s,S->scope_by); return 0; }
+  if(strcmp(use,"open")&&strcmp(use,"closed")){ snprintf(why,n,"use-unknown:%s",use); return 0; }
+  snprintf(why,n,"OK"); return 1; }
+char cpx_p2h_reason[600]; double cpx_p2h_us=-1;
+static double now_ms(void);
+/* the load check: manifest summary + decl.json integrity (sha) + coverage of the requesting context */
+static int p2h_check(const char *dir, const CpxOpt *o){
+  double t0=now_ms(); P2hSum S; int ok;
+  if(!p2h_read_sum(dir,&S)){ snprintf(cpx_p2h_reason,sizeof cpx_p2h_reason,"decl-missing"); ok=0; }
+  else { char p[4300], h[65]; snprintf(p,sizeof p,"%s/decl.json",dir); size_t n; char *d=slurp(p,&n);
+    if(!d){ snprintf(cpx_p2h_reason,sizeof cpx_p2h_reason,"decl-json-missing"); ok=0; }
+    else { sha_str(d,n,h); free(d);
+      if(strcmp(h,S.decl_sha)){ snprintf(cpx_p2h_reason,sizeof cpx_p2h_reason,"decl-sha-mismatch"); ok=0; }
+      else ok=p2h_covers(&S,o->require,o->use?o->use:"closed",cpx_p2h_reason,sizeof cpx_p2h_reason); } }
+  cpx_p2h_us=(now_ms()-t0)*1000.0; return ok; }
 /* ---- compile: signature -> cache hit, or export in-process and store ---- */
 static double now_ms(void){ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec*1e3+t.tv_nsec/1e6; }
 static int write_file(const char *path, const char *p, size_t n){ FILE *f=fopen(path,"wb"); if(!f) return -1; size_t w=fwrite(p,1,n,f); return fclose(f)||w!=n?-1:0; }
 static void entry_dir(const char *program, const char *cache, const CpxOpt *o, Sig *s, char *key_out, char dir[4096], int *ok){
-  size_t n; char *text=slurp(program,&n); *ok=0; if(!text) return; g_memo=o->memo; cpx_signature(text,o,s); free(text);
+  size_t n; char *text=slurp(program,&n); *ok=0; if(!text) return; g_memo=o->memo; ovr_path(program); cpx_signature(text,o,s); free(text);
   snprintf(key_out,64,"%.32s-%.16s",s->sig,s->dyn); snprintf(dir,4096,"%s/%s",cache,key_out); *ok=1;
 }
 /* replay check (review 1): the captured replay file's sha256 is stored in the entry (replay.sha, by cpx_put_replay).
@@ -166,7 +337,8 @@ int cpx_compile(const char *program, const char *cache, const CpxOpt *o, char *k
   double t0=now_ms(); Sig s; char dir[4096], man[4200]; int ok; entry_dir(program,cache,o,&s,key_out,dir,&ok); if(!ok) return -1;
   *ms_export=0; snprintf(man,sizeof man,"%s/manifest.json",dir);
   snprintf(dag_out,4200,"%s/kb.dag",dir); snprintf(map_out,4200,"%s/kb.map",dir);
-  if(access(man,R_OK)==0){ int st=(o->replay&&!replay_ok(dir,o->replay))?2:0; *ms_sig=now_ms()-t0; return st; }
+  if(access(man,R_OK)==0){ if(o->require&&s.has_decl&&!p2h_check(dir,o)){ *ms_sig=now_ms()-t0; return 3; }  /* p2h: refused at load */
+    int st=(o->replay&&!replay_ok(dir,o->replay))?2:0; *ms_sig=now_ms()-t0; return st; }
   *ms_sig=now_ms()-t0;
   size_t n; char *text=slurp(program,&n); if(!text) return -1;
   mkdir(cache,0700); char tmp[4200]; snprintf(tmp,sizeof tmp,"%s/.build-%d-%ld",cache,(int)getpid(),(long)time(NULL)); if(mkdir(tmp,0700)){ free(text); return -2; }
@@ -177,10 +349,18 @@ int cpx_compile(const char *program, const char *cache, const CpxOpt *o, char *k
   snprintf(p,sizeof p,"%s/export.err",tmp); bad|=write_file(p,e.p?e.p:"",e.n);
   Buf j={0}; char t[1400], js[800]; comp_json(&s,js,sizeof js);
   snprintf(t,sizeof t,"{\n \"components\": %s,\n \"dyn\": \"%s\",\n \"export_ms\": %.3f,\n",js,s.dyn,*ms_export); buf_puts(&j,t);
-  snprintf(t,sizeof t," \"exporter_impl\": \"%s (in-process C)\",\n \"n_query\": %d,\n \"n_static\": %d,\n \"program\": \"%s\",\n \"sig\": \"%s\"\n}\n",CPX_VERSION,s.n_query,s.n_static,program,s.sig); buf_puts(&j,t);
+  if(s.has_decl){ /* p2h: the declaration of this export (decl.json) and its summary in the manifest */
+    P2hSum S; char *dd=p2h_derive(d.p?d.p:"",m.p?m.p:"",o->decl,g_ovr,s.reg_h,s.ovr_h,&S);
+    snprintf(p,sizeof p,"%s/decl.json",tmp); bad|=write_file(p,dd,strlen(dd)); free(dd);
+    snprintf(t,sizeof t," \"exporter_impl\": \"%s (in-process C)\",\n \"n_query\": %d,\n \"n_static\": %d,\n",CPX_VERSION,s.n_query,s.n_static); buf_puts(&j,t);
+    SB q={0}; sb_puts(&q," \"p2h\": {\"contract\": "); sb_jstr(&q,S.contract); sb_puts(&q,", \"decl_sha\": "); sb_jstr(&q,S.decl_sha); sb_puts(&q,", \"obs\": "); sb_jstr(&q,S.obs);
+    sb_puts(&q,", \"scope\": "); sb_jstr(&q,S.scope); sb_puts(&q,", \"scope_by\": "); sb_jstr(&q,S.scope_by); sb_puts(&q,", \"weight\": "); sb_jstr(&q,S.weight); sb_puts(&q,"},\n"); buf_puts(&j,q.p); free(q.p);
+    snprintf(t,sizeof t," \"program\": \"%s\",\n \"sig\": \"%s\"\n}\n",program,s.sig); buf_puts(&j,t); }
+  else { snprintf(t,sizeof t," \"exporter_impl\": \"%s (in-process C)\",\n \"n_query\": %d,\n \"n_static\": %d,\n \"program\": \"%s\",\n \"sig\": \"%s\"\n}\n",CPX_VERSION,s.n_query,s.n_static,program,s.sig); buf_puts(&j,t); }
   snprintf(p,sizeof p,"%s/manifest.json",tmp); bad|=write_file(p,j.p,j.n);
   buf_free(&d); buf_free(&m); buf_free(&e); buf_free(&j);
   if(bad) return -3;
   if(rename(tmp,dir)){ /* lost a race: the other writer's entry has the same key, use it */ }
+  if(o->require&&s.has_decl&&!p2h_check(dir,o)) return 3;   /* p2h: built, but refused for the requesting context */
   return 1;
 }

@@ -1,0 +1,40 @@
+# P2H (t-2026-12-07-cettapack-sc-p2h-contracts): rule registry, fold registry and declaration defaults of the
+# PLN-kernel packs. Read by t_cc (bench/sc1/cpx/cpx_cache.c, --decl) and by p2h_decl.py (the independent re-derivation
+# run as background verification and by the census). The sha256 of this file is part of every pack key built with
+# --decl (key component "decl"), so any edit here is a key change, never a silent reuse.
+#
+# Line kinds (whitespace separated; the rest of a rule/fold line after the fixed fields is the justification):
+#   version  NAME
+#   default  contract|weight VALUE
+#   rule     OP CLASS KIND SCOPE why...   CLASS: the map label's first token, 'cpu-foldall' for a label holding
+#                                         '= (foldall-cpu', or '*' (any). The first matching row wins.
+#   fold     SELECT KIND ORDER ORDER_SRC why...   SELECT: op:F (a DAG fold node), label:(foldall-proof (a base rate folded
+#                                         at export and baked into the node), class:cpu-foldall (a P7 FoldAll evaluated at export).
+# Scopes: closed (valid only in this closed program: the result reads "all X in this KB"), any (a pure formula of its
+# children: valid in any context that supplies the same children), observation:NAME (valid only for that observation),
+# unknown (unregistered: refused in every context).
+version p2h-registry-1
+default contract ordered-stream
+default weight counting
+rule L cpu-foldall ground_fold closed P7 FoldAll evaluated at export over this KB (ground_fold); another program may add members
+rule L cpu compute any Compute premise evaluated at export from constants (TV 1 1); pure
+rule L * fact closed fact leaf: the TV this KB stores for the atom; another program may add or revise evidence for it
+rule A * and any conjunction formula (t_and) over the child TVs
+rule B * or any disjunction formula (t_or) over the child TVs
+rule O or-fold exists-fold closed existential: OR over every witness this KB yields
+rule O * or any explicit Or connective over the child TVs
+rule R * revision closed revision over every proof of the atom found in this KB (not idempotent: rev(a,a) != a)
+rule X * max-conf closed choice of the most confident proof among every proof found in this KB
+rule M * modus-ponens any CTV modus ponens formula; P and N are constants of the rule form
+rule C mii mii-baserate closed modus ponens with base rates folded over this KB at export
+rule C * stv-impl-baserate closed STV implication with base rates br(kb) folded over this KB at export
+rule V * inversion-baserate closed inversion with base rates folded over this KB at export
+rule W * inversion-baserate closed inversion with base rates folded over this KB at export
+rule U * inversion-foldrate any inversion formula; its rates are F children in the DAG (their folds are recorded separately)
+rule P * projection any or-projection / existential-residual projection formula
+rule G * negation any negation formula (1-s, c)
+rule J * marginal-proj any AndMarginalProjection formula
+rule F * p9-fold closed P9 base-rate fold over every matching fact and derived proof in this KB
+fold op:F p9-fold p9-fitted trace-fitted facts in KB order, then derived MP children by strength high to low (ties: fact index); fitted to the chainer trace on brag (bench/s2/eq/f2 ordtest3.out; S2 section 2), not derived from chainer source; sums proven order-free at export (export_kb3 order_free); the proof text follows this order
+fold label:(foldall-proof br-fold kb-order export base rate folded over its member facts in KB order at export (export_kb3 _fold_br); the value is baked into the node
+fold class:cpu-foldall ground_fold export-pool export P7 FoldAll evaluated at export by ground_fold/fold_joins in pool order
