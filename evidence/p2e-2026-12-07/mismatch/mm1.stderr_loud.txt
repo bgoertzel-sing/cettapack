@@ -1,0 +1,6 @@
+!!! VERIFY_MISMATCH e2e_base_rate_cache: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer
+!!! VERIFY_MISMATCH e2e_base_rate_cache printed cold output != plain; replay and key DROPPED; KEEP e2e_base_rate_cache until its next version
+!!! VERIFY_MISMATCH e2e_direct: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer
+!!! VERIFY_MISMATCH e2e_direct printed cold output != plain; replay and key DROPPED; KEEP e2e_direct until its next version
+!!! VERIFY_MISMATCH e2e_smokes: printed cold output differs from the plain run; replay and key dropped, program kept on the chainer
+!!! VERIFY_MISMATCH e2e_smokes printed cold output != plain; replay and key DROPPED; KEEP e2e_smokes until its next version

@@ -1,0 +1,200 @@
+PUT 8f561092e5fb2af81c94419616c1c091-c94cb6d572902ce9
+COLDGATE e2e_base_rate_cache struct=OK plain=EQ printed=capture
+COLD e2e_base_rate_cache chainer_only=0 verify=par key_miss_ms=173 key_sig_inner_ms=171.08 cexport_inner_ms=0.20 proofs_ms=17 gen_ms=37 capture_ms=1571 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1551 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1855 fg_cpu_ms=1780 bg_cpu_ms=1540 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_base_rate_cache c_vs_py=EQ
+FINAL e2e_base_rate_cache state=cold_only verify=EQ
+PUT 50006273670813fecae90b68f0b0c4a3-272dfa337f773ae8
+COLDGATE e2e_best_first_runtime struct=OK plain=EQ printed=capture
+COLD e2e_best_first_runtime chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.32 proofs_ms=16 gen_ms=36 capture_ms=1460 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=1358 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1574 fg_cpu_ms=1500 bg_cpu_ms=1350 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_best_first_runtime c_vs_py=EQ
+FINAL e2e_best_first_runtime state=cold_only verify=EQ
+PUT 1e5076ffec6b64b6c141143197ffdec2-7b2476d888d3c2f6
+COLDGATE e2e_deductionrevision struct=OK plain=EQ printed=capture
+COLD e2e_deductionrevision chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.18 proofs_ms=16 gen_ms=33 capture_ms=2434 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=2414 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=2543 fg_cpu_ms=2479 bg_cpu_ms=2400 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_deductionrevision c_vs_py=EQ
+FINAL e2e_deductionrevision state=cold_only verify=EQ
+PUT 8093c2260c01ce2530d27efc795934e2-5a1177bc6806f782
+COLDGATE e2e_direct struct=OK plain=EQ printed=capture
+COLD e2e_direct chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.13 proofs_ms=16 gen_ms=32 capture_ms=652 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=615 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=1 cold_wall_ms=763 fg_cpu_ms=690 bg_cpu_ms=600 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_direct c_vs_py=EQ
+FINAL e2e_direct state=cold_only verify=EQ
+PUT 1a78e8755484bac51350aed4b2306eda-0852200fa6d31a06
+COLDGATE e2e_direct_compound_fact struct=OK plain=EQ printed=capture
+COLD e2e_direct_compound_fact chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.05 proofs_ms=17 gen_ms=33 capture_ms=115 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=102 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=224 fg_cpu_ms=150 bg_cpu_ms=90 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_direct_compound_fact c_vs_py=EQ
+FINAL e2e_direct_compound_fact state=cold_only verify=EQ
+PUT 690f5c51dbcd6bc1b555952c18fc6f62-cd1f5cc27f886f6c
+COLDGATE e2e_evidence_semantics struct=OK plain=EQ printed=capture
+COLD e2e_evidence_semantics chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.07 proofs_ms=17 gen_ms=34 capture_ms=1110 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=1086 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1219 fg_cpu_ms=1140 bg_cpu_ms=1070 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_evidence_semantics c_vs_py=EQ
+FINAL e2e_evidence_semantics state=cold_only verify=EQ
+PUT e9c72dc478d6372e61964a6f3ef8d3b4-850042636b84b66c
+COLDGATE e2e_existential_residual struct=OK plain=EQ printed=capture
+COLD e2e_existential_residual chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.22 proofs_ms=16 gen_ms=32 capture_ms=1478 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1368 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1585 fg_cpu_ms=1520 bg_cpu_ms=1360 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_existential_residual c_vs_py=EQ
+FINAL e2e_existential_residual state=cold_only verify=EQ
+PUT 7b3814a101f430e4807e466c9d41790c-eddb14eaf8602a4b
+COLDGATE e2e_experimental_toothbrush_member struct=OK plain=EQ printed=capture
+COLD e2e_experimental_toothbrush_member chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.14 proofs_ms=16 gen_ms=34 capture_ms=670 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=655 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=779 fg_cpu_ms=720 bg_cpu_ms=640 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_experimental_toothbrush_member c_vs_py=EQ
+FINAL e2e_experimental_toothbrush_member state=cold_only verify=EQ
+PUT f70890e49c24b52d960115b0d0bfb2b9-dfb05eb5d5de0eb7
+COLDGATE e2e_explicit_exists struct=OK plain=EQ printed=capture
+COLD e2e_explicit_exists chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.56 cexport_inner_ms=0.34 proofs_ms=16 gen_ms=38 capture_ms=2771 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=2559 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=2893 fg_cpu_ms=2809 bg_cpu_ms=2550 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_explicit_exists c_vs_py=EQ
+FINAL e2e_explicit_exists state=cold_only verify=EQ
+PUT 58ee67b59693152303ccaf9b586e83d5-a0acf1a012e669a3
+COLDGATE e2e_foldall_merged_outputs struct=OK plain=EQ printed=capture
+COLD e2e_foldall_merged_outputs chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.47 cexport_inner_ms=0.06 proofs_ms=16 gen_ms=35 capture_ms=481 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=472 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=588 fg_cpu_ms=520 bg_cpu_ms=460 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_foldall_merged_outputs c_vs_py=EQ
+FINAL e2e_foldall_merged_outputs state=cold_only verify=EQ
+PUT 21ed19bc4552ad49d3ae13f48a689461-1f515740e17547ab
+COLDGATE e2e_forward_backward_compose struct=OK plain=EQ printed=capture
+COLD e2e_forward_backward_compose chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.68 cexport_inner_ms=0.35 proofs_ms=16 gen_ms=40 capture_ms=2287 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=2184 plain_cold_rc=0 plain_wait_ms=1 gate_ms=15 put_ms=1 cold_wall_ms=2409 fg_cpu_ms=2349 bg_cpu_ms=2170 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_forward_backward_compose c_vs_py=EQ
+FINAL e2e_forward_backward_compose state=cold_only verify=EQ
+COLDGATE e2e_forward_incremental_base_rates struct=FAIL:capture_rc=1;mk_replay_rc=1;no_expanded_capture plain=DIFF:rc=1/1,line=1 printed=plain
+KEEP e2e_forward_incremental_base_rates after cold (cold gate)
+COLD e2e_forward_incremental_base_rates chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.60 cexport_inner_ms=0.29 proofs_ms=16 gen_ms=45 capture_ms=462 capture_rc=1 mkreplay_ms=60 mkreplay_rc=1 plain_cold_ms=462 plain_cold_rc=1 plain_wait_ms=0 gate_ms=18 put_ms=0 cold_wall_ms=674 fg_cpu_ms=590 bg_cpu_ms=450 verify_done_ms=- verify_state=REFUSED harness_bgwait_ms=0
+EXPORTCMP e2e_forward_incremental_base_rates c_vs_py=EQ
+FINAL e2e_forward_incremental_base_rates state=cold_only verify=REFUSED
+PUT ac906c1955e01d7309b5057d56894cb9-b743d8692d8e92e9
+COLDGATE e2e_frontier_pooling struct=OK plain=EQ printed=capture
+COLD e2e_frontier_pooling chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.15 proofs_ms=16 gen_ms=35 capture_ms=1345 capture_rc=0 mkreplay_ms=21 mkreplay_rc=0 plain_cold_ms=1348 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=1461 fg_cpu_ms=1400 bg_cpu_ms=1340 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_frontier_pooling c_vs_py=EQ
+FINAL e2e_frontier_pooling state=cold_only verify=EQ
+PUT 6435868fc368a70490d57ba38e0b123a-375197f58edfc80f
+COLDGATE e2e_idealized_confidence struct=OK plain=EQ printed=capture
+COLD e2e_idealized_confidence chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=34 capture_ms=611 capture_rc=0 mkreplay_ms=17 mkreplay_rc=0 plain_cold_ms=600 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=719 fg_cpu_ms=650 bg_cpu_ms=590 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_idealized_confidence c_vs_py=EQ
+FINAL e2e_idealized_confidence state=cold_only verify=EQ
+PUT 41264dd350e9d39dad57a3b180787637-785ef0be07850cf1
+COLDGATE e2e_implication_inversion struct=OK plain=EQ printed=capture
+COLD e2e_implication_inversion chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.46 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=32 capture_ms=402 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=396 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=509 fg_cpu_ms=440 bg_cpu_ms=380 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_implication_inversion c_vs_py=EQ
+FINAL e2e_implication_inversion state=cold_only verify=EQ
+PUT 8ea1199e9c8d09f37ffdd91e05d72aa6-8ef903054b9a8c7e
+COLDGATE e2e_implication_premise struct=OK plain=EQ printed=capture
+COLD e2e_implication_premise chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.22 proofs_ms=16 gen_ms=38 capture_ms=1575 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1439 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1689 fg_cpu_ms=1600 bg_cpu_ms=1430 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_implication_premise c_vs_py=EQ
+FINAL e2e_implication_premise state=cold_only verify=EQ
+PUT a49e17c21a7e93c9aedaf6198b94a122-d34dadb98490599f
+COLDGATE e2e_inheritance_aggregate_cycle struct=OK plain=EQ printed=capture
+COLD e2e_inheritance_aggregate_cycle chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.10 proofs_ms=16 gen_ms=30 capture_ms=1050 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1235 plain_cold_rc=0 plain_wait_ms=98 gate_ms=16 put_ms=1 cold_wall_ms=1255 fg_cpu_ms=1090 bg_cpu_ms=1230 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_inheritance_aggregate_cycle c_vs_py=EQ
+FINAL e2e_inheritance_aggregate_cycle state=cold_only verify=EQ
+PUT 6dbbedfb654bb805a55981c620fb1cf9-6b22a71a10c2582e
+COLDGATE e2e_lifting_merge struct=OK plain=EQ printed=capture
+COLD e2e_lifting_merge chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.20 proofs_ms=17 gen_ms=38 capture_ms=2032 capture_rc=0 mkreplay_ms=22 mkreplay_rc=0 plain_cold_ms=1927 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=1 cold_wall_ms=2155 fg_cpu_ms=2070 bg_cpu_ms=1920 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_lifting_merge c_vs_py=EQ
+FINAL e2e_lifting_merge state=cold_only verify=EQ
+PUT 8a0866d20c0c51d5b5e82374998d0faa-3f81020020e597c2
+COLDGATE e2e_logic_config struct=OK plain=EQ printed=capture
+COLD e2e_logic_config chainer_only=0 verify=par key_miss_ms=3 key_sig_inner_ms=0.57 cexport_inner_ms=0.13 proofs_ms=19 gen_ms=42 capture_ms=1037 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=925 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=1161 fg_cpu_ms=1090 bg_cpu_ms=910 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_logic_config c_vs_py=EQ
+FINAL e2e_logic_config state=cold_only verify=EQ
+PUT dce3089f3ef2dbf41bf52b802db83f27-9b19f54ea9fdff06
+COLDGATE e2e_machine_failure_inversion struct=OK plain=EQ printed=capture
+COLD e2e_machine_failure_inversion chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=35 capture_ms=995 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=961 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1105 fg_cpu_ms=1030 bg_cpu_ms=950 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_machine_failure_inversion c_vs_py=EQ
+FINAL e2e_machine_failure_inversion state=cold_only verify=EQ
+PUT 421113e9e47791b24f39d6644fd6f050-f633bc39fbf559b3
+COLDGATE e2e_math struct=OK plain=EQ printed=capture
+COLD e2e_math chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.08 proofs_ms=25 gen_ms=34 capture_ms=1048 capture_rc=0 mkreplay_ms=23 mkreplay_rc=0 plain_cold_ms=1034 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=1 cold_wall_ms=1173 fg_cpu_ms=1090 bg_cpu_ms=1030 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_math c_vs_py=EQ
+FINAL e2e_math state=cold_only verify=EQ
+PUT 37692ea50b198fea6ad86a1956071282-bc3e051403e3286a
+COLDGATE e2e_member_compat struct=OK plain=EQ printed=capture
+COLD e2e_member_compat chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.54 cexport_inner_ms=0.12 proofs_ms=21 gen_ms=46 capture_ms=961 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=959 plain_cold_rc=0 plain_wait_ms=1 gate_ms=15 put_ms=1 cold_wall_ms=1089 fg_cpu_ms=1010 bg_cpu_ms=950 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_member_compat c_vs_py=EQ
+FINAL e2e_member_compat state=cold_only verify=EQ
+PUT 50f9891f9d2c5216e3b27f3a1ab76fe3-c3b3ba54e4f9edfc
+COLDGATE e2e_merged_subgoal_rule_application struct=OK plain=EQ printed=capture
+COLD e2e_merged_subgoal_rule_application chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=31 capture_ms=695 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=672 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=801 fg_cpu_ms=740 bg_cpu_ms=660 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_merged_subgoal_rule_application c_vs_py=EQ
+FINAL e2e_merged_subgoal_rule_application state=cold_only verify=EQ
+PUT 0c25c43dbd4ce38c7baeb582b267aad5-d622d9ecf1ac52e5
+COLDGATE e2e_module_boundaries struct=OK plain=EQ printed=capture
+COLD e2e_module_boundaries chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.51 cexport_inner_ms=0.04 proofs_ms=15 gen_ms=32 capture_ms=112 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=99 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=218 fg_cpu_ms=140 bg_cpu_ms=90 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_module_boundaries c_vs_py=EQ
+FINAL e2e_module_boundaries state=cold_only verify=EQ
+PUT e1788942d7cd8794f7d17ab4940fd68f-bfc8e5673fd560d1
+COLDGATE e2e_nary_conjuction struct=OK plain=EQ printed=capture
+COLD e2e_nary_conjuction chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.46 cexport_inner_ms=0.04 proofs_ms=16 gen_ms=31 capture_ms=197 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=184 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=303 fg_cpu_ms=230 bg_cpu_ms=180 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_nary_conjuction c_vs_py=EQ
+FINAL e2e_nary_conjuction state=cold_only verify=EQ
+PUT a5df48587dc879a476aa270d27b7cd88-91ef86c954675af2
+COLDGATE e2e_negated_evidence_merge struct=OK plain=EQ printed=capture
+COLD e2e_negated_evidence_merge chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.08 proofs_ms=16 gen_ms=33 capture_ms=488 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=462 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=596 fg_cpu_ms=520 bg_cpu_ms=450 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_negated_evidence_merge c_vs_py=EQ
+FINAL e2e_negated_evidence_merge state=cold_only verify=EQ
+PUT 2771341bdf0f1b5d63750abc1a889e67-fa44366403b57517
+COLDGATE e2e_negated_facts struct=OK plain=EQ printed=capture
+COLD e2e_negated_facts chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.48 cexport_inner_ms=0.06 proofs_ms=16 gen_ms=31 capture_ms=598 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=565 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=705 fg_cpu_ms=640 bg_cpu_ms=550 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_negated_facts c_vs_py=EQ
+FINAL e2e_negated_facts state=cold_only verify=EQ
+PUT 73f8814c17919aef26034291f17caf37-3f1b79c6054c18b0
+COLDGATE e2e_numeric_pattern_dist struct=OK plain=EQ printed=capture
+COLD e2e_numeric_pattern_dist chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.49 cexport_inner_ms=0.13 proofs_ms=16 gen_ms=34 capture_ms=440 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=436 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=549 fg_cpu_ms=459 bg_cpu_ms=430 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_numeric_pattern_dist c_vs_py=EQ
+FINAL e2e_numeric_pattern_dist state=cold_only verify=EQ
+PUT dd1469f7b66f64709a9115ed2802e493-79f285a39f26468f
+COLDGATE e2e_or_inversion_conditioned_merge struct=OK plain=EQ printed=capture
+COLD e2e_or_inversion_conditioned_merge chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.10 proofs_ms=15 gen_ms=34 capture_ms=1628 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=1619 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=1736 fg_cpu_ms=1660 bg_cpu_ms=1610 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_or_inversion_conditioned_merge c_vs_py=EQ
+FINAL e2e_or_inversion_conditioned_merge state=cold_only verify=EQ
+PUT 51305ceb2d377ae3ab4d17399a799ebe-58211983529a329e
+COLDGATE e2e_py_acceptance_s10_t2 struct=OK plain=EQ printed=capture
+COLD e2e_py_acceptance_s10_t2 chainer_only=0 verify=par key_miss_ms=4 key_sig_inner_ms=0.55 cexport_inner_ms=1.71 proofs_ms=16 gen_ms=39 capture_ms=6476 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=6340 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=2 cold_wall_ms=6607 fg_cpu_ms=6529 bg_cpu_ms=6330 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_py_acceptance_s10_t2 c_vs_py=EQ
+FINAL e2e_py_acceptance_s10_t2 state=cold_only verify=EQ
+PUT 3c2b13d8e04bcbe13ddda718b2f18e47-1ebb649916f4e67e
+COLDGATE e2e_py_acceptance_s10_t3 struct=OK plain=EQ printed=capture
+COLD e2e_py_acceptance_s10_t3 chainer_only=0 verify=par key_miss_ms=4 key_sig_inner_ms=0.69 cexport_inner_ms=1.79 proofs_ms=17 gen_ms=41 capture_ms=6605 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=6480 plain_cold_rc=0 plain_wait_ms=0 gate_ms=18 put_ms=2 cold_wall_ms=6738 fg_cpu_ms=6669 bg_cpu_ms=6470 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_py_acceptance_s10_t3 c_vs_py=EQ
+FINAL e2e_py_acceptance_s10_t3 state=cold_only verify=EQ
+PUT 19b6758fd1ecf715d2485154fbe79fb1-1292699790803d24
+COLDGATE e2e_query_adds struct=OK plain=EQ printed=capture
+COLD e2e_query_adds chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.09 proofs_ms=16 gen_ms=36 capture_ms=486 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=444 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=596 fg_cpu_ms=510 bg_cpu_ms=440 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_adds c_vs_py=EQ
+FINAL e2e_query_adds state=cold_only verify=EQ
+PUT dbc1f2852a1466665c7d31b95793de21-d184e4c1f291aa07
+COLDGATE e2e_query_compute_in_compound struct=OK plain=EQ printed=capture
+COLD e2e_query_compute_in_compound chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.47 cexport_inner_ms=0.07 proofs_ms=15 gen_ms=33 capture_ms=931 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=912 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=1039 fg_cpu_ms=960 bg_cpu_ms=900 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_compute_in_compound c_vs_py=EQ
+FINAL e2e_query_compute_in_compound state=cold_only verify=EQ
+PUT 6f164d6552daf67ae47727ac1d1b7312-2c38e22183ef134b
+COLDGATE e2e_query_materialize struct=OK plain=EQ printed=capture
+COLD e2e_query_materialize chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.10 proofs_ms=17 gen_ms=35 capture_ms=389 capture_rc=0 mkreplay_ms=30 mkreplay_rc=0 plain_cold_ms=387 plain_cold_rc=0 plain_wait_ms=0 gate_ms=17 put_ms=1 cold_wall_ms=514 fg_cpu_ms=430 bg_cpu_ms=370 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_query_materialize c_vs_py=EQ
+FINAL e2e_query_materialize state=cold_only verify=EQ
+PUT 3f88d3ae912c48ec1abb382291af3d47-ff1dac94b491b381
+COLDGATE e2e_raveninduction struct=OK plain=EQ printed=capture
+COLD e2e_raveninduction chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.14 proofs_ms=17 gen_ms=35 capture_ms=2978 capture_rc=0 mkreplay_ms=20 mkreplay_rc=0 plain_cold_ms=2943 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=3092 fg_cpu_ms=3029 bg_cpu_ms=2929 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_raveninduction c_vs_py=EQ
+FINAL e2e_raveninduction state=cold_only verify=EQ
+PUT ce6ac5db403a3dffa4f0f892825dc134-b489b4d5d9654c13
+COLDGATE e2e_raveninduction_implication_pettachainer struct=OK plain=EQ printed=capture
+COLD e2e_raveninduction_implication_pettachainer chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.50 cexport_inner_ms=0.10 proofs_ms=16 gen_ms=33 capture_ms=845 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=861 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=954 fg_cpu_ms=890 bg_cpu_ms=850 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_raveninduction_implication_pettachainer c_vs_py=EQ
+FINAL e2e_raveninduction_implication_pettachainer state=cold_only verify=EQ
+PUT e0b42e3c4220f38dd6f3b418c43a313a-ba8507cd2928fcb4
+COLDGATE e2e_smokes struct=OK plain=EQ printed=capture
+COLD e2e_smokes chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.31 proofs_ms=16 gen_ms=33 capture_ms=13763 capture_rc=0 mkreplay_ms=24 mkreplay_rc=0 plain_cold_ms=13591 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=13881 fg_cpu_ms=13780 bg_cpu_ms=13580 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_smokes c_vs_py=EQ
+FINAL e2e_smokes state=cold_only verify=EQ
+PUT 9330f6ebab88ba5023917a50851c36cd-4f93fa4c58a26f2e
+COLDGATE e2e_test struct=OK plain=EQ printed=capture
+COLD e2e_test chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.58 cexport_inner_ms=0.37 proofs_ms=17 gen_ms=39 capture_ms=823 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=788 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=941 fg_cpu_ms=870 bg_cpu_ms=780 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_test c_vs_py=EQ
+FINAL e2e_test state=cold_only verify=EQ
+PUT fd16efe6e5f5133b4e6a430744a2daf8-266f6db594d88900
+COLDGATE e2e_toothbrush struct=OK plain=EQ printed=capture
+COLD e2e_toothbrush chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.52 cexport_inner_ms=0.16 proofs_ms=16 gen_ms=35 capture_ms=1265 capture_rc=0 mkreplay_ms=19 mkreplay_rc=0 plain_cold_ms=1244 plain_cold_rc=0 plain_wait_ms=0 gate_ms=16 put_ms=1 cold_wall_ms=1380 fg_cpu_ms=1320 bg_cpu_ms=1230 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_toothbrush c_vs_py=EQ
+FINAL e2e_toothbrush state=cold_only verify=EQ
+PUT 8734e1b7ac259af39f1490756d37421f-299345f91d076a67
+COLDGATE e2e_var_head struct=OK plain=EQ printed=capture
+COLD e2e_var_head chainer_only=0 verify=par key_miss_ms=2 key_sig_inner_ms=0.53 cexport_inner_ms=0.10 proofs_ms=16 gen_ms=33 capture_ms=837 capture_rc=0 mkreplay_ms=18 mkreplay_rc=0 plain_cold_ms=803 plain_cold_rc=0 plain_wait_ms=0 gate_ms=15 put_ms=1 cold_wall_ms=945 fg_cpu_ms=880 bg_cpu_ms=790 verify_done_ms=- verify_state=EQ harness_bgwait_ms=0
+EXPORTCMP e2e_var_head c_vs_py=EQ
+FINAL e2e_var_head state=cold_only verify=EQ
