@@ -1,0 +1,1 @@
+CONTAINED-SKELETON (base-rate proofs differ) pos branch: ((inverted (inheritance-implication inh_five) with (foldall-proof mem_sensor mem_redone mem_being mem_birdwatching mem_gear) (foldall-proof inh_longer inh_next inh_five inh_reduced (by note9_impl mem_stays) (by note9_impl mem_nested) (by no (Inheritance e_item c_five) 0.37495142456312597/0.20835184820263017 proofchars=2136

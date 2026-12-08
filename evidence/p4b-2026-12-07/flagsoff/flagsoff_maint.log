@@ -1,0 +1,7 @@
+# flagsoff 2026-12-08T00:41:01Z mode=maint tree=533a49e dirty=0 main=572cf8d tcc=d5049c56815d1ccb tcc_main=edc5ad8553bbc0d8
+FLAGSOFF direct files=17 SAME
+FLAGSOFF smokes files=15 SAME
+FLAGSOFF machine_failure_inversion files=16 SAME
+FLAGSOFF toothbrush files=15 SAME
+FLAGSOFF existential_residual files=16 SAME
+FLAGSOFF_DONE

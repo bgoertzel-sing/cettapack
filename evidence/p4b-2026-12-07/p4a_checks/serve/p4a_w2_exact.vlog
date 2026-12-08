@@ -1,0 +1,1 @@
+P4A_VERIFY p4a_w2_exact ACCEPT contract=observation:full-closure-tv | P3A_EMIT ok answers=14 nodes=2035 empty_roots=0 ms=62.5 | P3A_REPLAY ACCEPT answers=14 nodes=2035 covered=14 ms=70.0

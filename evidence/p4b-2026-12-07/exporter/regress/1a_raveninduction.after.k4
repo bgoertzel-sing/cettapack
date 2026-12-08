@@ -1,0 +1,10 @@
+LOAD 1
+Q 0 1 ravenDerivedKb@q0
+R 0 0 6 0 0x1.74da8130ca63ap-2 0x1.48bd57a750717p-1
+W 0 L 0 0x1p+0 0x1p+0
+W 1 W 0 0x1.90b21642c8591p-2 0x1.9a09c3efe0216p-1
+W 2 C 0 0x1.a870c9d4f65aap-2 0x1.16aa35f8eb23ap-1
+W 3 L 0 0x1p+0 0x1p+0
+W 4 W 0 0x1.90b21642c8591p-2 0x1.9a09c3efe0216p-1
+W 5 C 0 0x1.0e193a9ecb50fp-2 0x1.7fd3f588cc75dp-2
+W 6 R 0 0x1.74da8130ca63ap-2 0x1.48bd57a750717p-1

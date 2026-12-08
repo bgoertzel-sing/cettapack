@@ -1,0 +1,1 @@
+k3 values, this branch vs the literal exact-context diagnostic (bench/sc1/p4b/p4b_exactctx.py), every corpus program both export: 96 same, 0 differ (pln_kernel3 --plain Q lines without node ids)

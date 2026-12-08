@@ -1,0 +1,28 @@
+q0 old NOANSWER
+q0 new NOANSWER
+q1 old CONTAINED (Inheritance e_savings c_soil) 0.9999705729689781/0.001584014126279703 proofchars=334
+q1 new CONTAINED (Inheritance e_savings c_soil) 0.9999705729689781/0.001584014126279703 proofchars=334
+q2 old NOANSWER
+q2 new NOANSWER
+q3 old NOANSWER
+q3 new NOANSWER
+q4 old CONTAINED (Inheritance e_resets c_tower) 0.9999856707680543/0.0016164172995856547 proofchars=334
+q4 new CONTAINED (Inheritance e_resets c_tower) 0.9999856707680543/0.0016164172995856547 proofchars=334
+q5 old CONTAINED (Inheritance e_turning c_tower) 0.9999866804247465/0.003709296822108301 proofchars=332
+q5 new CONTAINED (Inheritance e_turning c_tower) 0.9999866804247465/0.003709296822108301 proofchars=332
+q6 old NOANSWER
+q6 new NOANSWER
+q7 old CONTAINED (Inheritance e_similar c_tower) 0.9999845098272977/0.003017356808345859 proofchars=332
+q7 new CONTAINED (Inheritance e_similar c_tower) 0.9999845098272977/0.003017356808345859 proofchars=332
+q8 old NOANSWER
+q8 new NOANSWER
+q9 old CONTAINED (Inheritance e_kestrels c_tower) 0.9999970400943881/0.02064475208676655 proofchars=334
+q9 new CONTAINED (Inheritance e_kestrels c_tower) 0.9999970400943881/0.02064475208676655 proofchars=334
+q10 old NOANSWER
+q10 new NOANSWER
+q11 old MISSING pos branch: ((inverted (inheritance-implication inh_panel) with (foldall-proof mem_reads mem_german) cpu) (by (inheritance-implication inh_soil) (by (in
+q11 new CONTAINED-SKELETON (base-rate proofs differ) pos branch: ((inverted (inheritance-implication inh_panel) with (foldall-proof mem_reads mem_german) cpu) (by (inhe
+q12 old NOANSWER
+q12 new NOANSWER
+q13 old NOANSWER
+q13 new NOANSWER
