@@ -1411,8 +1411,9 @@ static void hashcons(Buf *qs){
   /* query roots */
   Buf q2={0}; buf_put(&q2,"",0);
   for(size_t a=0;a<qs->n;){ const char *s=qs->p+a; const char *e=memchr(s,'\n',qs->n-a); size_t L=(size_t)(e-s);
-    char *cp=XM(L+1); memcpy(cp,s,L); cp[L]=0; char *p1=strchr(cp,' '), *p2=p1?strchr(p1+1,' '):NULL;
-    if(!p2){ buf_put(&q2,s,L+1); } else { buf_put(&q2,cp,(size_t)(p2-cp)); buf_puts(&q2," "); char *p=p2+1; int first=1;
+    /* 'Q qi k ids..' (export_kb3.py: ' '.join(t[:3])+' '+' '.join(ids)): the first three fields are kept */
+    char *cp=XM(L+1); memcpy(cp,s,L); cp[L]=0; char *p1=strchr(cp,' '), *p2=p1?strchr(p1+1,' '):NULL, *p3=p2?strchr(p2+1,' '):NULL;
+    if(!p3){ buf_put(&q2,s,L+1); } else { buf_put(&q2,cp,(size_t)(p3-cp)); buf_puts(&q2," "); char *p=p3+1; int first=1;
       while(*p){ char *sp=strchr(p,' '); if(sp) *sp=0; if(*p){ if(!first) buf_puts(&q2," "); snprintf(num,sizeof num,"%d",canon[atoi(p)]); buf_puts(&q2,num); first=0; } if(!sp) break; p=sp+1; }
       buf_puts(&q2,"\n"); }
     XF(cp); a+=L+1; }
