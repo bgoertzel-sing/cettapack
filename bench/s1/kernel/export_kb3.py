@@ -977,5 +977,31 @@ for qi,(kb,pat,exp) in enumerate(tests):
             mp[i]='%d %s'%(i,lab)+mp[i][len('%d cpu'%i):]
         REFUSE[:]=sv
     qs.append('Q %d %d %s'%(qi,len(ans),' '.join(map(str,ans)))); qm.append('Q %d %s %s exp %s'%(qi,kb,S(pat),exp))
+# p4c hash-consing (default on; K3_HASHCONS=0 turns it off): structurally identical nodes become one. Two nodes are
+# identical when they have the same op, the same constants (as printed), the same canonical children in the same order,
+# and the same map label (full text, so every map consumer sees the same labels); nodes are renumbered in order of first
+# occurrence (children still precede parents) and query roots and 'cpu fold' label ids are renamed. Each canonical node
+# computes the value of every node it replaces (induction over the order), so every value is bit-identical.
+# Mirrored by cpx_exp.c hashcons() byte for byte.
+HC_POS={'L':(),'M':(2,),'C':(2,),'V':(2,),'W':(2,),'N':(2,),'U':(2,3,4),'P':(2,3)}
+def hashcons(out,mp,qs):
+    canon=[0]*len(out); table={}; no=[]; nl=[]
+    for i,l in enumerate(out):
+        t=l.split(' '); op=t[0]; kp=HC_POS.get(op)
+        if kp is None: kp=range(3,3+int(t[2]))
+        for p in kp: t[p]=str(canon[int(t[p])])
+        lab=mp[i].split(' ',1)[1]; key=(op,' '.join(t[2:]),lab); j=table.get(key)
+        if j is None: j=len(no); table[key]=j; t[1]=str(j); no.append(' '.join(t)); nl.append(lab)
+        canon[i]=j
+    def cpu(lab):
+        if not lab.startswith('cpu fold ') or ' = ' not in lab: return lab
+        g,rest=lab[len('cpu fold '):].split(' = ',1)
+        return 'cpu fold '+' '.join(','.join(str(canon[int(x)]) for x in grp.split(',')) for grp in g.split(' '))+' = '+rest
+    nm=['%d %s'%(j,cpu(lab)) for j,lab in enumerate(nl)]
+    nq=[]
+    for q in qs:
+        t=q.split(' '); nq.append(' '.join(t[:3])+' '+' '.join(str(canon[int(x)]) for x in t[3:] if x))
+    return no,nm,nq
+if os.environ.get('K3_HASHCONS','1')=='1': out,mp,qs=hashcons(out,mp,qs)
 print('N %d'%len(out)); print('\n'.join(out+qs)); open(sys.argv[2],'w').write('\n'.join(mp+qm)+'\n')
 for u in sorted(unsup): sys.stderr.write('UNSUPPORTED '+u+'\n')

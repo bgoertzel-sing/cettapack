@@ -1373,6 +1373,50 @@ static int uscmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(
    stops with CPX_MEMORY_LIMIT on err, an empty DAG and return -1 (the caller falls back). On the p2c corpus only
    test_backward_open_query_results reaches it (its grounding grows exponentially; the Python export times out). */
 static void xoom(void){ mb0(); mbs("CPX_MEMORY_LIMIT"); crashed=2; longjmp(CRASH,1); }
+/* p4c hash-consing (default on; K3_HASHCONS=0 turns it off), export_kb3.py hashcons() byte for byte: nodes with the
+   same op, printed constants, canonical children (in order) and full map label become one, renumbered in order of first
+   occurrence; query roots and 'cpu fold' label ids are renamed. Values are unchanged (each canonical node computes the
+   value of every node it replaces). Keys are interned as symbols (released with the export). */
+static int hc_pos(char op, int *pos){ switch(op){ case 'L': return 0; case 'M': case 'C': case 'V': case 'W': case 'N': pos[0]=2; return 1;
+  case 'U': pos[0]=2; pos[1]=3; pos[2]=4; return 3; case 'P': pos[0]=2; pos[1]=3; return 2; default: return -1; } }
+static void hashcons(Buf *qs){
+  if(!nout) return;
+  int *canon=XM((size_t)nout*sizeof(int)); char **nl=XM((size_t)nout*sizeof(char*)); int nn=0; IMap tab={0};
+  Buf no={0}, key={0}, rest={0}; buf_put(&no,"",0); char num[16];
+  char **tok=NULL; int ntok=0, ctok=0;
+  for(int i=0;i<nout;i++){
+    const char *s=OUT.p+LOFF[i]; const char *e=strchr(s,'\n'); size_t L=(size_t)(e-s);
+    char *cp=XM(L+1); memcpy(cp,s,L); cp[L]=0; ntok=0;
+    for(char *p=cp;;){ GROW(tok,ntok,ctok); tok[ntok++]=p; char *q=strchr(p,' '); if(!q) break; *q=0; p=q+1; }
+    char op=tok[0][0]; int pos[3]; int np=hc_pos(op,pos);
+    char **cn=XM((size_t)(ntok+1)*sizeof(char*));
+    for(int k=0;k<ntok;k++) cn[k]=tok[k];
+    if(np<0){ int k=atoi(tok[2]); for(int j=0;j<k;j++){ snprintf(num,sizeof num,"%d",canon[atoi(tok[3+j])]); cn[3+j]=XS(num); } }
+    else for(int j=0;j<np;j++){ snprintf(num,sizeof num,"%d",canon[atoi(tok[pos[j]])]); cn[pos[j]]=XS(num); }
+    rest.n=0; buf_put(&rest,"",0); for(int k=2;k<ntok;k++){ if(k>2) buf_puts(&rest," "); buf_puts(&rest,cn[k]); }
+    const char *lab=strchr(mpl[i],' '); lab=lab?lab+1:"";
+    key.n=0; buf_put(&key,"",0); buf_puts(&key,tok[0]); buf_put(&key,"\001",1); buf_puts(&key,rest.p); buf_put(&key,"\001",1); buf_puts(&key,lab);
+    T kt=cpx_sym(key.p,key.n); int j=imap_get(&tab,kt,-1);
+    if(j<0){ j=nn++; imap_put(&tab,kt,j); buf_puts(&no,tok[0]); snprintf(num,sizeof num," %d",j); buf_puts(&no,num);
+      if(ntok>2){ buf_puts(&no," "); buf_puts(&no,rest.p); } buf_puts(&no,"\n"); nl[j]=XS(lab); }
+    canon[i]=j; }
+  /* cpu fold labels: 'cpu fold g1 .. gn = STMT', each group comma-joined node ids */
+  char **nm=XM((size_t)nn*sizeof(char*));
+  for(int j=0;j<nn;j++){ const char *lab=nl[j]; const char *eq=strstr(lab," = "); Buf b={0}; snprintf(num,sizeof num,"%d ",j); buf_puts(&b,num);
+    if(!strncmp(lab,"cpu fold ",9) && eq){ buf_puts(&b,"cpu fold "); const char *p=lab+9;
+      while(p<eq){ if(*p>='0'&&*p<='9'){ int x=0; while(p<eq&&*p>='0'&&*p<='9'){ x=x*10+(*p-'0'); p++; } snprintf(num,sizeof num,"%d",canon[x]); buf_puts(&b,num); } else { buf_put(&b,p,1); p++; } }
+      buf_puts(&b,eq); }
+    else buf_puts(&b,lab);
+    nm[j]=XS(b.p); buf_free(&b); }
+  /* query roots */
+  Buf q2={0}; buf_put(&q2,"",0);
+  for(size_t a=0;a<qs->n;){ const char *s=qs->p+a; const char *e=memchr(s,'\n',qs->n-a); size_t L=(size_t)(e-s);
+    char *cp=XM(L+1); memcpy(cp,s,L); cp[L]=0; char *p1=strchr(cp,' '), *p2=p1?strchr(p1+1,' '):NULL;
+    if(!p2){ buf_put(&q2,s,L+1); } else { buf_put(&q2,cp,(size_t)(p2-cp)); buf_puts(&q2," "); char *p=p2+1; int first=1;
+      while(*p){ char *sp=strchr(p,' '); if(sp) *sp=0; if(*p){ if(!first) buf_puts(&q2," "); snprintf(num,sizeof num,"%d",canon[atoi(p)]); buf_puts(&q2,num); first=0; } if(!sp) break; p=sp+1; }
+      buf_puts(&q2,"\n"); }
+    XF(cp); a+=L+1; }
+  OUT=no; nout=nn; mpl=nm; *qs=q2; }
 /* ---- entry: program text -> dag, map, err (stderr lines). Caller's Bufs are plain malloc. ---- */
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   int otrack=cpx_track; cpx_track=1; state_zero(); cpx_term_reset(); int ret=0;
@@ -1400,6 +1444,7 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
     buf_puts(&qm," "); cpx_S(&qm,tests[qi].pat); buf_puts(&qm," exp "); buf_puts(&qm,tests[qi].exp); buf_puts(&qm,"\n");
   }
   if(nuns) qsort(uns,nuns,sizeof(char*),uscmp);
+  if(envb("K3_HASHCONS")) hashcons(&qs);
   cpx_track=0;
   snprintf(t,sizeof t,"N %d\n",nout); buf_puts(dag,t); if(OUT.n) buf_put(dag,OUT.p,OUT.n); if(qs.n) buf_put(dag,qs.p,qs.n); if(!OUT.n&&!qs.n) buf_puts(dag,"\n");
   for(int i=0;i<nout;i++){ buf_puts(map,mpl[i]); buf_puts(map,"\n"); } if(qm.n) buf_put(map,qm.p,qm.n); if(!nout&&!qm.n) buf_puts(map,"\n");
