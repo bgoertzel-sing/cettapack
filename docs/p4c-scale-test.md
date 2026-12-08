@@ -16,7 +16,9 @@ and P4B's (docs/p4b-exporter-cycle.md) still hold; this document lists what P4C 
 | 4 replayer | bench/sc1/p4c/p4c_replay.py, p4c_seeds.py | exact-rational replay of every answer's certificate (on top of P3A/P4A's p3a_replay.py functions); 12 seeded bad certificates |
 | all | bench/sc1/p4c/p4c_scale.sh, p4c_regress.sh | the scale test end to end; hash-consing regression over the p2c corpus |
 
-Nothing on a served path changes except the export bytes (node numbering and count). pln_kernel4.c, the P4A interval
+Nothing on a served path changes except the export bytes (node numbering and count), and, on the opt-in P4A w2
+interval contract only, the served intervals (8 become 6; q10 and q12 become exact points, because a shared node's
+influence is now summed over its paths; every box still contains the oracle and the replayer accepts). pln_kernel4.c, the P4A interval
 evaluator and the router are unchanged; CPX_SNAP_SHARE is off unless set.
 
 ## 2. Hash-consing at export (item 1)
@@ -237,9 +239,21 @@ the kernel reads. The A/B checks this directly on the two files rep1 kept, with 
 
 explicit_exists is kept with main's export as well, in both pairs. negated_evidence_merge is routed in all four. So the
 two missing served ids of rep1 are not caused by hash-consing. On this host today explicit_exists measures about 1.06x,
-below the gate's routing threshold, where P4B measured 1.10-1.17x. The served >= 55/91 line is not met as written, in
-either run, and the cause is the cost gate's measurement of borderline files, which this change does not touch.
-(acceptance/costgate_ab.txt)
+at the gate's routing threshold; P4B's own rep1 routed it at 1.05x (an earlier version of this doc said 1.10-1.17x,
+which was wrong). The served >= 55/91 line was not met in rep1 or rep2; the cause is the cost gate's measurement of
+borderline files, which this change does not touch. (acceptance/costgate_ab.txt)
+
+**Review 1: full-suite A/B.** One more RUNS=3 suite run per arm in one window, the same binaries, hash-consing off
+(main's export) then on, under the bench lock at load 2.5-2.9 (scripts/rv1.sh, review1/):
+
+| arm | gates | VIOLATION | floor | served | routed | all 40 | P2H / P3A |
+|---|---|---|---|---|---|---|---|
+| off (K3_HASHCONS=0) | 120/120 PASS | 0 | 1.16x | **55/91** | 30 at 2.58x | 1.96x | 39/39 / 39/39 ACCEPT |
+| on (this branch) | 120/120 PASS | 0 | 1.12x | **55/91** | 30 at 2.52x | 1.91x | 39/39 / 39/39 ACCEPT |
+
+Both arms kept the same 8 files, explicit_exists among them (1.095 off, 1.067 on). With the earlier runs, served is
+54, 53, 55 with hash-consing on and 55 with it off: the line is met on the latest run, and it is sensitive to the
+gate's decisions on files at about 1.05x.
 
 ## 7. The slowest step (item 5)
 
@@ -276,7 +290,9 @@ approximation on PLN is not pursued further.
 
 ## 9. Limits
 
-- One family. The NO-GO comes from the w4 generator's constants (strength 1 everywhere, rule P.s = 1, N.s = 0). A
+- One family. Read the NO-GO as "for gen_w4's family shape", not for PLN at large: the 1e-3 bound is only ever
+  certified where nothing was pruned, and the forced controls certify E_s = 3, 9, 27 on [0, 1] (sound but vacuous).
+  The NO-GO comes from the w4 generator's constants (strength 1 everywhere, rule P.s = 1, N.s = 0). A
   family with strengths away from 1 and gains well below 1 (long chains of weak rules) would have prunable nodes, and
   this test says nothing about it, except that box evaluation is about 300x a point evaluation (above).
 - The exact closure kernel here is pln_prune's port of pln_kernel4's evaluator (same tvf3.h). Its answers are bit-equal

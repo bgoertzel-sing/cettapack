@@ -19,17 +19,19 @@ plan's rule, Phase 4 closes with the w2 observation contract only.
 
 Hash-consing is in both exporters and on by default. w2 goes from 2035 to 852 nodes, and its interval replay, the
 slowest cold step, from 1044 to 671 ms. Values and proof text are bit-identical on w2 and on 96/96 corpus programs, and
-Python and C are byte-identical on 96/97, as on main. Two things need a decision. First, acceptance asks for served >=
-55/91, and two suite runs served 54 and 53. No answer is wrong and every gate passes. The shortfall is the cost gate
-keeping borderline files near 1.05x on the chainer, and an A/B shows main's export is kept the same way, so it is not
-caused by this change. Second, at 10x main's exporter is quadratic and cannot export the family. My opt-in fix
+Python and C are byte-identical on 96/97, as on main. Acceptance asks for served >= 55/91. The first two suite runs
+served 54 and 53; after review 1, a same-window full-suite A/B on a quieter host served **55/91 with hash-consing on
+(this branch) and 55/91 with it off (main's export)**, every gate passing in both. The count moves by one or two with
+the cost gate's decisions on files that sit at about 1.05x (explicit_exists was at 1.05x in P4B's own run), so this
+change is not the cause; 55 is met on the latest run but is not robust run to run. One thing needs a decision: at 10x main's exporter is quadratic and cannot export the family. My opt-in fix
 (CPX_SNAP_SHARE, byte-identical on 97/97 programs) made the test possible; making it the default, plus an indexed query
 scan, is proposed.
 
 ## Question, answer, evidence
 
 Branch hive/t-2026-12-08-cettapack-sc-p4c-scale-test in wt/p4c, from cettapack main 5ebced9 (P4B merged as PR #42, so
-there is no Supersedes line). Design and full tables: docs/p4c-scale-test.md. Evidence: evidence/p4c-2026-12-08/
+there is no Supersedes line). Review against 5ebced9, the true merge base; a base 572cf8de posted with the first result
+includes P4B's own files. Design and full tables: docs/p4c-scale-test.md. Evidence: evidence/p4c-2026-12-08/
 (README.md: builds, commands, sanity-gate ledger). Code commits: 3b279f1 (CPX_SNAP_SHARE), 1eac5ee (hash-consing,
 pln_prune, table, replayer), e338f8d (replayer checks, seeds), ebe64a7 (C Q-line fix; every acceptance number is on
 this code), then docs, scripts and evidence. Committed locally, not pushed (no GitHub credentials on this host; the
@@ -138,17 +140,21 @@ stored ladder index.
 |---|---|
 | 1. measured <= certified, certified <= 1e-3 | 200/200 and 200/200 (both enclosures); forced controls 1,200/1,200 measured <= certified |
 | 2. speed | **0.42x: NO-GO**; certified/measured ratio 0/0 at eps (nothing approximated), 3 / 9 / 27 in the controls |
-| 3. hash-consing | values bit-identical on w2 (14/14) and the corpus (96/96, with proof text); nodes and replay times above |
+| 3. hash-consing | values bit-identical on w2 (14/14) and the corpus (96/96, with proof text); nodes and replay times above. Two intended output changes, not one: the export node count, and on the opt-in P4A w2 interval contract (--serve-iv) 8 intervals become 6 (q10, q12 become exact points) because a shared node's influence is now summed over its paths; every box still contains the oracle (14/14) and the replayer accepts |
 | suite RUNS=3 rep1 | gates 120/120 EQ, VIOLATION 0, floor 1.14x, served **54/91**, 0 wrong, routed 29 at 2.49x, all 40 at 1.89x, P2H 39/39, P3A 39/39 ACCEPT, CKD_TIMEOUT 0 |
 | suite RUNS=3 rep2 | gates 120/120 EQ, VIOLATION 0, floor 1.25x, served **53/91**, 0 wrong, routed 28 at 4.43x, all 40 at 1.87x, P2H 39/39, P3A 39/39 ACCEPT, CKD_TIMEOUT 0 |
 | 1a RUNS=3 | gates 39/39 EQ, VIOLATION 0, floor 1.00x, 3.19x, FB 11/11, TV-EQ 14/14, proof 19/0, P3A 13/13 |
+| suite RUNS=3, review 1, hash-consing on (this branch) | gates 120/120 PASS, VIOLATION 0, floor 1.12x, served **55/91**, 0 served outside kernel-exact, routed 30 at 2.52x, all 40 at 1.91x, P2H 39/39, P3A 39/39 ACCEPT |
+| same window, hash-consing off (K3_HASHCONS=0, main's export) | gates 120/120 PASS, VIOLATION 0, floor 1.16x, served **55/91**, 0 served outside kernel-exact, routed 30 at 2.58x, all 40 at 1.96x, P2H 39/39, P3A 39/39 ACCEPT |
 | flags off vs 5ebced9 | maint 5/5 SAME; same 5/5 SAME, the only log difference the intended EXPORTCMP DIFF on main's side (main's Python exporter vs this tree's hash-consed C export) |
 | fixtures, joint, P4A w2 checks | pass; oracle 14/14, ACCEPT, warm = cold, bad certificate rejected, seeds 34/34 |
 | no note-derived content | the diff is code, scripts, docs and generated/measured logs; the family and w2 are synthetic generator output |
 
 **Served below 55/91.** rep1 kept explicit_exists (#4, #14; median 1.055) and negated_evidence_merge (#9; 1.093). rep2
 kept explicit_exists (1.035) and py_acceptance_s10_t2/t3 (#85; 1.047, 1.106), and served negated_evidence_merge.
-P4B routed these at 1.10-1.27. Cost-gate A/B on explicit_exists and negated_evidence_merge, hash-consing off and on,
+P4B's rep1 (evidence/p4b-2026-12-07/acceptance/e2e_rep1.table.md) routed explicit_exists at 1.05x, negated_evidence_merge
+at 1.36x and py_acceptance_s10_t2/t3 at 1.18x; an earlier version of this report said "1.10-1.27", which was wrong
+(review 1). explicit_exists sits on the gate's threshold on main as well. Cost-gate A/B on explicit_exists and negated_evidence_merge, hash-consing off and on,
 alternating, 2 pairs: explicit_exists KEEP in all four (off 1.061 and 1.074, on 1.006 and 1.072), and
 negated_evidence_merge ROUTE in all four. So main's export is kept the same way. The served count is the gate's
 measurement of borderline files on this host today, not this change. I did not loosen the gate or rerun until 55
@@ -156,16 +162,42 @@ appeared.
 
 ### Decisions for cos
 
-1. Served >= 55/91 is not met (54, 53), for the reason above. Accept the A/B as showing it is outside this change, or
-   ask for a rerun in a quieter window.
+1. Served >= 55/91: met on the review-1 run (55/91, and 55/91 with hash-consing off in the same window), not met on
+   the first two (54, 53). Accept it as met, with the threshold's sensitivity to borderline cost-gate files noted.
+   (Changed from review 0, where this was posed as open.)
 2. CPX_SNAP_SHARE stays opt-in here. Make it the default (with a Python port), as a task?
 
 ### Limits
 
-- One family. The NO-GO comes from w4's constants (strength 1 everywhere). A family with weak rules (gains well below
+- One family. Read the NO-GO as "for gen_w4's family shape", not for PLN at large. It comes from w4's constants
+  (strength 1 everywhere, every gain exactly 1), so the 1e-3 bound is only ever certified on answers where nothing was
+  pruned, and the forced controls that do prune certify E_s = 3, 9, 27 on [0, 1]: sound but vacuous. The order's
+  "useless if the exact closure is already cheap" clause applies here (2.6 µs per query). A family with weak rules (gains well below
   1) would have prunable nodes; this test says nothing about it beyond the 300x box-evaluation cost.
 - The exact kernel timed is pln_prune's port of pln_kernel4's evaluator; its answers are bit-equal to pln_kernel4 on
   200/200. Timings are in-process medians on a shared host (load 3-4).
 - Fréchet applies to strength only. Confidence is not an event probability, so both modes use the prod-conf enclosure.
 - CPX_SNAP_SHARE exists in C only. The Python exporter cannot export the 10x family.
+- t_exp segfaults (rc 139) on a missing input file. Pre-existing on main, not in this diff; left for a follow-up.
 - The force-D controls are a test device, not a pruning rule to serve.
+
+## Review 1 (reviewer.claude, needs_information): response
+
+1. **Served >= 55/91.** New evidence: a full-suite RUNS=3 A/B in one window (scripts/rv1.sh; review1/), the same
+   binaries as rep1/rep2 (cetta 40a16c29, t_cc 5fc483b7, t_cert 1dd658e3), hash-consing off first (K3_HASHCONS=0, main's
+   export bytes), then on, under the bench lock, load 2.5-2.9 (rep1/rep2 ran at 3-4 alongside my own scale work).
+   Off: 55/91, on: 55/91; gates 120/120 PASS, VIOLATION 0, 0 served outside kernel-exact, P2H 39/39, P3A 39/39 ACCEPT
+   in both. Both runs kept the same 8 files (explicit_exists at median 1.095 off and 1.067 on, "undecided_at_nmax");
+   negated_evidence_merge and py_acceptance_s10_t2/t3, kept in rep1/rep2, were routed in both. Summaries by
+   scripts/rv1_summ.py, which reproduces rep1's and rep2's 120/120, floors and 54/53 from their raw outputs
+   (review1/summary.txt). The tree was dirty (dirty=1) only in this RESULT.md during the runs; no code differed. One run
+   per arm; I did not rerun until a number appeared, and I report the earlier 54 and 53 alongside.
+2. **NO-GO scope.** Agreed and stated in the Limits: the NO-GO is for gen_w4's family shape (all gains exactly 1), the
+   order's family. The certified 1e-3 bound held only where nothing was pruned, and the forced controls are sound but
+   vacuous on [0, 1]. A family with gains below 1 is untested.
+3. **Second intended behaviour change.** The opt-in w2 interval contract changes (8 intervals to 6; q10, q12 become
+   exact points) because a shared node's influence is summed over its paths. Now listed in acceptance row 3 next to the
+   node-count change; every box contains the oracle and the replayer accepts.
+4. **Minor.** t_exp's segfault on a missing input file is pre-existing and listed in Limits. CPX_SNAP_SHARE has no
+   Python port (Limits; part of the proposed follow-up). The base: the true merge base is 5ebced9, not 572cf8de.
+   P4B's rate for explicit_exists is corrected to 1.05x (the earlier "1.10-1.27" was wrong).
