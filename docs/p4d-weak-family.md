@@ -136,3 +136,136 @@ replay does this); that V is tighter, but through the outward-rounded n/(n + 800
 now follows the kernel's operation order for V and evaluates f in rationals with one rounding, which is at least as
 tight as the kernel and still sound. The first scale run stopped at the pilot gate and was discarded
 (evidence/.../scale/canary/ledger.pilotfail1.txt).
+
+## 5. Results
+
+All numbers from scale/ledger.txt (p4d_scale.sh at 29810c1; binaries pln_td 0dc51d90, pln_kernel4 755a16e6) and the
+tables in scale/st; distributions by p4d_summary.py (scale/st/summary_*.txt). Host load 4.8-5.0 during the timing rounds
+(the suite/1a chain ran alongside; every job at nice 19).
+
+### 5.1 The family
+
+N = 10,633,921 nodes (5,314,410 L, 2,659,790 M, 2,659,721 A), 200 queries. Structure check (pln_td --size): 200/200
+closures are trees of 9,565,937 nodes (4,782,969 L, 2,391,484 M, 2,391,484 A). (The ledger's structure line says 0/200:
+its awk used the wrong field numbers; st/size.txt has 200/200, and the script is fixed in e7dd3ec.) Parameters as drawn:
+leaf s in [0.5, 0.95], mean 0.725; P.s in [0.5, 0.95]; N.s in [0.05, 0.3]; gain P.s - N.s in [0.20, 0.90], mean 0.550.
+Oracle (pln_kernel4 --exact): 200 answers, none empty; root strength 0.053-0.308 (median 0.174), confidence
+0.99949-0.9999.
+
+### 5.2 Exact against eps = 1e-3 pruned (product And)
+
+| | value |
+|---|---|
+| exact closure per query (P4C's kernel, from scratch), median of 3 per query | 301-393 ms, median 318 ms |
+| exact, 200 queries, rounds 1-3 | 61.80 s, 64.24 s, 65.29 s |
+| pruned, 200 queries, rounds 1-3 (median of 5 per query) | 0.631 s, 0.623 s, 0.683 s |
+| speed of totals (median rounds) | **100x** (101.8x by p4c_table's median-round rule) |
+| speed per query | min 41.8x, p10 55x, median 107x, p90 199x, max 437x |
+| answers pruned | 200/200 (100%); k = 15-18 (tau = 2^-15 .. 2^-18) |
+| live + frontier nodes per answer | 129-1,279, median 497 (of 9,565,937) |
+| pruned nodes per answer | 61-605, median 233 |
+| contained (oracle inside the served box) | 200/200, every round |
+| measured error <= certified E_s | 200/200 |
+| certified E_s | 6.1e-4 .. 9.97e-4 (all <= 1e-3) |
+| measured strength error | 1.4e-8 .. 7.2e-6, median 3.4e-7 |
+| certified / measured (strength) | min 106, p10 676, median 2,610, p90 8,992, max 54,840 |
+| confidence width | 2.3e-12 .. 1.5e-6 (all <= 1e-3) |
+| exact kernel bits = pln_kernel4 | 200/200 |
+
+Cold control (scale/st/cold_ledger.txt, binary from e7dd3ec, same code path): one timed answer per query with every U2
+recomputed (P4D_U2_NOCACHE=1): 0.806 s for 200 queries, 77-81x against the three exact rounds, per query 28.5x minimum.
+
+### 5.3 Frechet And
+
+0/200 answers pruned. Frechet's strength lower end, max(0, sum l - (k - 1)), is 0 for every And here (three strengths
+around 0.2-0.4), so its width is min h, which the gain-weighted sum of the inputs' widths does not cover; wx carries the
+difference into E_s and no ladder step meets 1e-3. Every answer took four box steps and then the box-step cap's exact
+fallback: 1.07-1.43 s per query, 0.28x exact (224-235 s per round). The fallback in pln_td also lists the whole closure
+top-down before evaluating, so 0.28x overstates the loss against a plain exact evaluation; the verdict does not depend on
+it: Frechet never answers below exact cost on this family. All 200 answers are exact points, bit-equal to the oracle.
+
+### 5.4 Ablations (first 10 queries)
+
+| kernel | answers pruned | live nodes | speed vs exact |
+|---|---|---|---|
+| pln_td with P4C's And gain 1 (P4D_GAIN=one) | 10/10 at k > 0, but only about 665 of 9,565,937 nodes removed | 9,565,272 | 0.117x |
+| P4C's pruned kernel (pln_prune, full-DAG passes, gain 1) | 0/10 | (whole closure) | 0.047x |
+
+With gain 1 at every And, influence does not decay with depth (fan-in 3 x mean rule gain 0.55 > 1 per level), so only a
+handful of nodes can be pruned within 1e-3 and the answer costs a full box evaluation. The strength-aware gain is what
+makes the family prunable; the top-down kernel is what turns pruning into speed.
+
+## 6. Export: CPX_SNAP_SHARE by default, and the indexed query scan
+
+bench/sc1/cpx/cpx_exp.c. P4C's CPX_SNAP_SHARE (a snapshot taken when nothing changed since the source's previous
+snapshot shares that snapshot's facts, rules, base rates and grounding, and the S-sorted query pool is reused) is now on
+unless CPX_SNAP_SHARE is set to something other than 1. New: CPX_QINDEX (default on, needs the shared pool), an index
+over the sorted query pool, built once per pool: (head symbol, arity) -> positions, and (constant, list, argument
+position) -> positions, each list in ascending pool order. A query pattern with a symbol head scans the smallest list it
+selects instead of every atom; the list is a superset of the matches in the same sorted order, so the answers and their
+order are the full scan's. No term is created by the index (keys are term ids), so term numbering, and every printed
+byte, is unchanged. The Python exporter (export_kb3.py) has neither; it cannot export the 10x family.
+
+| check | result |
+|---|---|
+| p2c corpus, new defaults vs P4C 60bc50a's exporter with its defaults (dag, map, err, rc) | BYTE_EQ 97/97 |
+| p2c corpus, CPX_SNAP_SHARE=0 vs P4C 60bc50a's defaults | BYTE_EQ 97/97 |
+| 10x-w4 (gen_w4.py --paths 100, sha256 fb1a275c..., 399,200 compileadds), before vs after, 3 rounds | byte-identical 3/3 (and share-only 3/3) |
+
+10x export time and peak memory (export/ledger.txt; nice 19, load 2.9-3.6; each round runs before, share only, after,
+in that order):
+
+| | round 1 | round 2 | round 3 | peak RSS |
+|---|---|---|---|---|
+| before: P4C's exporter, CPX_SNAP_SHARE=1 (P4C's opt-in) | 10.81 s | 10.15 s | 11.92 s | 664 MB |
+| share only (this tree, CPX_QINDEX=0) | 10.17 s | 10.90 s | 11.01 s | 664 MB |
+| after: this tree's defaults (share + index) | 7.32 s | 8.56 s | 7.97 s | 690 MB |
+| main's path (CPX_SNAP_SHARE=0), 3 GB cap | aborts (rc 134) at 2.2 GB after 3.4 s | | | |
+
+With the index, match() is called 15.3M times in the whole export (P4C's profile attributed 51% of the time to the
+scan, one match per atom per query: about 80M). What is left (export/export_profile_after.txt, gprof of the new default)
+is spread over term interning and the term accessors: intern 17%, cpx_is_tup 17%, cpx_at 16%, imap_get 10%, match 3%. P4C's other proposal, letting the first snapshot
+share the base KB's grounding, would remove one of the two groundings; it is not done here. Expected about 3 s in P4C's
+estimate; measured 7.3-8.6 s with the index alone.
+
+## 7. Acceptance chain (suite and 1a)
+
+scripts/chain.sh (P4C's chain with this task's paths, without P4C's hash-consing-off timing), at e7dd3ec, binaries t_cc
+224ebbe4 (this tree's cpx_exp.c), main 5ebced9's t_cc d5049c56, pln_kernel4 755a16e6, t_cert 1dd658e3, cetta 40a16c29.
+It ran alongside the scale run (load 4.2-5.5, every job at nice 19).
+
+| check | result |
+|---|---|
+| pilot (direct ACCEPT, forced bad certificate rejected) | 1 / 1 |
+| suite RUNS=3 (40 files) | gates 120/120 PASS, VIOLATION 0, floor 1.03x, **served 54/91**, 0 served outside kernel-exact, P2H verify 39/39, P3A 39/39 ACCEPT and 0 rejects, CKD_TIMEOUT 0; routed 29 files at 2.94x, all 40 at 1.85x |
+| suite cost-gate KEEPs (9) | best_first_runtime 0.952, evidence_semantics 1.056, explicit_exists 1.105, forward_backward_compose 1.089, implication_premise 0.881, member_compat 0.933, negated_facts 1.003, numeric_pattern_dist 0.883, py_acceptance_s10_t2 0.975 |
+| 1a RUNS=3 (13 workloads) | gates 39/39 PASS, VIOLATION 0, floor 1.00x (cost-kept files run the chainer), 3.16x on the sum of medians, FB gate 11/11, TV-EQ 14/14, proof check 19 match / 0 miss, P3A 13 ACCEPT, CKD_TIMEOUT 0 |
+| flags off vs main 5ebced9, MODE=same and MODE=maint | 5/5 SAME and 5/5 SAME; MODE=same's only log difference is the intended EXPORTCMP line (main's Python exporter vs this tree's hash-consed C export), as on P4C |
+| fixtures | P2H contract/merge/scope PASS, quantum 13/13, partial-stream PASS, joint_bounds and joint unit tests pass |
+| P4A w2 checks | cold+verify ACCEPT (interval and exact contracts), warm = cold, default path SAME as the plain b100 output, forced bad certificate rejected, oracle 14/14 contained, 6 intervals, P4A seeds 34 rejected (33 with the matching reason, as on P4C and P4B), nulls 2/2 |
+
+Served 54/91: explicit_exists is kept by the cost gate at 1.105x this run (median of its rounds); it is the borderline file
+the order names, and nothing in this change touches the served path except the exporter, whose output is byte-identical.
+The 55/91 is not chased.
+
+## 8. Limits
+
+- One family, synthetic, and deliberately deep: 9.6M-node closures and 4.8M base facts per query are far beyond any suite
+  program. Its strengths are those of the suite's weak-rule minority applied everywhere; the suite's typical rule has gain
+  exactly 1, where P4C's NO-GO stands. The base-rate N branch is a departure from benchgen and w2 (section 2.2).
+- The speed comes from the live region (about 500 nodes) being independent of the closure size: pruned cost depends on
+  how fast influence decays near the root, exact cost on the closure. The 100x is therefore a function of the closure size
+  chosen (about 30 ms exact and 13-16x on the 1.06M-node pilot; 2.6 ms and 1.5-2.6x on 118k-node closures).
+- Tree-shaped closures only: pln_td refuses a closure with a shared node (exit 9; canary 1c). P4C's full-DAG kernel
+  remains the only pruned kernel for shared closures, and it cannot be faster than exact (section 3.1).
+- The certified bound is loose: E_s is 106-54,840 times the measured error (median 2,610), because the mass counts every
+  pruned node at width 1 while its box is [0, U2] and the true sensitivity is far below the gain bound. A tighter mass
+  (width U2) would prune more; not done.
+- Frechet And never prunes here (section 5.3).
+- pln_td's static data: the domain guard is checked once per DAG at load; U2 is cached per node (a local function of the
+  node and three levels below it); the cold control recomputes it per answer and changes little (5.2).
+- Timings are in-process medians on a shared host at load about 5; the exact kernel's memo reset is untimed (P4C's
+  convention); the pruned kernel's resets are timed.
+- The direct DAG emitter, not t_exp, produced the scale family; it is byte-identical to t_exp on three pilot sizes up to
+  17,803 nodes, not on the full family (which t_exp cannot export).
+- CPX_SNAP_SHARE and CPX_QINDEX exist in the C exporter only.

@@ -69,7 +69,7 @@ for r in $(seq 1 "$RN"); do
 EX=$(ls "$O"/st/exact.r* | paste -sd,); PR=$(ls "$O"/st/prune.r* | paste -sd,); PF=$(ls "$O"/st/prunef.r* | paste -sd,)
 python3 "$T" "$O/st/oracle.txt" "$EX" "$PR" --label=eps1e-3-product > "$O/st/table_product.tsv" 2> "$O/st/sum_product.txt"; log "table product rc=$?"; cat "$O/st/sum_product.txt" >> "$L"
 python3 "$T" "$O/st/oracle.txt" "$EX" "$PF" --label=eps1e-3-frechet > "$O/st/table_frechet.tsv" 2> "$O/st/sum_frechet.txt"; log "table frechet rc=$?"; cat "$O/st/sum_frechet.txt" >> "$L"
-for f in info infof; do awk -v t=$f '{n++; l+=$4; if($4>mx)mx=$4; s+=$5; b+=$6; fb[$7]++} END{printf "%s r1: answers %d live+frontier nodes mean %.0f max %d; ladder steps mean %.1f; box steps mean %.2f; exact fallbacks: none-pruned %d exhausted %d box-cap %d\n", t, n, l/n, mx, s/n, b/n, fb[0]+0, fb[1]+0, fb[2]+0}' "$O/st/$f.r1" >> "$L"; done
+for f in info infof; do awk -v t=$f '{n++; l+=$4; if($4>mx)mx=$4; s+=$5; b+=$6; fb[$7]++} END{printf "%s r1: answers %d live+frontier nodes mean %.0f max %d; ladder steps mean %.1f; box steps mean %.2f; exact fallbacks: ladder exhausted %d, box-step cap %d (no-pruning answers: see p4d_summary.py)\n", t, n, l/n, mx, s/n, b/n, fb[1]+0, fb[2]+0}' "$O/st/$f.r1" >> "$L"; done
 # 5. ablations (10 queries)
 Q10=$O/abl/q10.dag; grep -v '^Q' "$D" > "$Q10"; grep '^Q' "$D" | head -10 >> "$Q10"
 "$B/pln_td" "$Q10" --exact 3 > "$O/abl/exact"; grep '^R' "$O/st/oracle.txt" | head -10 > "$O/abl/oracle"
