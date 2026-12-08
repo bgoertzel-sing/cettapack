@@ -53,7 +53,7 @@ D=$O/w4d.dag; M=$O/w4d.map; FAM="--pool-depth 11 --top-depth 3 --pool 30 --queri
 s=$(date +%s); python3 "$G" $FAM --dag "$D" --map "$M"; log "family gen_w4d.py $FAM seed=20261208 (default) s=$(( $(date +%s)-s ))"
 log "generator sha256 gen_w4d.py $(sha256sum "$G" | cut -d' ' -f1)"
 log "family sha256 dag $(sha256sum "$D" | cut -d' ' -f1) map $(sha256sum "$M" | cut -d' ' -f1) $(head -1 "$D") ops: $(awk 'NR>1{print $1}' "$D" | sort | uniq -c | tr '\n' ' ')"
-"$B/pln_td" "$D" --size > "$O/st/size.txt"; log "structure $(awk '$4==9565937 && $12=="yes"' "$O/st/size.txt" | wc -l)/$(wc -l < "$O/st/size.txt") queries: closure 9565937 nodes (4782969 L, 2391484 M, 2391484 A), a tree"
+"$B/pln_td" "$D" --size > "$O/st/size.txt"; log "structure $(awk '$5==9565937 && $7==4782969 && $9==2391484 && $11==2391484 && $13=="yes"' "$O/st/size.txt" | wc -l)/$(wc -l < "$O/st/size.txt") queries: closure 9565937 nodes (4782969 L, 2391484 M, 2391484 A), a tree"
 awk 'BEGIN{ls=2;lS=-1;ps=2;pS=-1;ns=2;nS=-1;gs=2;gS=-1} $1=="L"{if($3<ls)ls=$3;if($3>lS)lS=$3;sl+=$3;nl++} $1=="M"{if($4<ps)ps=$4;if($4>pS)pS=$4;if($6<ns)ns=$6;if($6>nS)nS=$6;g=$4-$6;if(g<gs)gs=g;if(g>gS)gS=g;sg+=g;nm++} END{printf "parameters: leaf s [%s, %s] mean %.4f; rule P.s [%s, %s]; N.s [%s, %s]; gain P.s-N.s [%.4f, %.4f] mean %.4f; leaves %d rules %d\n",ls,lS,sl/nl,ps,pS,ns,nS,gs,gS,sg/nm,nl,nm}' "$D" >> "$L"
 # 3. oracle
 s=$(date +%s); "$B/pln_kernel4" "$D" "$M" --exact | grep '^R' > "$O/st/oracle.txt"; log "oracle answers $(wc -l < "$O/st/oracle.txt") empty $(awk '$5==1' "$O/st/oracle.txt" | wc -l) s=$(( $(date +%s)-s ))"

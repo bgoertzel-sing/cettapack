@@ -87,7 +87,7 @@ static void td_and_box(const Val *a, const Val *b, Val *o){
   if(C.l<0.0) C.l=0.0; if(C.h>1.0) C.h=1.0;
   o->kind='B'; o->sl=S.l; o->sh=S.h; o->cl=C.l; o->ch=C.h; o->wxs=0.0; }
 
-static int GAIN_ONE, DEBUG_, MAXBOX_=4;
+static int GAIN_ONE, DEBUG_, MAXBOX_=4, U2NC_;   /* U2NC_ (P4D_U2_NOCACHE=1): forget every U2 after each answer (timing control) */
 static double *u2c_;                  /* U2 memo (local function of a node and its descendants to depth 3; static per DAG) */
 static int *stamp_, pass_id;          /* tree check */
 static int *lst_, nlst_;              /* nodes touched by the current pass, in pre-order (reverse = children first) */
@@ -149,7 +149,10 @@ static double td_boxes(void){ double xs=0.0, rho=0.0;
     xs=add_up(xs,mul_up(iota_[v],wx)); rho=add_up(rho,mul_up(iota_[v],(double)(n->k-1)*0x1p-51)); }
   return add_up(mass_,add_up(xs,rho)); }
 typedef struct { int k, steps, boxsteps, fallback, live; double tau, mass, Es, minpr; int np, nb; Val root; } TAns;
-static void td_answer(int r, double es, double ec, TAns *A){
+static void td_answer_(int r, double es, double ec, TAns *A);
+static void td_answer(int r, double es, double ec, TAns *A){ td_answer_(r,es,ec,A);
+  if(U2NC_){ for(int t=0;t<nlst_;t++){ int v=lst_[t]; u2c_[v]=-1.0; Node *n=&nd[v]; for(int j=0;j<n->k;j++) u2c_[n->ch[j]]=-1.0; } } }
+static void td_answer_(int r, double es, double ec, TAns *A){
   A->steps=A->boxsteps=A->fallback=0; int k;
   for(k=1;k<=60;k++){ double tau=ldexp(1.0,-k); A->steps++;
     if(td_pass(r,tau)){ fprintf(stderr,"pln_td: NOT_A_TREE root %d (a node is reached twice)\n",r); exit(9); }
@@ -178,6 +181,7 @@ int main(int argc,char**argv){
   FRECHET = getenv("P4C_AND") && !strcmp(getenv("P4C_AND"),"frechet");
   GAIN_ONE = getenv("P4D_GAIN") && !strcmp(getenv("P4D_GAIN"),"one"); DEBUG_ = getenv("P4D_DEBUG") ? atoi(getenv("P4D_DEBUG")) : 0;
   if(getenv("P4D_MAXBOX")) MAXBOX_=atoi(getenv("P4D_MAXBOX"));
+  U2NC_ = getenv("P4D_U2_NOCACHE") && !strcmp(getenv("P4D_U2_NOCACHE"),"1");
   FILE *f=fopen(argv[1],"r"); if(!f){ perror("dag"); return 2; }
   char t[4]; int N; if(fscanf(f,"%3s %d",t,&N)!=2||t[0]!='N') return 3; NN=N; nd=calloc(N?N:1,sizeof(Node));
   int cap=16; qi_=malloc(cap*sizeof(int)); qk_=malloc(cap*sizeof(int)); qr_=malloc(cap*sizeof(int*)); nq=0;
