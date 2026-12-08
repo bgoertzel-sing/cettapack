@@ -1,0 +1,1636 @@
+0 (bench-base-fact s1Bench 5 1) = (BenchFact s1Bench 5 1)
+1 (bench-base-fact s1Bench 5 2) = (BenchFact s1Bench 5 2)
+2 (bench-base-fact s1Bench 5 3) = (BenchFact s1Bench 5 3)
+3 and
+4 by (bench-main-rule s1Bench 5 1 1) = (BenchNode s1Bench 5 1 1)
+5 (bench-base-fact s1Bench 5 4) = (BenchFact s1Bench 5 4)
+6 (bench-base-fact s1Bench 5 5) = (BenchFact s1Bench 5 5)
+7 (bench-base-fact s1Bench 5 6) = (BenchFact s1Bench 5 6)
+8 and
+9 by (bench-main-rule s1Bench 5 1 2) = (BenchNode s1Bench 5 1 2)
+10 (bench-base-fact s1Bench 5 7) = (BenchFact s1Bench 5 7)
+11 (bench-base-fact s1Bench 5 8) = (BenchFact s1Bench 5 8)
+12 (bench-base-fact s1Bench 5 9) = (BenchFact s1Bench 5 9)
+13 and
+14 by (bench-main-rule s1Bench 5 1 3) = (BenchNode s1Bench 5 1 3)
+15 and
+16 by (bench-main-rule s1Bench 5 2 1) = (BenchNode s1Bench 5 2 1)
+17 (bench-base-fact s1Bench 5 10) = (BenchFact s1Bench 5 10)
+18 (bench-base-fact s1Bench 5 11) = (BenchFact s1Bench 5 11)
+19 (bench-base-fact s1Bench 5 12) = (BenchFact s1Bench 5 12)
+20 and
+21 by (bench-main-rule s1Bench 5 1 4) = (BenchNode s1Bench 5 1 4)
+22 (bench-base-fact s1Bench 5 13) = (BenchFact s1Bench 5 13)
+23 (bench-base-fact s1Bench 5 14) = (BenchFact s1Bench 5 14)
+24 (bench-base-fact s1Bench 5 15) = (BenchFact s1Bench 5 15)
+25 and
+26 by (bench-main-rule s1Bench 5 1 5) = (BenchNode s1Bench 5 1 5)
+27 (bench-base-fact s1Bench 5 16) = (BenchFact s1Bench 5 16)
+28 (bench-base-fact s1Bench 5 17) = (BenchFact s1Bench 5 17)
+29 (bench-base-fact s1Bench 5 18) = (BenchFact s1Bench 5 18)
+30 and
+31 by (bench-main-rule s1Bench 5 1 6) = (BenchNode s1Bench 5 1 6)
+32 and
+33 by (bench-main-rule s1Bench 5 2 2) = (BenchNode s1Bench 5 2 2)
+34 (bench-base-fact s1Bench 5 19) = (BenchFact s1Bench 5 19)
+35 (bench-base-fact s1Bench 5 20) = (BenchFact s1Bench 5 20)
+36 (bench-base-fact s1Bench 5 21) = (BenchFact s1Bench 5 21)
+37 and
+38 by (bench-main-rule s1Bench 5 1 7) = (BenchNode s1Bench 5 1 7)
+39 (bench-base-fact s1Bench 5 22) = (BenchFact s1Bench 5 22)
+40 (bench-base-fact s1Bench 5 23) = (BenchFact s1Bench 5 23)
+41 (bench-base-fact s1Bench 5 24) = (BenchFact s1Bench 5 24)
+42 and
+43 by (bench-main-rule s1Bench 5 1 8) = (BenchNode s1Bench 5 1 8)
+44 (bench-base-fact s1Bench 5 25) = (BenchFact s1Bench 5 25)
+45 (bench-base-fact s1Bench 5 26) = (BenchFact s1Bench 5 26)
+46 (bench-base-fact s1Bench 5 27) = (BenchFact s1Bench 5 27)
+47 and
+48 by (bench-main-rule s1Bench 5 1 9) = (BenchNode s1Bench 5 1 9)
+49 and
+50 by (bench-main-rule s1Bench 5 2 3) = (BenchNode s1Bench 5 2 3)
+51 and
+52 by (bench-main-rule s1Bench 5 3 1) = (BenchNode s1Bench 5 3 1)
+53 (bench-base-fact s1Bench 5 28) = (BenchFact s1Bench 5 28)
+54 (bench-base-fact s1Bench 5 29) = (BenchFact s1Bench 5 29)
+55 (bench-base-fact s1Bench 5 30) = (BenchFact s1Bench 5 30)
+56 and
+57 by (bench-main-rule s1Bench 5 1 10) = (BenchNode s1Bench 5 1 10)
+58 (bench-base-fact s1Bench 5 31) = (BenchFact s1Bench 5 31)
+59 (bench-base-fact s1Bench 5 32) = (BenchFact s1Bench 5 32)
+60 (bench-base-fact s1Bench 5 33) = (BenchFact s1Bench 5 33)
+61 and
+62 by (bench-main-rule s1Bench 5 1 11) = (BenchNode s1Bench 5 1 11)
+63 (bench-base-fact s1Bench 5 34) = (BenchFact s1Bench 5 34)
+64 (bench-base-fact s1Bench 5 35) = (BenchFact s1Bench 5 35)
+65 (bench-base-fact s1Bench 5 36) = (BenchFact s1Bench 5 36)
+66 and
+67 by (bench-main-rule s1Bench 5 1 12) = (BenchNode s1Bench 5 1 12)
+68 and
+69 by (bench-main-rule s1Bench 5 2 4) = (BenchNode s1Bench 5 2 4)
+70 (bench-base-fact s1Bench 5 37) = (BenchFact s1Bench 5 37)
+71 (bench-base-fact s1Bench 5 38) = (BenchFact s1Bench 5 38)
+72 (bench-base-fact s1Bench 5 39) = (BenchFact s1Bench 5 39)
+73 and
+74 by (bench-main-rule s1Bench 5 1 13) = (BenchNode s1Bench 5 1 13)
+75 (bench-base-fact s1Bench 5 40) = (BenchFact s1Bench 5 40)
+76 (bench-base-fact s1Bench 5 41) = (BenchFact s1Bench 5 41)
+77 (bench-base-fact s1Bench 5 42) = (BenchFact s1Bench 5 42)
+78 and
+79 by (bench-main-rule s1Bench 5 1 14) = (BenchNode s1Bench 5 1 14)
+80 (bench-base-fact s1Bench 5 43) = (BenchFact s1Bench 5 43)
+81 (bench-base-fact s1Bench 5 44) = (BenchFact s1Bench 5 44)
+82 (bench-base-fact s1Bench 5 45) = (BenchFact s1Bench 5 45)
+83 and
+84 by (bench-main-rule s1Bench 5 1 15) = (BenchNode s1Bench 5 1 15)
+85 and
+86 by (bench-main-rule s1Bench 5 2 5) = (BenchNode s1Bench 5 2 5)
+87 (bench-base-fact s1Bench 5 46) = (BenchFact s1Bench 5 46)
+88 (bench-base-fact s1Bench 5 47) = (BenchFact s1Bench 5 47)
+89 (bench-base-fact s1Bench 5 48) = (BenchFact s1Bench 5 48)
+90 and
+91 by (bench-main-rule s1Bench 5 1 16) = (BenchNode s1Bench 5 1 16)
+92 (bench-base-fact s1Bench 5 49) = (BenchFact s1Bench 5 49)
+93 (bench-base-fact s1Bench 5 50) = (BenchFact s1Bench 5 50)
+94 (bench-base-fact s1Bench 5 51) = (BenchFact s1Bench 5 51)
+95 and
+96 by (bench-main-rule s1Bench 5 1 17) = (BenchNode s1Bench 5 1 17)
+97 (bench-base-fact s1Bench 5 52) = (BenchFact s1Bench 5 52)
+98 (bench-base-fact s1Bench 5 53) = (BenchFact s1Bench 5 53)
+99 (bench-base-fact s1Bench 5 54) = (BenchFact s1Bench 5 54)
+100 and
+101 by (bench-main-rule s1Bench 5 1 18) = (BenchNode s1Bench 5 1 18)
+102 and
+103 by (bench-main-rule s1Bench 5 2 6) = (BenchNode s1Bench 5 2 6)
+104 and
+105 by (bench-main-rule s1Bench 5 3 2) = (BenchNode s1Bench 5 3 2)
+106 (bench-base-fact s1Bench 5 55) = (BenchFact s1Bench 5 55)
+107 (bench-base-fact s1Bench 5 56) = (BenchFact s1Bench 5 56)
+108 (bench-base-fact s1Bench 5 57) = (BenchFact s1Bench 5 57)
+109 and
+110 by (bench-main-rule s1Bench 5 1 19) = (BenchNode s1Bench 5 1 19)
+111 (bench-base-fact s1Bench 5 58) = (BenchFact s1Bench 5 58)
+112 (bench-base-fact s1Bench 5 59) = (BenchFact s1Bench 5 59)
+113 (bench-base-fact s1Bench 5 60) = (BenchFact s1Bench 5 60)
+114 and
+115 by (bench-main-rule s1Bench 5 1 20) = (BenchNode s1Bench 5 1 20)
+116 (bench-base-fact s1Bench 5 61) = (BenchFact s1Bench 5 61)
+117 (bench-base-fact s1Bench 5 62) = (BenchFact s1Bench 5 62)
+118 (bench-base-fact s1Bench 5 63) = (BenchFact s1Bench 5 63)
+119 and
+120 by (bench-main-rule s1Bench 5 1 21) = (BenchNode s1Bench 5 1 21)
+121 and
+122 by (bench-main-rule s1Bench 5 2 7) = (BenchNode s1Bench 5 2 7)
+123 (bench-base-fact s1Bench 5 64) = (BenchFact s1Bench 5 64)
+124 (bench-base-fact s1Bench 5 65) = (BenchFact s1Bench 5 65)
+125 (bench-base-fact s1Bench 5 66) = (BenchFact s1Bench 5 66)
+126 and
+127 by (bench-main-rule s1Bench 5 1 22) = (BenchNode s1Bench 5 1 22)
+128 (bench-base-fact s1Bench 5 67) = (BenchFact s1Bench 5 67)
+129 (bench-base-fact s1Bench 5 68) = (BenchFact s1Bench 5 68)
+130 (bench-base-fact s1Bench 5 69) = (BenchFact s1Bench 5 69)
+131 and
+132 by (bench-main-rule s1Bench 5 1 23) = (BenchNode s1Bench 5 1 23)
+133 (bench-base-fact s1Bench 5 70) = (BenchFact s1Bench 5 70)
+134 (bench-base-fact s1Bench 5 71) = (BenchFact s1Bench 5 71)
+135 (bench-base-fact s1Bench 5 72) = (BenchFact s1Bench 5 72)
+136 and
+137 by (bench-main-rule s1Bench 5 1 24) = (BenchNode s1Bench 5 1 24)
+138 and
+139 by (bench-main-rule s1Bench 5 2 8) = (BenchNode s1Bench 5 2 8)
+140 (bench-base-fact s1Bench 5 73) = (BenchFact s1Bench 5 73)
+141 (bench-base-fact s1Bench 5 74) = (BenchFact s1Bench 5 74)
+142 (bench-base-fact s1Bench 5 75) = (BenchFact s1Bench 5 75)
+143 and
+144 by (bench-main-rule s1Bench 5 1 25) = (BenchNode s1Bench 5 1 25)
+145 (bench-base-fact s1Bench 5 76) = (BenchFact s1Bench 5 76)
+146 (bench-base-fact s1Bench 5 77) = (BenchFact s1Bench 5 77)
+147 (bench-base-fact s1Bench 5 78) = (BenchFact s1Bench 5 78)
+148 and
+149 by (bench-main-rule s1Bench 5 1 26) = (BenchNode s1Bench 5 1 26)
+150 (bench-base-fact s1Bench 5 79) = (BenchFact s1Bench 5 79)
+151 (bench-base-fact s1Bench 5 80) = (BenchFact s1Bench 5 80)
+152 (bench-base-fact s1Bench 5 81) = (BenchFact s1Bench 5 81)
+153 and
+154 by (bench-main-rule s1Bench 5 1 27) = (BenchNode s1Bench 5 1 27)
+155 and
+156 by (bench-main-rule s1Bench 5 2 9) = (BenchNode s1Bench 5 2 9)
+157 and
+158 by (bench-main-rule s1Bench 5 3 3) = (BenchNode s1Bench 5 3 3)
+159 and
+160 by (bench-main-rule s1Bench 5 4 1) = (BenchNode s1Bench 5 4 1)
+161 (bench-base-fact s1Bench 9 1) = (BenchFact s1Bench 9 1)
+162 (bench-base-fact s1Bench 9 2) = (BenchFact s1Bench 9 2)
+163 (bench-base-fact s1Bench 9 3) = (BenchFact s1Bench 9 3)
+164 and
+165 by (bench-main-rule s1Bench 9 1 1) = (BenchNode s1Bench 9 1 1)
+166 (bench-base-fact s1Bench 9 4) = (BenchFact s1Bench 9 4)
+167 (bench-base-fact s1Bench 9 5) = (BenchFact s1Bench 9 5)
+168 (bench-base-fact s1Bench 9 6) = (BenchFact s1Bench 9 6)
+169 and
+170 by (bench-main-rule s1Bench 9 1 2) = (BenchNode s1Bench 9 1 2)
+171 (bench-base-fact s1Bench 9 7) = (BenchFact s1Bench 9 7)
+172 (bench-base-fact s1Bench 9 8) = (BenchFact s1Bench 9 8)
+173 (bench-base-fact s1Bench 9 9) = (BenchFact s1Bench 9 9)
+174 and
+175 by (bench-main-rule s1Bench 9 1 3) = (BenchNode s1Bench 9 1 3)
+176 and
+177 by (bench-main-rule s1Bench 9 2 1) = (BenchNode s1Bench 9 2 1)
+178 (bench-base-fact s1Bench 9 10) = (BenchFact s1Bench 9 10)
+179 (bench-base-fact s1Bench 9 11) = (BenchFact s1Bench 9 11)
+180 (bench-base-fact s1Bench 9 12) = (BenchFact s1Bench 9 12)
+181 and
+182 by (bench-main-rule s1Bench 9 1 4) = (BenchNode s1Bench 9 1 4)
+183 (bench-base-fact s1Bench 9 13) = (BenchFact s1Bench 9 13)
+184 (bench-base-fact s1Bench 9 14) = (BenchFact s1Bench 9 14)
+185 (bench-base-fact s1Bench 9 15) = (BenchFact s1Bench 9 15)
+186 and
+187 by (bench-main-rule s1Bench 9 1 5) = (BenchNode s1Bench 9 1 5)
+188 (bench-base-fact s1Bench 9 16) = (BenchFact s1Bench 9 16)
+189 (bench-base-fact s1Bench 9 17) = (BenchFact s1Bench 9 17)
+190 (bench-base-fact s1Bench 9 18) = (BenchFact s1Bench 9 18)
+191 and
+192 by (bench-main-rule s1Bench 9 1 6) = (BenchNode s1Bench 9 1 6)
+193 and
+194 by (bench-main-rule s1Bench 9 2 2) = (BenchNode s1Bench 9 2 2)
+195 (bench-base-fact s1Bench 9 19) = (BenchFact s1Bench 9 19)
+196 (bench-base-fact s1Bench 9 20) = (BenchFact s1Bench 9 20)
+197 (bench-base-fact s1Bench 9 21) = (BenchFact s1Bench 9 21)
+198 and
+199 by (bench-main-rule s1Bench 9 1 7) = (BenchNode s1Bench 9 1 7)
+200 (bench-base-fact s1Bench 9 22) = (BenchFact s1Bench 9 22)
+201 (bench-base-fact s1Bench 9 23) = (BenchFact s1Bench 9 23)
+202 (bench-base-fact s1Bench 9 24) = (BenchFact s1Bench 9 24)
+203 and
+204 by (bench-main-rule s1Bench 9 1 8) = (BenchNode s1Bench 9 1 8)
+205 (bench-base-fact s1Bench 9 25) = (BenchFact s1Bench 9 25)
+206 (bench-base-fact s1Bench 9 26) = (BenchFact s1Bench 9 26)
+207 (bench-base-fact s1Bench 9 27) = (BenchFact s1Bench 9 27)
+208 and
+209 by (bench-main-rule s1Bench 9 1 9) = (BenchNode s1Bench 9 1 9)
+210 and
+211 by (bench-main-rule s1Bench 9 2 3) = (BenchNode s1Bench 9 2 3)
+212 and
+213 by (bench-main-rule s1Bench 9 3 1) = (BenchNode s1Bench 9 3 1)
+214 (bench-base-fact s1Bench 9 28) = (BenchFact s1Bench 9 28)
+215 (bench-base-fact s1Bench 9 29) = (BenchFact s1Bench 9 29)
+216 (bench-base-fact s1Bench 9 30) = (BenchFact s1Bench 9 30)
+217 and
+218 by (bench-main-rule s1Bench 9 1 10) = (BenchNode s1Bench 9 1 10)
+219 (bench-base-fact s1Bench 9 31) = (BenchFact s1Bench 9 31)
+220 (bench-base-fact s1Bench 9 32) = (BenchFact s1Bench 9 32)
+221 (bench-base-fact s1Bench 9 33) = (BenchFact s1Bench 9 33)
+222 and
+223 by (bench-main-rule s1Bench 9 1 11) = (BenchNode s1Bench 9 1 11)
+224 (bench-base-fact s1Bench 9 34) = (BenchFact s1Bench 9 34)
+225 (bench-base-fact s1Bench 9 35) = (BenchFact s1Bench 9 35)
+226 (bench-base-fact s1Bench 9 36) = (BenchFact s1Bench 9 36)
+227 and
+228 by (bench-main-rule s1Bench 9 1 12) = (BenchNode s1Bench 9 1 12)
+229 and
+230 by (bench-main-rule s1Bench 9 2 4) = (BenchNode s1Bench 9 2 4)
+231 (bench-base-fact s1Bench 9 37) = (BenchFact s1Bench 9 37)
+232 (bench-base-fact s1Bench 9 38) = (BenchFact s1Bench 9 38)
+233 (bench-base-fact s1Bench 9 39) = (BenchFact s1Bench 9 39)
+234 and
+235 by (bench-main-rule s1Bench 9 1 13) = (BenchNode s1Bench 9 1 13)
+236 (bench-base-fact s1Bench 9 40) = (BenchFact s1Bench 9 40)
+237 (bench-base-fact s1Bench 9 41) = (BenchFact s1Bench 9 41)
+238 (bench-base-fact s1Bench 9 42) = (BenchFact s1Bench 9 42)
+239 and
+240 by (bench-main-rule s1Bench 9 1 14) = (BenchNode s1Bench 9 1 14)
+241 (bench-base-fact s1Bench 9 43) = (BenchFact s1Bench 9 43)
+242 (bench-base-fact s1Bench 9 44) = (BenchFact s1Bench 9 44)
+243 (bench-base-fact s1Bench 9 45) = (BenchFact s1Bench 9 45)
+244 and
+245 by (bench-main-rule s1Bench 9 1 15) = (BenchNode s1Bench 9 1 15)
+246 and
+247 by (bench-main-rule s1Bench 9 2 5) = (BenchNode s1Bench 9 2 5)
+248 (bench-base-fact s1Bench 9 46) = (BenchFact s1Bench 9 46)
+249 (bench-base-fact s1Bench 9 47) = (BenchFact s1Bench 9 47)
+250 (bench-base-fact s1Bench 9 48) = (BenchFact s1Bench 9 48)
+251 and
+252 by (bench-main-rule s1Bench 9 1 16) = (BenchNode s1Bench 9 1 16)
+253 (bench-base-fact s1Bench 9 49) = (BenchFact s1Bench 9 49)
+254 (bench-base-fact s1Bench 9 50) = (BenchFact s1Bench 9 50)
+255 (bench-base-fact s1Bench 9 51) = (BenchFact s1Bench 9 51)
+256 and
+257 by (bench-main-rule s1Bench 9 1 17) = (BenchNode s1Bench 9 1 17)
+258 (bench-base-fact s1Bench 9 52) = (BenchFact s1Bench 9 52)
+259 (bench-base-fact s1Bench 9 53) = (BenchFact s1Bench 9 53)
+260 (bench-base-fact s1Bench 9 54) = (BenchFact s1Bench 9 54)
+261 and
+262 by (bench-main-rule s1Bench 9 1 18) = (BenchNode s1Bench 9 1 18)
+263 and
+264 by (bench-main-rule s1Bench 9 2 6) = (BenchNode s1Bench 9 2 6)
+265 and
+266 by (bench-main-rule s1Bench 9 3 2) = (BenchNode s1Bench 9 3 2)
+267 (bench-base-fact s1Bench 9 55) = (BenchFact s1Bench 9 55)
+268 (bench-base-fact s1Bench 9 56) = (BenchFact s1Bench 9 56)
+269 (bench-base-fact s1Bench 9 57) = (BenchFact s1Bench 9 57)
+270 and
+271 by (bench-main-rule s1Bench 9 1 19) = (BenchNode s1Bench 9 1 19)
+272 (bench-base-fact s1Bench 9 58) = (BenchFact s1Bench 9 58)
+273 (bench-base-fact s1Bench 9 59) = (BenchFact s1Bench 9 59)
+274 (bench-base-fact s1Bench 9 60) = (BenchFact s1Bench 9 60)
+275 and
+276 by (bench-main-rule s1Bench 9 1 20) = (BenchNode s1Bench 9 1 20)
+277 (bench-base-fact s1Bench 9 61) = (BenchFact s1Bench 9 61)
+278 (bench-base-fact s1Bench 9 62) = (BenchFact s1Bench 9 62)
+279 (bench-base-fact s1Bench 9 63) = (BenchFact s1Bench 9 63)
+280 and
+281 by (bench-main-rule s1Bench 9 1 21) = (BenchNode s1Bench 9 1 21)
+282 and
+283 by (bench-main-rule s1Bench 9 2 7) = (BenchNode s1Bench 9 2 7)
+284 (bench-base-fact s1Bench 9 64) = (BenchFact s1Bench 9 64)
+285 (bench-base-fact s1Bench 9 65) = (BenchFact s1Bench 9 65)
+286 (bench-base-fact s1Bench 9 66) = (BenchFact s1Bench 9 66)
+287 and
+288 by (bench-main-rule s1Bench 9 1 22) = (BenchNode s1Bench 9 1 22)
+289 (bench-base-fact s1Bench 9 67) = (BenchFact s1Bench 9 67)
+290 (bench-base-fact s1Bench 9 68) = (BenchFact s1Bench 9 68)
+291 (bench-base-fact s1Bench 9 69) = (BenchFact s1Bench 9 69)
+292 and
+293 by (bench-main-rule s1Bench 9 1 23) = (BenchNode s1Bench 9 1 23)
+294 (bench-base-fact s1Bench 9 70) = (BenchFact s1Bench 9 70)
+295 (bench-base-fact s1Bench 9 71) = (BenchFact s1Bench 9 71)
+296 (bench-base-fact s1Bench 9 72) = (BenchFact s1Bench 9 72)
+297 and
+298 by (bench-main-rule s1Bench 9 1 24) = (BenchNode s1Bench 9 1 24)
+299 and
+300 by (bench-main-rule s1Bench 9 2 8) = (BenchNode s1Bench 9 2 8)
+301 (bench-base-fact s1Bench 9 73) = (BenchFact s1Bench 9 73)
+302 (bench-base-fact s1Bench 9 74) = (BenchFact s1Bench 9 74)
+303 (bench-base-fact s1Bench 9 75) = (BenchFact s1Bench 9 75)
+304 and
+305 by (bench-main-rule s1Bench 9 1 25) = (BenchNode s1Bench 9 1 25)
+306 (bench-base-fact s1Bench 9 76) = (BenchFact s1Bench 9 76)
+307 (bench-base-fact s1Bench 9 77) = (BenchFact s1Bench 9 77)
+308 (bench-base-fact s1Bench 9 78) = (BenchFact s1Bench 9 78)
+309 and
+310 by (bench-main-rule s1Bench 9 1 26) = (BenchNode s1Bench 9 1 26)
+311 (bench-base-fact s1Bench 9 79) = (BenchFact s1Bench 9 79)
+312 (bench-base-fact s1Bench 9 80) = (BenchFact s1Bench 9 80)
+313 (bench-base-fact s1Bench 9 81) = (BenchFact s1Bench 9 81)
+314 and
+315 by (bench-main-rule s1Bench 9 1 27) = (BenchNode s1Bench 9 1 27)
+316 and
+317 by (bench-main-rule s1Bench 9 2 9) = (BenchNode s1Bench 9 2 9)
+318 and
+319 by (bench-main-rule s1Bench 9 3 3) = (BenchNode s1Bench 9 3 3)
+320 and
+321 by (bench-main-rule s1Bench 9 4 1) = (BenchNode s1Bench 9 4 1)
+322 (bench-base-fact s1Bench 4 1) = (BenchFact s1Bench 4 1)
+323 (bench-base-fact s1Bench 4 2) = (BenchFact s1Bench 4 2)
+324 (bench-base-fact s1Bench 4 3) = (BenchFact s1Bench 4 3)
+325 and
+326 by (bench-main-rule s1Bench 4 1 1) = (BenchNode s1Bench 4 1 1)
+327 (bench-base-fact s1Bench 4 4) = (BenchFact s1Bench 4 4)
+328 (bench-base-fact s1Bench 4 5) = (BenchFact s1Bench 4 5)
+329 (bench-base-fact s1Bench 4 6) = (BenchFact s1Bench 4 6)
+330 and
+331 by (bench-main-rule s1Bench 4 1 2) = (BenchNode s1Bench 4 1 2)
+332 (bench-base-fact s1Bench 4 7) = (BenchFact s1Bench 4 7)
+333 (bench-base-fact s1Bench 4 8) = (BenchFact s1Bench 4 8)
+334 (bench-base-fact s1Bench 4 9) = (BenchFact s1Bench 4 9)
+335 and
+336 by (bench-main-rule s1Bench 4 1 3) = (BenchNode s1Bench 4 1 3)
+337 and
+338 by (bench-main-rule s1Bench 4 2 1) = (BenchNode s1Bench 4 2 1)
+339 (bench-base-fact s1Bench 4 10) = (BenchFact s1Bench 4 10)
+340 (bench-base-fact s1Bench 4 11) = (BenchFact s1Bench 4 11)
+341 (bench-base-fact s1Bench 4 12) = (BenchFact s1Bench 4 12)
+342 and
+343 by (bench-main-rule s1Bench 4 1 4) = (BenchNode s1Bench 4 1 4)
+344 (bench-base-fact s1Bench 4 13) = (BenchFact s1Bench 4 13)
+345 (bench-base-fact s1Bench 4 14) = (BenchFact s1Bench 4 14)
+346 (bench-base-fact s1Bench 4 15) = (BenchFact s1Bench 4 15)
+347 and
+348 by (bench-main-rule s1Bench 4 1 5) = (BenchNode s1Bench 4 1 5)
+349 (bench-base-fact s1Bench 4 16) = (BenchFact s1Bench 4 16)
+350 (bench-base-fact s1Bench 4 17) = (BenchFact s1Bench 4 17)
+351 (bench-base-fact s1Bench 4 18) = (BenchFact s1Bench 4 18)
+352 and
+353 by (bench-main-rule s1Bench 4 1 6) = (BenchNode s1Bench 4 1 6)
+354 and
+355 by (bench-main-rule s1Bench 4 2 2) = (BenchNode s1Bench 4 2 2)
+356 (bench-base-fact s1Bench 4 19) = (BenchFact s1Bench 4 19)
+357 (bench-base-fact s1Bench 4 20) = (BenchFact s1Bench 4 20)
+358 (bench-base-fact s1Bench 4 21) = (BenchFact s1Bench 4 21)
+359 and
+360 by (bench-main-rule s1Bench 4 1 7) = (BenchNode s1Bench 4 1 7)
+361 (bench-base-fact s1Bench 4 22) = (BenchFact s1Bench 4 22)
+362 (bench-base-fact s1Bench 4 23) = (BenchFact s1Bench 4 23)
+363 (bench-base-fact s1Bench 4 24) = (BenchFact s1Bench 4 24)
+364 and
+365 by (bench-main-rule s1Bench 4 1 8) = (BenchNode s1Bench 4 1 8)
+366 (bench-base-fact s1Bench 4 25) = (BenchFact s1Bench 4 25)
+367 (bench-base-fact s1Bench 4 26) = (BenchFact s1Bench 4 26)
+368 (bench-base-fact s1Bench 4 27) = (BenchFact s1Bench 4 27)
+369 and
+370 by (bench-main-rule s1Bench 4 1 9) = (BenchNode s1Bench 4 1 9)
+371 and
+372 by (bench-main-rule s1Bench 4 2 3) = (BenchNode s1Bench 4 2 3)
+373 and
+374 by (bench-main-rule s1Bench 4 3 1) = (BenchNode s1Bench 4 3 1)
+375 (bench-base-fact s1Bench 4 28) = (BenchFact s1Bench 4 28)
+376 (bench-base-fact s1Bench 4 29) = (BenchFact s1Bench 4 29)
+377 (bench-base-fact s1Bench 4 30) = (BenchFact s1Bench 4 30)
+378 and
+379 by (bench-main-rule s1Bench 4 1 10) = (BenchNode s1Bench 4 1 10)
+380 (bench-base-fact s1Bench 4 31) = (BenchFact s1Bench 4 31)
+381 (bench-base-fact s1Bench 4 32) = (BenchFact s1Bench 4 32)
+382 (bench-base-fact s1Bench 4 33) = (BenchFact s1Bench 4 33)
+383 and
+384 by (bench-main-rule s1Bench 4 1 11) = (BenchNode s1Bench 4 1 11)
+385 (bench-base-fact s1Bench 4 34) = (BenchFact s1Bench 4 34)
+386 (bench-base-fact s1Bench 4 35) = (BenchFact s1Bench 4 35)
+387 (bench-base-fact s1Bench 4 36) = (BenchFact s1Bench 4 36)
+388 and
+389 by (bench-main-rule s1Bench 4 1 12) = (BenchNode s1Bench 4 1 12)
+390 and
+391 by (bench-main-rule s1Bench 4 2 4) = (BenchNode s1Bench 4 2 4)
+392 (bench-base-fact s1Bench 4 37) = (BenchFact s1Bench 4 37)
+393 (bench-base-fact s1Bench 4 38) = (BenchFact s1Bench 4 38)
+394 (bench-base-fact s1Bench 4 39) = (BenchFact s1Bench 4 39)
+395 and
+396 by (bench-main-rule s1Bench 4 1 13) = (BenchNode s1Bench 4 1 13)
+397 (bench-base-fact s1Bench 4 40) = (BenchFact s1Bench 4 40)
+398 (bench-base-fact s1Bench 4 41) = (BenchFact s1Bench 4 41)
+399 (bench-base-fact s1Bench 4 42) = (BenchFact s1Bench 4 42)
+400 and
+401 by (bench-main-rule s1Bench 4 1 14) = (BenchNode s1Bench 4 1 14)
+402 (bench-base-fact s1Bench 4 43) = (BenchFact s1Bench 4 43)
+403 (bench-base-fact s1Bench 4 44) = (BenchFact s1Bench 4 44)
+404 (bench-base-fact s1Bench 4 45) = (BenchFact s1Bench 4 45)
+405 and
+406 by (bench-main-rule s1Bench 4 1 15) = (BenchNode s1Bench 4 1 15)
+407 and
+408 by (bench-main-rule s1Bench 4 2 5) = (BenchNode s1Bench 4 2 5)
+409 (bench-base-fact s1Bench 4 46) = (BenchFact s1Bench 4 46)
+410 (bench-base-fact s1Bench 4 47) = (BenchFact s1Bench 4 47)
+411 (bench-base-fact s1Bench 4 48) = (BenchFact s1Bench 4 48)
+412 and
+413 by (bench-main-rule s1Bench 4 1 16) = (BenchNode s1Bench 4 1 16)
+414 (bench-base-fact s1Bench 4 49) = (BenchFact s1Bench 4 49)
+415 (bench-base-fact s1Bench 4 50) = (BenchFact s1Bench 4 50)
+416 (bench-base-fact s1Bench 4 51) = (BenchFact s1Bench 4 51)
+417 and
+418 by (bench-main-rule s1Bench 4 1 17) = (BenchNode s1Bench 4 1 17)
+419 (bench-base-fact s1Bench 4 52) = (BenchFact s1Bench 4 52)
+420 (bench-base-fact s1Bench 4 53) = (BenchFact s1Bench 4 53)
+421 (bench-base-fact s1Bench 4 54) = (BenchFact s1Bench 4 54)
+422 and
+423 by (bench-main-rule s1Bench 4 1 18) = (BenchNode s1Bench 4 1 18)
+424 and
+425 by (bench-main-rule s1Bench 4 2 6) = (BenchNode s1Bench 4 2 6)
+426 and
+427 by (bench-main-rule s1Bench 4 3 2) = (BenchNode s1Bench 4 3 2)
+428 (bench-base-fact s1Bench 4 55) = (BenchFact s1Bench 4 55)
+429 (bench-base-fact s1Bench 4 56) = (BenchFact s1Bench 4 56)
+430 (bench-base-fact s1Bench 4 57) = (BenchFact s1Bench 4 57)
+431 and
+432 by (bench-main-rule s1Bench 4 1 19) = (BenchNode s1Bench 4 1 19)
+433 (bench-base-fact s1Bench 4 58) = (BenchFact s1Bench 4 58)
+434 (bench-base-fact s1Bench 4 59) = (BenchFact s1Bench 4 59)
+435 (bench-base-fact s1Bench 4 60) = (BenchFact s1Bench 4 60)
+436 and
+437 by (bench-main-rule s1Bench 4 1 20) = (BenchNode s1Bench 4 1 20)
+438 (bench-base-fact s1Bench 4 61) = (BenchFact s1Bench 4 61)
+439 (bench-base-fact s1Bench 4 62) = (BenchFact s1Bench 4 62)
+440 (bench-base-fact s1Bench 4 63) = (BenchFact s1Bench 4 63)
+441 and
+442 by (bench-main-rule s1Bench 4 1 21) = (BenchNode s1Bench 4 1 21)
+443 and
+444 by (bench-main-rule s1Bench 4 2 7) = (BenchNode s1Bench 4 2 7)
+445 (bench-base-fact s1Bench 4 64) = (BenchFact s1Bench 4 64)
+446 (bench-base-fact s1Bench 4 65) = (BenchFact s1Bench 4 65)
+447 (bench-base-fact s1Bench 4 66) = (BenchFact s1Bench 4 66)
+448 and
+449 by (bench-main-rule s1Bench 4 1 22) = (BenchNode s1Bench 4 1 22)
+450 (bench-base-fact s1Bench 4 67) = (BenchFact s1Bench 4 67)
+451 (bench-base-fact s1Bench 4 68) = (BenchFact s1Bench 4 68)
+452 (bench-base-fact s1Bench 4 69) = (BenchFact s1Bench 4 69)
+453 and
+454 by (bench-main-rule s1Bench 4 1 23) = (BenchNode s1Bench 4 1 23)
+455 (bench-base-fact s1Bench 4 70) = (BenchFact s1Bench 4 70)
+456 (bench-base-fact s1Bench 4 71) = (BenchFact s1Bench 4 71)
+457 (bench-base-fact s1Bench 4 72) = (BenchFact s1Bench 4 72)
+458 and
+459 by (bench-main-rule s1Bench 4 1 24) = (BenchNode s1Bench 4 1 24)
+460 and
+461 by (bench-main-rule s1Bench 4 2 8) = (BenchNode s1Bench 4 2 8)
+462 (bench-base-fact s1Bench 4 73) = (BenchFact s1Bench 4 73)
+463 (bench-base-fact s1Bench 4 74) = (BenchFact s1Bench 4 74)
+464 (bench-base-fact s1Bench 4 75) = (BenchFact s1Bench 4 75)
+465 and
+466 by (bench-main-rule s1Bench 4 1 25) = (BenchNode s1Bench 4 1 25)
+467 (bench-base-fact s1Bench 4 76) = (BenchFact s1Bench 4 76)
+468 (bench-base-fact s1Bench 4 77) = (BenchFact s1Bench 4 77)
+469 (bench-base-fact s1Bench 4 78) = (BenchFact s1Bench 4 78)
+470 and
+471 by (bench-main-rule s1Bench 4 1 26) = (BenchNode s1Bench 4 1 26)
+472 (bench-base-fact s1Bench 4 79) = (BenchFact s1Bench 4 79)
+473 (bench-base-fact s1Bench 4 80) = (BenchFact s1Bench 4 80)
+474 (bench-base-fact s1Bench 4 81) = (BenchFact s1Bench 4 81)
+475 and
+476 by (bench-main-rule s1Bench 4 1 27) = (BenchNode s1Bench 4 1 27)
+477 and
+478 by (bench-main-rule s1Bench 4 2 9) = (BenchNode s1Bench 4 2 9)
+479 and
+480 by (bench-main-rule s1Bench 4 3 3) = (BenchNode s1Bench 4 3 3)
+481 and
+482 by (bench-main-rule s1Bench 4 4 1) = (BenchNode s1Bench 4 4 1)
+483 and
+484 by (bench-top-rule s1Bench 1 1 1) = (BenchTop s1Bench 1 1 1)
+485 (bench-base-fact s1Bench 8 1) = (BenchFact s1Bench 8 1)
+486 (bench-base-fact s1Bench 8 2) = (BenchFact s1Bench 8 2)
+487 (bench-base-fact s1Bench 8 3) = (BenchFact s1Bench 8 3)
+488 and
+489 by (bench-main-rule s1Bench 8 1 1) = (BenchNode s1Bench 8 1 1)
+490 (bench-base-fact s1Bench 8 4) = (BenchFact s1Bench 8 4)
+491 (bench-base-fact s1Bench 8 5) = (BenchFact s1Bench 8 5)
+492 (bench-base-fact s1Bench 8 6) = (BenchFact s1Bench 8 6)
+493 and
+494 by (bench-main-rule s1Bench 8 1 2) = (BenchNode s1Bench 8 1 2)
+495 (bench-base-fact s1Bench 8 7) = (BenchFact s1Bench 8 7)
+496 (bench-base-fact s1Bench 8 8) = (BenchFact s1Bench 8 8)
+497 (bench-base-fact s1Bench 8 9) = (BenchFact s1Bench 8 9)
+498 and
+499 by (bench-main-rule s1Bench 8 1 3) = (BenchNode s1Bench 8 1 3)
+500 and
+501 by (bench-main-rule s1Bench 8 2 1) = (BenchNode s1Bench 8 2 1)
+502 (bench-base-fact s1Bench 8 10) = (BenchFact s1Bench 8 10)
+503 (bench-base-fact s1Bench 8 11) = (BenchFact s1Bench 8 11)
+504 (bench-base-fact s1Bench 8 12) = (BenchFact s1Bench 8 12)
+505 and
+506 by (bench-main-rule s1Bench 8 1 4) = (BenchNode s1Bench 8 1 4)
+507 (bench-base-fact s1Bench 8 13) = (BenchFact s1Bench 8 13)
+508 (bench-base-fact s1Bench 8 14) = (BenchFact s1Bench 8 14)
+509 (bench-base-fact s1Bench 8 15) = (BenchFact s1Bench 8 15)
+510 and
+511 by (bench-main-rule s1Bench 8 1 5) = (BenchNode s1Bench 8 1 5)
+512 (bench-base-fact s1Bench 8 16) = (BenchFact s1Bench 8 16)
+513 (bench-base-fact s1Bench 8 17) = (BenchFact s1Bench 8 17)
+514 (bench-base-fact s1Bench 8 18) = (BenchFact s1Bench 8 18)
+515 and
+516 by (bench-main-rule s1Bench 8 1 6) = (BenchNode s1Bench 8 1 6)
+517 and
+518 by (bench-main-rule s1Bench 8 2 2) = (BenchNode s1Bench 8 2 2)
+519 (bench-base-fact s1Bench 8 19) = (BenchFact s1Bench 8 19)
+520 (bench-base-fact s1Bench 8 20) = (BenchFact s1Bench 8 20)
+521 (bench-base-fact s1Bench 8 21) = (BenchFact s1Bench 8 21)
+522 and
+523 by (bench-main-rule s1Bench 8 1 7) = (BenchNode s1Bench 8 1 7)
+524 (bench-base-fact s1Bench 8 22) = (BenchFact s1Bench 8 22)
+525 (bench-base-fact s1Bench 8 23) = (BenchFact s1Bench 8 23)
+526 (bench-base-fact s1Bench 8 24) = (BenchFact s1Bench 8 24)
+527 and
+528 by (bench-main-rule s1Bench 8 1 8) = (BenchNode s1Bench 8 1 8)
+529 (bench-base-fact s1Bench 8 25) = (BenchFact s1Bench 8 25)
+530 (bench-base-fact s1Bench 8 26) = (BenchFact s1Bench 8 26)
+531 (bench-base-fact s1Bench 8 27) = (BenchFact s1Bench 8 27)
+532 and
+533 by (bench-main-rule s1Bench 8 1 9) = (BenchNode s1Bench 8 1 9)
+534 and
+535 by (bench-main-rule s1Bench 8 2 3) = (BenchNode s1Bench 8 2 3)
+536 and
+537 by (bench-main-rule s1Bench 8 3 1) = (BenchNode s1Bench 8 3 1)
+538 (bench-base-fact s1Bench 8 28) = (BenchFact s1Bench 8 28)
+539 (bench-base-fact s1Bench 8 29) = (BenchFact s1Bench 8 29)
+540 (bench-base-fact s1Bench 8 30) = (BenchFact s1Bench 8 30)
+541 and
+542 by (bench-main-rule s1Bench 8 1 10) = (BenchNode s1Bench 8 1 10)
+543 (bench-base-fact s1Bench 8 31) = (BenchFact s1Bench 8 31)
+544 (bench-base-fact s1Bench 8 32) = (BenchFact s1Bench 8 32)
+545 (bench-base-fact s1Bench 8 33) = (BenchFact s1Bench 8 33)
+546 and
+547 by (bench-main-rule s1Bench 8 1 11) = (BenchNode s1Bench 8 1 11)
+548 (bench-base-fact s1Bench 8 34) = (BenchFact s1Bench 8 34)
+549 (bench-base-fact s1Bench 8 35) = (BenchFact s1Bench 8 35)
+550 (bench-base-fact s1Bench 8 36) = (BenchFact s1Bench 8 36)
+551 and
+552 by (bench-main-rule s1Bench 8 1 12) = (BenchNode s1Bench 8 1 12)
+553 and
+554 by (bench-main-rule s1Bench 8 2 4) = (BenchNode s1Bench 8 2 4)
+555 (bench-base-fact s1Bench 8 37) = (BenchFact s1Bench 8 37)
+556 (bench-base-fact s1Bench 8 38) = (BenchFact s1Bench 8 38)
+557 (bench-base-fact s1Bench 8 39) = (BenchFact s1Bench 8 39)
+558 and
+559 by (bench-main-rule s1Bench 8 1 13) = (BenchNode s1Bench 8 1 13)
+560 (bench-base-fact s1Bench 8 40) = (BenchFact s1Bench 8 40)
+561 (bench-base-fact s1Bench 8 41) = (BenchFact s1Bench 8 41)
+562 (bench-base-fact s1Bench 8 42) = (BenchFact s1Bench 8 42)
+563 and
+564 by (bench-main-rule s1Bench 8 1 14) = (BenchNode s1Bench 8 1 14)
+565 (bench-base-fact s1Bench 8 43) = (BenchFact s1Bench 8 43)
+566 (bench-base-fact s1Bench 8 44) = (BenchFact s1Bench 8 44)
+567 (bench-base-fact s1Bench 8 45) = (BenchFact s1Bench 8 45)
+568 and
+569 by (bench-main-rule s1Bench 8 1 15) = (BenchNode s1Bench 8 1 15)
+570 and
+571 by (bench-main-rule s1Bench 8 2 5) = (BenchNode s1Bench 8 2 5)
+572 (bench-base-fact s1Bench 8 46) = (BenchFact s1Bench 8 46)
+573 (bench-base-fact s1Bench 8 47) = (BenchFact s1Bench 8 47)
+574 (bench-base-fact s1Bench 8 48) = (BenchFact s1Bench 8 48)
+575 and
+576 by (bench-main-rule s1Bench 8 1 16) = (BenchNode s1Bench 8 1 16)
+577 (bench-base-fact s1Bench 8 49) = (BenchFact s1Bench 8 49)
+578 (bench-base-fact s1Bench 8 50) = (BenchFact s1Bench 8 50)
+579 (bench-base-fact s1Bench 8 51) = (BenchFact s1Bench 8 51)
+580 and
+581 by (bench-main-rule s1Bench 8 1 17) = (BenchNode s1Bench 8 1 17)
+582 (bench-base-fact s1Bench 8 52) = (BenchFact s1Bench 8 52)
+583 (bench-base-fact s1Bench 8 53) = (BenchFact s1Bench 8 53)
+584 (bench-base-fact s1Bench 8 54) = (BenchFact s1Bench 8 54)
+585 and
+586 by (bench-main-rule s1Bench 8 1 18) = (BenchNode s1Bench 8 1 18)
+587 and
+588 by (bench-main-rule s1Bench 8 2 6) = (BenchNode s1Bench 8 2 6)
+589 and
+590 by (bench-main-rule s1Bench 8 3 2) = (BenchNode s1Bench 8 3 2)
+591 (bench-base-fact s1Bench 8 55) = (BenchFact s1Bench 8 55)
+592 (bench-base-fact s1Bench 8 56) = (BenchFact s1Bench 8 56)
+593 (bench-base-fact s1Bench 8 57) = (BenchFact s1Bench 8 57)
+594 and
+595 by (bench-main-rule s1Bench 8 1 19) = (BenchNode s1Bench 8 1 19)
+596 (bench-base-fact s1Bench 8 58) = (BenchFact s1Bench 8 58)
+597 (bench-base-fact s1Bench 8 59) = (BenchFact s1Bench 8 59)
+598 (bench-base-fact s1Bench 8 60) = (BenchFact s1Bench 8 60)
+599 and
+600 by (bench-main-rule s1Bench 8 1 20) = (BenchNode s1Bench 8 1 20)
+601 (bench-base-fact s1Bench 8 61) = (BenchFact s1Bench 8 61)
+602 (bench-base-fact s1Bench 8 62) = (BenchFact s1Bench 8 62)
+603 (bench-base-fact s1Bench 8 63) = (BenchFact s1Bench 8 63)
+604 and
+605 by (bench-main-rule s1Bench 8 1 21) = (BenchNode s1Bench 8 1 21)
+606 and
+607 by (bench-main-rule s1Bench 8 2 7) = (BenchNode s1Bench 8 2 7)
+608 (bench-base-fact s1Bench 8 64) = (BenchFact s1Bench 8 64)
+609 (bench-base-fact s1Bench 8 65) = (BenchFact s1Bench 8 65)
+610 (bench-base-fact s1Bench 8 66) = (BenchFact s1Bench 8 66)
+611 and
+612 by (bench-main-rule s1Bench 8 1 22) = (BenchNode s1Bench 8 1 22)
+613 (bench-base-fact s1Bench 8 67) = (BenchFact s1Bench 8 67)
+614 (bench-base-fact s1Bench 8 68) = (BenchFact s1Bench 8 68)
+615 (bench-base-fact s1Bench 8 69) = (BenchFact s1Bench 8 69)
+616 and
+617 by (bench-main-rule s1Bench 8 1 23) = (BenchNode s1Bench 8 1 23)
+618 (bench-base-fact s1Bench 8 70) = (BenchFact s1Bench 8 70)
+619 (bench-base-fact s1Bench 8 71) = (BenchFact s1Bench 8 71)
+620 (bench-base-fact s1Bench 8 72) = (BenchFact s1Bench 8 72)
+621 and
+622 by (bench-main-rule s1Bench 8 1 24) = (BenchNode s1Bench 8 1 24)
+623 and
+624 by (bench-main-rule s1Bench 8 2 8) = (BenchNode s1Bench 8 2 8)
+625 (bench-base-fact s1Bench 8 73) = (BenchFact s1Bench 8 73)
+626 (bench-base-fact s1Bench 8 74) = (BenchFact s1Bench 8 74)
+627 (bench-base-fact s1Bench 8 75) = (BenchFact s1Bench 8 75)
+628 and
+629 by (bench-main-rule s1Bench 8 1 25) = (BenchNode s1Bench 8 1 25)
+630 (bench-base-fact s1Bench 8 76) = (BenchFact s1Bench 8 76)
+631 (bench-base-fact s1Bench 8 77) = (BenchFact s1Bench 8 77)
+632 (bench-base-fact s1Bench 8 78) = (BenchFact s1Bench 8 78)
+633 and
+634 by (bench-main-rule s1Bench 8 1 26) = (BenchNode s1Bench 8 1 26)
+635 (bench-base-fact s1Bench 8 79) = (BenchFact s1Bench 8 79)
+636 (bench-base-fact s1Bench 8 80) = (BenchFact s1Bench 8 80)
+637 (bench-base-fact s1Bench 8 81) = (BenchFact s1Bench 8 81)
+638 and
+639 by (bench-main-rule s1Bench 8 1 27) = (BenchNode s1Bench 8 1 27)
+640 and
+641 by (bench-main-rule s1Bench 8 2 9) = (BenchNode s1Bench 8 2 9)
+642 and
+643 by (bench-main-rule s1Bench 8 3 3) = (BenchNode s1Bench 8 3 3)
+644 and
+645 by (bench-main-rule s1Bench 8 4 1) = (BenchNode s1Bench 8 4 1)
+646 (bench-base-fact s1Bench 1 1) = (BenchFact s1Bench 1 1)
+647 (bench-base-fact s1Bench 1 2) = (BenchFact s1Bench 1 2)
+648 (bench-base-fact s1Bench 1 3) = (BenchFact s1Bench 1 3)
+649 and
+650 by (bench-main-rule s1Bench 1 1 1) = (BenchNode s1Bench 1 1 1)
+651 (bench-base-fact s1Bench 1 4) = (BenchFact s1Bench 1 4)
+652 (bench-base-fact s1Bench 1 5) = (BenchFact s1Bench 1 5)
+653 (bench-base-fact s1Bench 1 6) = (BenchFact s1Bench 1 6)
+654 and
+655 by (bench-main-rule s1Bench 1 1 2) = (BenchNode s1Bench 1 1 2)
+656 (bench-base-fact s1Bench 1 7) = (BenchFact s1Bench 1 7)
+657 (bench-base-fact s1Bench 1 8) = (BenchFact s1Bench 1 8)
+658 (bench-base-fact s1Bench 1 9) = (BenchFact s1Bench 1 9)
+659 and
+660 by (bench-main-rule s1Bench 1 1 3) = (BenchNode s1Bench 1 1 3)
+661 and
+662 by (bench-main-rule s1Bench 1 2 1) = (BenchNode s1Bench 1 2 1)
+663 (bench-base-fact s1Bench 1 10) = (BenchFact s1Bench 1 10)
+664 (bench-base-fact s1Bench 1 11) = (BenchFact s1Bench 1 11)
+665 (bench-base-fact s1Bench 1 12) = (BenchFact s1Bench 1 12)
+666 and
+667 by (bench-main-rule s1Bench 1 1 4) = (BenchNode s1Bench 1 1 4)
+668 (bench-base-fact s1Bench 1 13) = (BenchFact s1Bench 1 13)
+669 (bench-base-fact s1Bench 1 14) = (BenchFact s1Bench 1 14)
+670 (bench-base-fact s1Bench 1 15) = (BenchFact s1Bench 1 15)
+671 and
+672 by (bench-main-rule s1Bench 1 1 5) = (BenchNode s1Bench 1 1 5)
+673 (bench-base-fact s1Bench 1 16) = (BenchFact s1Bench 1 16)
+674 (bench-base-fact s1Bench 1 17) = (BenchFact s1Bench 1 17)
+675 (bench-base-fact s1Bench 1 18) = (BenchFact s1Bench 1 18)
+676 and
+677 by (bench-main-rule s1Bench 1 1 6) = (BenchNode s1Bench 1 1 6)
+678 and
+679 by (bench-main-rule s1Bench 1 2 2) = (BenchNode s1Bench 1 2 2)
+680 (bench-base-fact s1Bench 1 19) = (BenchFact s1Bench 1 19)
+681 (bench-base-fact s1Bench 1 20) = (BenchFact s1Bench 1 20)
+682 (bench-base-fact s1Bench 1 21) = (BenchFact s1Bench 1 21)
+683 and
+684 by (bench-main-rule s1Bench 1 1 7) = (BenchNode s1Bench 1 1 7)
+685 (bench-base-fact s1Bench 1 22) = (BenchFact s1Bench 1 22)
+686 (bench-base-fact s1Bench 1 23) = (BenchFact s1Bench 1 23)
+687 (bench-base-fact s1Bench 1 24) = (BenchFact s1Bench 1 24)
+688 and
+689 by (bench-main-rule s1Bench 1 1 8) = (BenchNode s1Bench 1 1 8)
+690 (bench-base-fact s1Bench 1 25) = (BenchFact s1Bench 1 25)
+691 (bench-base-fact s1Bench 1 26) = (BenchFact s1Bench 1 26)
+692 (bench-base-fact s1Bench 1 27) = (BenchFact s1Bench 1 27)
+693 and
+694 by (bench-main-rule s1Bench 1 1 9) = (BenchNode s1Bench 1 1 9)
+695 and
+696 by (bench-main-rule s1Bench 1 2 3) = (BenchNode s1Bench 1 2 3)
+697 and
+698 by (bench-main-rule s1Bench 1 3 1) = (BenchNode s1Bench 1 3 1)
+699 (bench-base-fact s1Bench 1 28) = (BenchFact s1Bench 1 28)
+700 (bench-base-fact s1Bench 1 29) = (BenchFact s1Bench 1 29)
+701 (bench-base-fact s1Bench 1 30) = (BenchFact s1Bench 1 30)
+702 and
+703 by (bench-main-rule s1Bench 1 1 10) = (BenchNode s1Bench 1 1 10)
+704 (bench-base-fact s1Bench 1 31) = (BenchFact s1Bench 1 31)
+705 (bench-base-fact s1Bench 1 32) = (BenchFact s1Bench 1 32)
+706 (bench-base-fact s1Bench 1 33) = (BenchFact s1Bench 1 33)
+707 and
+708 by (bench-main-rule s1Bench 1 1 11) = (BenchNode s1Bench 1 1 11)
+709 (bench-base-fact s1Bench 1 34) = (BenchFact s1Bench 1 34)
+710 (bench-base-fact s1Bench 1 35) = (BenchFact s1Bench 1 35)
+711 (bench-base-fact s1Bench 1 36) = (BenchFact s1Bench 1 36)
+712 and
+713 by (bench-main-rule s1Bench 1 1 12) = (BenchNode s1Bench 1 1 12)
+714 and
+715 by (bench-main-rule s1Bench 1 2 4) = (BenchNode s1Bench 1 2 4)
+716 (bench-base-fact s1Bench 1 37) = (BenchFact s1Bench 1 37)
+717 (bench-base-fact s1Bench 1 38) = (BenchFact s1Bench 1 38)
+718 (bench-base-fact s1Bench 1 39) = (BenchFact s1Bench 1 39)
+719 and
+720 by (bench-main-rule s1Bench 1 1 13) = (BenchNode s1Bench 1 1 13)
+721 (bench-base-fact s1Bench 1 40) = (BenchFact s1Bench 1 40)
+722 (bench-base-fact s1Bench 1 41) = (BenchFact s1Bench 1 41)
+723 (bench-base-fact s1Bench 1 42) = (BenchFact s1Bench 1 42)
+724 and
+725 by (bench-main-rule s1Bench 1 1 14) = (BenchNode s1Bench 1 1 14)
+726 (bench-base-fact s1Bench 1 43) = (BenchFact s1Bench 1 43)
+727 (bench-base-fact s1Bench 1 44) = (BenchFact s1Bench 1 44)
+728 (bench-base-fact s1Bench 1 45) = (BenchFact s1Bench 1 45)
+729 and
+730 by (bench-main-rule s1Bench 1 1 15) = (BenchNode s1Bench 1 1 15)
+731 and
+732 by (bench-main-rule s1Bench 1 2 5) = (BenchNode s1Bench 1 2 5)
+733 (bench-base-fact s1Bench 1 46) = (BenchFact s1Bench 1 46)
+734 (bench-base-fact s1Bench 1 47) = (BenchFact s1Bench 1 47)
+735 (bench-base-fact s1Bench 1 48) = (BenchFact s1Bench 1 48)
+736 and
+737 by (bench-main-rule s1Bench 1 1 16) = (BenchNode s1Bench 1 1 16)
+738 (bench-base-fact s1Bench 1 49) = (BenchFact s1Bench 1 49)
+739 (bench-base-fact s1Bench 1 50) = (BenchFact s1Bench 1 50)
+740 (bench-base-fact s1Bench 1 51) = (BenchFact s1Bench 1 51)
+741 and
+742 by (bench-main-rule s1Bench 1 1 17) = (BenchNode s1Bench 1 1 17)
+743 (bench-base-fact s1Bench 1 52) = (BenchFact s1Bench 1 52)
+744 (bench-base-fact s1Bench 1 53) = (BenchFact s1Bench 1 53)
+745 (bench-base-fact s1Bench 1 54) = (BenchFact s1Bench 1 54)
+746 and
+747 by (bench-main-rule s1Bench 1 1 18) = (BenchNode s1Bench 1 1 18)
+748 and
+749 by (bench-main-rule s1Bench 1 2 6) = (BenchNode s1Bench 1 2 6)
+750 and
+751 by (bench-main-rule s1Bench 1 3 2) = (BenchNode s1Bench 1 3 2)
+752 (bench-base-fact s1Bench 1 55) = (BenchFact s1Bench 1 55)
+753 (bench-base-fact s1Bench 1 56) = (BenchFact s1Bench 1 56)
+754 (bench-base-fact s1Bench 1 57) = (BenchFact s1Bench 1 57)
+755 and
+756 by (bench-main-rule s1Bench 1 1 19) = (BenchNode s1Bench 1 1 19)
+757 (bench-base-fact s1Bench 1 58) = (BenchFact s1Bench 1 58)
+758 (bench-base-fact s1Bench 1 59) = (BenchFact s1Bench 1 59)
+759 (bench-base-fact s1Bench 1 60) = (BenchFact s1Bench 1 60)
+760 and
+761 by (bench-main-rule s1Bench 1 1 20) = (BenchNode s1Bench 1 1 20)
+762 (bench-base-fact s1Bench 1 61) = (BenchFact s1Bench 1 61)
+763 (bench-base-fact s1Bench 1 62) = (BenchFact s1Bench 1 62)
+764 (bench-base-fact s1Bench 1 63) = (BenchFact s1Bench 1 63)
+765 and
+766 by (bench-main-rule s1Bench 1 1 21) = (BenchNode s1Bench 1 1 21)
+767 and
+768 by (bench-main-rule s1Bench 1 2 7) = (BenchNode s1Bench 1 2 7)
+769 (bench-base-fact s1Bench 1 64) = (BenchFact s1Bench 1 64)
+770 (bench-base-fact s1Bench 1 65) = (BenchFact s1Bench 1 65)
+771 (bench-base-fact s1Bench 1 66) = (BenchFact s1Bench 1 66)
+772 and
+773 by (bench-main-rule s1Bench 1 1 22) = (BenchNode s1Bench 1 1 22)
+774 (bench-base-fact s1Bench 1 67) = (BenchFact s1Bench 1 67)
+775 (bench-base-fact s1Bench 1 68) = (BenchFact s1Bench 1 68)
+776 (bench-base-fact s1Bench 1 69) = (BenchFact s1Bench 1 69)
+777 and
+778 by (bench-main-rule s1Bench 1 1 23) = (BenchNode s1Bench 1 1 23)
+779 (bench-base-fact s1Bench 1 70) = (BenchFact s1Bench 1 70)
+780 (bench-base-fact s1Bench 1 71) = (BenchFact s1Bench 1 71)
+781 (bench-base-fact s1Bench 1 72) = (BenchFact s1Bench 1 72)
+782 and
+783 by (bench-main-rule s1Bench 1 1 24) = (BenchNode s1Bench 1 1 24)
+784 and
+785 by (bench-main-rule s1Bench 1 2 8) = (BenchNode s1Bench 1 2 8)
+786 (bench-base-fact s1Bench 1 73) = (BenchFact s1Bench 1 73)
+787 (bench-base-fact s1Bench 1 74) = (BenchFact s1Bench 1 74)
+788 (bench-base-fact s1Bench 1 75) = (BenchFact s1Bench 1 75)
+789 and
+790 by (bench-main-rule s1Bench 1 1 25) = (BenchNode s1Bench 1 1 25)
+791 (bench-base-fact s1Bench 1 76) = (BenchFact s1Bench 1 76)
+792 (bench-base-fact s1Bench 1 77) = (BenchFact s1Bench 1 77)
+793 (bench-base-fact s1Bench 1 78) = (BenchFact s1Bench 1 78)
+794 and
+795 by (bench-main-rule s1Bench 1 1 26) = (BenchNode s1Bench 1 1 26)
+796 (bench-base-fact s1Bench 1 79) = (BenchFact s1Bench 1 79)
+797 (bench-base-fact s1Bench 1 80) = (BenchFact s1Bench 1 80)
+798 (bench-base-fact s1Bench 1 81) = (BenchFact s1Bench 1 81)
+799 and
+800 by (bench-main-rule s1Bench 1 1 27) = (BenchNode s1Bench 1 1 27)
+801 and
+802 by (bench-main-rule s1Bench 1 2 9) = (BenchNode s1Bench 1 2 9)
+803 and
+804 by (bench-main-rule s1Bench 1 3 3) = (BenchNode s1Bench 1 3 3)
+805 and
+806 by (bench-main-rule s1Bench 1 4 1) = (BenchNode s1Bench 1 4 1)
+807 (bench-base-fact s1Bench 10 1) = (BenchFact s1Bench 10 1)
+808 (bench-base-fact s1Bench 10 2) = (BenchFact s1Bench 10 2)
+809 (bench-base-fact s1Bench 10 3) = (BenchFact s1Bench 10 3)
+810 and
+811 by (bench-main-rule s1Bench 10 1 1) = (BenchNode s1Bench 10 1 1)
+812 (bench-base-fact s1Bench 10 4) = (BenchFact s1Bench 10 4)
+813 (bench-base-fact s1Bench 10 5) = (BenchFact s1Bench 10 5)
+814 (bench-base-fact s1Bench 10 6) = (BenchFact s1Bench 10 6)
+815 and
+816 by (bench-main-rule s1Bench 10 1 2) = (BenchNode s1Bench 10 1 2)
+817 (bench-base-fact s1Bench 10 7) = (BenchFact s1Bench 10 7)
+818 (bench-base-fact s1Bench 10 8) = (BenchFact s1Bench 10 8)
+819 (bench-base-fact s1Bench 10 9) = (BenchFact s1Bench 10 9)
+820 and
+821 by (bench-main-rule s1Bench 10 1 3) = (BenchNode s1Bench 10 1 3)
+822 and
+823 by (bench-main-rule s1Bench 10 2 1) = (BenchNode s1Bench 10 2 1)
+824 (bench-base-fact s1Bench 10 10) = (BenchFact s1Bench 10 10)
+825 (bench-base-fact s1Bench 10 11) = (BenchFact s1Bench 10 11)
+826 (bench-base-fact s1Bench 10 12) = (BenchFact s1Bench 10 12)
+827 and
+828 by (bench-main-rule s1Bench 10 1 4) = (BenchNode s1Bench 10 1 4)
+829 (bench-base-fact s1Bench 10 13) = (BenchFact s1Bench 10 13)
+830 (bench-base-fact s1Bench 10 14) = (BenchFact s1Bench 10 14)
+831 (bench-base-fact s1Bench 10 15) = (BenchFact s1Bench 10 15)
+832 and
+833 by (bench-main-rule s1Bench 10 1 5) = (BenchNode s1Bench 10 1 5)
+834 (bench-base-fact s1Bench 10 16) = (BenchFact s1Bench 10 16)
+835 (bench-base-fact s1Bench 10 17) = (BenchFact s1Bench 10 17)
+836 (bench-base-fact s1Bench 10 18) = (BenchFact s1Bench 10 18)
+837 and
+838 by (bench-main-rule s1Bench 10 1 6) = (BenchNode s1Bench 10 1 6)
+839 and
+840 by (bench-main-rule s1Bench 10 2 2) = (BenchNode s1Bench 10 2 2)
+841 (bench-base-fact s1Bench 10 19) = (BenchFact s1Bench 10 19)
+842 (bench-base-fact s1Bench 10 20) = (BenchFact s1Bench 10 20)
+843 (bench-base-fact s1Bench 10 21) = (BenchFact s1Bench 10 21)
+844 and
+845 by (bench-main-rule s1Bench 10 1 7) = (BenchNode s1Bench 10 1 7)
+846 (bench-base-fact s1Bench 10 22) = (BenchFact s1Bench 10 22)
+847 (bench-base-fact s1Bench 10 23) = (BenchFact s1Bench 10 23)
+848 (bench-base-fact s1Bench 10 24) = (BenchFact s1Bench 10 24)
+849 and
+850 by (bench-main-rule s1Bench 10 1 8) = (BenchNode s1Bench 10 1 8)
+851 (bench-base-fact s1Bench 10 25) = (BenchFact s1Bench 10 25)
+852 (bench-base-fact s1Bench 10 26) = (BenchFact s1Bench 10 26)
+853 (bench-base-fact s1Bench 10 27) = (BenchFact s1Bench 10 27)
+854 and
+855 by (bench-main-rule s1Bench 10 1 9) = (BenchNode s1Bench 10 1 9)
+856 and
+857 by (bench-main-rule s1Bench 10 2 3) = (BenchNode s1Bench 10 2 3)
+858 and
+859 by (bench-main-rule s1Bench 10 3 1) = (BenchNode s1Bench 10 3 1)
+860 (bench-base-fact s1Bench 10 28) = (BenchFact s1Bench 10 28)
+861 (bench-base-fact s1Bench 10 29) = (BenchFact s1Bench 10 29)
+862 (bench-base-fact s1Bench 10 30) = (BenchFact s1Bench 10 30)
+863 and
+864 by (bench-main-rule s1Bench 10 1 10) = (BenchNode s1Bench 10 1 10)
+865 (bench-base-fact s1Bench 10 31) = (BenchFact s1Bench 10 31)
+866 (bench-base-fact s1Bench 10 32) = (BenchFact s1Bench 10 32)
+867 (bench-base-fact s1Bench 10 33) = (BenchFact s1Bench 10 33)
+868 and
+869 by (bench-main-rule s1Bench 10 1 11) = (BenchNode s1Bench 10 1 11)
+870 (bench-base-fact s1Bench 10 34) = (BenchFact s1Bench 10 34)
+871 (bench-base-fact s1Bench 10 35) = (BenchFact s1Bench 10 35)
+872 (bench-base-fact s1Bench 10 36) = (BenchFact s1Bench 10 36)
+873 and
+874 by (bench-main-rule s1Bench 10 1 12) = (BenchNode s1Bench 10 1 12)
+875 and
+876 by (bench-main-rule s1Bench 10 2 4) = (BenchNode s1Bench 10 2 4)
+877 (bench-base-fact s1Bench 10 37) = (BenchFact s1Bench 10 37)
+878 (bench-base-fact s1Bench 10 38) = (BenchFact s1Bench 10 38)
+879 (bench-base-fact s1Bench 10 39) = (BenchFact s1Bench 10 39)
+880 and
+881 by (bench-main-rule s1Bench 10 1 13) = (BenchNode s1Bench 10 1 13)
+882 (bench-base-fact s1Bench 10 40) = (BenchFact s1Bench 10 40)
+883 (bench-base-fact s1Bench 10 41) = (BenchFact s1Bench 10 41)
+884 (bench-base-fact s1Bench 10 42) = (BenchFact s1Bench 10 42)
+885 and
+886 by (bench-main-rule s1Bench 10 1 14) = (BenchNode s1Bench 10 1 14)
+887 (bench-base-fact s1Bench 10 43) = (BenchFact s1Bench 10 43)
+888 (bench-base-fact s1Bench 10 44) = (BenchFact s1Bench 10 44)
+889 (bench-base-fact s1Bench 10 45) = (BenchFact s1Bench 10 45)
+890 and
+891 by (bench-main-rule s1Bench 10 1 15) = (BenchNode s1Bench 10 1 15)
+892 and
+893 by (bench-main-rule s1Bench 10 2 5) = (BenchNode s1Bench 10 2 5)
+894 (bench-base-fact s1Bench 10 46) = (BenchFact s1Bench 10 46)
+895 (bench-base-fact s1Bench 10 47) = (BenchFact s1Bench 10 47)
+896 (bench-base-fact s1Bench 10 48) = (BenchFact s1Bench 10 48)
+897 and
+898 by (bench-main-rule s1Bench 10 1 16) = (BenchNode s1Bench 10 1 16)
+899 (bench-base-fact s1Bench 10 49) = (BenchFact s1Bench 10 49)
+900 (bench-base-fact s1Bench 10 50) = (BenchFact s1Bench 10 50)
+901 (bench-base-fact s1Bench 10 51) = (BenchFact s1Bench 10 51)
+902 and
+903 by (bench-main-rule s1Bench 10 1 17) = (BenchNode s1Bench 10 1 17)
+904 (bench-base-fact s1Bench 10 52) = (BenchFact s1Bench 10 52)
+905 (bench-base-fact s1Bench 10 53) = (BenchFact s1Bench 10 53)
+906 (bench-base-fact s1Bench 10 54) = (BenchFact s1Bench 10 54)
+907 and
+908 by (bench-main-rule s1Bench 10 1 18) = (BenchNode s1Bench 10 1 18)
+909 and
+910 by (bench-main-rule s1Bench 10 2 6) = (BenchNode s1Bench 10 2 6)
+911 and
+912 by (bench-main-rule s1Bench 10 3 2) = (BenchNode s1Bench 10 3 2)
+913 (bench-base-fact s1Bench 10 55) = (BenchFact s1Bench 10 55)
+914 (bench-base-fact s1Bench 10 56) = (BenchFact s1Bench 10 56)
+915 (bench-base-fact s1Bench 10 57) = (BenchFact s1Bench 10 57)
+916 and
+917 by (bench-main-rule s1Bench 10 1 19) = (BenchNode s1Bench 10 1 19)
+918 (bench-base-fact s1Bench 10 58) = (BenchFact s1Bench 10 58)
+919 (bench-base-fact s1Bench 10 59) = (BenchFact s1Bench 10 59)
+920 (bench-base-fact s1Bench 10 60) = (BenchFact s1Bench 10 60)
+921 and
+922 by (bench-main-rule s1Bench 10 1 20) = (BenchNode s1Bench 10 1 20)
+923 (bench-base-fact s1Bench 10 61) = (BenchFact s1Bench 10 61)
+924 (bench-base-fact s1Bench 10 62) = (BenchFact s1Bench 10 62)
+925 (bench-base-fact s1Bench 10 63) = (BenchFact s1Bench 10 63)
+926 and
+927 by (bench-main-rule s1Bench 10 1 21) = (BenchNode s1Bench 10 1 21)
+928 and
+929 by (bench-main-rule s1Bench 10 2 7) = (BenchNode s1Bench 10 2 7)
+930 (bench-base-fact s1Bench 10 64) = (BenchFact s1Bench 10 64)
+931 (bench-base-fact s1Bench 10 65) = (BenchFact s1Bench 10 65)
+932 (bench-base-fact s1Bench 10 66) = (BenchFact s1Bench 10 66)
+933 and
+934 by (bench-main-rule s1Bench 10 1 22) = (BenchNode s1Bench 10 1 22)
+935 (bench-base-fact s1Bench 10 67) = (BenchFact s1Bench 10 67)
+936 (bench-base-fact s1Bench 10 68) = (BenchFact s1Bench 10 68)
+937 (bench-base-fact s1Bench 10 69) = (BenchFact s1Bench 10 69)
+938 and
+939 by (bench-main-rule s1Bench 10 1 23) = (BenchNode s1Bench 10 1 23)
+940 (bench-base-fact s1Bench 10 70) = (BenchFact s1Bench 10 70)
+941 (bench-base-fact s1Bench 10 71) = (BenchFact s1Bench 10 71)
+942 (bench-base-fact s1Bench 10 72) = (BenchFact s1Bench 10 72)
+943 and
+944 by (bench-main-rule s1Bench 10 1 24) = (BenchNode s1Bench 10 1 24)
+945 and
+946 by (bench-main-rule s1Bench 10 2 8) = (BenchNode s1Bench 10 2 8)
+947 (bench-base-fact s1Bench 10 73) = (BenchFact s1Bench 10 73)
+948 (bench-base-fact s1Bench 10 74) = (BenchFact s1Bench 10 74)
+949 (bench-base-fact s1Bench 10 75) = (BenchFact s1Bench 10 75)
+950 and
+951 by (bench-main-rule s1Bench 10 1 25) = (BenchNode s1Bench 10 1 25)
+952 (bench-base-fact s1Bench 10 76) = (BenchFact s1Bench 10 76)
+953 (bench-base-fact s1Bench 10 77) = (BenchFact s1Bench 10 77)
+954 (bench-base-fact s1Bench 10 78) = (BenchFact s1Bench 10 78)
+955 and
+956 by (bench-main-rule s1Bench 10 1 26) = (BenchNode s1Bench 10 1 26)
+957 (bench-base-fact s1Bench 10 79) = (BenchFact s1Bench 10 79)
+958 (bench-base-fact s1Bench 10 80) = (BenchFact s1Bench 10 80)
+959 (bench-base-fact s1Bench 10 81) = (BenchFact s1Bench 10 81)
+960 and
+961 by (bench-main-rule s1Bench 10 1 27) = (BenchNode s1Bench 10 1 27)
+962 and
+963 by (bench-main-rule s1Bench 10 2 9) = (BenchNode s1Bench 10 2 9)
+964 and
+965 by (bench-main-rule s1Bench 10 3 3) = (BenchNode s1Bench 10 3 3)
+966 and
+967 by (bench-main-rule s1Bench 10 4 1) = (BenchNode s1Bench 10 4 1)
+968 and
+969 by (bench-top-rule s1Bench 1 1 2) = (BenchTop s1Bench 1 1 2)
+970 (bench-base-fact s1Bench 2 1) = (BenchFact s1Bench 2 1)
+971 (bench-base-fact s1Bench 2 2) = (BenchFact s1Bench 2 2)
+972 (bench-base-fact s1Bench 2 3) = (BenchFact s1Bench 2 3)
+973 and
+974 by (bench-main-rule s1Bench 2 1 1) = (BenchNode s1Bench 2 1 1)
+975 (bench-base-fact s1Bench 2 4) = (BenchFact s1Bench 2 4)
+976 (bench-base-fact s1Bench 2 5) = (BenchFact s1Bench 2 5)
+977 (bench-base-fact s1Bench 2 6) = (BenchFact s1Bench 2 6)
+978 and
+979 by (bench-main-rule s1Bench 2 1 2) = (BenchNode s1Bench 2 1 2)
+980 (bench-base-fact s1Bench 2 7) = (BenchFact s1Bench 2 7)
+981 (bench-base-fact s1Bench 2 8) = (BenchFact s1Bench 2 8)
+982 (bench-base-fact s1Bench 2 9) = (BenchFact s1Bench 2 9)
+983 and
+984 by (bench-main-rule s1Bench 2 1 3) = (BenchNode s1Bench 2 1 3)
+985 and
+986 by (bench-main-rule s1Bench 2 2 1) = (BenchNode s1Bench 2 2 1)
+987 (bench-base-fact s1Bench 2 10) = (BenchFact s1Bench 2 10)
+988 (bench-base-fact s1Bench 2 11) = (BenchFact s1Bench 2 11)
+989 (bench-base-fact s1Bench 2 12) = (BenchFact s1Bench 2 12)
+990 and
+991 by (bench-main-rule s1Bench 2 1 4) = (BenchNode s1Bench 2 1 4)
+992 (bench-base-fact s1Bench 2 13) = (BenchFact s1Bench 2 13)
+993 (bench-base-fact s1Bench 2 14) = (BenchFact s1Bench 2 14)
+994 (bench-base-fact s1Bench 2 15) = (BenchFact s1Bench 2 15)
+995 and
+996 by (bench-main-rule s1Bench 2 1 5) = (BenchNode s1Bench 2 1 5)
+997 (bench-base-fact s1Bench 2 16) = (BenchFact s1Bench 2 16)
+998 (bench-base-fact s1Bench 2 17) = (BenchFact s1Bench 2 17)
+999 (bench-base-fact s1Bench 2 18) = (BenchFact s1Bench 2 18)
+1000 and
+1001 by (bench-main-rule s1Bench 2 1 6) = (BenchNode s1Bench 2 1 6)
+1002 and
+1003 by (bench-main-rule s1Bench 2 2 2) = (BenchNode s1Bench 2 2 2)
+1004 (bench-base-fact s1Bench 2 19) = (BenchFact s1Bench 2 19)
+1005 (bench-base-fact s1Bench 2 20) = (BenchFact s1Bench 2 20)
+1006 (bench-base-fact s1Bench 2 21) = (BenchFact s1Bench 2 21)
+1007 and
+1008 by (bench-main-rule s1Bench 2 1 7) = (BenchNode s1Bench 2 1 7)
+1009 (bench-base-fact s1Bench 2 22) = (BenchFact s1Bench 2 22)
+1010 (bench-base-fact s1Bench 2 23) = (BenchFact s1Bench 2 23)
+1011 (bench-base-fact s1Bench 2 24) = (BenchFact s1Bench 2 24)
+1012 and
+1013 by (bench-main-rule s1Bench 2 1 8) = (BenchNode s1Bench 2 1 8)
+1014 (bench-base-fact s1Bench 2 25) = (BenchFact s1Bench 2 25)
+1015 (bench-base-fact s1Bench 2 26) = (BenchFact s1Bench 2 26)
+1016 (bench-base-fact s1Bench 2 27) = (BenchFact s1Bench 2 27)
+1017 and
+1018 by (bench-main-rule s1Bench 2 1 9) = (BenchNode s1Bench 2 1 9)
+1019 and
+1020 by (bench-main-rule s1Bench 2 2 3) = (BenchNode s1Bench 2 2 3)
+1021 and
+1022 by (bench-main-rule s1Bench 2 3 1) = (BenchNode s1Bench 2 3 1)
+1023 (bench-base-fact s1Bench 2 28) = (BenchFact s1Bench 2 28)
+1024 (bench-base-fact s1Bench 2 29) = (BenchFact s1Bench 2 29)
+1025 (bench-base-fact s1Bench 2 30) = (BenchFact s1Bench 2 30)
+1026 and
+1027 by (bench-main-rule s1Bench 2 1 10) = (BenchNode s1Bench 2 1 10)
+1028 (bench-base-fact s1Bench 2 31) = (BenchFact s1Bench 2 31)
+1029 (bench-base-fact s1Bench 2 32) = (BenchFact s1Bench 2 32)
+1030 (bench-base-fact s1Bench 2 33) = (BenchFact s1Bench 2 33)
+1031 and
+1032 by (bench-main-rule s1Bench 2 1 11) = (BenchNode s1Bench 2 1 11)
+1033 (bench-base-fact s1Bench 2 34) = (BenchFact s1Bench 2 34)
+1034 (bench-base-fact s1Bench 2 35) = (BenchFact s1Bench 2 35)
+1035 (bench-base-fact s1Bench 2 36) = (BenchFact s1Bench 2 36)
+1036 and
+1037 by (bench-main-rule s1Bench 2 1 12) = (BenchNode s1Bench 2 1 12)
+1038 and
+1039 by (bench-main-rule s1Bench 2 2 4) = (BenchNode s1Bench 2 2 4)
+1040 (bench-base-fact s1Bench 2 37) = (BenchFact s1Bench 2 37)
+1041 (bench-base-fact s1Bench 2 38) = (BenchFact s1Bench 2 38)
+1042 (bench-base-fact s1Bench 2 39) = (BenchFact s1Bench 2 39)
+1043 and
+1044 by (bench-main-rule s1Bench 2 1 13) = (BenchNode s1Bench 2 1 13)
+1045 (bench-base-fact s1Bench 2 40) = (BenchFact s1Bench 2 40)
+1046 (bench-base-fact s1Bench 2 41) = (BenchFact s1Bench 2 41)
+1047 (bench-base-fact s1Bench 2 42) = (BenchFact s1Bench 2 42)
+1048 and
+1049 by (bench-main-rule s1Bench 2 1 14) = (BenchNode s1Bench 2 1 14)
+1050 (bench-base-fact s1Bench 2 43) = (BenchFact s1Bench 2 43)
+1051 (bench-base-fact s1Bench 2 44) = (BenchFact s1Bench 2 44)
+1052 (bench-base-fact s1Bench 2 45) = (BenchFact s1Bench 2 45)
+1053 and
+1054 by (bench-main-rule s1Bench 2 1 15) = (BenchNode s1Bench 2 1 15)
+1055 and
+1056 by (bench-main-rule s1Bench 2 2 5) = (BenchNode s1Bench 2 2 5)
+1057 (bench-base-fact s1Bench 2 46) = (BenchFact s1Bench 2 46)
+1058 (bench-base-fact s1Bench 2 47) = (BenchFact s1Bench 2 47)
+1059 (bench-base-fact s1Bench 2 48) = (BenchFact s1Bench 2 48)
+1060 and
+1061 by (bench-main-rule s1Bench 2 1 16) = (BenchNode s1Bench 2 1 16)
+1062 (bench-base-fact s1Bench 2 49) = (BenchFact s1Bench 2 49)
+1063 (bench-base-fact s1Bench 2 50) = (BenchFact s1Bench 2 50)
+1064 (bench-base-fact s1Bench 2 51) = (BenchFact s1Bench 2 51)
+1065 and
+1066 by (bench-main-rule s1Bench 2 1 17) = (BenchNode s1Bench 2 1 17)
+1067 (bench-base-fact s1Bench 2 52) = (BenchFact s1Bench 2 52)
+1068 (bench-base-fact s1Bench 2 53) = (BenchFact s1Bench 2 53)
+1069 (bench-base-fact s1Bench 2 54) = (BenchFact s1Bench 2 54)
+1070 and
+1071 by (bench-main-rule s1Bench 2 1 18) = (BenchNode s1Bench 2 1 18)
+1072 and
+1073 by (bench-main-rule s1Bench 2 2 6) = (BenchNode s1Bench 2 2 6)
+1074 and
+1075 by (bench-main-rule s1Bench 2 3 2) = (BenchNode s1Bench 2 3 2)
+1076 (bench-base-fact s1Bench 2 55) = (BenchFact s1Bench 2 55)
+1077 (bench-base-fact s1Bench 2 56) = (BenchFact s1Bench 2 56)
+1078 (bench-base-fact s1Bench 2 57) = (BenchFact s1Bench 2 57)
+1079 and
+1080 by (bench-main-rule s1Bench 2 1 19) = (BenchNode s1Bench 2 1 19)
+1081 (bench-base-fact s1Bench 2 58) = (BenchFact s1Bench 2 58)
+1082 (bench-base-fact s1Bench 2 59) = (BenchFact s1Bench 2 59)
+1083 (bench-base-fact s1Bench 2 60) = (BenchFact s1Bench 2 60)
+1084 and
+1085 by (bench-main-rule s1Bench 2 1 20) = (BenchNode s1Bench 2 1 20)
+1086 (bench-base-fact s1Bench 2 61) = (BenchFact s1Bench 2 61)
+1087 (bench-base-fact s1Bench 2 62) = (BenchFact s1Bench 2 62)
+1088 (bench-base-fact s1Bench 2 63) = (BenchFact s1Bench 2 63)
+1089 and
+1090 by (bench-main-rule s1Bench 2 1 21) = (BenchNode s1Bench 2 1 21)
+1091 and
+1092 by (bench-main-rule s1Bench 2 2 7) = (BenchNode s1Bench 2 2 7)
+1093 (bench-base-fact s1Bench 2 64) = (BenchFact s1Bench 2 64)
+1094 (bench-base-fact s1Bench 2 65) = (BenchFact s1Bench 2 65)
+1095 (bench-base-fact s1Bench 2 66) = (BenchFact s1Bench 2 66)
+1096 and
+1097 by (bench-main-rule s1Bench 2 1 22) = (BenchNode s1Bench 2 1 22)
+1098 (bench-base-fact s1Bench 2 67) = (BenchFact s1Bench 2 67)
+1099 (bench-base-fact s1Bench 2 68) = (BenchFact s1Bench 2 68)
+1100 (bench-base-fact s1Bench 2 69) = (BenchFact s1Bench 2 69)
+1101 and
+1102 by (bench-main-rule s1Bench 2 1 23) = (BenchNode s1Bench 2 1 23)
+1103 (bench-base-fact s1Bench 2 70) = (BenchFact s1Bench 2 70)
+1104 (bench-base-fact s1Bench 2 71) = (BenchFact s1Bench 2 71)
+1105 (bench-base-fact s1Bench 2 72) = (BenchFact s1Bench 2 72)
+1106 and
+1107 by (bench-main-rule s1Bench 2 1 24) = (BenchNode s1Bench 2 1 24)
+1108 and
+1109 by (bench-main-rule s1Bench 2 2 8) = (BenchNode s1Bench 2 2 8)
+1110 (bench-base-fact s1Bench 2 73) = (BenchFact s1Bench 2 73)
+1111 (bench-base-fact s1Bench 2 74) = (BenchFact s1Bench 2 74)
+1112 (bench-base-fact s1Bench 2 75) = (BenchFact s1Bench 2 75)
+1113 and
+1114 by (bench-main-rule s1Bench 2 1 25) = (BenchNode s1Bench 2 1 25)
+1115 (bench-base-fact s1Bench 2 76) = (BenchFact s1Bench 2 76)
+1116 (bench-base-fact s1Bench 2 77) = (BenchFact s1Bench 2 77)
+1117 (bench-base-fact s1Bench 2 78) = (BenchFact s1Bench 2 78)
+1118 and
+1119 by (bench-main-rule s1Bench 2 1 26) = (BenchNode s1Bench 2 1 26)
+1120 (bench-base-fact s1Bench 2 79) = (BenchFact s1Bench 2 79)
+1121 (bench-base-fact s1Bench 2 80) = (BenchFact s1Bench 2 80)
+1122 (bench-base-fact s1Bench 2 81) = (BenchFact s1Bench 2 81)
+1123 and
+1124 by (bench-main-rule s1Bench 2 1 27) = (BenchNode s1Bench 2 1 27)
+1125 and
+1126 by (bench-main-rule s1Bench 2 2 9) = (BenchNode s1Bench 2 2 9)
+1127 and
+1128 by (bench-main-rule s1Bench 2 3 3) = (BenchNode s1Bench 2 3 3)
+1129 and
+1130 by (bench-main-rule s1Bench 2 4 1) = (BenchNode s1Bench 2 4 1)
+1131 (bench-base-fact s1Bench 3 1) = (BenchFact s1Bench 3 1)
+1132 (bench-base-fact s1Bench 3 2) = (BenchFact s1Bench 3 2)
+1133 (bench-base-fact s1Bench 3 3) = (BenchFact s1Bench 3 3)
+1134 and
+1135 by (bench-main-rule s1Bench 3 1 1) = (BenchNode s1Bench 3 1 1)
+1136 (bench-base-fact s1Bench 3 4) = (BenchFact s1Bench 3 4)
+1137 (bench-base-fact s1Bench 3 5) = (BenchFact s1Bench 3 5)
+1138 (bench-base-fact s1Bench 3 6) = (BenchFact s1Bench 3 6)
+1139 and
+1140 by (bench-main-rule s1Bench 3 1 2) = (BenchNode s1Bench 3 1 2)
+1141 (bench-base-fact s1Bench 3 7) = (BenchFact s1Bench 3 7)
+1142 (bench-base-fact s1Bench 3 8) = (BenchFact s1Bench 3 8)
+1143 (bench-base-fact s1Bench 3 9) = (BenchFact s1Bench 3 9)
+1144 and
+1145 by (bench-main-rule s1Bench 3 1 3) = (BenchNode s1Bench 3 1 3)
+1146 and
+1147 by (bench-main-rule s1Bench 3 2 1) = (BenchNode s1Bench 3 2 1)
+1148 (bench-base-fact s1Bench 3 10) = (BenchFact s1Bench 3 10)
+1149 (bench-base-fact s1Bench 3 11) = (BenchFact s1Bench 3 11)
+1150 (bench-base-fact s1Bench 3 12) = (BenchFact s1Bench 3 12)
+1151 and
+1152 by (bench-main-rule s1Bench 3 1 4) = (BenchNode s1Bench 3 1 4)
+1153 (bench-base-fact s1Bench 3 13) = (BenchFact s1Bench 3 13)
+1154 (bench-base-fact s1Bench 3 14) = (BenchFact s1Bench 3 14)
+1155 (bench-base-fact s1Bench 3 15) = (BenchFact s1Bench 3 15)
+1156 and
+1157 by (bench-main-rule s1Bench 3 1 5) = (BenchNode s1Bench 3 1 5)
+1158 (bench-base-fact s1Bench 3 16) = (BenchFact s1Bench 3 16)
+1159 (bench-base-fact s1Bench 3 17) = (BenchFact s1Bench 3 17)
+1160 (bench-base-fact s1Bench 3 18) = (BenchFact s1Bench 3 18)
+1161 and
+1162 by (bench-main-rule s1Bench 3 1 6) = (BenchNode s1Bench 3 1 6)
+1163 and
+1164 by (bench-main-rule s1Bench 3 2 2) = (BenchNode s1Bench 3 2 2)
+1165 (bench-base-fact s1Bench 3 19) = (BenchFact s1Bench 3 19)
+1166 (bench-base-fact s1Bench 3 20) = (BenchFact s1Bench 3 20)
+1167 (bench-base-fact s1Bench 3 21) = (BenchFact s1Bench 3 21)
+1168 and
+1169 by (bench-main-rule s1Bench 3 1 7) = (BenchNode s1Bench 3 1 7)
+1170 (bench-base-fact s1Bench 3 22) = (BenchFact s1Bench 3 22)
+1171 (bench-base-fact s1Bench 3 23) = (BenchFact s1Bench 3 23)
+1172 (bench-base-fact s1Bench 3 24) = (BenchFact s1Bench 3 24)
+1173 and
+1174 by (bench-main-rule s1Bench 3 1 8) = (BenchNode s1Bench 3 1 8)
+1175 (bench-base-fact s1Bench 3 25) = (BenchFact s1Bench 3 25)
+1176 (bench-base-fact s1Bench 3 26) = (BenchFact s1Bench 3 26)
+1177 (bench-base-fact s1Bench 3 27) = (BenchFact s1Bench 3 27)
+1178 and
+1179 by (bench-main-rule s1Bench 3 1 9) = (BenchNode s1Bench 3 1 9)
+1180 and
+1181 by (bench-main-rule s1Bench 3 2 3) = (BenchNode s1Bench 3 2 3)
+1182 and
+1183 by (bench-main-rule s1Bench 3 3 1) = (BenchNode s1Bench 3 3 1)
+1184 (bench-base-fact s1Bench 3 28) = (BenchFact s1Bench 3 28)
+1185 (bench-base-fact s1Bench 3 29) = (BenchFact s1Bench 3 29)
+1186 (bench-base-fact s1Bench 3 30) = (BenchFact s1Bench 3 30)
+1187 and
+1188 by (bench-main-rule s1Bench 3 1 10) = (BenchNode s1Bench 3 1 10)
+1189 (bench-base-fact s1Bench 3 31) = (BenchFact s1Bench 3 31)
+1190 (bench-base-fact s1Bench 3 32) = (BenchFact s1Bench 3 32)
+1191 (bench-base-fact s1Bench 3 33) = (BenchFact s1Bench 3 33)
+1192 and
+1193 by (bench-main-rule s1Bench 3 1 11) = (BenchNode s1Bench 3 1 11)
+1194 (bench-base-fact s1Bench 3 34) = (BenchFact s1Bench 3 34)
+1195 (bench-base-fact s1Bench 3 35) = (BenchFact s1Bench 3 35)
+1196 (bench-base-fact s1Bench 3 36) = (BenchFact s1Bench 3 36)
+1197 and
+1198 by (bench-main-rule s1Bench 3 1 12) = (BenchNode s1Bench 3 1 12)
+1199 and
+1200 by (bench-main-rule s1Bench 3 2 4) = (BenchNode s1Bench 3 2 4)
+1201 (bench-base-fact s1Bench 3 37) = (BenchFact s1Bench 3 37)
+1202 (bench-base-fact s1Bench 3 38) = (BenchFact s1Bench 3 38)
+1203 (bench-base-fact s1Bench 3 39) = (BenchFact s1Bench 3 39)
+1204 and
+1205 by (bench-main-rule s1Bench 3 1 13) = (BenchNode s1Bench 3 1 13)
+1206 (bench-base-fact s1Bench 3 40) = (BenchFact s1Bench 3 40)
+1207 (bench-base-fact s1Bench 3 41) = (BenchFact s1Bench 3 41)
+1208 (bench-base-fact s1Bench 3 42) = (BenchFact s1Bench 3 42)
+1209 and
+1210 by (bench-main-rule s1Bench 3 1 14) = (BenchNode s1Bench 3 1 14)
+1211 (bench-base-fact s1Bench 3 43) = (BenchFact s1Bench 3 43)
+1212 (bench-base-fact s1Bench 3 44) = (BenchFact s1Bench 3 44)
+1213 (bench-base-fact s1Bench 3 45) = (BenchFact s1Bench 3 45)
+1214 and
+1215 by (bench-main-rule s1Bench 3 1 15) = (BenchNode s1Bench 3 1 15)
+1216 and
+1217 by (bench-main-rule s1Bench 3 2 5) = (BenchNode s1Bench 3 2 5)
+1218 (bench-base-fact s1Bench 3 46) = (BenchFact s1Bench 3 46)
+1219 (bench-base-fact s1Bench 3 47) = (BenchFact s1Bench 3 47)
+1220 (bench-base-fact s1Bench 3 48) = (BenchFact s1Bench 3 48)
+1221 and
+1222 by (bench-main-rule s1Bench 3 1 16) = (BenchNode s1Bench 3 1 16)
+1223 (bench-base-fact s1Bench 3 49) = (BenchFact s1Bench 3 49)
+1224 (bench-base-fact s1Bench 3 50) = (BenchFact s1Bench 3 50)
+1225 (bench-base-fact s1Bench 3 51) = (BenchFact s1Bench 3 51)
+1226 and
+1227 by (bench-main-rule s1Bench 3 1 17) = (BenchNode s1Bench 3 1 17)
+1228 (bench-base-fact s1Bench 3 52) = (BenchFact s1Bench 3 52)
+1229 (bench-base-fact s1Bench 3 53) = (BenchFact s1Bench 3 53)
+1230 (bench-base-fact s1Bench 3 54) = (BenchFact s1Bench 3 54)
+1231 and
+1232 by (bench-main-rule s1Bench 3 1 18) = (BenchNode s1Bench 3 1 18)
+1233 and
+1234 by (bench-main-rule s1Bench 3 2 6) = (BenchNode s1Bench 3 2 6)
+1235 and
+1236 by (bench-main-rule s1Bench 3 3 2) = (BenchNode s1Bench 3 3 2)
+1237 (bench-base-fact s1Bench 3 55) = (BenchFact s1Bench 3 55)
+1238 (bench-base-fact s1Bench 3 56) = (BenchFact s1Bench 3 56)
+1239 (bench-base-fact s1Bench 3 57) = (BenchFact s1Bench 3 57)
+1240 and
+1241 by (bench-main-rule s1Bench 3 1 19) = (BenchNode s1Bench 3 1 19)
+1242 (bench-base-fact s1Bench 3 58) = (BenchFact s1Bench 3 58)
+1243 (bench-base-fact s1Bench 3 59) = (BenchFact s1Bench 3 59)
+1244 (bench-base-fact s1Bench 3 60) = (BenchFact s1Bench 3 60)
+1245 and
+1246 by (bench-main-rule s1Bench 3 1 20) = (BenchNode s1Bench 3 1 20)
+1247 (bench-base-fact s1Bench 3 61) = (BenchFact s1Bench 3 61)
+1248 (bench-base-fact s1Bench 3 62) = (BenchFact s1Bench 3 62)
+1249 (bench-base-fact s1Bench 3 63) = (BenchFact s1Bench 3 63)
+1250 and
+1251 by (bench-main-rule s1Bench 3 1 21) = (BenchNode s1Bench 3 1 21)
+1252 and
+1253 by (bench-main-rule s1Bench 3 2 7) = (BenchNode s1Bench 3 2 7)
+1254 (bench-base-fact s1Bench 3 64) = (BenchFact s1Bench 3 64)
+1255 (bench-base-fact s1Bench 3 65) = (BenchFact s1Bench 3 65)
+1256 (bench-base-fact s1Bench 3 66) = (BenchFact s1Bench 3 66)
+1257 and
+1258 by (bench-main-rule s1Bench 3 1 22) = (BenchNode s1Bench 3 1 22)
+1259 (bench-base-fact s1Bench 3 67) = (BenchFact s1Bench 3 67)
+1260 (bench-base-fact s1Bench 3 68) = (BenchFact s1Bench 3 68)
+1261 (bench-base-fact s1Bench 3 69) = (BenchFact s1Bench 3 69)
+1262 and
+1263 by (bench-main-rule s1Bench 3 1 23) = (BenchNode s1Bench 3 1 23)
+1264 (bench-base-fact s1Bench 3 70) = (BenchFact s1Bench 3 70)
+1265 (bench-base-fact s1Bench 3 71) = (BenchFact s1Bench 3 71)
+1266 (bench-base-fact s1Bench 3 72) = (BenchFact s1Bench 3 72)
+1267 and
+1268 by (bench-main-rule s1Bench 3 1 24) = (BenchNode s1Bench 3 1 24)
+1269 and
+1270 by (bench-main-rule s1Bench 3 2 8) = (BenchNode s1Bench 3 2 8)
+1271 (bench-base-fact s1Bench 3 73) = (BenchFact s1Bench 3 73)
+1272 (bench-base-fact s1Bench 3 74) = (BenchFact s1Bench 3 74)
+1273 (bench-base-fact s1Bench 3 75) = (BenchFact s1Bench 3 75)
+1274 and
+1275 by (bench-main-rule s1Bench 3 1 25) = (BenchNode s1Bench 3 1 25)
+1276 (bench-base-fact s1Bench 3 76) = (BenchFact s1Bench 3 76)
+1277 (bench-base-fact s1Bench 3 77) = (BenchFact s1Bench 3 77)
+1278 (bench-base-fact s1Bench 3 78) = (BenchFact s1Bench 3 78)
+1279 and
+1280 by (bench-main-rule s1Bench 3 1 26) = (BenchNode s1Bench 3 1 26)
+1281 (bench-base-fact s1Bench 3 79) = (BenchFact s1Bench 3 79)
+1282 (bench-base-fact s1Bench 3 80) = (BenchFact s1Bench 3 80)
+1283 (bench-base-fact s1Bench 3 81) = (BenchFact s1Bench 3 81)
+1284 and
+1285 by (bench-main-rule s1Bench 3 1 27) = (BenchNode s1Bench 3 1 27)
+1286 and
+1287 by (bench-main-rule s1Bench 3 2 9) = (BenchNode s1Bench 3 2 9)
+1288 and
+1289 by (bench-main-rule s1Bench 3 3 3) = (BenchNode s1Bench 3 3 3)
+1290 and
+1291 by (bench-main-rule s1Bench 3 4 1) = (BenchNode s1Bench 3 4 1)
+1292 (bench-base-fact s1Bench 6 1) = (BenchFact s1Bench 6 1)
+1293 (bench-base-fact s1Bench 6 2) = (BenchFact s1Bench 6 2)
+1294 (bench-base-fact s1Bench 6 3) = (BenchFact s1Bench 6 3)
+1295 and
+1296 by (bench-main-rule s1Bench 6 1 1) = (BenchNode s1Bench 6 1 1)
+1297 (bench-base-fact s1Bench 6 4) = (BenchFact s1Bench 6 4)
+1298 (bench-base-fact s1Bench 6 5) = (BenchFact s1Bench 6 5)
+1299 (bench-base-fact s1Bench 6 6) = (BenchFact s1Bench 6 6)
+1300 and
+1301 by (bench-main-rule s1Bench 6 1 2) = (BenchNode s1Bench 6 1 2)
+1302 (bench-base-fact s1Bench 6 7) = (BenchFact s1Bench 6 7)
+1303 (bench-base-fact s1Bench 6 8) = (BenchFact s1Bench 6 8)
+1304 (bench-base-fact s1Bench 6 9) = (BenchFact s1Bench 6 9)
+1305 and
+1306 by (bench-main-rule s1Bench 6 1 3) = (BenchNode s1Bench 6 1 3)
+1307 and
+1308 by (bench-main-rule s1Bench 6 2 1) = (BenchNode s1Bench 6 2 1)
+1309 (bench-base-fact s1Bench 6 10) = (BenchFact s1Bench 6 10)
+1310 (bench-base-fact s1Bench 6 11) = (BenchFact s1Bench 6 11)
+1311 (bench-base-fact s1Bench 6 12) = (BenchFact s1Bench 6 12)
+1312 and
+1313 by (bench-main-rule s1Bench 6 1 4) = (BenchNode s1Bench 6 1 4)
+1314 (bench-base-fact s1Bench 6 13) = (BenchFact s1Bench 6 13)
+1315 (bench-base-fact s1Bench 6 14) = (BenchFact s1Bench 6 14)
+1316 (bench-base-fact s1Bench 6 15) = (BenchFact s1Bench 6 15)
+1317 and
+1318 by (bench-main-rule s1Bench 6 1 5) = (BenchNode s1Bench 6 1 5)
+1319 (bench-base-fact s1Bench 6 16) = (BenchFact s1Bench 6 16)
+1320 (bench-base-fact s1Bench 6 17) = (BenchFact s1Bench 6 17)
+1321 (bench-base-fact s1Bench 6 18) = (BenchFact s1Bench 6 18)
+1322 and
+1323 by (bench-main-rule s1Bench 6 1 6) = (BenchNode s1Bench 6 1 6)
+1324 and
+1325 by (bench-main-rule s1Bench 6 2 2) = (BenchNode s1Bench 6 2 2)
+1326 (bench-base-fact s1Bench 6 19) = (BenchFact s1Bench 6 19)
+1327 (bench-base-fact s1Bench 6 20) = (BenchFact s1Bench 6 20)
+1328 (bench-base-fact s1Bench 6 21) = (BenchFact s1Bench 6 21)
+1329 and
+1330 by (bench-main-rule s1Bench 6 1 7) = (BenchNode s1Bench 6 1 7)
+1331 (bench-base-fact s1Bench 6 22) = (BenchFact s1Bench 6 22)
+1332 (bench-base-fact s1Bench 6 23) = (BenchFact s1Bench 6 23)
+1333 (bench-base-fact s1Bench 6 24) = (BenchFact s1Bench 6 24)
+1334 and
+1335 by (bench-main-rule s1Bench 6 1 8) = (BenchNode s1Bench 6 1 8)
+1336 (bench-base-fact s1Bench 6 25) = (BenchFact s1Bench 6 25)
+1337 (bench-base-fact s1Bench 6 26) = (BenchFact s1Bench 6 26)
+1338 (bench-base-fact s1Bench 6 27) = (BenchFact s1Bench 6 27)
+1339 and
+1340 by (bench-main-rule s1Bench 6 1 9) = (BenchNode s1Bench 6 1 9)
+1341 and
+1342 by (bench-main-rule s1Bench 6 2 3) = (BenchNode s1Bench 6 2 3)
+1343 and
+1344 by (bench-main-rule s1Bench 6 3 1) = (BenchNode s1Bench 6 3 1)
+1345 (bench-base-fact s1Bench 6 28) = (BenchFact s1Bench 6 28)
+1346 (bench-base-fact s1Bench 6 29) = (BenchFact s1Bench 6 29)
+1347 (bench-base-fact s1Bench 6 30) = (BenchFact s1Bench 6 30)
+1348 and
+1349 by (bench-main-rule s1Bench 6 1 10) = (BenchNode s1Bench 6 1 10)
+1350 (bench-base-fact s1Bench 6 31) = (BenchFact s1Bench 6 31)
+1351 (bench-base-fact s1Bench 6 32) = (BenchFact s1Bench 6 32)
+1352 (bench-base-fact s1Bench 6 33) = (BenchFact s1Bench 6 33)
+1353 and
+1354 by (bench-main-rule s1Bench 6 1 11) = (BenchNode s1Bench 6 1 11)
+1355 (bench-base-fact s1Bench 6 34) = (BenchFact s1Bench 6 34)
+1356 (bench-base-fact s1Bench 6 35) = (BenchFact s1Bench 6 35)
+1357 (bench-base-fact s1Bench 6 36) = (BenchFact s1Bench 6 36)
+1358 and
+1359 by (bench-main-rule s1Bench 6 1 12) = (BenchNode s1Bench 6 1 12)
+1360 and
+1361 by (bench-main-rule s1Bench 6 2 4) = (BenchNode s1Bench 6 2 4)
+1362 (bench-base-fact s1Bench 6 37) = (BenchFact s1Bench 6 37)
+1363 (bench-base-fact s1Bench 6 38) = (BenchFact s1Bench 6 38)
+1364 (bench-base-fact s1Bench 6 39) = (BenchFact s1Bench 6 39)
+1365 and
+1366 by (bench-main-rule s1Bench 6 1 13) = (BenchNode s1Bench 6 1 13)
+1367 (bench-base-fact s1Bench 6 40) = (BenchFact s1Bench 6 40)
+1368 (bench-base-fact s1Bench 6 41) = (BenchFact s1Bench 6 41)
+1369 (bench-base-fact s1Bench 6 42) = (BenchFact s1Bench 6 42)
+1370 and
+1371 by (bench-main-rule s1Bench 6 1 14) = (BenchNode s1Bench 6 1 14)
+1372 (bench-base-fact s1Bench 6 43) = (BenchFact s1Bench 6 43)
+1373 (bench-base-fact s1Bench 6 44) = (BenchFact s1Bench 6 44)
+1374 (bench-base-fact s1Bench 6 45) = (BenchFact s1Bench 6 45)
+1375 and
+1376 by (bench-main-rule s1Bench 6 1 15) = (BenchNode s1Bench 6 1 15)
+1377 and
+1378 by (bench-main-rule s1Bench 6 2 5) = (BenchNode s1Bench 6 2 5)
+1379 (bench-base-fact s1Bench 6 46) = (BenchFact s1Bench 6 46)
+1380 (bench-base-fact s1Bench 6 47) = (BenchFact s1Bench 6 47)
+1381 (bench-base-fact s1Bench 6 48) = (BenchFact s1Bench 6 48)
+1382 and
+1383 by (bench-main-rule s1Bench 6 1 16) = (BenchNode s1Bench 6 1 16)
+1384 (bench-base-fact s1Bench 6 49) = (BenchFact s1Bench 6 49)
+1385 (bench-base-fact s1Bench 6 50) = (BenchFact s1Bench 6 50)
+1386 (bench-base-fact s1Bench 6 51) = (BenchFact s1Bench 6 51)
+1387 and
+1388 by (bench-main-rule s1Bench 6 1 17) = (BenchNode s1Bench 6 1 17)
+1389 (bench-base-fact s1Bench 6 52) = (BenchFact s1Bench 6 52)
+1390 (bench-base-fact s1Bench 6 53) = (BenchFact s1Bench 6 53)
+1391 (bench-base-fact s1Bench 6 54) = (BenchFact s1Bench 6 54)
+1392 and
+1393 by (bench-main-rule s1Bench 6 1 18) = (BenchNode s1Bench 6 1 18)
+1394 and
+1395 by (bench-main-rule s1Bench 6 2 6) = (BenchNode s1Bench 6 2 6)
+1396 and
+1397 by (bench-main-rule s1Bench 6 3 2) = (BenchNode s1Bench 6 3 2)
+1398 (bench-base-fact s1Bench 6 55) = (BenchFact s1Bench 6 55)
+1399 (bench-base-fact s1Bench 6 56) = (BenchFact s1Bench 6 56)
+1400 (bench-base-fact s1Bench 6 57) = (BenchFact s1Bench 6 57)
+1401 and
+1402 by (bench-main-rule s1Bench 6 1 19) = (BenchNode s1Bench 6 1 19)
+1403 (bench-base-fact s1Bench 6 58) = (BenchFact s1Bench 6 58)
+1404 (bench-base-fact s1Bench 6 59) = (BenchFact s1Bench 6 59)
+1405 (bench-base-fact s1Bench 6 60) = (BenchFact s1Bench 6 60)
+1406 and
+1407 by (bench-main-rule s1Bench 6 1 20) = (BenchNode s1Bench 6 1 20)
+1408 (bench-base-fact s1Bench 6 61) = (BenchFact s1Bench 6 61)
+1409 (bench-base-fact s1Bench 6 62) = (BenchFact s1Bench 6 62)
+1410 (bench-base-fact s1Bench 6 63) = (BenchFact s1Bench 6 63)
+1411 and
+1412 by (bench-main-rule s1Bench 6 1 21) = (BenchNode s1Bench 6 1 21)
+1413 and
+1414 by (bench-main-rule s1Bench 6 2 7) = (BenchNode s1Bench 6 2 7)
+1415 (bench-base-fact s1Bench 6 64) = (BenchFact s1Bench 6 64)
+1416 (bench-base-fact s1Bench 6 65) = (BenchFact s1Bench 6 65)
+1417 (bench-base-fact s1Bench 6 66) = (BenchFact s1Bench 6 66)
+1418 and
+1419 by (bench-main-rule s1Bench 6 1 22) = (BenchNode s1Bench 6 1 22)
+1420 (bench-base-fact s1Bench 6 67) = (BenchFact s1Bench 6 67)
+1421 (bench-base-fact s1Bench 6 68) = (BenchFact s1Bench 6 68)
+1422 (bench-base-fact s1Bench 6 69) = (BenchFact s1Bench 6 69)
+1423 and
+1424 by (bench-main-rule s1Bench 6 1 23) = (BenchNode s1Bench 6 1 23)
+1425 (bench-base-fact s1Bench 6 70) = (BenchFact s1Bench 6 70)
+1426 (bench-base-fact s1Bench 6 71) = (BenchFact s1Bench 6 71)
+1427 (bench-base-fact s1Bench 6 72) = (BenchFact s1Bench 6 72)
+1428 and
+1429 by (bench-main-rule s1Bench 6 1 24) = (BenchNode s1Bench 6 1 24)
+1430 and
+1431 by (bench-main-rule s1Bench 6 2 8) = (BenchNode s1Bench 6 2 8)
+1432 (bench-base-fact s1Bench 6 73) = (BenchFact s1Bench 6 73)
+1433 (bench-base-fact s1Bench 6 74) = (BenchFact s1Bench 6 74)
+1434 (bench-base-fact s1Bench 6 75) = (BenchFact s1Bench 6 75)
+1435 and
+1436 by (bench-main-rule s1Bench 6 1 25) = (BenchNode s1Bench 6 1 25)
+1437 (bench-base-fact s1Bench 6 76) = (BenchFact s1Bench 6 76)
+1438 (bench-base-fact s1Bench 6 77) = (BenchFact s1Bench 6 77)
+1439 (bench-base-fact s1Bench 6 78) = (BenchFact s1Bench 6 78)
+1440 and
+1441 by (bench-main-rule s1Bench 6 1 26) = (BenchNode s1Bench 6 1 26)
+1442 (bench-base-fact s1Bench 6 79) = (BenchFact s1Bench 6 79)
+1443 (bench-base-fact s1Bench 6 80) = (BenchFact s1Bench 6 80)
+1444 (bench-base-fact s1Bench 6 81) = (BenchFact s1Bench 6 81)
+1445 and
+1446 by (bench-main-rule s1Bench 6 1 27) = (BenchNode s1Bench 6 1 27)
+1447 and
+1448 by (bench-main-rule s1Bench 6 2 9) = (BenchNode s1Bench 6 2 9)
+1449 and
+1450 by (bench-main-rule s1Bench 6 3 3) = (BenchNode s1Bench 6 3 3)
+1451 and
+1452 by (bench-main-rule s1Bench 6 4 1) = (BenchNode s1Bench 6 4 1)
+1453 and
+1454 by (bench-top-rule s1Bench 1 1 3) = (BenchTop s1Bench 1 1 3)
+1455 and
+1456 by (bench-top-rule s1Bench 1 2 1) = (BenchTarget s1Bench 1)
+1457 by (bench-top-rule s1Bench 2 1 1) = (BenchTop s1Bench 2 1 1)
+1458 and
+1459 by (bench-top-rule s1Bench 2 1 2) = (BenchTop s1Bench 2 1 2)
+1460 (bench-base-fact s1Bench 7 1) = (BenchFact s1Bench 7 1)
+1461 (bench-base-fact s1Bench 7 2) = (BenchFact s1Bench 7 2)
+1462 (bench-base-fact s1Bench 7 3) = (BenchFact s1Bench 7 3)
+1463 and
+1464 by (bench-main-rule s1Bench 7 1 1) = (BenchNode s1Bench 7 1 1)
+1465 (bench-base-fact s1Bench 7 4) = (BenchFact s1Bench 7 4)
+1466 (bench-base-fact s1Bench 7 5) = (BenchFact s1Bench 7 5)
+1467 (bench-base-fact s1Bench 7 6) = (BenchFact s1Bench 7 6)
+1468 and
+1469 by (bench-main-rule s1Bench 7 1 2) = (BenchNode s1Bench 7 1 2)
+1470 (bench-base-fact s1Bench 7 7) = (BenchFact s1Bench 7 7)
+1471 (bench-base-fact s1Bench 7 8) = (BenchFact s1Bench 7 8)
+1472 (bench-base-fact s1Bench 7 9) = (BenchFact s1Bench 7 9)
+1473 and
+1474 by (bench-main-rule s1Bench 7 1 3) = (BenchNode s1Bench 7 1 3)
+1475 and
+1476 by (bench-main-rule s1Bench 7 2 1) = (BenchNode s1Bench 7 2 1)
+1477 (bench-base-fact s1Bench 7 10) = (BenchFact s1Bench 7 10)
+1478 (bench-base-fact s1Bench 7 11) = (BenchFact s1Bench 7 11)
+1479 (bench-base-fact s1Bench 7 12) = (BenchFact s1Bench 7 12)
+1480 and
+1481 by (bench-main-rule s1Bench 7 1 4) = (BenchNode s1Bench 7 1 4)
+1482 (bench-base-fact s1Bench 7 13) = (BenchFact s1Bench 7 13)
+1483 (bench-base-fact s1Bench 7 14) = (BenchFact s1Bench 7 14)
+1484 (bench-base-fact s1Bench 7 15) = (BenchFact s1Bench 7 15)
+1485 and
+1486 by (bench-main-rule s1Bench 7 1 5) = (BenchNode s1Bench 7 1 5)
+1487 (bench-base-fact s1Bench 7 16) = (BenchFact s1Bench 7 16)
+1488 (bench-base-fact s1Bench 7 17) = (BenchFact s1Bench 7 17)
+1489 (bench-base-fact s1Bench 7 18) = (BenchFact s1Bench 7 18)
+1490 and
+1491 by (bench-main-rule s1Bench 7 1 6) = (BenchNode s1Bench 7 1 6)
+1492 and
+1493 by (bench-main-rule s1Bench 7 2 2) = (BenchNode s1Bench 7 2 2)
+1494 (bench-base-fact s1Bench 7 19) = (BenchFact s1Bench 7 19)
+1495 (bench-base-fact s1Bench 7 20) = (BenchFact s1Bench 7 20)
+1496 (bench-base-fact s1Bench 7 21) = (BenchFact s1Bench 7 21)
+1497 and
+1498 by (bench-main-rule s1Bench 7 1 7) = (BenchNode s1Bench 7 1 7)
+1499 (bench-base-fact s1Bench 7 22) = (BenchFact s1Bench 7 22)
+1500 (bench-base-fact s1Bench 7 23) = (BenchFact s1Bench 7 23)
+1501 (bench-base-fact s1Bench 7 24) = (BenchFact s1Bench 7 24)
+1502 and
+1503 by (bench-main-rule s1Bench 7 1 8) = (BenchNode s1Bench 7 1 8)
+1504 (bench-base-fact s1Bench 7 25) = (BenchFact s1Bench 7 25)
+1505 (bench-base-fact s1Bench 7 26) = (BenchFact s1Bench 7 26)
+1506 (bench-base-fact s1Bench 7 27) = (BenchFact s1Bench 7 27)
+1507 and
+1508 by (bench-main-rule s1Bench 7 1 9) = (BenchNode s1Bench 7 1 9)
+1509 and
+1510 by (bench-main-rule s1Bench 7 2 3) = (BenchNode s1Bench 7 2 3)
+1511 and
+1512 by (bench-main-rule s1Bench 7 3 1) = (BenchNode s1Bench 7 3 1)
+1513 (bench-base-fact s1Bench 7 28) = (BenchFact s1Bench 7 28)
+1514 (bench-base-fact s1Bench 7 29) = (BenchFact s1Bench 7 29)
+1515 (bench-base-fact s1Bench 7 30) = (BenchFact s1Bench 7 30)
+1516 and
+1517 by (bench-main-rule s1Bench 7 1 10) = (BenchNode s1Bench 7 1 10)
+1518 (bench-base-fact s1Bench 7 31) = (BenchFact s1Bench 7 31)
+1519 (bench-base-fact s1Bench 7 32) = (BenchFact s1Bench 7 32)
+1520 (bench-base-fact s1Bench 7 33) = (BenchFact s1Bench 7 33)
+1521 and
+1522 by (bench-main-rule s1Bench 7 1 11) = (BenchNode s1Bench 7 1 11)
+1523 (bench-base-fact s1Bench 7 34) = (BenchFact s1Bench 7 34)
+1524 (bench-base-fact s1Bench 7 35) = (BenchFact s1Bench 7 35)
+1525 (bench-base-fact s1Bench 7 36) = (BenchFact s1Bench 7 36)
+1526 and
+1527 by (bench-main-rule s1Bench 7 1 12) = (BenchNode s1Bench 7 1 12)
+1528 and
+1529 by (bench-main-rule s1Bench 7 2 4) = (BenchNode s1Bench 7 2 4)
+1530 (bench-base-fact s1Bench 7 37) = (BenchFact s1Bench 7 37)
+1531 (bench-base-fact s1Bench 7 38) = (BenchFact s1Bench 7 38)
+1532 (bench-base-fact s1Bench 7 39) = (BenchFact s1Bench 7 39)
+1533 and
+1534 by (bench-main-rule s1Bench 7 1 13) = (BenchNode s1Bench 7 1 13)
+1535 (bench-base-fact s1Bench 7 40) = (BenchFact s1Bench 7 40)
+1536 (bench-base-fact s1Bench 7 41) = (BenchFact s1Bench 7 41)
+1537 (bench-base-fact s1Bench 7 42) = (BenchFact s1Bench 7 42)
+1538 and
+1539 by (bench-main-rule s1Bench 7 1 14) = (BenchNode s1Bench 7 1 14)
+1540 (bench-base-fact s1Bench 7 43) = (BenchFact s1Bench 7 43)
+1541 (bench-base-fact s1Bench 7 44) = (BenchFact s1Bench 7 44)
+1542 (bench-base-fact s1Bench 7 45) = (BenchFact s1Bench 7 45)
+1543 and
+1544 by (bench-main-rule s1Bench 7 1 15) = (BenchNode s1Bench 7 1 15)
+1545 and
+1546 by (bench-main-rule s1Bench 7 2 5) = (BenchNode s1Bench 7 2 5)
+1547 (bench-base-fact s1Bench 7 46) = (BenchFact s1Bench 7 46)
+1548 (bench-base-fact s1Bench 7 47) = (BenchFact s1Bench 7 47)
+1549 (bench-base-fact s1Bench 7 48) = (BenchFact s1Bench 7 48)
+1550 and
+1551 by (bench-main-rule s1Bench 7 1 16) = (BenchNode s1Bench 7 1 16)
+1552 (bench-base-fact s1Bench 7 49) = (BenchFact s1Bench 7 49)
+1553 (bench-base-fact s1Bench 7 50) = (BenchFact s1Bench 7 50)
+1554 (bench-base-fact s1Bench 7 51) = (BenchFact s1Bench 7 51)
+1555 and
+1556 by (bench-main-rule s1Bench 7 1 17) = (BenchNode s1Bench 7 1 17)
+1557 (bench-base-fact s1Bench 7 52) = (BenchFact s1Bench 7 52)
+1558 (bench-base-fact s1Bench 7 53) = (BenchFact s1Bench 7 53)
+1559 (bench-base-fact s1Bench 7 54) = (BenchFact s1Bench 7 54)
+1560 and
+1561 by (bench-main-rule s1Bench 7 1 18) = (BenchNode s1Bench 7 1 18)
+1562 and
+1563 by (bench-main-rule s1Bench 7 2 6) = (BenchNode s1Bench 7 2 6)
+1564 and
+1565 by (bench-main-rule s1Bench 7 3 2) = (BenchNode s1Bench 7 3 2)
+1566 (bench-base-fact s1Bench 7 55) = (BenchFact s1Bench 7 55)
+1567 (bench-base-fact s1Bench 7 56) = (BenchFact s1Bench 7 56)
+1568 (bench-base-fact s1Bench 7 57) = (BenchFact s1Bench 7 57)
+1569 and
+1570 by (bench-main-rule s1Bench 7 1 19) = (BenchNode s1Bench 7 1 19)
+1571 (bench-base-fact s1Bench 7 58) = (BenchFact s1Bench 7 58)
+1572 (bench-base-fact s1Bench 7 59) = (BenchFact s1Bench 7 59)
+1573 (bench-base-fact s1Bench 7 60) = (BenchFact s1Bench 7 60)
+1574 and
+1575 by (bench-main-rule s1Bench 7 1 20) = (BenchNode s1Bench 7 1 20)
+1576 (bench-base-fact s1Bench 7 61) = (BenchFact s1Bench 7 61)
+1577 (bench-base-fact s1Bench 7 62) = (BenchFact s1Bench 7 62)
+1578 (bench-base-fact s1Bench 7 63) = (BenchFact s1Bench 7 63)
+1579 and
+1580 by (bench-main-rule s1Bench 7 1 21) = (BenchNode s1Bench 7 1 21)
+1581 and
+1582 by (bench-main-rule s1Bench 7 2 7) = (BenchNode s1Bench 7 2 7)
+1583 (bench-base-fact s1Bench 7 64) = (BenchFact s1Bench 7 64)
+1584 (bench-base-fact s1Bench 7 65) = (BenchFact s1Bench 7 65)
+1585 (bench-base-fact s1Bench 7 66) = (BenchFact s1Bench 7 66)
+1586 and
+1587 by (bench-main-rule s1Bench 7 1 22) = (BenchNode s1Bench 7 1 22)
+1588 (bench-base-fact s1Bench 7 67) = (BenchFact s1Bench 7 67)
+1589 (bench-base-fact s1Bench 7 68) = (BenchFact s1Bench 7 68)
+1590 (bench-base-fact s1Bench 7 69) = (BenchFact s1Bench 7 69)
+1591 and
+1592 by (bench-main-rule s1Bench 7 1 23) = (BenchNode s1Bench 7 1 23)
+1593 (bench-base-fact s1Bench 7 70) = (BenchFact s1Bench 7 70)
+1594 (bench-base-fact s1Bench 7 71) = (BenchFact s1Bench 7 71)
+1595 (bench-base-fact s1Bench 7 72) = (BenchFact s1Bench 7 72)
+1596 and
+1597 by (bench-main-rule s1Bench 7 1 24) = (BenchNode s1Bench 7 1 24)
+1598 and
+1599 by (bench-main-rule s1Bench 7 2 8) = (BenchNode s1Bench 7 2 8)
+1600 (bench-base-fact s1Bench 7 73) = (BenchFact s1Bench 7 73)
+1601 (bench-base-fact s1Bench 7 74) = (BenchFact s1Bench 7 74)
+1602 (bench-base-fact s1Bench 7 75) = (BenchFact s1Bench 7 75)
+1603 and
+1604 by (bench-main-rule s1Bench 7 1 25) = (BenchNode s1Bench 7 1 25)
+1605 (bench-base-fact s1Bench 7 76) = (BenchFact s1Bench 7 76)
+1606 (bench-base-fact s1Bench 7 77) = (BenchFact s1Bench 7 77)
+1607 (bench-base-fact s1Bench 7 78) = (BenchFact s1Bench 7 78)
+1608 and
+1609 by (bench-main-rule s1Bench 7 1 26) = (BenchNode s1Bench 7 1 26)
+1610 (bench-base-fact s1Bench 7 79) = (BenchFact s1Bench 7 79)
+1611 (bench-base-fact s1Bench 7 80) = (BenchFact s1Bench 7 80)
+1612 (bench-base-fact s1Bench 7 81) = (BenchFact s1Bench 7 81)
+1613 and
+1614 by (bench-main-rule s1Bench 7 1 27) = (BenchNode s1Bench 7 1 27)
+1615 and
+1616 by (bench-main-rule s1Bench 7 2 9) = (BenchNode s1Bench 7 2 9)
+1617 and
+1618 by (bench-main-rule s1Bench 7 3 3) = (BenchNode s1Bench 7 3 3)
+1619 and
+1620 by (bench-main-rule s1Bench 7 4 1) = (BenchNode s1Bench 7 4 1)
+1621 and
+1622 by (bench-top-rule s1Bench 2 1 3) = (BenchTop s1Bench 2 1 3)
+1623 and
+1624 by (bench-top-rule s1Bench 2 2 1) = (BenchTarget s1Bench 2)
+1625 and
+1626 by (bench-top-rule s1Bench 3 1 1) = (BenchTop s1Bench 3 1 1)
+1627 and
+1628 by (bench-top-rule s1Bench 3 1 2) = (BenchTop s1Bench 3 1 2)
+1629 and
+1630 by (bench-top-rule s1Bench 3 1 3) = (BenchTop s1Bench 3 1 3)
+1631 and
+1632 by (bench-top-rule s1Bench 3 2 1) = (BenchTarget s1Bench 3)
+Q 0 kb@q0 (BenchTarget s1Bench 1) exp []
+Q 1 kb@q1 (BenchTarget s1Bench 2) exp []
+Q 2 kb@q2 (BenchTarget s1Bench 3) exp []

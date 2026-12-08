@@ -1,0 +1,22 @@
+# p4d_export 2026-12-08T05:56:17Z head=1b67a2e dirty=0 load=2.48 2.44 2.44 host=pop-os
+binaries t_exp(this tree)=67bd855716a377ec t_exp_p4c(60bc50a)=40537a6f0f0d03f0 cpx_exp.c=2e76a222d400a062
+corpus new defaults (CPX_SNAP_SHARE, CPX_QINDEX on) vs P4C 60bc50a defaults: BYTE_EQ 97/97
+corpus CPX_SNAP_SHARE=0 vs P4C 60bc50a defaults: BYTE_EQ 97/97
+family gen_w4.py --paths 100 sha256 fb1a275c448a710f22dfd4ef9f82b2ad4662724a5949272447d6b2d7ceb39af2 (P4C: fb1a275c448a710f22dfd4ef9f82b2ad4662724a5949272447d6b2d7ceb39af2) compileadds 399200
+export before.r1 rc=0 ms=10807 maxrss_kb=664228 N 16100 load=2.99
+export shareonly.r1 rc=0 ms=10171 maxrss_kb=664120 N 16100 load=2.99
+export after.r1 rc=0 ms=7324 maxrss_kb=690160 N 16100 load=2.99
+round 1 shareonly byte-identical to before: yes
+round 1 after byte-identical to before: yes
+export before.r2 rc=0 ms=10149 maxrss_kb=664224 N 16100 load=2.92
+export shareonly.r2 rc=0 ms=10896 maxrss_kb=663968 N 16100 load=3.09
+export after.r2 rc=0 ms=8561 maxrss_kb=689992 N 16100 load=3.31
+round 2 shareonly byte-identical to before: yes
+round 2 after byte-identical to before: yes
+export before.r3 rc=0 ms=11916 maxrss_kb=664000 N 16100 load=3.49
+export shareonly.r3 rc=0 ms=11007 maxrss_kb=664160 N 16100 load=3.58
+export after.r3 rc=0 ms=7969 maxrss_kb=690124 N 16100 load=3.57
+round 3 shareonly byte-identical to before: yes
+round 3 after byte-identical to before: yes
+export share_off (main's path) cap 3 GB rc=134 ms=3351 maxrss_kb=2202884 
+P4D_EXPORT_DONE 2026-12-08T05:58:28Z

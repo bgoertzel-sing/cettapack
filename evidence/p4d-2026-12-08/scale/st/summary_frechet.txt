@@ -1,0 +1,16 @@
+== eps1e-3-frechet
+answers 200, pruned (k > 0) 0 (0.0%), contained 200, measured error <= E_s 200, exact bits equal 200
+exact ms per query: n=200 min 301.1 p10 310.2 median 317.9 p90 324.3 max 393.1
+pruned ms per query: n=200 min 1067 p10 1083 median 1106 p90 1178 max 1432
+speed exact/pruned per query: n=200 min 0.225 p10 0.269 median 0.286 p90 0.296 max 0.351
+speed of totals: 0.28 (exact 63667.6 ms / pruned 224349.6 ms over 200 queries)
+k (tau = 2^-k), pruned answers: none
+pruned nodes per pruned answer: none
+certified E_s: none
+measured strength error: none
+confidence width: none
+certified/measured (strength): none
+live+frontier nodes: n=200 min 9565937 p10 9565937 median 9565937 p90 9565937 max 9565937
+ladder steps: n=200 min 19 p10 20 median 21 p90 22 max 22
+box steps: n=200 min 4 p10 4 median 4 p90 4 max 4
+exact fallbacks: whole closure live 0, ladder exhausted 0, box-step cap 200

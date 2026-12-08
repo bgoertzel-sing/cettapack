@@ -1,0 +1,30 @@
+REJECT q0 root 9565936 ROOT_MISMATCH
+SUMMARY ../../scratch/p4d/scale/seeds/root_interval_changed.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 MASS_OVER_BUDGET
+SUMMARY ../../scratch/p4d/scale/seeds/mass_over_budget.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 EPS_EXCEEDED
+SUMMARY ../../scratch/p4d/scale/seeds/E_s_over_eps.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 PRUNE_RULE child 78729 of 118095 not certified
+SUMMARY ../../scratch/p4d/scale/seeds/pruned_record_dropped.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 IV_NOT_CONTAINED node 9565936 certified (0.06608672324521071, 0.06608686110083324, 0.9996823896236655, 0.9996823939449451) recomputed (0.06608672324521071, 0.06608686110083324, 0.9996823896236654, 0.9996823939449451)
+SUMMARY ../../scratch/p4d/scale/seeds/box_conf_lower_raised_1ulp.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 MASS_UNDERSTATED pruned mass
+SUMMARY ../../scratch/p4d/scale/seeds/mass_understated.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 MASS_UNDERSTATED influence of node 78729
+SUMMARY ../../scratch/p4d/scale/seeds/influence_understated.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 COMPOSED_BOUND certified E_s below the recomputed sum
+SUMMARY ../../scratch/p4d/scale/seeds/E_s_understated.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 PRUNE_RULE root record
+SUMMARY ../../scratch/p4d/scale/seeds/box_node_claimed_pruned.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 U2_UNDERSTATED node 78729
+SUMMARY ../../scratch/p4d/scale/seeds/u2_understated.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 IV_NOT_CONTAINED pruned node 78729 box (0.0, 0.5026182254598414, 0.01, 1.0)
+SUMMARY ../../scratch/p4d/scale/seeds/pruned_conf_floor_raised.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 IV_NOT_CONTAINED node 9565936 certified (0.06608672324521071, 0.06608672324521071, 0.9996823896236654, 0.9996823939449451) recomputed (0.06608672324521071, 0.06608686110083324, 0.9996823896236654, 0.9996823939449451)
+SUMMARY ../../scratch/p4d/scale/seeds/clip_too_tight.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 PRUNE_RULE node 9565925 kind B influence 6.211099255664533e-06 tau 2^-17
+SUMMARY ../../scratch/p4d/scale/seeds/k_shifted.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+REJECT q0 root 9565936 MASS_UNDERSTATED influence of node 9565934
+SUMMARY ../../scratch/p4d/scale/seeds/gain_claimed_one.cert and=product gain=one eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=0 rejected=1 exact_not_replayed=0
+ACCEPT q0 root 9565936 k 18 np 487 mass 0.000718678 E_s 0.000718678 sw 1.37856e-07 cw 4.32128e-09 records 1041
+SUMMARY ../../scratch/p4d/scale/seeds/null.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=1 pruned_checked=1 accepted=1 rejected=0 exact_not_replayed=0

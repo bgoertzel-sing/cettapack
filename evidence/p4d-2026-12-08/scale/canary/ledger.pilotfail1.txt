@@ -1,0 +1,17 @@
+# p4d_scale 2026-12-08T05:57:42Z head=1026bfd dirty=0 load=2.93 2.63 2.52 host=pop-os cpus=8
+binaries t_exp=67bd855716a377ec pln_kernel4=755a16e634f5b485 pln_td=0dc51d907b63f3b6 pln_prune(p4c)=d6378d7a06b48876 gcc=11
+canary emitter --pool-depth 2 --top-depth 1 --pool 4 --queries 5: t_exp rc=0 N 77 compileadds=162 direct DAG and map byte-identical to t_exp: yes
+canary emitter --pool-depth 4 --top-depth 2 --pool 10 --queries 30 --seed 7: t_exp rc=0 N 1847 compileadds=3860 direct DAG and map byte-identical to t_exp: yes
+canary emitter --pool-depth 6 --top-depth 2 --pool 12 --queries 40 --seed 11: t_exp rc=0 N 17803 compileadds=39656 direct DAG and map byte-identical to t_exp: yes
+canary w4 sha256 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4 (expected 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4)
+canary w4 table rc=0 SUMMARY canary-w4 answers=20 pruned_answers=0 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0 max_cwidth=0
+A 1455 3 484 484 1454
+canary shared node: pln_td rc=9 (expected 9) pln_td: NOT_A_TREE root 1456 (a node is reached twice)
+canary shared node: replay rc=1 REJECT q0 root 1456 NOT_A_TREE node 484 reached twice
+canary unshared: replay rc=0 SUMMARY ../../scratch/p4d/scale/canary/t.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=3 pruned_checked=3 accepted=3 rejected=0 exact_not_replayed=0
+pilot table rc=0
+SUMMARY pilot answers=20 pruned_answers=20 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000986825 max_cwidth=1.07443e-07
+TIMING pilot exact_total_ms per round ['785.613'] pruned_total_ms per round ['50.175'] speed(exact/pruned, totals, median round)=15.657 per-query speed median 18.748 min 6.376 max 36.136
+RATIO pilot certified/measured (strength, answers with measured error > 0: 20): min 319.2 p10 377.7 median 1515 p90 1.121e+04 max 5.089e+04
+pilot replay rc=1 SUMMARY ../../scratch/p4d/scale/canary/pilot.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=20 pruned_checked=20 accepted=18 rejected=2 exact_not_replayed=0
+PILOT_FAILED: stop

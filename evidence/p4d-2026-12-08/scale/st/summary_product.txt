@@ -1,0 +1,16 @@
+== eps1e-3-product
+answers 200, pruned (k > 0) 200 (100.0%), contained 200, measured error <= E_s 200, exact bits equal 200
+exact ms per query: n=200 min 301.1 p10 310.2 median 317.9 p90 324.3 max 393.1
+pruned ms per query: n=200 min 0.7358 p10 1.593 median 2.965 p90 5.767 max 7.704
+speed exact/pruned per query: n=200 min 41.83 p10 54.95 median 106.7 p90 198.6 max 437.4
+speed of totals: 100.00 (exact 63667.6 ms / pruned 636.7 ms over 200 queries)
+k (tau = 2^-k), pruned answers: n=200 min 15 p10 16 median 17 p90 18 max 18
+pruned nodes per pruned answer: n=200 min 61 p10 119 median 233 p90 441 max 605
+certified E_s: n=200 min 0.0006092 p10 0.0006929 median 0.0008271 p90 0.0009605 max 0.0009966
+measured strength error: n=200 min 1.358e-08 p10 8.995e-08 median 3.444e-07 p90 1.352e-06 max 7.219e-06
+confidence width: n=200 min 2.292e-12 p10 1.229e-10 median 2.094e-09 p90 2.651e-08 max 1.457e-06
+certified/measured (strength): n=200 min 106 p10 675.8 median 2610 p90 8992 max 5.484e+04
+live+frontier nodes: n=200 min 129 p10 263 median 497 p90 962 max 1279
+ladder steps: n=200 min 15 p10 16 median 17 p90 18 max 18
+box steps: n=200 min 1 p10 1 median 1 p90 1 max 1
+exact fallbacks: whole closure live 0, ladder exhausted 0, box-step cap 0

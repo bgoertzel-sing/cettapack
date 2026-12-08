@@ -1,0 +1,54 @@
+# p4d_scale 2026-12-08T06:02:01Z head=29810c1 dirty=0 load=2.34 2.54 2.53 host=pop-os cpus=8
+binaries t_exp=67bd855716a377ec pln_kernel4=755a16e634f5b485 pln_td=0dc51d907b63f3b6 pln_prune(p4c)=d6378d7a06b48876 gcc=11
+canary emitter --pool-depth 2 --top-depth 1 --pool 4 --queries 5: t_exp rc=0 N 77 compileadds=162 direct DAG and map byte-identical to t_exp: yes
+canary emitter --pool-depth 4 --top-depth 2 --pool 10 --queries 30 --seed 7: t_exp rc=0 N 1847 compileadds=3860 direct DAG and map byte-identical to t_exp: yes
+canary emitter --pool-depth 6 --top-depth 2 --pool 12 --queries 40 --seed 11: t_exp rc=0 N 17803 compileadds=39656 direct DAG and map byte-identical to t_exp: yes
+canary w4 sha256 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4 (expected 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4)
+canary w4 table rc=0 SUMMARY canary-w4 answers=20 pruned_answers=0 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0 max_cwidth=0
+A 1455 3 484 484 1454
+canary shared node: pln_td rc=9 (expected 9) pln_td: NOT_A_TREE root 1456 (a node is reached twice)
+canary shared node: replay rc=1 REJECT q0 root 1456 NOT_A_TREE node 484 reached twice
+canary unshared: replay rc=0 SUMMARY ../../scratch/p4d/scale/canary/t.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=3 pruned_checked=3 accepted=3 rejected=0 exact_not_replayed=0
+pilot table rc=0
+SUMMARY pilot answers=20 pruned_answers=20 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000986825 max_cwidth=1.07443e-07
+TIMING pilot exact_total_ms per round ['663.107'] pruned_total_ms per round ['49.203'] speed(exact/pruned, totals, median round)=13.477 per-query speed median 15.060 min 6.184 max 27.997
+RATIO pilot certified/measured (strength, answers with measured error > 0: 20): min 319.2 p10 377.7 median 1515 p90 1.121e+04 max 5.089e+04
+pilot replay rc=0 SUMMARY ../../scratch/p4d/scale/canary/pilot.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=20 pruned_checked=20 accepted=20 rejected=0 exact_not_replayed=0
+family gen_w4d.py --pool-depth 11 --top-depth 3 --pool 30 --queries 200 seed=20261208 (default) s=35
+generator sha256 gen_w4d.py 71617507debc41c3031ca7900921eaff5e9af57b9016e10a22be3dfed029a50a
+family sha256 dag c646b2b15c7482afbea38e2c64802e287ee997f27d896030ead560a76229a62d map 4cbff259e7d493a3c45d2242f6ab1585f40427486e0cf9a542bf7bdb2415078e N 10633921 ops: 2659721 A 5314410 L 2659790 M     200 Q 
+structure 0/200 queries: closure 9565937 nodes (4782969 L, 2391484 M, 2391484 A), a tree
+parameters: leaf s [0.5, 0.95] mean 0.7249; rule P.s [0.5, 0.95]; N.s [0.05, 0.3]; gain P.s-N.s [0.2002, 0.8997] mean 0.5501; leaves 5314410 rules 2659790
+oracle answers 200 empty 0 s=8
+oracle root strength min 0.05285 median 0.1739 max 0.308; confidence min 0.999487 median 0.999893 max 0.9999
+round 1 load=4.79 exact_ms=61799.084 pruned_product_ms=630.951 pruned_frechet_ms=235093.158
+round 2 load=4.88 exact_ms=64241.866 pruned_product_ms=623.406 pruned_frechet_ms=225181.289
+round 3 load=4.97 exact_ms=65293.530 pruned_product_ms=683.454 pruned_frechet_ms=226451.352
+table product rc=0
+SUMMARY eps1e-3-product answers=200 pruned_answers=200 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000996618 max_cwidth=1.45716e-06
+TIMING eps1e-3-product exact_total_ms per round ['61799.084', '64241.866', '65293.530'] pruned_total_ms per round ['630.951', '623.406', '683.454'] speed(exact/pruned, totals, median round)=101.817 per-query speed median 106.721 min 41.834 max 437.372
+RATIO eps1e-3-product certified/measured (strength, answers with measured error > 0: 200): min 106 p10 626.3 median 2609 p90 9236 max 5.484e+04
+table frechet rc=0
+SUMMARY eps1e-3-frechet answers=200 pruned_answers=0 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0 max_cwidth=0
+TIMING eps1e-3-frechet exact_total_ms per round ['61799.084', '64241.866', '65293.530'] pruned_total_ms per round ['235093.158', '225181.289', '226451.352'] speed(exact/pruned, totals, median round)=0.284 per-query speed median 0.286 min 0.225 max 0.351
+RATIO eps1e-3-frechet certified/measured: no answer has a measured error > 0 (all exact points)
+info r1: answers 200 live+frontier nodes mean 527 max 1279; ladder steps mean 16.8; box steps mean 1.00; exact fallbacks: none-pruned 200 exhausted 0 box-cap 0
+infof r1: answers 200 live+frontier nodes mean 9565937 max 9565937; ladder steps mean 20.8; box steps mean 4.00; exact fallbacks: none-pruned 0 exhausted 0 box-cap 200
+ablation P4D_GAIN=one rc=0 s=33
+SUMMARY ablation-gain1 answers=10 pruned_answers=10 contained=10/10 err_s<=E_s=10/10 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.00099015 max_cwidth=1.11022e-16
+TIMING ablation-gain1 exact_total_ms per round ['3253.849'] pruned_total_ms per round ['27907.348'] speed(exact/pruned, totals, median round)=0.117 per-query speed median 0.114 min 0.107 max 0.132
+RATIO ablation-gain1 certified/measured (strength, answers with measured error > 0: 10): min 2.445e+11 p10 2.51e+11 median 7.316e+11 p90 2.025e+12 max 2.098e+12
+ablation gain1: mean live+frontier nodes 9565272 of 9565937
+ablation P4C pln_prune rc=0 table rc=0 s=74
+SUMMARY ablation-p4c-kernel answers=10 pruned_answers=0 contained=10/10 err_s<=E_s=10/10 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0 max_cwidth=0
+TIMING ablation-p4c-kernel exact_total_ms per round ['3253.849'] pruned_total_ms per round ['69883.252'] speed(exact/pruned, totals, median round)=0.047 per-query speed median 0.045 min 0.041 max 0.064
+RATIO ablation-p4c-kernel certified/measured: no answer has a measured error > 0 (all exact points)
+cert eps_product answers 200 pruned 200 node records 105432
+cert eps1e-4_product answers 200 pruned 200 node records 599856
+cert eps_frechet answers 200 pruned 0 node records 0
+replay rc=0 s=2700
+SUMMARY ../../scratch/p4d/scale/rp/eps_product.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=200 pruned_checked=200 accepted=200 rejected=0 exact_not_replayed=0
+SUMMARY ../../scratch/p4d/scale/rp/eps1e-4_product.cert and=product gain=u2 eps_s=0.0001 eps_c=0.0001 answers=200 pruned_checked=200 accepted=200 rejected=0 exact_not_replayed=0
+SUMMARY ../../scratch/p4d/scale/rp/eps_frechet.cert and=frechet gain=u2 eps_s=0.001 eps_c=0.001 answers=200 pruned_checked=0 accepted=0 rejected=0 exact_not_replayed=200
+seeds 1/15 with the expected verdict: root_interval_changed=9565936 mass_over_budget=9565936 E_s_over_eps=9565936 pruned_record_dropped=9565936 box_conf_lower_raised_1ulp=9565936 mass_understated=9565936 influence_understated=9565936 E_s_understated=9565936 box_node_claimed_pruned=9565936 u2_understated=9565936 pruned_conf_floor_raised=9565936 clip_too_tight=9565936 k_shifted=9565936 gain_claimed_one=9565936 null=ACCEPT
+P4D_SCALE_DONE 2026-12-08T07:48:44Z

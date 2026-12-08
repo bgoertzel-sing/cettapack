@@ -1,0 +1,14 @@
+# accept_p2f.sh p2f=1 fe_check=3aebc98173d64a76 2026-12-08T06:53:14Z host=pop-os nproc=8 load=4.81 4.30 4.19 RUNS=1 verify=bg nmin=3 nmax=9 h=0.05 cetta=40a16c29db2c14b5 tcc=224ebbe404982d53 head=e7dd3ec dirty=1
+P2H_REFUSED fx_neg_O at load: contract:observation:final-stv<ordered-stream (the pack's declaration does not cover the router's context ordered-stream/closed); the file runs on the chainer
+COLDGATE fx_neg_O struct=OK plain=NA printed=capture
+PENDINGPROBE fx_neg_O verify_state_before=PENDING sigst=KEEP verify_state_after=PENDING served=chainer violation=no
+P2H_VERIFY OK entry=8ecba972d96f4d210305cd84b94c81e9-87477c41366cee7e contract=observation:final-stv weight=counting scope=closed folds=0 rules=1
+P3A_CERT fx_neg_O emit=ok replay=ACCEPT emit_wall_ms=4 replay_wall_ms=2 | P3A_EMIT ok answers=0 nodes=0 empty_roots=0 ms=3.0 via=checkd | P3A_REPLAY ACCEPT answers=0 nodes=0 covered=0 ms=0.9 via=checkd
+VERIFY fx_neg_O result=EQ bytes=1285 rc=0 put=PUT
+COLD fx_neg_O chainer_only=1 verify=bg p2f=no p2f_why=chainer_only fe_ms=0 synth_ms=0 answer_run_ms=0 answer_rc=- synth=- key_miss_ms=3 key_sig_inner_ms=0.69 cexport_inner_ms=0.00 proofs_ms=18 gen_ms=35 capture_ms=648 capture_rc=0 mkreplay_ms=0 mkreplay_rc=0 plain_cold_ms=927 plain_cold_rc=0 plain_wait_ms=0 gate_ms=19 put_ms=bg cold_wall_ms=740 fg_cpu_ms=680 bg_cpu_ms=920 verify_done_ms=997 verify_state=EQ harness_bgwait_ms=253 p2g_rebuild= p2g_rebuild_ms= p2g_put_src= p2g_capexp=eq_printed gen_inc= p2h_load=contract:observation:final-stv<ordered-stream p2h_load_us=15.6 p2h_verify=OK p3a_cert=ok:ACCEPT p3a_emit_ms=4 p3a_replay_ms=2
+EXPORTCMP fx_neg_O c_vs_py=EQ
+fx_neg_O plain r1 rc=0 ms=597 sig_ms=0 lines=14 sigst=-
+fx_neg_O replay r1 rc=0 ms=529 sig_ms=0 lines=14 sigst=KEEP keep_us=7
+GATE fx_neg_O r1 replay_vs_plain=PASS capture_expanded_vs_plain=EQ cold_printed_vs_plain=EQ
+FINAL fx_neg_O state=chainer verify=EQ
+ACCEPT_DONE

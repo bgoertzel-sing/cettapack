@@ -1,0 +1,3 @@
+SUMMARY pilot answers=20 pruned_answers=20 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000986825 max_cwidth=1.07443e-07
+TIMING pilot exact_total_ms per round ['663.107'] pruned_total_ms per round ['49.203'] speed(exact/pruned, totals, median round)=13.477 per-query speed median 15.060 min 6.184 max 27.997
+RATIO pilot certified/measured (strength, answers with measured error > 0: 20): min 319.2 p10 377.7 median 1515 p90 1.121e+04 max 5.089e+04
