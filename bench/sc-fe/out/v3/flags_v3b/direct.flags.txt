@@ -1,0 +1,6 @@
+ok 1
+merge 1
+orfold directKb Father
+orfold directKb Grandfather
+orfold directKb Mother
+ctxids 0

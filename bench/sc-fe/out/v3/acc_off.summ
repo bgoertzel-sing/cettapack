@@ -1,0 +1,49 @@
+| workload | B chainer ms | E replay+sig ms | kernel x | gate (rounds) | routed-exact | router ms | router x | rcs plain/replay |
+|---|---|---|---|---|---|---|---|---|
+| base_rate_acceptance_game_pettachainer | 7794 | 7183 | 1.09 | PASS PASS PASS | no (no native answer) | 7794 | 1.00 | 0,0,0/0,0,0 |
+| deductionrevision | 3417 | 2218 | 1.54 | PASS PASS PASS | no (no native answer) | 3417 | 1.00 | 0,0,0/0,0,0 |
+| direct | 929 | 101 | 9.20 | PASS PASS PASS | yes | 101 | 9.20 | 0,0,0/0,0,0 |
+| existential_residual | 1589 | 265 | 6.00 | PASS PASS PASS | yes | 265 | 6.00 | 0,0,0/0,0,0 |
+| flyingraven | 9198 | 8242 | 1.12 | PASS PASS PASS | no (no native answer) | 9198 | 1.00 | 0,0,0/0,0,0 |
+| machine_failure_inversion | 1203 | 280 | 4.30 | PASS PASS PASS | yes | 280 | 4.30 | 0,0,0/0,0,0 |
+| raveninduction | 3062 | 159 | 19.26 | PASS PASS PASS | yes | 159 | 19.26 | 0,0,0/0,0,0 |
+| raveninduction_implication_pettachainer | 721 | 89 | 8.10 | PASS PASS PASS | yes | 89 | 8.10 | 0,0,0/0,0,0 |
+| s0_w2_wmtm | 22408 | 21131 | 1.06 | PASS PASS PASS | no (cost) | 22408 | 1.00 | 0,0,0/0,0,0 |
+| s0_w3_benchgen | 58810 | 357 | 164.73 | PASS PASS PASS | yes | 357 | 164.73 | 0,0,0/0,0,0 |
+| smokes | 13533 | 86 | 157.36 | PASS PASS PASS | yes | 86 | 157.36 | 0,0,0/0,0,0 |
+| stationops_fold_inverse | 479 | 479 | 1.00 | PASS PASS PASS | no (no native answer) | 479 | 1.00 | 0,0,0/0,0,0 |
+| toothbrush | 1089 | 87 | 12.52 | PASS PASS PASS | yes | 87 | 12.52 | 0,0,0/0,0,0 |
+
+Signature check in the router column: per-round sig_ms from accept.sh (C t_cc full key + replay sha since review 1)
+Sum of medians: chainer 124232 ms, router 44720 ms -> 2.78x
+
+| workload | Cs ms | Vs ms | Di ms | Tij ms/query | queries | B ms | E ms | K runs |
+|---|---|---|---|---|---|---|---|---|
+| base_rate_acceptance_game_pettachainer | 263 | 6505 | -415 | nan | 0 | 7794 | 7183 | n/a (not routed) |
+| deductionrevision | 253 | 4227 | -873 | -14.0 | 2 | 3417 | 2218 | n/a (not routed) |
+| direct | 136 | 635 | 28 | -2.0 | 3 | 929 | 101 | 0.93 |
+| existential_residual | 96 | 1205 | -80 | 14.0 | 5 | 1589 | 265 | 0.98 |
+| flyingraven | 242 | 8040 | -397 | 55.0 | 3 | 9198 | 8242 | n/a (not routed) |
+| machine_failure_inversion | 479 | 2100 | -268 | 11.8 | 4 | 1203 | 280 | 2.79 |
+| raveninduction | 295 | 3841 | -90 | 19.0 | 1 | 3062 | 159 | 1.42 |
+| raveninduction_implication_pettachainer | 153 | 1008 | 8 | -5.0 | 1 | 721 | 89 | 1.84 |
+| s0_w2_wmtm | 550 | 0 | nan | nan | 14 | 22408 | 21131 | n/a (not routed) |
+| s0_w3_benchgen | 1062 | 65565 | 215 | -68.3 | 3 | 58810 | 357 | 1.14 |
+| smokes | 152 | 14672 | 65 | -150.0 | 1 | 13533 | 86 | 1.10 |
+| stationops_fold_inverse | 99 | 535 | -40 | -24.3 | 3 | 479 | 479 | n/a (not routed) |
+| toothbrush | 583 | 1400 | 6 | -3.0 | 1 | 1089 | 87 | 1.98 |
+
+Cold detail: export_py_ms (python export_kb3 inside sigcache MISS), cexport = in-process C export (0014) run minus empty run:
+  base_rate_acceptance_game_pettachainer export_py=95.3 cexport_run=29 empty=6 sig_hit=75 (inner 43.5)
+  deductionrevision export_py=151.3 cexport_run=122 empty=8 sig_hit=190 (inner 87.2)
+  direct export_py=534.8 cexport_run=27 empty=6 sig_hit=74 (inner 42.8)
+  existential_residual export_py=78.7 cexport_run=28 empty=22 sig_hit=73 (inner 40.7)
+  flyingraven export_py=128.6 cexport_run=30 empty=6 sig_hit=74 (inner 41.9)
+  machine_failure_inversion export_py=722.8 cexport_run=68 empty=78 sig_hit=174 (inner 66.5)
+  raveninduction export_py=195.8 cexport_run=51 empty=5 sig_hit=136 (inner 69.2)
+  raveninduction_implication_pettachainer export_py=98.7 cexport_run=27 empty=40 sig_hit=73 (inner 42.3)
+  s0_w2_wmtm export_py=2515.4 cexport_run=373 empty=117 sig_hit=374 (inner 180.0)
+  s0_w3_benchgen export_py=2154.6 cexport_run=141 empty=146 sig_hit=210 (inner 132.2)
+  smokes export_py=98.6 cexport_run=27 empty=6 sig_hit=74 (inner 43.1)
+  stationops_fold_inverse export_py=82.7 cexport_run=30 empty=6 sig_hit=73 (inner 42.4)
+  toothbrush export_py=87.1 cexport_run=64 empty=7 sig_hit=76 (inner 43.9)

@@ -64,6 +64,30 @@ def scan(path, img, seen, why, rundir=None):
                 pass   # the image's own loader forms (prolog helpers, computed paths): main() scans every image .metta and .pl
                 pass   # prolog helpers loaded by the image itself: every .pl of the image is scanned in main(); runtime ones are fixed by the cetta binary (a D entry)
             else: why.append('%s: import form not understood: %s' % (os.path.basename(path), ft[:60].replace('\n', ' ')))
+def or_fold_functors(cap, fs):
+    """(KB, functor) pairs that feed an OrFormula FoldAllCompiled in a base capture (sc-fe-v3 Do 1)."""
+    out = set(); i = 0
+    while True:
+        i = cap.find('FoldAllCompiled (', i)
+        if i < 0: return out
+        j = k = i + len('FoldAllCompiled '); dep = 0
+        while k < len(cap):
+            dep += {'(': 1, ')': -1}.get(cap[k], 0); k += 1
+            if dep == 0: break
+        i = k
+        try: x = sc.parse(sc.tok(cap[j:k]))[0]
+        except Exception: out.add(('*', '*')); continue   # not understood: refuse every TV edit
+        if not (isinstance(x, list) and len(x) > 4 and 'OrFormula' in x[2:]): continue   # (KB PAT [VARS] extract-tv INIT OrFormula ..)
+        kb = x[0][0] if isinstance(x[0], list) else x[0]
+        R = set(prem_heads(x[1])); ch = True
+        while ch:   # backwards: a rule whose conclusion feeds R makes its premises feed R
+            ch = False
+            for r in rules_of(fs, kb):
+                imp = r[2]; con = imp[2]; con = con[2] if isinstance(con, list) and con[0] == 'Exists' else con
+                if head(con) in R:   # a rule concluding a pattern functor makes witnesses; an ExistentialClaim does not
+                    n = prem_heads(imp[1]) - R
+                    if n: R |= n; ch = True
+        out |= {(kb, f) for f in R if f}
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('out'); ap.add_argument('--img', required=True)
     ap.add_argument('--capture'); ap.add_argument('--entry', default=''); ap.add_argument('--memo', default=None); ap.add_argument('--routed', default='1'); ap.add_argument('--rundir', default=None); ap.add_argument('--fe-check', default=os.path.join(H, '..', '..', '..', 'tmp', 'fe', 'fe_check'))
@@ -106,7 +130,16 @@ def main():
     mg = '?'
     if a.capture and os.path.exists(a.capture):
         mg = '1' if b'merge/revision' in open(a.capture, 'rb').read() else '0'
-    open(os.path.join(a.out, 'flags.txt'), 'w').write(fl + '\nmerge ' + mg + '\n')
+    # sc-fe-v3 Do 1 (P2F result s2, existential_residual e1/e4): the chainer folds an OrFormula FoldAll over the
+    # witnesses of a disjunction in TV order, so a TV change on a witness fact can reorder the disjunction proof term
+    # and the float fold. 'orfold KB F' names every functor that can feed such a fold (pattern heads, closed backwards
+    # over the KB's rules by conclusion head); fe_check refuses a TV edit on these (tv_in_or_fold). Unknown capture = 'orfold ?'.
+    orf = or_fold_functors(open(a.capture, 'rb').read().decode('utf-8', 'replace'), fs) if a.capture and os.path.exists(a.capture) else None
+    fl2 = (''.join('orfold %s %s\n' % kf for kf in sorted(orf)) or 'orfold -\n') if orf is not None else 'orfold ?\n'   # '-' = none
+    # sc-fe-v3 Do 1: 'ctxids 1' if the base answers carry (ctx ..) ids (numbered by the chainer in run order across
+    # queries); fe_check then refuses an added query (query_add_ctx_ids). Unknown capture = 'ctxids ?'.
+    cx = ('1' if b'(ctx ' in open(a.capture, 'rb').read() else '0') if a.capture and os.path.exists(a.capture) else '?'
+    open(os.path.join(a.out, 'flags.txt'), 'w').write(fl + '\nmerge ' + mg + '\n' + fl2 + 'ctxids ' + cx + '\n')
     open(os.path.join(a.out, 'deps.txt'), 'w').write(''.join('%s %d %d %s\n' % (sha(open(p, 'rb').read()), os.stat(p).st_size, os.stat(p).st_mtime_ns, p) for p in dict.fromkeys(deps)))
     import subprocess; subprocess.run([a.fe_check, 'record', prog, a.out], check=True, stdout=subprocess.DEVNULL)
     n = 0

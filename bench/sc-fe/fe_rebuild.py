@@ -19,7 +19,9 @@ ROOT = os.path.abspath(os.path.join(H, '..', '..')); SC1 = os.path.join(ROOT, 'b
 # default since PR 33) add writer-effect and closed-query capture lines (capw/capqc) that only a whole-file capture
 # produces, so with them on every fast replay differed from its gate (all covered edits revoked) and the w4 first
 # answer timed out at 600 s. The fast path and its gate therefore pin CETTAPACK_P2C=0 for gen_lazy and mk_replay.
-FE_ENV = dict(os.environ, CETTAPACK_P2C='0')
+# sc-fe-v3 Do 2: main's P2C/P2D stay on (as in the full path). Their capq/capqc/capw lines come only from a whole-file
+# capture; fe_carry decides when the base capture's lines carry over, and every query without lines goes to the chainer.
+FE_ENV = dict(os.environ)
 def sha(b): return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 def forms(p): t = open(p).read(); return [t[a:b] for a, b in spans(t)]
 def split(fs):
@@ -66,18 +68,30 @@ def seed(memo, iid, prog, cap):
     put_many(memo, kvs); return len(kvs)
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('prog'); ap.add_argument('pref'); ap.add_argument('--memo', required=True)
-    ap.add_argument('--seed', nargs=2, default=None); a = ap.parse_args(); os.makedirs(a.memo, exist_ok=True)
+    ap.add_argument('--seed', nargs=2, default=None)
+    ap.add_argument('--carry', nargs=4, default=None, metavar=('BASEPROG', 'BASEPREF', 'BASECAPOUT', 'FESIG')); a = ap.parse_args(); os.makedirs(a.memo, exist_ok=True)
     t0 = time.time(); iid = imgid(); R = dict(prog=os.path.basename(a.prog), imgid=iid[:12], imgid_ms=round((time.time() - t0) * 1000))
     if a.seed: R['seeded'] = seed(a.memo, iid, *a.seed)
     p = a.pref; t0 = time.time()
-    subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py'), a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
-    R['export_ms'] = round((time.time() - t0) * 1000); t1 = time.time()
+    # sc-fe-v3 Do 4: FE_CEXPORT=<t_exp binary> (bench/sc1/cpx/t_exp.c, as accept_p2d's in-process C export) exports dag/map
+    # instead of export_kb3.py. FE_EXPORT_CMP=1 also runs the Python export afterwards (outside export_ms) and records
+    # export_cmp = EQ / DIFF_DAG / DIFF_MAP (byte compare of both files).
+    CX = os.environ.get('FE_CEXPORT'); PYX = [sys.executable, os.path.join(ROOT, 'bench/s1/kernel/export_kb3.py')]
+    subprocess.run(([CX] if CX else PYX) + [a.prog, p + '.map'], stdout=open(p + '.dag', 'w'), stderr=subprocess.DEVNULL, check=True)
+    R['export_ms'] = round((time.time() - t0) * 1000); R['exporter'] = 'c' if CX else 'py'
+    tc = time.time()
+    if CX and os.environ.get('FE_EXPORT_CMP') == '1':
+        subprocess.run(PYX + [a.prog, p + '.pymap'], stdout=open(p + '.pydag', 'w'), stderr=subprocess.DEVNULL, check=True)
+        e = [] if open(p + '.dag', 'rb').read() == open(p + '.pydag', 'rb').read() else ['DIFF_DAG']
+        if open(p + '.map', 'rb').read() != open(p + '.pymap', 'rb').read(): e.append('DIFF_MAP')
+        R['export_cmp'] = ' '.join(e) or 'EQ'; os.remove(p + '.pydag'); os.remove(p + '.pymap')
+    cmp_s = time.time() - tc; t1 = time.time()   # cmp_s: the untimed compare, kept out of common_ms
     # (P2A's snap(kb, new) gives every query, test/collapse too, its own KB snapshot; the old CETTAPACK_FE_SNAP flag is gone)
     subprocess.run([sys.executable, os.path.join(ROOT, 'bench/s2/inproc/proof_proto2.py'), p + '.dag', p + '.map'], stdout=open(p + '.p2', 'w'), stderr=subprocess.DEVNULL, check=True)
     R['proofs_ms'] = round((time.time() - t1) * 1000); t1 = time.time()
     subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, env=FE_ENV)
     R['gen_ms'] = round((time.time() - t1) * 1000)
-    R['common_ms'] = round((time.time() - t0) * 1000)
+    R['common_ms'] = round((time.time() - t0 - cmp_s) * 1000)
     import capdiff; w0 = capdiff.WAITED_MS[0]; t0 = time.time()
     pre, ca = split(forms(a.prog)); lines = []; miss = 0; bad = None; pid = preid(pre); memo = load(a.memo)
     for j, f in enumerate(ca):
@@ -91,9 +105,24 @@ def main():
     R['b1_ms'] = round((time.time() - t0) * 1000 - (capdiff.WAITED_MS[0] - w0)); R['memo_miss'] = miss; R['forms'] = len(ca)
     if bad: R.update(ok=False, why=bad)
     else:
+        R['carry'] = False; R['carry_why'] = 'no --carry'
+        if a.carry:
+            import fe_carry; bp, bpref, bcap, fs = a.carry; R['carry'], R['carry_why'] = fe_carry.decide(bp, a.prog, fs, bpref, p)
+            if R['carry']: cl = fe_carry.p2c_lines(bcap); lines += cl; R['carried_lines'] = len(cl)
+        open(p + '.carried', 'w').write('1\n' if R['carry'] else '0\n')   # fe_verify filters the full capture the same way
+        # sc-fe-v3b: an edit that reaches queries has no capq/capqc/capw lines (only a whole-file capture makes them), so
+        # with P2C on every closed query became pln-qi-full-fallback, a full chainer search: w4 e3/e16-e20 answered after
+        # 600+ s. For those edits only, rebuild the template with CETTAPACK_P2C=0 (the fu lazy replay: queries answer from
+        # the cap lines); fe_verify then checks the fast answer against the plain chainer's answer lines with P2C on.
+        ME = FE_ENV; R['p2c0'] = False
+        if not R['carry'] and FE_ENV.get('CETTAPACK_P2C', '1') != '0' and os.environ.get('FE_REACH_P2C0', '1') == '1':
+            t2 = time.time(); ME = dict(FE_ENV, CETTAPACK_P2C='0')
+            subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, env=ME)
+            R['regen_ms'] = round((time.time() - t2) * 1000); R['p2c0'] = True
+        open(p + '.p2c0', 'w').write('1\n' if R['p2c0'] else '0\n')
         open(p + '.partcap', 'w').write('\n'.join(lines) + '\n')
         t1 = time.time()
-        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=FE_ENV)
+        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=ME)
         R['mkreplay_ms'] = round((time.time() - t1) * 1000)
         R.update(ok=True, replay=p + '.replay.metta', replay_sha=sha(open(p + '.replay.metta', 'rb').read())[:16])
     print(json.dumps(R), flush=True)

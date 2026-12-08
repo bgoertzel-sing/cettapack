@@ -1,0 +1,5 @@
+ok 1
+merge 0
+orfold existentialExampleKb Cat
+orfold existentialExampleKb Chases
+ctxids 0
