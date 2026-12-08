@@ -1,0 +1,13 @@
+# cold control 2026-12-08T06:59:50Z head=e7dd3ec pln_td_head=6119cc263e715788 load=3.71: P4D_U2_NOCACHE=1 pln_td --prune 1e-3 1e-3 1 (one timed answer per query, U2 recomputed)
+SUMMARY eps1e-3-product-cold-vs-exact-r1 answers=200 pruned_answers=200 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000996618 max_cwidth=1.45716e-06
+TIMING eps1e-3-product-cold-vs-exact-r1 exact_total_ms per round ['61799.084'] pruned_total_ms per round ['806.231'] speed(exact/pruned, totals, median round)=76.652 per-query speed median 87.963 min 28.546 max 351.685
+RATIO eps1e-3-product-cold-vs-exact-r1 certified/measured (strength, answers with measured error > 0: 200): min 106 p10 626.3 median 2609 p90 9236 max 5.484e+04
+SUMMARY eps1e-3-product-cold-vs-exact-r2 answers=200 pruned_answers=200 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000996618 max_cwidth=1.45716e-06
+TIMING eps1e-3-product-cold-vs-exact-r2 exact_total_ms per round ['64241.866'] pruned_total_ms per round ['806.231'] speed(exact/pruned, totals, median round)=79.682 per-query speed median 94.416 min 30.002 max 404.206
+RATIO eps1e-3-product-cold-vs-exact-r2 certified/measured (strength, answers with measured error > 0: 200): min 106 p10 626.3 median 2609 p90 9236 max 5.484e+04
+SUMMARY eps1e-3-product-cold-vs-exact-r3 answers=200 pruned_answers=200 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000996618 max_cwidth=1.45716e-06
+TIMING eps1e-3-product-cold-vs-exact-r3 exact_total_ms per round ['65293.530'] pruned_total_ms per round ['806.231'] speed(exact/pruned, totals, median round)=80.986 per-query speed median 93.830 min 30.443 max 363.235
+RATIO eps1e-3-product-cold-vs-exact-r3 certified/measured (strength, answers with measured error > 0: 200): min 106 p10 626.3 median 2609 p90 9236 max 5.484e+04
+pruned ms per query: n=200 min 0.8686 p10 1.931 median 3.444 p90 6.642 max 10.62
+speed exact/pruned per query: n=200 min 28.55 p10 46.14 median 87.96 p90 156.5 max 351.7
+speed of totals: 76.65 (exact 61799.1 ms / pruned 806.2 ms over 200 queries)

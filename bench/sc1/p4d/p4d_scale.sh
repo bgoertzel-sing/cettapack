@@ -88,7 +88,7 @@ python3 "$RP" "$D" $(cut -f1 "$O/seeds/expected.tsv" | sed "s|^|$O/seeds/|;s|$|.
 python3 - "$O/seeds" >> "$L" <<'EOF'
 import sys
 d = sys.argv[1]; exp = [l.split('\t') for l in open(d + '/expected.tsv').read().split('\n') if l]
-got = [l.split()[3] if l.startswith('REJECT') else 'ACCEPT' for l in open(d + '/replay.out') if l.startswith(('REJECT', 'ACCEPT'))]
+got = [l.split()[4] if l.startswith('REJECT') else 'ACCEPT' for l in open(d + '/replay.out') if l.startswith(('REJECT', 'ACCEPT'))]
 ok = sum(1 for (n, e), g in zip(exp, got) if e == g); print('seeds %d/%d with the expected verdict: %s' % (ok, len(exp), ' '.join('%s=%s' % (n, g) for (n, e), g in zip(exp, got))))
 EOF
 gzip -f "$O"/rp/*.cert

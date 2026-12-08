@@ -1,0 +1,3 @@
+SUMMARY eps1e-3-product answers=200 pruned_answers=200 contained=200/200 err_s<=E_s=200/200 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0.000996618 max_cwidth=1.45716e-06
+TIMING eps1e-3-product exact_total_ms per round ['61799.084', '64241.866', '65293.530'] pruned_total_ms per round ['630.951', '623.406', '683.454'] speed(exact/pruned, totals, median round)=101.817 per-query speed median 106.721 min 41.834 max 437.372
+RATIO eps1e-3-product certified/measured (strength, answers with measured error > 0: 200): min 106 p10 626.3 median 2609 p90 9236 max 5.484e+04

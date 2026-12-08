@@ -1,0 +1,33 @@
+chain start 2026-12-08T06:09:33Z head=e7dd3ec dirty=0 load=2.96 2.85 2.67
+build pln_kernel4 rc=0
+build t_cc rc=0
+binaries pln_kernel4=755a16e634f5b485 t_cc=224ebbe404982d53 t_cc_main5ebced9=d5049c56815d1ccb t_cert=1dd658e3291757eb cetta=40a16c29db2c14b5 tvlib=47cc63d87fafa144
+pilot rc=0 06:11:04
+pilot gate direct_accept=1 badcert_reject=1
+pre-suite load=4.37 3.32 2.86
+suite rep1 rc=0 06:30:38
+pre-1a load=4.60 4.42 4.09
+1a rc=0 06:51:11
+flagsoff same rc=0 06:52:04 5 SAME
+flagsoff maint rc=0 06:52:57 5 SAME
+p2h fixtures rc=0 06:53:23
+quantum fixtures rc=0 QFIX_VERDICT PASS cases=13 pass=13 checks_disabled=False
+partial-stream fixture rc=0 06:54:35
+joint_bounds rc=0
+joint rc=0
+serve s0_w2_wmtm cold+verify ms=1599 P4A_VERIFY s0_w2_wmtm ACCEPT contract=observation:full-closure-interval 
+serve s0_w2_wmtm warm1 SAME_AS_COLD
+serve s0_w2_wmtm warm2 SAME_AS_COLD
+serve p4a_w2_exact cold+verify ms=566 P4A_VERIFY p4a_w2_exact ACCEPT contract=observation:full-closure-tv 
+serve p4a_w2_exact warm1 SAME_AS_COLD
+serve p4a_w2_exact warm2 SAME_AS_COLD
+default (P4A_W2 unset): chainer output SAME as the plain b100 output
+badcert forced: P4A_VERIFY s0_w2_wmtm REJECT contract=observation:full-closure-interval | P3A_EMIT ok answers=14 nodes=334 empty_roots=0 ms=43.6 metric=p4a-iv-1 FORCED_BADCERT q0_s_hi_minus_1ulp | P3A_REPLAY REJECT reason=IV_NOT_CONTAINED where=answer_q0/0 detail=certified_in
+oracle s0_w2_wmtm P4A_ORACLE_CHECK contained=14/14 metric=full-closure interval float64 outward-rounded p4a-iv-1
+oracle p4a_w2_exact P4A_ORACLE_CHECK contained=14/14 metric=bit-exact float64
+P4A_RATIO answers=14 intervals=6
+seeds P4A_SEEDS seeds=34 rejected_with_matching_reason=33 kinds=17 null_accept=2/2
+eps table rc=0
+timing rc=0 06:56:53
+timing w2 kb.dag N 852
+CHAIN_DONE

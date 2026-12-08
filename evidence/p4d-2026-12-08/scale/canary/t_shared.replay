@@ -1,0 +1,4 @@
+REJECT q0 root 1456 NOT_A_TREE node 484 reached twice
+ACCEPT q1 root 1624 k 16 np 161 mass 0.000997142 E_s 0.000997142 sw 9.58607e-07 cw 4.48486e-09 records 340
+ACCEPT q2 root 1632 k 16 np 167 mass 0.000990293 E_s 0.000990293 sw 6.00013e-07 cw 7.55523e-11 records 354
+SUMMARY ../../scratch/p4d/scale/canary/t.cert and=product gain=u2 eps_s=0.001 eps_c=0.001 answers=3 pruned_checked=3 accepted=2 rejected=1 exact_not_replayed=0
