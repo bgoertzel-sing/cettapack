@@ -4,8 +4,8 @@ p4d-td-1; docs/p4d-weak-family.md section 4). Standard library only. Truth-value
 interval arithmetic in exact rationals come from bench/sc1/cert/p3a_replay.py (the P3A/P4A replayer, written from
 tv_formulas.metta, sharing no code with the kernels), with one substitution named here: conf_from_var is enclosed
 monotonically ([f(n_lo), f(n_hi)] for f(n) = n/(n+800), increasing), as pln_td's td_cfv does, instead of P4A's
-decoupled [n_lo/(n_hi+800), n_hi/(n_lo+800)]. This module sets R.ivb_conf_from_var to that function; nothing else in
-p3a_replay changes.
+decoupled [n_lo/(n_hi+800), n_hi/(n_lo+800)]; f is evaluated in exact rationals and rounded once. This module sets
+R.ivb_conf_from_var to that function; nothing else in p3a_replay changes.
 
 The DAG is read once: a byte-offset index of every node line plus the domain guard (every node L, A or M, every L
 strength/confidence and M branch parameter in [0, 1]); nodes are parsed on demand, so a 10M-node family fits.
@@ -47,8 +47,10 @@ def cfv_mono(s, var):
     else:
         n0 = R.minus_lo(R.over_lo(mv[0], v[1]), 1.0)
         n1 = R.minus_hi(R.over_hi(mv[1], v[0]), 1.0)
-        out = [0.000001 if n0 <= 0.0 else max(0.000001, R.over_lo(n0, R.plus_hi(n0, 800.0))),
-               0.000001 if n1 <= 0.0 else max(0.000001, R.over_hi(n1, R.plus_lo(n1, 800.0)))]
+        # f(n) = n/(n+800) at the rounded n ends, in exact rationals, rounded outward once (at least as tight as the
+        # kernel's add_up/div_dn pair, and sound: n0 <= n <= n1 and f is increasing)
+        out = [0.000001 if n0 <= 0.0 else max(0.000001, R._lo(Fraction(n0) / (Fraction(n0) + 800))),
+               0.000001 if n1 <= 0.0 else max(0.000001, R._hi(Fraction(n1) / (Fraction(n1) + 800)))]
     if var[0] <= 0.0:
         out = [min(out[0], 0.9999), max(out[1], 0.9999)]
     return out[0], out[1]
@@ -131,8 +133,11 @@ class Replay:
             tiny = 5e-324
             V1 = R.ivb_var((a[0], a[1]), (max(a[2], tiny), a[3])); V2 = R.ivb_var((b[0], b[1]), (max(b[2], tiny), b[3]))
             s1q = (R.times_lo(a[0], a[0]), R.times_hi(a[1], a[1])); s2q = (R.times_lo(b[0], b[0]), R.times_hi(b[1], b[1]))
-            V = (R._lo(Fraction(R.times_lo(V1[0], V2[0])) + Fraction(R.times_lo(V1[0], s2q[0])) + Fraction(R.times_lo(s1q[0], V2[0]))),
-                 R._hi(Fraction(R.times_hi(V1[1], V2[1])) + Fraction(R.times_hi(V1[1], s2q[1])) + Fraction(R.times_hi(s1q[1], V2[1]))))
+            # the kernel's operation order (V1V2 + (V1 s2^2 + s1^2 V2), each step rounded outward), so V equals the
+            # kernel's bit for bit; one rounding of the whole sum (P4C's replay) is tighter in V but, through the
+            # outward-rounded n/(n+800), can end one ulp looser in the confidence bound (found by the pilot gate)
+            V = (R.plus_lo(R.times_lo(V1[0], V2[0]), R.plus_lo(R.times_lo(V1[0], s2q[0]), R.times_lo(s1q[0], V2[0]))),
+                 R.plus_hi(R.times_hi(V1[1], V2[1]), R.plus_hi(R.times_hi(V1[1], s2q[1]), R.times_hi(s1q[1], V2[1]))))
             C = cfv_mono(S, V)
             if a[2] <= 0.0 or b[2] <= 0.0: C = (0.0, C[1])
         return (S[0], S[1], max(C[0], 0.0), min(C[1], 1.0))
