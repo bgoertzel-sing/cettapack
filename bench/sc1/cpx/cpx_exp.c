@@ -19,7 +19,7 @@ static void *XC(size_t n){ void *p=XM(n?n:1); memset(p,0,n?n:1); return p; }
 static char *XS(const char *s){ size_t n=strlen(s)+1; char *p=XM(n); memcpy(p,s,n); return p; }
 #define GROW(a,n,cap) do{ if((n)>=(cap)){ (cap)=(cap)?(cap)*2:8; if((cap)<=(n)) (cap)=(n)+1; (a)=XR((a),(size_t)(cap)*sizeof(*(a))); } }while(0)
 /* ---- flags (export_kb3.py environment; defaults = the p2c default path) ---- */
-static int P5, P7_ON, P9, P2C, FOLD_STRAT, SHAPE_ALL, IV;
+static int P5, P7_ON, P9, P2C, FOLD_STRAT, SHAPE_ALL, IV, SNAPSH;
 static long P5_MAXC, P5_MAXM, P57_BMIN, P57_BPER, P9_MAX, P9_BMIN, P9_BPER, P9_DP;
 static int envb(const char *n){ const char *e=getenv(n); return e?!strcmp(e,"1"):1; }
 static long envi(const char *n, long d){ const char *e=getenv(n); return e?atol(e):d; }
@@ -55,6 +55,8 @@ typedef struct {
   int m_ok; IMap m_ix; IVec m_keys; IVec *m_val; int m_n, m_cap;
   int d_ok; IMap d_ix; IVec d_keys;
   char *kbref;
+  int alias1, lastsnap1;   /* p4c CPX_SNAP_SHARE: alias1 = 1 + the snapshot this one shares (facts, rules, grounding);
+                              lastsnap1 (on a source KB) = 1 + its latest snapshot */
 } KBs;
 static KBs *KB; static int nkb, ckb; static IMap kbix;
 static DerList *dm_get(DM *m, T a){ int i=imap_get(&m->ix,a,-1); return i<0?NULL:&m->dl[i]; }
@@ -175,11 +177,24 @@ static const char *kbstr(T t, Buf *b){ b->n=0; buf_put(b,"",0); py_str_term(b,t)
 /* p2a step 0: every query form sees the KB at its own position: "<kb>@q<i>" with a copy of facts, rules, base rates,
    prior confidence, stored computed base rates, generation (kb, gen) and drop count. mk=0 (collapse/test): an unknown
    KB stays unknown. Mirrors export_kb3.py snap(). */
+static int any_rule(KBs *k, int fold);
+static void *SPOOL_ts; static int SPOOL_n; static int *SPOOL_a;   /* p4c: the last sorted query pool */
 static int snap(T kbname, int mk, T *keyp){
   if(!mk && imap_get(&kbix,kbname,-1)<0){ *keyp=kbname; return -1; }
   int k0=kb_new(kbname); Buf kb_={0}; kbstr(kbname,&kb_); char t[32]; snprintf(t,sizeof t,"@q%d",ntests); buf_puts(&kb_,t);
   T key=SY(kb_.p); buf_free(&kb_);
   int ks=kb_new(key); KBs *d=&KB[ks], *s=&KB[k0];
+  /* p4c (CPX_SNAP_SHARE=1, opt-in): a snapshot taken when nothing changed since the source's previous snapshot (same
+     generation, prior confidence and drop count; every other mutation bumps gen) and with no Compute/FoldAll rule shares
+     the previous snapshot's facts, rules, base rates and, in the ground loop, its grounding. Neither is mutated after
+     creation, so the export is byte-identical; it removes the per-query copy + re-grounding (quadratic in a family
+     whose queries all follow the KB). */
+  if(SNAPSH && s->lastsnap1 && !any_rule(s,0)){ KBs *j=&KB[s->lastsnap1-1];
+    if(j->gen==s->gen && j->drop==s->drop && j->pc==(s->has_pc?s->pc:1e-06)){
+      d->f=j->f; d->nf=j->nf; d->cf=j->cf; d->fix=j->fix; d->r=j->r; d->nr=j->nr; d->cr=j->cr; d->br=j->br; d->nbr=j->nbr; d->cbr=j->cbr;
+      d->pc=j->pc; d->has_pc=1; d->scbr=j->scbr; d->genk=2; d->genkb=kbname; d->gen=s->gen; d->drop=s->drop;
+      d->alias1=s->lastsnap1; *keyp=key; return ks; } }
+  if(SNAPSH) s->lastsnap1=ks+1;
   kb_copy_facts(d,s); for(int i=0;i<s->nr;i++) rule_push(d,s->r[i]); for(int i=0;i<s->nbr;i++) br_push(d,s->br[i].pat,s->br[i].s,s->br[i].c);
   d->pc=s->has_pc?s->pc:1e-06; d->has_pc=1; for(int i=0;i<s->scbr.n;i++) ivec_push(&d->scbr,s->scbr.a[i]);
   d->genk=2; d->genkb=kbname; d->gen=s->gen; d->drop=s->drop; *keyp=key; return ks;
@@ -1309,8 +1324,14 @@ static void query(int qi){
     else { RJ=NULL; JSTOP=0; refuse_add(); QANS.n=0; }
   } else {
     IVec pool={0}; if(P5) p5_atoms(kb,&pool); else for(int i=0;i<KB[kb].at.n;i++) ivec_push(&pool,KB[kb].at.a[i]);
-    int n=pool.n; TS *ts=XM((n+1)*sizeof(TS)); for(int i=0;i<n;i++){ Buf s1={0}; buf_put(&s1,"",0); cpx_S(&s1,pool.a[i]); ts[i].t=pool.a[i]; ts[i].s=s1.p; }
-    if(n) qsort(ts,n,sizeof(TS),tscmp); int got=0;
+    int n=pool.n; TS *ts;
+    /* p4c (CPX_SNAP_SHARE=1): the S-sorted pool depends only on the pool, so queries over the same pool (the snapshots
+       sharing a grounding) reuse it instead of rebuilding n strings each (quadratic memory: they live to the end) */
+    if(SNAPSH && SPOOL_ts && SPOOL_n==n && (!n || !memcmp(SPOOL_a,pool.a,n*sizeof(int)))){ ts=(TS*)SPOOL_ts; XF(pool.a); pool.a=NULL; }
+    else { ts=XM((n+1)*sizeof(TS)); for(int i=0;i<n;i++){ Buf s1={0}; buf_put(&s1,"",0); cpx_S(&s1,pool.a[i]); ts[i].t=pool.a[i]; ts[i].s=s1.p; }
+      if(n) qsort(ts,n,sizeof(TS),tscmp);
+      if(SNAPSH){ SPOOL_ts=ts; SPOOL_n=n; SPOOL_a=pool.a; pool.a=NULL; } }
+    int got=0;
     for(int i=0;i<n;i++) if(match0(pat,ts[i].t)){ got=1; int x=node(kb,ts[i].t); if(x>=0) ivec_push(&QANS,x); }
     if(!got&&!cpx_hasv(pat)){ int x=node(kb,pat); if(x>=0) ivec_push(&QANS,x); }
   }
@@ -1345,7 +1366,7 @@ static void state_zero(void){
   Z(foldg); fgv=NULL; nfgv=cfgv=0; Z(FOLDW);
   Z(OUT); nout=cnode=0; EV=NULL; mpl=NULL; LOFF=NULL; TVCv=NULL; TVCok=N57v=NULL; U57v=NULL; JS_S=NULL; JS_j=JS_leaf=NULL;
   Z(IDS); Z(BUSY); Z(SRCS); srcv=NULL; nsrcv=csrcv=0; Z(MEMO); Z(MLAST); me=NULL; nme=cme=0; dep=NULL; ndep=cdep=0; uofe=uofq=NULL; nuof=0; Z(bstk); USED57=0; curq=0; BUD=NULL; CPUF=NULL; ncpuf=ccpuf=0; Z(FCACHE);
-  gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB);
+  gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB); SNAPSH=0; SPOOL_ts=NULL; SPOOL_n=0; SPOOL_a=NULL;
 }
 static int uscmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(char*const*)y); }
 /* memory budget (C only; export_kb3.py has none): an export whose state exceeds CPX_MAX_MB (default 4096, 0 = none)
@@ -1355,7 +1376,7 @@ static void xoom(void){ mb0(); mbs("CPX_MEMORY_LIMIT"); crashed=2; longjmp(CRASH
 /* ---- entry: program text -> dag, map, err (stderr lines). Caller's Bufs are plain malloc. ---- */
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   int otrack=cpx_track; cpx_track=1; state_zero(); cpx_term_reset(); int ret=0;
-  P5=envb("K3_P5"); P7_ON=envb("K3_P7"); P9=envb("K3_P9"); P2C=envb("K3_P2C"); FOLD_STRAT=envb("K3_FOLD_STRAT"); SHAPE_ALL=envb("K3_SHAPE_ALL");
+  { const char *e=getenv("CPX_SNAP_SHARE"); SNAPSH=e&&!strcmp(e,"1"); } P5=envb("K3_P5"); P7_ON=envb("K3_P7"); P9=envb("K3_P9"); P2C=envb("K3_P2C"); FOLD_STRAT=envb("K3_FOLD_STRAT"); SHAPE_ALL=envb("K3_SHAPE_ALL");
   P5_MAXC=envi("K3_P5_MAXC",4096); P5_MAXM=envi("K3_P5_MAXM",7); P57_BMIN=envi("K3_P57_BMIN",6); P57_BPER=envi("K3_P57_BPER",2);
   P9_MAX=envi("K3_P9_MAX",64); P9_BMIN=envi("K3_P9_BMIN",100); P9_BPER=envi("K3_P9_BPER",4); P9_DP=envi("K3_P9_DP",200000);
   Buf qs={0}, qm={0}; char t[64];
@@ -1369,7 +1390,7 @@ int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   }
   syms(); T *top; int ntop=cpx_parse(text,&top); load_program(top,ntop); free(top);
   BUD=XM((ntests+1)*sizeof(T)); for(int i=0;i<ntests;i++) BUD[i]=tests[i].bud;
-  for(int i=0,n=nkb;i<n;i++) ground(i,NULL);
+  for(int i=0,n=nkb;i<n;i++){ if(KB[i].alias1){ KBs *j=&KB[KB[i].alias1-1]; KB[i].der=j->der; KB[i].at=j->at; continue; } ground(i,NULL); }
   for(int qi=0;qi<ntests;qi++){
     pmap_clear(&IDS); nref=0; ref0=NULL; curq=qi; pmap_clear(&SRCS); nsrcv=0; USED57=0; ncpuf=0;
     memo_reset(); dep_reset();
