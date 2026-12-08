@@ -146,6 +146,8 @@ def check_answer(rp, hdr, ans, rec):
     certN = rec['N']
     if set(certN) != live: raise Reject('PRUNE_RULE live set differs (%d certified, %d recomputed)' % (len(certN), len(live)))
     if {v for v, x in certN.items() if x[1] == 'P'} != pr: raise Reject('PRUNE_RULE pruned set differs')
+    if hdr['force'] == 0 and ans['k'] > 0 and not pr: raise Reject('PRUNE_RULE k > 0 but nothing pruned (the ladder gives k = 0)')
+    if ans['np'] != len(pr): raise Reject('PRUNE_RULE np')
     memo = {}; box = {}; mass = Fraction(0); comp = Fraction(0)
     for v in order:
         if v not in live: continue
