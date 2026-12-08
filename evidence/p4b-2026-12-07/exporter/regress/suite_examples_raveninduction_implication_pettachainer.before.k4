@@ -1,0 +1,16 @@
+LOAD 1
+Q 0 2 ravenInductionImplicationKb@q0
+R 0 0 5 0 0x1.bc30c17d3d51p-2 0x1.0c05bf6b79a46p-1
+R 0 1 11 0 0x1.83fba669588p-3 0x1.abd2a1afbd7fcp-2
+W 0 L 0 0x1p+0 0x1p+0
+W 1 W 0 0x1.ccccccccccccdp-1 0x1.1e244c5bba783p-3
+W 2 C 0 0x1.740da740da742p-1 0x1.8d811604b52a4p-2
+W 3 W 0 0x1.ccccccccccccdp-1 0x1.1e244c5bba783p-3
+W 4 C 0 0x1.111111111111p-5 0x1.4493e4c9c8122p-2
+W 5 R 0 0x1.bc30c17d3d51p-2 0x1.0c05bf6b79a46p-1
+W 6 L 0 0x0p+0 0x1p+0
+W 7 W 0 0x1.111111111111p-5 0x1.e8e639e01af48p-1
+W 8 C 0 0x1.7530eca8641fcp-4 0x1.2aee5d34f6904p-2
+W 9 W 0 0x1.111111111111p-5 0x1.e8e639e01af48p-1
+W 10 C 0 0x1.49f49f49f49f4p-2 0x1.df0c751b259b4p-3
+W 11 R 0 0x1.83fba669588p-3 0x1.abd2a1afbd7fcp-2

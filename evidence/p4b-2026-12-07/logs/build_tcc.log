@@ -1,0 +1,226 @@
+cpx_cache.c: In function ‘sha_hex’:
+cpx_cache.c:31:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   31 |   for(int i=0;i<8;i++) sprintf(out+8*i,"%08x",s->h[i]); out[64]=0;
+      |   ^~~
+cpx_cache.c:31:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   31 |   for(int i=0;i<8;i++) sprintf(out+8*i,"%08x",s->h[i]); out[64]=0;
+      |                                                         ^~~
+cpx_cache.c: In function ‘is_query’:
+cpx_cache.c:46:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   46 |   if(!cpx_len(f)) return 0; T f0=cpx_at(f,0);
+      |   ^~
+cpx_cache.c:46:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   46 |   if(!cpx_len(f)) return 0; T f0=cpx_at(f,0);
+      |                             ^
+cpx_cache.c: In function ‘dir_hash’:
+cpx_cache.c:94:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   94 |     if(i) sha_up(&s,"\n",1); sha_up(&s,l.v[i],strlen(l.v[i])); sha_up(&s," ",1); sha_up(&s,h,64); free(l.v[i]); }
+      |     ^~
+cpx_cache.c:94:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   94 |     if(i) sha_up(&s,"\n",1); sha_up(&s,l.v[i],strlen(l.v[i])); sha_up(&s," ",1); sha_up(&s,h,64); free(l.v[i]); }
+      |                              ^~~~~~
+cpx_cache.c: In function ‘cpx_signature’:
+cpx_cache.c:118:7: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  118 |       if(ns) sha_up(&st,"\n",1); sha_up(&st,b.p,b.n); ns++;
+      |       ^~
+cpx_cache.c:118:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  118 |       if(ns) sha_up(&st,"\n",1); sha_up(&st,b.p,b.n); ns++;
+      |                                  ^~~~~~
+cpx_cache.c: In function ‘cpx_compile’:
+cpx_cache.c:151:106: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 8 [-Wformat-truncation=]
+  151 |     else if(!strcmp(a[0],"rule")&&k>=5&&R->nr<160){ RRow *r=&R->r[R->nr++]; snprintf(r->op,sizeof r->op,"%s",a[1]); snprintf(r->cls,sizeof r->cls,"%s",a[2]); snprintf(r->kind,sizeof r->kind,"%s",a[3]); snprintf(r->scope,sizeof r->scope,"%s",a[4]); }
+      |                                                                                                          ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 8
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:151:148: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 96 [-Wformat-truncation=]
+  151 |     else if(!strcmp(a[0],"rule")&&k>=5&&R->nr<160){ RRow *r=&R->r[R->nr++]; snprintf(r->op,sizeof r->op,"%s",a[1]); snprintf(r->cls,sizeof r->cls,"%s",a[2]); snprintf(r->kind,sizeof r->kind,"%s",a[3]); snprintf(r->scope,sizeof r->scope,"%s",a[4]); }
+      |                                                                                                                                                    ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 96
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:151:192: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 64 [-Wformat-truncation=]
+  151 |     else if(!strcmp(a[0],"rule")&&k>=5&&R->nr<160){ RRow *r=&R->r[R->nr++]; snprintf(r->op,sizeof r->op,"%s",a[1]); snprintf(r->cls,sizeof r->cls,"%s",a[2]); snprintf(r->kind,sizeof r->kind,"%s",a[3]); snprintf(r->scope,sizeof r->scope,"%s",a[4]); }
+      |                                                                                                                                                                                                ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:151:238: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 96 [-Wformat-truncation=]
+  151 |     else if(!strcmp(a[0],"rule")&&k>=5&&R->nr<160){ RRow *r=&R->r[R->nr++]; snprintf(r->op,sizeof r->op,"%s",a[1]); snprintf(r->cls,sizeof r->cls,"%s",a[2]); snprintf(r->kind,sizeof r->kind,"%s",a[3]); snprintf(r->scope,sizeof r->scope,"%s",a[4]); }
+      |                                                                                                                                                                                                                                              ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 96
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:152:107: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 96 [-Wformat-truncation=]
+  152 |     else if(!strcmp(a[0],"fold")&&k>=5&&R->nf<16){ FRow *f=&R->f[R->nf++]; snprintf(f->sel,sizeof f->sel,"%s",a[1]); snprintf(f->kind,sizeof f->kind,"%s",a[2]); snprintf(f->order,sizeof f->order,"%s",a[3]); snprintf(f->src,sizeof f->src,"%s",a[4]); }
+      |                                                                                                           ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 96
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:152:151: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 64 [-Wformat-truncation=]
+  152 |     else if(!strcmp(a[0],"fold")&&k>=5&&R->nf<16){ FRow *f=&R->f[R->nf++]; snprintf(f->sel,sizeof f->sel,"%s",a[1]); snprintf(f->kind,sizeof f->kind,"%s",a[2]); snprintf(f->order,sizeof f->order,"%s",a[3]); snprintf(f->src,sizeof f->src,"%s",a[4]); }
+      |                                                                                                                                                       ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:152:197: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 64 [-Wformat-truncation=]
+  152 |     else if(!strcmp(a[0],"fold")&&k>=5&&R->nf<16){ FRow *f=&R->f[R->nf++]; snprintf(f->sel,sizeof f->sel,"%s",a[1]); snprintf(f->kind,sizeof f->kind,"%s",a[2]); snprintf(f->order,sizeof f->order,"%s",a[3]); snprintf(f->src,sizeof f->src,"%s",a[4]); }
+      |                                                                                                                                                                                                     ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:152:239: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 64 [-Wformat-truncation=]
+  152 |     else if(!strcmp(a[0],"fold")&&k>=5&&R->nf<16){ FRow *f=&R->f[R->nf++]; snprintf(f->sel,sizeof f->sel,"%s",a[1]); snprintf(f->kind,sizeof f->kind,"%s",a[2]); snprintf(f->order,sizeof f->order,"%s",a[3]); snprintf(f->src,sizeof f->src,"%s",a[4]); }
+      |                                                                                                                                                                                                                                               ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:150:195: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 48 [-Wformat-truncation=]
+  150 |     else if(!strcmp(a[0],"default")&&k>=3){ if(!strcmp(a[1],"contract")) snprintf(R->contract,sizeof R->contract,"%s",a[2]); else if(!strcmp(a[1],"weight")) snprintf(R->weight,sizeof R->weight,"%s",a[2]); }
+      |                                                                                                                                                                                                   ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 48
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:150:115: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 160 [-Wformat-truncation=]
+  150 |     else if(!strcmp(a[0],"default")&&k>=3){ if(!strcmp(a[1],"contract")) snprintf(R->contract,sizeof R->contract,"%s",a[2]); else if(!strcmp(a[1],"weight")) snprintf(R->weight,sizeof R->weight,"%s",a[2]); }
+      |                                                                                                                   ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 160
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:149:78: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 96 [-Wformat-truncation=]
+  149 |     if(!strcmp(a[0],"version")&&k>=2) snprintf(R->version,sizeof R->version,"%s",a[1]);
+      |                                                                              ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 96
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:167:119: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 48 [-Wformat-truncation=]
+  167 |     if(!strcmp(a[0],"contract")) snprintf(contract,nc,"%s",a[1]); else if(!strcmp(a[0],"weight")) snprintf(weight,nw,"%s",a[1]);
+      |                                                                                                                       ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 48
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:167:56: warning: ‘%s’ directive output may be truncated writing up to 199 bytes into a region of size 160 [-Wformat-truncation=]
+  167 |     if(!strcmp(a[0],"contract")) snprintf(contract,nc,"%s",a[1]); else if(!strcmp(a[0],"weight")) snprintf(weight,nw,"%s",a[1]);
+      |                                                        ^~  ~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin_snprintf’ output between 1 and 200 bytes into a destination of size 160
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cpx_cache.c:230:170: warning: ‘__builtin___snprintf_chk’ output may be truncated before the last format character [-Wformat-truncation=]
+  230 |     else { char sc[112]; size_t m=0; for(const char *p=cls;*p&&m<100;p++) sc[m++]=tokchar_ok((unsigned char)*p)?*p:'_'; sc[m]=0; snprintf(key.match,sizeof key.match,"?%s",sc); strcpy(key.kind,"unregistered"); strcpy(key.scope,"unknown"); }
+      |                                                                                                                                                                          ^
+In file included from /usr/include/stdio.h:894,
+                 from cpx_cache.c:4:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin___snprintf_chk’ output between 2 and 113 bytes into a destination of size 112
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘rfold’,
+    inlined from ‘rf_cb’ at cpx_exp.c:1146:125:
+cpx_exp.c:1137:43: warning: ‘tmp’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1137 | static TV rfold(const TV *tvs, int n){ TV r=tvs[0]; for(int i=1;i<n;i++){ TV b=tvs[i]; r=r.c>=b.c?t_merge(r,b):t_merge(b,r); } return r; }
+      |                                           ^
+cpx_exp.c: In function ‘rf_cb’:
+cpx_exp.c:1146:68: note: ‘tmp’ declared here
+ 1146 | static int rf_cb(const int *ord, int n, void *vc){ RfCtx *c=vc; TV tmp[8]; for(int i=0;i<n;i++) tmp[i]=c->tvs[ord[i]]; TV r=rfold(tmp,n);
+      |                                                                    ^~~
+In function ‘rfold’,
+    inlined from ‘rf_cb’ at cpx_exp.c:1146:125:
+cpx_exp.c:1137:43: warning: ‘tmp[0].c’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1137 | static TV rfold(const TV *tvs, int n){ TV r=tvs[0]; for(int i=1;i<n;i++){ TV b=tvs[i]; r=r.c>=b.c?t_merge(r,b):t_merge(b,r); } return r; }
+      |                                           ^
+cpx_exp.c: In function ‘rf_cb’:
+cpx_exp.c:1146:68: note: ‘tmp’ declared here
+ 1146 | static int rf_cb(const int *ord, int n, void *vc){ RfCtx *c=vc; TV tmp[8]; for(int i=0;i<n;i++) tmp[i]=c->tvs[ord[i]]; TV r=rfold(tmp,n);
+      |                                                                    ^~~
+cpx_exp.c: In function ‘cb_fold’:
+cpx_exp.c:549:3: warning: ‘tmp’ may be used uninitialized [-Wmaybe-uninitialized]
+  549 |   ivec_push(&c->sols,cpx_tup(inst,c->nconj)); if(inst!=tmp) XF(inst);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from cpx_exp.c:7:
+cpx_term.h:8:3: note: by argument 1 of type ‘const T *’ {aka ‘const int *’} to ‘cpx_tup’ declared here
+    8 | T cpx_tup(const T *xs, int n);                /* intern tuple */
+      |   ^~~~~~~
+cpx_exp.c:542:36: note: ‘tmp’ declared here
+  542 |   FCtx *c=vc; KBs *k=&KB[c->kb]; T tmp[64]; T *inst=c->nconj<=64?tmp:XM(c->nconj*sizeof(T));
+      |                                    ^~~

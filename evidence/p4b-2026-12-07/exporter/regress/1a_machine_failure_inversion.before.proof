@@ -1,0 +1,4 @@
+Q 0 (Or (Defective press) (UpstreamFailure press)) (conjunction pressDefect (by propagateUpstreamFailure (conjunction feederFeedsPress feederDefect)))
+Q 1 (NoOutput press) (by failureStopsOutput (conjunction pressDefect (by propagateUpstreamFailure (conjunction feederFeedsPress feederDefect))))
+Q 2 (Or (Defective press) (UpstreamFailure press)) ((inverted failureStopsOutput with cpu cpu) observedPressStopped)
+Q 3 (Defective press) ((proj 0 ((inverted failureStopsOutput with cpu cpu) observedPressStopped)) (by propagateUpstreamFailure (conjunction feederFeedsPress feederDefect)))

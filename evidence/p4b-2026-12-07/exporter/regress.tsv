@@ -1,0 +1,13 @@
+program	nodes_main	nodes_p4b	k3_values	k4_values	proof_text
+1a_deductionrevision	18	20	same	same	same
+1a_flyingraven	22	24	same	same	same
+1a_machine_failure_inversion	26	30	same	same	same
+1a_raveninduction	6	7	same	same	same
+1a_raveninduction_implication_pettachainer	12	14	same	same	same
+1a_s0_w2_wmtm	474	2035	DIFF	DIFF	same
+suite_examples_deductionrevision	18	20	same	same	same
+suite_examples_flyingraven	22	24	same	same	same
+suite_examples_machine_failure_inversion	26	30	same	same	same
+suite_examples_raveninduction	6	7	same	same	same
+suite_examples_raveninduction_implication_pettachainer	12	14	same	same	same
+suite_tests_test_forward_backward_compose	49	50	same	same	same

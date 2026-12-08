@@ -98,7 +98,26 @@ the acceptance runs (section 4).
 
 ## 4. Acceptance (suite and 1a, RUNS=3)
 
-(filled from the chain; see section 8)
+P4A's chain with this task's paths (evidence scripts/chain.sh). Code frozen at 4ced458. The only commit after it
+before the chain finished is 533a49e, the evidence-only matcher, which is on no served path ("dirty=1" in chain.log).
+t_cc sha d5049c56, main's t_cc for flags off edc5ad85 (a reproducible build of 572cf8d, same as P4A's).
+
+| check | result | P4A (for reference) |
+|---|---|---|
+| pilot (sanity gate) | direct ACCEPT, forced bad certificate rejected (TV_MISMATCH) | same |
+| suite RUNS=3 | gates 120/120 PASS, VIOLATION 0, floor 1.05x (explicit_exists), served 57/91 kernel-exact, served outside kernel-exact 0, routed 31 files 2.45x, all 40 2.00x, P2H_VERIFY 39/39, gen_lazy_inc identity 40/40, P3A certificates 39/39 ACCEPT (via=checkd 78, via=process 0, CKD_TIMEOUT 0) | run 2: 120/120, floor 1.00x, 55/91, 2.55x |
+| 1a RUNS=3 | gates 39/39 PASS, VIOLATION 0, floor 1.00x, sum of medians 3.26x, FB gate 11/11, TV-EQ 14/14, proof check 19 match / 0 miss, P2H_VERIFY 13/13, gen_lazy_inc identity 12/12, P3A 13/13 ACCEPT (via=checkd) | 39/39, 1.00x, 3.01x |
+| flags off vs 572cf8d, MODE=maint (main's t_cc and scripts against this tree's) | 5/5 SAME | 5/5 |
+| flags off, MODE=same (this tree's t_cc on both sides) | 5/5 SAME except one log line on machine_failure_inversion: EXPORTCMP c_vs_py=DIFF_DAG DIFF_MAP on main's side, EQ on the tree's. accept.sh compares the C export with its own tree's Python exporter, and main's Python exporter is the unfixed one. This is the intended export change | 5/5 |
+| fixtures | P2H fixtures rc 0, quantum 13/13 PASS, partial-stream rc 0 | same |
+| joint tests | kernel/joint and kernel/joint_bounds rc 0 | same |
+
+The served ids that differ from P4A's runs (explicit_exists #4 and #14, negated_evidence_merge #9,
+py_acceptance_s10_t2 #85) are cost-gate routing decisions on programs whose export did not change. The changed
+programs' served kernel-exact ids (machine_failure_inversion 4, raveninduction 1, raveninduction_implication 1) are
+re-gated against the chainer: replay_vs_plain PASS in 3/3 rounds in the suite and in 1a, and 1a's proof check matches
+all of their proofs (4, 1, 1). deductionrevision, flyingraven and test_forward_backward_compose serve nothing natively;
+their gates pass 3/3. No note-derived content: the diff is code, scripts, a design doc and logs.
 
 ## 5. w2: the fixed closure against the chainer
 
@@ -185,4 +204,29 @@ left unchanged. Per-query values: evidence p4a_checks/w2_answers.tsv.
 
 ## 7. The slowest step
 
-(filled below)
+P4A's timing harness (p4a_timing.sh, RUNS=3, interleaved, under the bench lock; 9/9 outputs checked):
+
+| arm | median | vs chainer b100 (19.3 s) | P4A |
+|---|---|---|---|
+| native, full-closure-interval, warm | 21 ms | 921x | 12 ms, 1,626x |
+| native, full-closure-tv, warm | 14 ms | 1,382x | 9 ms, 2,167x |
+
+Cold ledger: export (Cs) 503 / 469 ms; oracle + emit + replay (Vs) 41 + 76 + **1045** ms (interval) and 41 + 86 + 96 ms
+(exact); lookup 2 ms; kernel 12 / 2 ms. Warm steps: t_cc lookup 3 ms, pln_kernel4 --serve-iv 12 ms, of which the eps
+ladder search and printing take about 13 of the 17 ms cumulative (parse 1.9, exact evaluation 2.0).
+
+**Slowest step: the replay of the interval certificate, 1.05 s, about two thirds of the cold path. P4A measured 307 ms.**
+It scales with the certified nodes: 452 now, 202 before. The warm path's slowest step is the same per-node work in the
+kernel's ladder search (12 ms, was 4).
+
+**Proposed replacement: hash-cons the DAG at export.** The p4b memo rebuilds a key's node once per cut context, and
+most rebuilds are structurally identical. Merging nodes with the same op, constants, label and children
+(bench/sc1/p4b/p4b_hashcons.py, a post-hoc prototype) takes w2 from 2035 to 793 nodes. That is the same count as for
+the literal exact-context DAG, as it should be. pln_kernel4 --exact values are bit-identical, and --serve-iv drops
+from 17 to 13 ms. Replay, emit and the ladder all cost per node, so the cold verification should shrink roughly in
+proportion. Not measured: the certificate binds the DAG bytes, so it needs a re-emitted certificate. Done inside both
+exporters (a table from (op, constants, label, child ids) to node id, consulted in new()), it changes every export's
+bytes, which makes it its own task with its own Py/C identity and flags-off run. Sharing also changes the influence
+mass of shared nodes, so some certified intervals change: at 2^-13/2^-7, q10 becomes exact. The certificates remain
+valid but are not byte-equal. P4A's cheaper step still applies on top: store each answer's accepted ladder index at
+verification, so a warm request evaluates once instead of searching.
