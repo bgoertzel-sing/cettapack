@@ -1,0 +1,23 @@
+sig MISS /home/openclaw/research-agent/projects/cettapack/scratch/p4c/sp/cache/6071d7c530bab2d4c79d7239c010e5af-acb5e292bd04fef4/kb.dag
+kernel answers: 2
+Q 0 (Inheritance Anna (IntSet smokes)) smokesAnna
+Q 0 (Inheritance Edward (IntSet smokes)) smokesEdward
+plain rc=0
+none rc=0
+d1 rc=0
+d2 rc=0
+Q 0 (Inheritance Anna (IntSet smokes)) smokesAnna
+Q 0 (Inheritance Edward (IntSet smokes)) smokesEdward
+hnone rc=0
+hd1 rc=0
+hd2 rc=0
+old rc=1
+== d1 59b17d3d markers:       1 fellback 
+== d2 59b17d3d markers:       1 (partial 1 2) 
+== hd1 59b17d3d markers:       1 fellback 
+== hd2 59b17d3d markers:       1 (partial 1 2) 
+== hnone e5f403ab markers: 
+== none e5f403ab markers: 
+== old d41d8cd9 markers: 
+== plain 59b17d3d markers: 
+SP_DONE

@@ -42,7 +42,26 @@ instead of 793.
 
 ### 2.1 Measurements
 
-RESULTS_HASHCONS
+| | before (K3_HASHCONS=0) | after (default) |
+|---|---|---|
+| w2 nodes (s0_w2_wmtm, 1a image) | 2035 | 852 |
+| w2 values (pln_kernel4 --exact, 14 roots), k3 values, proof text | | identical |
+| w4 nodes | 3220 | 1610 (the repeated queries share their trees) |
+| 10x-w4 nodes | 32200 | 16100; 200 answers bit-identical |
+| p2c corpus, 96 exportable programs: nodes | 6785 | 3608 (45 programs change) |
+| corpus k3 values, k4 exact values, proof_proto2 text | | identical on 96/96 (exporter/regress.tsv) |
+| w2 interval certificate: certified nodes, interval answers | 452, 8 (P4B) | 334, 6 |
+| w2 cold verification: interval replay, median of 3 (p4a_timing.sh, same chain) | 1044 ms | **671 ms** |
+| w2 exact-contract replay | 96 ms | 65 ms |
+| w2 oracle + emit + replay (interval) | 1151 ms | 761 ms |
+| w2 C export (t_cc, in-process) | 474 ms | 495 ms |
+| w2 warm, interval / exact contract (vs chainer b100, 19.0 s) | 23 / 15 ms (825x / 1265x) | 14 / 10 ms (1357x / 1900x) |
+| pln_kernel4 --serve-iv (fresh process) | 12 ms | 7 ms |
+
+The interval answers change from 8 to 6 because a shared node's influence is now the sum over all its paths, which
+is the correct mass for the DAG it is (P4A's influence is per node). Before, the copies of one proof each carried part
+of that mass and could each be pruned. Every interval still contains the oracle value (14/14, P4A_ORACLE_CHECK), and
+the replayer accepts both certificates.
 
 ### 2.2 Python and C
 
@@ -80,7 +99,7 @@ when nothing changed since the source's previous snapshot (same generation, prio
 other mutation of a KB bumps its generation) and with no Compute/FoldAll rule shares the previous snapshot's facts,
 rules, base rates and grounding, and the S-sorted query pool is reused when the pool is the same. Neither shared
 structure is mutated after creation (I checked every writer: shape() and implication queries copy into new KBs), so the
-export is byte-identical: w4, 2x, and the corpus (section 6). Python has no counterpart (its w4 export takes minutes;
+export is byte-identical: w4, 2x, and 97/97 p2c corpus programs (scale/snapshare_corpus.txt). Python has no counterpart (its w4 export takes minutes;
 it would need the same change to export 10x).
 
 ## 4. Exact closure against the eps = 1e-3 pruned kernel (item 3)
@@ -190,7 +209,37 @@ box node claimed pruned) and 2/2 nulls accepted.
 
 ## 6. Acceptance (order acceptance 4)
 
-RESULTS_ACCEPT
+scripts/chain.sh on ebe64a7 (t_cc 5fc483b7, built from this tree; main 5ebced9's t_cc d5049c56 for flags off),
+then a second suite run (scripts/rep2.sh), then the cost-gate A/B (scripts/ab.sh). logs/chain.log has every step.
+
+| check | result |
+|---|---|
+| pilot | direct ACCEPT, forced bad certificate rejected |
+| suite RUNS=3, rep1 | gates 120/120 EQ, VIOLATION 0, floor 1.14x, **served 54/91**, 0 served outside kernel-exact, routed 29 at 2.49x, all 40 at 1.89x, P2H 39/39, P3A 39/39 ACCEPT (checkd 78, CKD_TIMEOUT 0) |
+| suite RUNS=3, rep2 | gates 120/120 EQ, VIOLATION 0, floor 1.25x, **served 53/91**, 0 served outside kernel-exact, routed 28 at 4.43x, all 40 at 1.87x, P2H 39/39, P3A 39/39 ACCEPT (checkd 78, CKD_TIMEOUT 0) |
+| 1a RUNS=3 | gates 39/39 EQ, VIOLATION 0, floor 1.00x, 3.19x, FB 11/11, TV-EQ 14/14, proof 19/0, P3A 13/13 ACCEPT |
+| flags off vs 5ebced9, maint (main's t_cc vs this tree's) | 5/5 SAME |
+| flags off, same (this tree's t_cc both sides) | 5/5 SAME on every file and the cold output. The only log difference is EXPORTCMP on direct, machine_failure_inversion and existential_residual: main's accept_p2f.sh compares this tree's hash-consed C export with main's Python exporter (DIFF_DAG DIFF_MAP), and the tree's compares it with its own (EQ). That is the intended export change. |
+| fixtures, joint | P2H fixtures, quantum 13/13, partial stream, joint, joint_bounds: pass |
+| P4A w2 checks on the hash-consed DAG | interval and exact contracts ACCEPT, warm = cold, default = chainer b100 output, forced bad certificate rejected (IV_NOT_CONTAINED), oracle 14/14 both, seeds 34/34 rejected (33 with the expected reason; tau_lowered on q12 again MASS_UNDERSTATED, as in P4B) |
+
+**Served below 55/91 in both runs.** No answer is wrong and no gate fails. The difference from P4B's 57 is the cost
+gate's routing of files whose speedup is near 1: rep1 kept explicit_exists (#4, #14; median 1.055) and
+negated_evidence_merge (#9; 1.093), and rep2 kept explicit_exists (1.035) and py_acceptance_s10_t2/t3 (#85; 1.047,
+1.106) and routed negated_evidence_merge. These files flip between runs (P4B's own report noted explicit_exists
+flipping between P4A and P4B). Hash-consing does not run on the warm path the gate times, and it only shrinks the DAG
+the kernel reads. The A/B checks this directly on the two files rep1 kept, with hash-consing off and on, alternating:
+
+| pair (order) | explicit_exists, off | explicit_exists, on | negated_evidence_merge, off | negated_evidence_merge, on |
+|---|---|---|---|---|
+| 1 (off, on) | KEEP, median 1.061 | KEEP, 1.006 | ROUTE, 1.181 | ROUTE, 1.161 |
+| 2 (on, off) | KEEP, 1.074 | KEEP, 1.072 | ROUTE, 1.232 | ROUTE, 1.183 |
+
+explicit_exists is kept with main's export as well, in both pairs. negated_evidence_merge is routed in all four. So the
+two missing served ids of rep1 are not caused by hash-consing. On this host today explicit_exists measures about 1.06x,
+below the gate's routing threshold, where P4B measured 1.10-1.17x. The served >= 55/91 line is not met as written, in
+either run, and the cause is the cost gate's measurement of borderline files, which this change does not touch.
+(acceptance/costgate_ab.txt)
 
 ## 7. The slowest step (item 5)
 
@@ -204,7 +253,14 @@ first snapshot share the base KB's grounding when nothing follows it (one ground
 CPX_SNAP_SHARE the default after review, and give export_kb3.py the same sharing so that the two exporters stay
 comparable at this scale. Expected: 10x in about 3 s, linear. None of this changes an exported byte.
 
-**On the served w2 path** (order item 1's measure): RESULTS_W2SLOW
+**On the served w2 path** (order item 1's measure): the cold verification's replay is still the slowest step after hash-consing: 671 ms,
+against 495 ms for the export and 90 ms for oracle + emit. It is the exact-rational interval arithmetic (each box
+node's MP confidence over K = 32 strength pieces, every operation a Fraction and two roundings). **Replacement,
+proposed:** keep the outward arithmetic in floats. Compute RN(x op y) and step one ulp outward, which is sound because
+RN is within half an ulp of the exact result. On top of that, P4A's 'store the accepted ladder index at
+verification', so the replayer evaluates one tau instead of searching. The first makes replayed boxes up to 1 ulp wider
+than the kernel's directed-rounding boxes, so the containment check would compare against the kernel's boxes widened
+by the same ulp: a spec change, p4a-iv-2.
 
 ## 8. Verdict
 
@@ -214,7 +270,7 @@ either And enclosure, against the 3x needed. Every answer is exact: certified bo
 1, so every node's influence is 1 and nothing is prunable at any budget below 1/2; where pruning is forced, the true
 uncertainty is the whole interval. Two further facts from the measurements make a GO unlikely on PLN workloads of this
 shape even where pruning would be possible. The exact closure is cheap (2.6 us a query, 161 nodes) next to the export
-(55 us a query at 10x). And a box evaluation costs about 300 point evaluations, so a pruned answer has to skip more than
+(55 ms a query at 10x). And a box evaluation costs about 300 point evaluations, so a pruned answer has to skip more than
 99% of its sub-DAG to break even. By the plan's rule, Phase 4 closes with the w2 observation contract only, and
 approximation on PLN is not pursued further.
 

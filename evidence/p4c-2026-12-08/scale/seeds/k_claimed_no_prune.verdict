@@ -1,0 +1,1 @@
+REJECT q0 root 160 PRUNE_RULE k > 0 but nothing pruned (the ladder gives k = 0)

@@ -1,0 +1,48 @@
+# served_run 2026-12-08T03:14:04Z head=ebe64a7 dirty=0 IMG=/home/openclaw/research-agent/projects/cettapack/scratch/p4c/img_s TCC=/home/openclaw/research-agent/projects/cettapack/scratch/p4c/bin/t_cc cetta=40a16c29db2c14b5 tcc=5fc483b7cef05620 tcert=1dd658e3291757eb verify=bg p2f=1 p2h=1 p3a=1 p3b_checkd=1 load=3.17 3.68 3.23
+accept base_rate_cache rc=0
+accept best_first_runtime rc=0
+accept deductionrevision rc=0
+accept direct rc=0
+accept direct_compound_fact rc=0
+accept evidence_semantics rc=0
+accept existential_residual rc=0
+accept experimental_toothbrush_member rc=0
+accept explicit_exists rc=0
+accept foldall_merged_outputs rc=0
+accept forward_backward_compose rc=0
+accept forward_incremental_base_rates rc=0
+accept frontier_pooling rc=0
+accept idealized_confidence rc=0
+accept implication_inversion rc=0
+accept implication_premise rc=0
+accept inheritance_aggregate_cycle rc=0
+accept lifting_merge rc=0
+accept logic_config rc=0
+accept machine_failure_inversion rc=0
+accept math rc=0
+accept member_compat rc=0
+accept merged_subgoal_rule_application rc=0
+accept module_boundaries rc=0
+accept nary_conjuction rc=0
+accept negated_evidence_merge rc=0
+accept negated_facts rc=0
+accept numeric_pattern_dist rc=0
+accept or_inversion_conditioned_merge rc=0
+accept py_acceptance_s10_t2 rc=0
+accept py_acceptance_s10_t3 rc=0
+accept query_adds rc=0
+accept query_compute_in_compound rc=0
+accept query_materialize rc=0
+accept raveninduction rc=0
+accept raveninduction_implication_pettachainer rc=0
+accept smokes rc=0
+accept test rc=0
+accept toothbrush rc=0
+accept var_head rc=0
+E2E_DONE
+summ rc=0
+served rc=0
+UNMATCHED evidence_semantics router query 0 (qc evKb (Implication (A $x) (D $x))): no exporter id
+Routed files: 29; sum of median chainer ms 49237, router ms 19761 -> 2.49x
+All 40 files (kept files run the chainer): chainer 62528 ms, router 33052 ms -> 1.89x
+SERVED_RUN_DONE

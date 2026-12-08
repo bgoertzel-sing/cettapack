@@ -1,0 +1,128 @@
+In function ‘rfold’,
+    inlined from ‘rf_cb’ at /home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1161:125:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1152:43: warning: ‘tmp’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1152 | static TV rfold(const TV *tvs, int n){ TV r=tvs[0]; for(int i=1;i<n;i++){ TV b=tvs[i]; r=r.c>=b.c?t_merge(r,b):t_merge(b,r); } return r; }
+      |                                           ^
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c: In function ‘rf_cb’:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1161:68: note: ‘tmp’ declared here
+ 1161 | static int rf_cb(const int *ord, int n, void *vc){ RfCtx *c=vc; TV tmp[8]; for(int i=0;i<n;i++) tmp[i]=c->tvs[ord[i]]; TV r=rfold(tmp,n);
+      |                                                                    ^~~
+In function ‘rfold’,
+    inlined from ‘rf_cb’ at /home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1161:125:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1152:43: warning: ‘tmp[0].c’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1152 | static TV rfold(const TV *tvs, int n){ TV r=tvs[0]; for(int i=1;i<n;i++){ TV b=tvs[i]; r=r.c>=b.c?t_merge(r,b):t_merge(b,r); } return r; }
+      |                                           ^
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c: In function ‘rf_cb’:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:1161:68: note: ‘tmp’ declared here
+ 1161 | static int rf_cb(const int *ord, int n, void *vc){ RfCtx *c=vc; TV tmp[8]; for(int i=0;i<n;i++) tmp[i]=c->tvs[ord[i]]; TV r=rfold(tmp,n);
+      |                                                                    ^~~
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c: In function ‘cb_fold’:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:564:3: warning: ‘tmp’ may be used uninitialized [-Wmaybe-uninitialized]
+  564 |   ivec_push(&c->sols,cpx_tup(inst,c->nconj)); if(inst!=tmp) XF(inst);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:7:
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_term.h:8:3: note: by argument 1 of type ‘const T *’ {aka ‘const int *’} to ‘cpx_tup’ declared here
+    8 | T cpx_tup(const T *xs, int n);                /* intern tuple */
+      |   ^~~~~~~
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/cpx_exp.c:557:36: note: ‘tmp’ declared here
+  557 |   FCtx *c=vc; KBs *k=&KB[c->kb]; T tmp[64]; T *inst=c->nconj<=64?tmp:XM(c->nconj*sizeof(T));
+      |                                    ^~~
+suite:benchmarks/demo_benchgen_case_small_b rc=0 c_ms=2 py_ms=28 BYTE_EQ
+suite:examples/deductionrevision rc=0 c_ms=1 py_ms=29 BYTE_EQ
+suite:examples/direct rc=0 c_ms=1 py_ms=29 BYTE_EQ
+suite:examples/existential_residual rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:examples/experimental_flyingraven_member rc=0 c_ms=1 py_ms=30 dag
+suite:examples/experimental_raveninduction_member rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:examples/experimental_toothbrush_member rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:examples/flyingraven rc=0 c_ms=2 py_ms=34 BYTE_EQ
+suite:examples/machine_failure_inversion rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:examples/raveninduction rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:examples/raveninduction_implication_pettachainer rc=0 c_ms=1 py_ms=29 BYTE_EQ
+suite:examples/smokes rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:examples/toothbrush rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:tests/repro_petta_ax_k_revision rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test rc=0 c_ms=2 py_ms=32 BYTE_EQ
+/home/openclaw/research-agent/projects/cettapack/wt/p4c/bench/sc1/cpx/p2c_cmp.sh: line 39: 2982226 Aborted                 timeout "$CT" "$OUT/t_exp" "$f" "$c.map" > "$c.dag" 2> "$c.err"
+suite:tests/test_backward_open_query_results rc=134 c_ms=8767 py_ms=305630 PY_FAILED(rc=1) C_RC
+suite:tests/test_base_rate_cache rc=0 c_ms=2 py_ms=31 dag
+suite:tests/test_benchgen_metta rc=0 c_ms=1 py_ms=27 BYTE_EQ
+suite:tests/test_best_first_runtime rc=0 c_ms=1 py_ms=30 dag
+suite:tests/test_compute_inversion rc=0 c_ms=1 py_ms=27 BYTE_EQ
+suite:tests/test_direct_compound_fact rc=0 c_ms=1 py_ms=27 dag
+suite:tests/test_empty_member_inheritance_cache rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test_evidence_semantics rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test_explicit_exists rc=0 c_ms=2 py_ms=31 dag
+suite:tests/test_foldall_merged_outputs rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test_foldall_query_goal rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test_forward_backward_compose rc=0 c_ms=2 py_ms=31 dag
+suite:tests/test_forward_incremental_base_rates rc=0 c_ms=2 py_ms=32 BYTE_EQ
+suite:tests/test_forward_incremental_member_inheritance rc=0 c_ms=2 py_ms=28 BYTE_EQ
+suite:tests/test_frontier_pooling rc=0 c_ms=1 py_ms=29 dag
+suite:tests/test_idealized_confidence rc=0 c_ms=1 py_ms=28 BYTE_EQ
+suite:tests/test_implication_inversion rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_implication_premise rc=0 c_ms=2 py_ms=31 dag
+suite:tests/test_inheritance_aggregate_cycle rc=0 c_ms=1 py_ms=29 BYTE_EQ
+suite:tests/test_inverse_compound_adapters rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_lifting_merge rc=0 c_ms=2 py_ms=32 BYTE_EQ
+suite:tests/test_logic_config rc=0 c_ms=2 py_ms=30 dag
+suite:tests/test_math rc=0 c_ms=1 py_ms=32 dag
+suite:tests/test_member_compat rc=0 c_ms=1 py_ms=30 dag
+suite:tests/test_member_inheritance_premise rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_merged_subgoal_rule_application rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:tests/test_module_boundaries rc=0 c_ms=1 py_ms=30 dag
+suite:tests/test_nary_conjuction rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:tests/test_negated_evidence_merge rc=0 c_ms=1 py_ms=31 dag
+suite:tests/test_negated_facts rc=0 c_ms=1 py_ms=30 dag
+suite:tests/test_numeric_pattern_dist rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_or_inversion_conditioned_merge rc=0 c_ms=1 py_ms=32 dag
+suite:tests/test_query_adds rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_query_compute_in_compound rc=0 c_ms=1 py_ms=29 dag
+suite:tests/test_query_materialize rc=0 c_ms=1 py_ms=30 BYTE_EQ
+suite:tests/test_specializing_rule rc=0 c_ms=2 py_ms=30 dag
+suite:tests/test_stv_implication_derived_ctv rc=0 c_ms=1 py_ms=29 dag
+suite:tests/test_total_implication_aggregate rc=0 c_ms=1 py_ms=31 BYTE_EQ
+suite:tests/test_var_head rc=0 c_ms=1 py_ms=31 dag
+suite:pytests/py_acceptance_s10_t2 rc=0 c_ms=3 py_ms=50 dag
+suite:pytests/py_acceptance_s10_t3 rc=0 c_ms=3 py_ms=51 dag
+suite:pytests/py_acceptance_s25_t3 rc=0 c_ms=6 py_ms=73 dag
+suite:pytests/py_conjunction_frontier rc=0 c_ms=1 py_ms=30 dag
+1a:base_rate_acceptance_game_pettachainer rc=0 c_ms=2 py_ms=32 BYTE_EQ
+1a:deductionrevision rc=0 c_ms=1 py_ms=31 BYTE_EQ
+1a:direct rc=0 c_ms=1 py_ms=32 BYTE_EQ
+1a:existential_residual rc=0 c_ms=2 py_ms=33 BYTE_EQ
+1a:flyingraven rc=0 c_ms=2 py_ms=35 BYTE_EQ
+1a:machine_failure_inversion rc=0 c_ms=1 py_ms=32 BYTE_EQ
+1a:raveninduction rc=0 c_ms=1 py_ms=30 BYTE_EQ
+1a:raveninduction_implication_pettachainer rc=0 c_ms=1 py_ms=30 BYTE_EQ
+1a:s0_w2_wmtm rc=0 c_ms=324 py_ms=3514 BYTE_EQ
+1a:s0_w3_benchgen rc=0 c_ms=45 py_ms=664 BYTE_EQ
+1a:smokes rc=0 c_ms=2 py_ms=32 BYTE_EQ
+1a:stationops_fold_inverse rc=0 c_ms=1 py_ms=30 BYTE_EQ
+1a:toothbrush rc=0 c_ms=2 py_ms=31 BYTE_EQ
+w4 rc=0 c_ms=3245 py_ms=46085 BYTE_EQ
+fbx:test_p2bfb_p57_c_budget rc=0 c_ms=1 py_ms=32 dag
+fbx:test_p2bfb_p5_a_strong rc=0 c_ms=1 py_ms=34 BYTE_EQ
+fbx:test_p2bfb_p5_b_overlap rc=0 c_ms=1 py_ms=35 dag
+fbx:test_p2bfb_p5_b_overlap_none rc=0 c_ms=1 py_ms=35 dag
+fbx:test_p2bfb_p5_c_derived rc=0 c_ms=1 py_ms=34 BYTE_EQ
+fbx:test_p2bfb_p5_pos_subset rc=0 c_ms=1 py_ms=35 BYTE_EQ
+fbx:test_p2bfb_p7_a_builtin rc=0 c_ms=1 py_ms=34 BYTE_EQ
+fbx:test_p2bfb_p7_c_cycle2 rc=0 c_ms=1 py_ms=35 BYTE_EQ
+fbx:test_p2bfb_p7_c_cycle2_t1 rc=0 c_ms=1 py_ms=36 BYTE_EQ
+fbx:test_p2bfb_p7_c_cycle_fix rc=0 c_ms=1 py_ms=35 BYTE_EQ
+fbx:test_p2bfb_p7_c_cycle rc=0 c_ms=1 py_ms=35 BYTE_EQ
+fbx:test_p2bfb_p7_c_float_order rc=0 c_ms=1 py_ms=37 BYTE_EQ
+fbx:test_p2bfb_p7_c_fn rc=0 c_ms=1 py_ms=34 BYTE_EQ
+fbx:test_p2bfb_p7_c_multiproof rc=0 c_ms=1 py_ms=35 BYTE_EQ
+fbx:test_p2bfb_p7_pos_compute rc=0 c_ms=1 py_ms=34 BYTE_EQ
+fbx:test_p2bfb_p7_pos_fold rc=0 c_ms=1 py_ms=41 BYTE_EQ
+fbx:test_p2bfb_p7_pos_strat rc=0 c_ms=1 py_ms=55 BYTE_EQ
+fbx9:test_p9fb_a_store_computed rc=0 c_ms=1 py_ms=56 dag
+fbx9:test_p9fb_b_fact_order rc=0 c_ms=1 py_ms=43 dag
+fbx9:test_p9fb_b_permutation rc=0 c_ms=1 py_ms=39 dag
+fbx9:test_p9fb_b_tie rc=0 c_ms=1 py_ms=38 dag
+fbx9:test_p9fb_c_budget rc=0 c_ms=1 py_ms=38 dag
+fbx9:test_p9fb_c_size rc=0 c_ms=1 py_ms=37 BYTE_EQ
+fbx9:test_p9fb_e_unmodelled rc=0 c_ms=1 py_ms=42 dag
+fbx9:test_p9fb_pos rc=0 c_ms=1 py_ms=56 BYTE_EQ
+BYTE_EQ 64/97

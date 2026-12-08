@@ -1,0 +1,7 @@
+chain start 2026-12-08T03:07:15Z head=e338f8d dirty=0 load=3.01 2.84 2.66
+build pln_kernel4 rc=0
+build t_cc rc=0
+binaries pln_kernel4=755a16e634f5b485 t_cc=31a64c2944bddfbb t_cc_main5ebced9=d5049c56815d1ccb t_cert=1dd658e3291757eb cetta=40a16c29db2c14b5 tvlib=47cc63d87fafa144
+pilot rc=0 03:08:31
+pilot gate direct_accept=1 badcert_reject=1
+pre-suite load=5.02 3.51 2.91

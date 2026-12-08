@@ -1,0 +1,11 @@
+round	arm	ms	ok
+1	chainer	19761	OK
+1	native_iv	23	OK
+1	native_tv	15	OK
+2	native_tv	15	OK
+2	native_iv	23	OK
+2	chainer	18971	OK
+3	chainer	18869	OK
+3	native_iv	21	OK
+3	native_tv	13	OK
+TIMING_DONE bad=0
