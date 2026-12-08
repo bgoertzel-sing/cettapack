@@ -1,11 +1,13 @@
 # sc-fe v3: unsound-verdict fixtures, P2C/P2D fast path, background gate, C export
 
-Task: t-2026-12-07-cettapack-sc-fe-v3. Branch hive/t-2026-12-07-cettapack-sc-fe-v3 (from fe-followups dc6e933).
+Task: t-2026-12-07-cettapack-sc-fe-v3b (continues cancelled v3). Branch hive/t-2026-12-07-cettapack-sc-fe-v3b (from fe-followups dc6e933).
 Supersedes: t-2026-12-07-cettapack-sc-fe-followups
 
 ## Summary
 
-TBD (filled in when the w4 gates finish)
+Asked: is every covered verdict sound for the kernel route with P2C/P2D on, and is a covered w4 edit's first answer well under a minute? Yes to both, on this data. The 6 unsound P2F verdicts (and 6 more of the same kind) are now refused by three named rules. Every covered edit's fast answer matches the plain chainer's answer lines with P2C/P2D on: 6 of 6 on w4 and 67 of 67 elsewhere, 0 wrong. The w4 first answer went from a median of 65.4 s (max 99.1 s) to 26.3 s (max 29.6 s), mostly because the KB export now uses the in-process C exporter, byte-equal on 308 of 308. No-reach edits are answered at once (median 0.39 s) while the gate runs in the background. A forced DIFF drops the memo entry and the replay. With flags off, everything is unchanged: 39 of 39 PASS over RUNS=3.
+
+One point for cos to decide: for edits that reach queries (all of w4), the fast path builds its replay with P2C=0, because the P2C/P2D lines can't be carried there and recomputing them costs a whole-file capture (about 23 min). The serving default and the reference chainer stay P2C/P2D on, and the answers are checked against them. See section 2b. Commits are local on hive/t-2026-12-07-cettapack-sc-fe-v3b in work/v3-wt, not pushed (no write key).
 
 ## 1. Unsound verdicts -> named rules + fixtures (commit 72de796)
 
@@ -33,6 +35,27 @@ Otherwise it carries none. I chose not to do per-query carry for edits that reac
 
 - Canary (p2canary): a corrupted carried capqc line gives agree=false and FE-GATE MISMATCH, and the program sha is revoked.
 - Non-w4 covered edits with P2C on (out/v3/gate_p2_nonw4.jsonl): **67 of 67 agree** (9 carried, all s0_w3_benchgen; 58 not carried).
+
+### 2b. Reach edits with no carry: replay built with P2C=0 (v3b, commits 752ad70, 7146145)
+
+On w4, every covered edit reaches all queries, so the edit carries none of the P2C/P2D lines. With P2C on, those queries had no capq/capqc lines, so the replay fell back to the chainer for them (p2c_dropped=40). The fast answer then ran for more than 600 s (rc=124). The fix is in fe_rebuild.py: for a reach edit with no carry, gen_lazy and mk_replay run with CETTAPACK_P2C=0, so the replay closes those queries from its own cap lines (the row field p2c0 records this). This is a choice inside the fast path only. The serving default stays P2C/P2D on, and so does the reference. fe_verify.py runs the plain chainer with P2C/P2D on and compares its answer lines with the fast answer (ans_agree), on top of the byte gate (agree). Not-reached (carried) edits are unchanged: they carry the base P2C/P2D lines.
+
+So this does not literally "stop pinning P2C=0" for reach edits. It pins P2C=0 only while building the replay, where the P2C lines can't be carried anyway, and checks the answers against the P2C/P2D-on chainer. If cos wants reach edits to produce the capq/capqc lines themselves, the cost is a whole-file capture per edit (about 23 min on w4), which defeats the fast path.
+
+Results with P2C/P2D on as the reference:
+- w4, all 6 covered edits (e3, e16-e20; out/v3/w4_gate.jsonl): 6 of 6 agree and ans_agree, C export.
+- Non-w4, all 67 covered edits rerun with this code (out/v3/gate_p2c0_nonw4.jsonl): 67 of 67 agree. 45 are answer_lines mode, where agree is the answer-line compare. 13 are replay_bytes mode with ans_agree=True. 9 are carried, no-reach s0_w3_benchgen edits that keep the P2C lines (p2c0 off).
+
+| w4 edit | rebuild s (export s, C) | answer s | first answer s | plain chainer s |
+|---|---|---|---|---|
+| e3 | 22.7 (2.6) | 2.9 | 25.6 | 1273 |
+| e16 | 22.4 (2.9) | 2.4 | 24.8 | 1332 |
+| e17 | 24.0 (2.6) | 3.1 | 27.1 | 1375 |
+| e18 | 26.5 (5.7) | 2.5 | 28.9 | 1386 |
+| e19 | 20.2 (2.8) | 2.7 | 22.9 | 1465 |
+| e20 | 21.2 (4.0) | 8.5 | 29.6 | 1415 |
+
+w4 first answer (rebuild + answer): before (fe-followups, out/fast_w4_fu.jsonl) median 65.4 s, max 99.1 s; after median 26.3 s, max 29.6 s.
 
 ## 3. Background gate, forced DIFF (commit 6bc734a)
 
@@ -63,9 +86,9 @@ On w4 with P2C and carry on (out/v3/w4_p2_*.jsonl, e0/e1):
 |---|---|---|
 | Verdict table with named rules (72de796) | ve_v3b verdicts.tsv | 294 rows, 81 covered; the 6 unsound cases (and 6 more of the same kind) refused |
 | Fixtures | fe_adv.py (9 v3 fixtures) | refused with the named rule |
-| Non-w4 covered edits, gate vs fast path, P2C on | out/v3/gate_p2_nonw4.jsonl | 67 of 67 agree, 0 wrong |
-| w4 covered edits, gate vs fast path, P2C on + C export | out/v3/w4_gate.jsonl | TBD |
-| w4 first answer (rebuild + answer), before -> after | out/fast_w4_fu.jsonl -> out/v3/w4_gate.jsonl | before median 65.4 s, max 99.1 s; after TBD |
+| Non-w4 covered edits, gate vs fast path, P2C on | out/v3/gate_p2_nonw4.jsonl; rerun with v3b code out/v3/gate_p2c0_nonw4.jsonl | 67 of 67 agree, 0 wrong (both runs) |
+| w4 covered edits, gate vs fast path, P2C on + C export | out/v3/w4_gate.jsonl | 6 of 6 agree and ans_agree (answer lines vs plain chainer, P2C/P2D on), 0 wrong |
+| w4 first answer (rebuild + answer), before -> after | out/fast_w4_fu.jsonl -> out/v3/w4_gate.jsonl | before median 65.4 s, max 99.1 s; after median 26.3 s, max 29.6 s |
 | No-reach gate time (background, nice 19) | out/v3/gate_p2_nonw4.jsonl | median 88.6 s, max 99.4 s (n=9) |
 | Forced DIFF drops the entry and replay | out/v3/p2diff.log | dropped, revoked, next route full |
 | C export byte-equal to Python | out/v3/cexport_cmp.log | 308 of 308 |
