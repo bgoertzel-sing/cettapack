@@ -48,7 +48,7 @@ def main():
                         env=dict(rb.FE_ENV, CETTAPACK_P2C='0') if p2c0 else rb.FE_ENV)
     if r.returncode == 0 and mk.returncode == 0:
         R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
-        if p2c0 and R['agree'] and os.environ.get('FE_ANS_CHECK', '1') == '1':
+        if (p2c0 or car) and R['agree'] and os.environ.get('FE_ANS_CHECK', '1') == '1':   # v3b r2: carried edits too
             # order acceptance 2: the fast answer must equal the plain chainer's answer lines with P2C/P2D on (the
             # replay compare above only shows the P2C=0 replay matches the P2C=0 capture)
             t1 = time.time()
