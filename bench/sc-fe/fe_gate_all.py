@@ -39,7 +39,7 @@ for r in rows:
     wait_load(); t0 = time.time(); q = subprocess.run(rb, capture_output=True, text=True, errors='replace')
     try: j = json.loads(q.stdout.strip().split('\n')[-1])
     except ValueError: j = dict(ok=False); R['rebuild_err'] = q.stderr.strip()[-300:]   # fast rebuild failed -> full path
-    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok', 'carry', 'carry_why', 'carried_lines', 'exporter', 'export_cmp') if k in j})
+    R['rebuild_ms'] = round((time.time() - t0) * 1000); R.update({k: j[k] for k in ('p2c0', 'regen_ms') if k in j}); R.update({k: j[k] for k in ('common_ms', 'export_ms', 'proofs_ms', 'gen_ms', 'b1_ms', 'mkreplay_ms', 'memo_miss', 'forms', 'ok', 'carry', 'carry_why', 'carried_lines', 'exporter', 'export_cmp') if k in j})
     if j.get('ok'):
         wait_load(); t0 = time.time()
         a = subprocess.run(['timeout', os.environ.get('FE_ANS_TMO', '600'), './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', pref + '.replay.metta'], cwd=IMG, stdout=open(pref + '.fastans', 'w'), stderr=subprocess.DEVNULL, env=env)
@@ -50,6 +50,7 @@ for r in rows:
          try: vj = json.loads(v.stdout.strip().split('\n')[-1])
          except ValueError: vj = dict(agree=None, gate_ms=None, gate_rc=None); R['verify_err'] = v.stderr.strip()[-400:]
          R.update(agree=vj['agree'], gate_ms=vj['gate_ms'], gate_rc=vj['gate_rc'], carried=vj.get('carried'), p2c_dropped=vj.get('p2c_dropped'))
+         R.update({k: vj[k] for k in ('p2c0', 'ans_agree', 'plain_ms', 'fastans_ms', 'plain_rc', 'fast_rc', 'ans_lines', 'mode') if k in vj})   # v3b
          if vj['agree'] is False: R['n_diff'] = vj.get('n_diff'); print(v.stderr.strip(), file=sys.stderr, flush=True)
     open(out, 'a').write(json.dumps(R) + '\n'); print(w, i, R.get('agree'), R['rebuild_ms'], flush=True)
     keep = os.path.splitext(out)[0] + '.keep'   # sc-fe-followups Do 3: the gate's whole-file capture, kept for the per-query check
