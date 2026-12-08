@@ -42,9 +42,25 @@ def main():
         ls = open(cin).readlines(); keep = [l for l in ls if not l.startswith(fe_carry.P2C_TAGS)]; R['p2c_dropped'] = len(ls) - len(keep)
         cin = p + '.capout.nop2c'; open(cin, 'w').write(''.join(keep))
     R['carried'] = car
-    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, cin], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=rb.FE_ENV)
+    # sc-fe-v3b: fe_rebuild built a reach edit's template with CETTAPACK_P2C=0 (PREF.p2c0 = 1); build the full replay the same way
+    p2c0 = os.path.exists(p + '.p2c0') and open(p + '.p2c0').read().strip() == '1'; R['p2c0'] = p2c0
+    mk = subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, cin], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        env=dict(rb.FE_ENV, CETTAPACK_P2C='0') if p2c0 else rb.FE_ENV)
     if r.returncode == 0 and mk.returncode == 0:
         R['mode'] = 'replay_bytes'; R['agree'] = open(p + '.replay.metta', 'rb').read() == fast
+        if p2c0 and R['agree'] and os.environ.get('FE_ANS_CHECK', '1') == '1':
+            # order acceptance 2: the fast answer must equal the plain chainer's answer lines with P2C/P2D on (the
+            # replay compare above only shows the P2C=0 replay matches the P2C=0 capture)
+            t1 = time.time()
+            pl = subprocess.run(['nice', '-n', '19', 'timeout', '2400', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', a.prog],
+                                cwd=IMG, capture_output=True, env=env)
+            R['plain_ms'] = round((time.time() - t1) * 1000); t1 = time.time()
+            fa = subprocess.run(['timeout', '600', './cetta', '--lang', 'petta', '--profile', 'extended', '--space-engine', 'native', p + '.replay.metta'],
+                                cwd=IMG, capture_output=True, env=env)
+            R['fastans_ms'] = round((time.time() - t1) * 1000); R['plain_rc'] = pl.returncode; R['fast_rc'] = fa.returncode
+            R['ans_agree'] = pl.returncode == fa.returncode and pl.stdout == fa.stdout and len(pl.stdout) > 0
+            R['ans_lines'] = pl.stdout.count(b'\n'); R['agree'] = R['ans_agree']
+            if not R['ans_agree']: open(p + '.plainans', 'wb').write(pl.stdout); open(p + '.fastans2', 'wb').write(fa.stdout)
     else:
         # the whole-file capture aborted (rc != 0: e.g. the program's own !(test ...) fails after a TV edit, and the
         # chainer then prints no cap lines), so there is no full replay to compare. Fall back to the router rule:

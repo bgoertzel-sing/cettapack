@@ -110,9 +110,19 @@ def main():
             import fe_carry; bp, bpref, bcap, fs = a.carry; R['carry'], R['carry_why'] = fe_carry.decide(bp, a.prog, fs, bpref, p)
             if R['carry']: cl = fe_carry.p2c_lines(bcap); lines += cl; R['carried_lines'] = len(cl)
         open(p + '.carried', 'w').write('1\n' if R['carry'] else '0\n')   # fe_verify filters the full capture the same way
+        # sc-fe-v3b: an edit that reaches queries has no capq/capqc/capw lines (only a whole-file capture makes them), so
+        # with P2C on every closed query became pln-qi-full-fallback, a full chainer search: w4 e3/e16-e20 answered after
+        # 600+ s. For those edits only, rebuild the template with CETTAPACK_P2C=0 (the fu lazy replay: queries answer from
+        # the cap lines); fe_verify then checks the fast answer against the plain chainer's answer lines with P2C on.
+        ME = FE_ENV; R['p2c0'] = False
+        if not R['carry'] and FE_ENV.get('CETTAPACK_P2C', '1') != '0' and os.environ.get('FE_REACH_P2C0', '1') == '1':
+            t2 = time.time(); ME = dict(FE_ENV, CETTAPACK_P2C='0')
+            subprocess.run([sys.executable, os.path.join(SC1, 'lazy/gen_lazy.py'), a.prog, p + '.dag', p + '.map', p + '.p2', p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, env=ME)
+            R['regen_ms'] = round((time.time() - t2) * 1000); R['p2c0'] = True
+        open(p + '.p2c0', 'w').write('1\n' if R['p2c0'] else '0\n')
         open(p + '.partcap', 'w').write('\n'.join(lines) + '\n')
         t1 = time.time()
-        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=FE_ENV)
+        subprocess.run([sys.executable, os.path.join(SC1, 'lazy/mk_replay.py'), p, p + '.partcap'], stdout=subprocess.DEVNULL, check=True, env=ME)
         R['mkreplay_ms'] = round((time.time() - t1) * 1000)
         R.update(ok=True, replay=p + '.replay.metta', replay_sha=sha(open(p + '.replay.metta', 'rb').read())[:16])
     print(json.dumps(R), flush=True)
