@@ -89,7 +89,7 @@ On w4 with P2C and carry on (out/v3/w4_p2_*.jsonl, e0/e1):
 | Non-w4 covered edits, gate vs fast path, P2C on | out/v3/gate_p2_nonw4.jsonl; rerun with v3b code out/v3/gate_p2c0_nonw4.jsonl | 67 of 67 agree, 0 wrong (both runs) |
 | w4 covered edits, gate vs fast path, P2C on + C export | out/v3/w4_gate.jsonl | 6 of 6 agree and ans_agree (answer lines vs plain chainer, P2C/P2D on), 0 wrong |
 | w4 first answer (rebuild + answer), before -> after | out/fast_w4_fu.jsonl -> out/v3/w4_gate.jsonl | before median 65.4 s, max 99.1 s; after median 26.3 s, max 29.6 s |
-| No-reach gate time (background, nice 19) | out/v3/gate_p2_nonw4.jsonl | median 88.6 s, max 99.4 s (n=9) |
+| No-reach gate time on the serving path, before -> after | out/v3/gate_p2_nonw4.jsonl | before: gate in line, median 88.6 s, max 99.4 s (n=9); after: 0 s on the serving path (answer median 0.39 s, max 2.9 s), with the gate in the background at nice 19 |
 | Forced DIFF drops the entry and replay | out/v3/p2diff.log | dropped, revoked, next route full |
 | C export byte-equal to Python | out/v3/cexport_cmp.log | 308 of 308 |
-| Flags off (accept.sh RUNS=3, HEAD 6bc734a) | out/v3/acc_off.log, .summ | 13 of 13 files PASS in each of 3 runs (39/39 replay_vs_plain=PASS). capture_expanded is EQ everywhere except s0_w2_wmtm, which reports '-' because it is chainer-only, the same as the fe-followups baseline |
+| Flags off (accept.sh RUNS=3, HEAD 6bc734a) | out/v3/acc_off.log, .summ | 13 of 13 files PASS in each of 3 runs (39/39 replay_vs_plain=PASS). capture_expanded is EQ everywhere except s0_w2_wmtm, which reports '-' because it is chainer-only, the same as the fe-followups baseline. The later v3b commits (752ad70, 7146145, 7a46c8f) touch only bench/sc-fe tools and data, not the flags-off path |
