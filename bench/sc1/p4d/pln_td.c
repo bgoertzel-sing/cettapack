@@ -37,6 +37,7 @@
 
    usage: pln_td DAG MODE ...   (P4C_AND=frechet for the Frechet enclosure, P4D_GAIN=one for gain-1 And)
      --exact R | --sonly R      P4C's exact kernel (unchanged)
+     --size                     per query: closure size by op and whether it is a tree (lines S ...)
      --prune EPS_S EPS_C R      lines  P qi root ns k tau mass E_s np nbox min_pruned_iota sl sh cl ch   (P4C's columns)
                                 then   I qi root live ladder_steps box_steps exact_fallback   (P4D extras)
      --cert EPS_S EPS_C         certificate for p4d_replay.py: header P4D, A and R per answer, N per touched node
@@ -192,6 +193,11 @@ int main(int argc,char**argv){
   if(!domain_guard()){ fprintf(stderr,"pln_td: domain guard failed (a parameter outside [0,1])\n"); return 8; }
   iota_=malloc(N*sizeof(double)); live_=calloc(N,1); pr_=calloc(N,1); val_=calloc(N,sizeof(Val)); u2c_=malloc(N*sizeof(double));
   for(int i=0;i<N;i++) u2c_[i]=-1.0; stamp_=calloc(N,sizeof(int)); lst_=malloc(N*sizeof(int)); stk_=malloc(N*sizeof(int)); pass_id=0;
+  if(!strcmp(mode,"--size")){   /* structure check: closure size of every query root, and that it is a tree */
+    for(int i=0;i<nq;i++) for(int j=0;j<qk_[i];j++){ int r=qr_[i][j]; int e=td_pass(r,0.0); int nl=0,nm=0,na=0;
+      for(int t=0;t<nlst_;t++){ char op=nd[lst_[t]].op; nl+=op=='L'; nm+=op=='M'; na+=op=='A'; }
+      printf("S %d %d closure %d L %d M %d A %d tree %s\n",qi_[i],r,nlst_,nl,nm,na,e?"NO":"yes"); td_reset(); }
+    return 0; }
   if(!strcmp(mode,"--prune")){ double es=strtod(argv[3],NULL), ec=strtod(argv[4],NULL); int R=atoi(argv[5]); double *tt=malloc(R*sizeof(double));
     for(int i=0;i<nq;i++) for(int j=0;j<qk_[i];j++){ int r=qr_[i][j]; TAns A;
       for(int k=0;k<R;k++){ double a=now_ns(); td_answer(r,es,ec,&A); tt[k]=now_ns()-a; }

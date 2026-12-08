@@ -27,7 +27,8 @@ Per answer (k > 0, a pruned answer), from the DAG and the certificate:
      strength width <= E_s (COMPOSITION_FALSE); E_s <= eps_s and confidence width <= eps_c (EPS_EXCEEDED); R equals the
      root's box (ROOT_MISMATCH).
 Exact answers (k = 0) carry no node records; they are checked bit for bit against the oracle by p4c_table.py.
-usage: p4d_replay.py DAG CERT [--sample N] [--seed S]   (one line per answer and a summary; exit 1 on any reject)"""
+usage: p4d_replay.py DAG CERT [CERT ..] [--sample N] [--seed S]   (one line per answer and a summary per certificate;
+exit 1 on any reject; the DAG is indexed once)"""
 import sys, os, random, mmap
 from array import array
 from fractions import Fraction
@@ -238,13 +239,19 @@ def parse_cert(path):
     return hdr, answers
 
 def main(argv):
-    dag, cert = argv[1], argv[2]
     n = int(argv[argv.index('--sample') + 1]) if '--sample' in argv else 0
     seed = int(argv[argv.index('--seed') + 1]) if '--seed' in argv else 20261208
-    hdr, answers = parse_cert(cert)
-    if hdr is None or hdr['spec'] != 'spec=p4d-td-1': print('REJECT header'); return 1
-    d = Dag(dag)
+    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] not in ('--sample', '--seed')]
+    d = Dag(pos[0])
     if not d.guard: print('REJECT DOMAIN_GUARD %s' % d.guard_why); return 1
+    rc = 0
+    for cert in pos[1:]:
+        rc |= replay_one(d, cert, n, seed)
+    return rc
+
+def replay_one(d, cert, n, seed):
+    hdr, answers = parse_cert(cert)
+    if hdr is None or hdr['spec'] != 'spec=p4d-td-1': print('REJECT header'); print('SUMMARY %s header rejected' % cert); return 1
     pruned = [a for a in answers if a['k'] > 0]; exact = len(answers) - len(pruned)
     if n and n < len(pruned): pruned = random.Random(seed).sample(pruned, n)
     rp = Replay(d, hdr['andmode'], hdr['gain']); ok = 0; bad = 0

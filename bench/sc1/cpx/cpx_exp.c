@@ -184,7 +184,7 @@ static int snap(T kbname, int mk, T *keyp){
   int k0=kb_new(kbname); Buf kb_={0}; kbstr(kbname,&kb_); char t[32]; snprintf(t,sizeof t,"@q%d",ntests); buf_puts(&kb_,t);
   T key=SY(kb_.p); buf_free(&kb_);
   int ks=kb_new(key); KBs *d=&KB[ks], *s=&KB[k0];
-  /* p4c (CPX_SNAP_SHARE=1, opt-in): a snapshot taken when nothing changed since the source's previous snapshot (same
+  /* p4c (CPX_SNAP_SHARE; opt-in in p4c, default on since p4d, CPX_SNAP_SHARE=0 for the old path): a snapshot taken when nothing changed since the source's previous snapshot (same
      generation, prior confidence and drop count; every other mutation bumps gen) and with no Compute/FoldAll rule shares
      the previous snapshot's facts, rules, base rates and, in the ground loop, its grounding. Neither is mutated after
      creation, so the export is byte-identical; it removes the per-query copy + re-grounding (quadratic in a family
@@ -1294,6 +1294,27 @@ static int shape(int kb, T subj){
 }
 static void vs(T x, OSet *o){ if(cpx_isv(x)) oset_add(o,x); else if(cpx_is_tup(x)) for(int i=0;i<cpx_len(x);i++) vs(cpx_at(x,i),o); }
 typedef struct { T t; char *s; } TS;
+/* p4d (CPX_QINDEX, default on; needs the shared sorted pool, CPX_SNAP_SHARE): an index over the sorted query pool, built
+   once per pool. m1: (head symbol, arity) -> list; m2: (constant, list id * 64 + position) -> list. Lists hold positions
+   into the sorted pool in ascending order, so scanning the smallest list that the pattern selects visits a superset of
+   the matching atoms in the same (sorted) order as the full scan: the same answers in the same order, byte-identical
+   export. No term is created (keys are term ids), so term numbering is unchanged. */
+typedef struct { PMap m1, m2; IVec *L; int nL, cL; const TS *ts; } SIx;
+static SIx SIX; static int QIDX;
+static int six_list(PMap *m, int a, int b){ int i=pmap_get(m,a,b,-1); if(i>=0) return i; GROW(SIX.L,SIX.nL,SIX.cL); memset(&SIX.L[SIX.nL],0,sizeof(IVec)); pmap_put(m,a,b,SIX.nL); return SIX.nL++; }
+static void six_build(const TS *ts, int n){
+  for(int i=0;i<SIX.nL;i++) XF(SIX.L[i].a); SIX.nL=0; pmap_clear(&SIX.m1); pmap_clear(&SIX.m2); SIX.ts=ts;
+  for(int j=0;j<n;j++){ T a=ts[j].t; if(!cpx_is_tup(a)||!cpx_len(a)) continue; T h=cpx_at(a,0); if(cpx_is_tup(h)||cpx_isv(h)) continue; int L=cpx_len(a);
+    int li=six_list(&SIX.m1,h,L); ivec_push(&SIX.L[li],j);
+    for(int i=1;i<L&&i<64;i++){ T c=cpx_at(a,i); if(cpx_is_tup(c)||cpx_isv(c)) continue; int lj=six_list(&SIX.m2,c,li*64+i); ivec_push(&SIX.L[lj],j); } } }
+/* the smallest candidate list for pat, or -1 (no index applies: full scan) */
+static int six_cands(T pat, const int **out){
+  if(!cpx_is_tup(pat)||!cpx_len(pat)) return -1; T h=cpx_at(pat,0); if(cpx_is_tup(h)||cpx_isv(h)) return -1; int L=cpx_len(pat);
+  int li=pmap_get(&SIX.m1,h,L,-1); if(li<0){ *out=NULL; return 0; }
+  const int *best=SIX.L[li].a; int bn=SIX.L[li].n;
+  for(int i=1;i<L&&i<64&&bn;i++){ T c=cpx_at(pat,i); if(cpx_is_tup(c)||cpx_isv(c)) continue; int lj=pmap_get(&SIX.m2,c,li*64+i,-1);
+    int ln=lj<0?0:SIX.L[lj].n; if(ln<bn){ bn=ln; best=lj<0?NULL:SIX.L[lj].a; } }
+  *out=best; return bn; }
 static int tscmp(const void *x, const void *y){ return strcmp(((const TS*)x)->s,((const TS*)y)->s); }
 static int digits(T b){ if(cpx_is_tup(b)) return 0; const char *s=cpx_name(b); if(!*s) return 0; for(;*s;s++) if(!isdg(*s)) return 0; return 1; }
 static int big_ge(T b, long need){   /* int(b) >= need, b all digits */
@@ -1331,8 +1352,10 @@ static void query(int qi){
     else { ts=XM((n+1)*sizeof(TS)); for(int i=0;i<n;i++){ Buf s1={0}; buf_put(&s1,"",0); cpx_S(&s1,pool.a[i]); ts[i].t=pool.a[i]; ts[i].s=s1.p; }
       if(n) qsort(ts,n,sizeof(TS),tscmp);
       if(SNAPSH){ SPOOL_ts=ts; SPOOL_n=n; SPOOL_a=pool.a; pool.a=NULL; } }
-    int got=0;
-    for(int i=0;i<n;i++) if(match0(pat,ts[i].t)){ got=1; int x=node(kb,ts[i].t); if(x>=0) ivec_push(&QANS,x); }
+    int got=0; const int *cl=NULL; int cn=-1;
+    if(QIDX&&SNAPSH){ if(SIX.ts!=ts) six_build(ts,n); cn=six_cands(pat,&cl); }
+    if(cn>=0){ for(int q=0;q<cn;q++){ int i=cl[q]; if(match0(pat,ts[i].t)){ got=1; int x=node(kb,ts[i].t); if(x>=0) ivec_push(&QANS,x); } } }
+    else for(int i=0;i<n;i++) if(match0(pat,ts[i].t)){ got=1; int x=node(kb,ts[i].t); if(x>=0) ivec_push(&QANS,x); }
     if(!got&&!cpx_hasv(pat)){ int x=node(kb,pat); if(x>=0) ivec_push(&QANS,x); }
   }
   if(USED57&&QANS.n&&!nref){ int any=0; for(int i=0;i<QANS.n&&!any;i++) if(needs_floor(QANS.a[i])) any=1;
@@ -1366,7 +1389,7 @@ static void state_zero(void){
   Z(foldg); fgv=NULL; nfgv=cfgv=0; Z(FOLDW);
   Z(OUT); nout=cnode=0; EV=NULL; mpl=NULL; LOFF=NULL; TVCv=NULL; TVCok=N57v=NULL; U57v=NULL; JS_S=NULL; JS_j=JS_leaf=NULL;
   Z(IDS); Z(BUSY); Z(SRCS); srcv=NULL; nsrcv=csrcv=0; Z(MEMO); Z(MLAST); me=NULL; nme=cme=0; dep=NULL; ndep=cdep=0; uofe=uofq=NULL; nuof=0; Z(bstk); USED57=0; curq=0; BUD=NULL; CPUF=NULL; ncpuf=ccpuf=0; Z(FCACHE);
-  gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB); SNAPSH=0; SPOOL_ts=NULL; SPOOL_n=0; SPOOL_a=NULL;
+  gt_a=gt_b=NULL; ngt=cgt=cgt2=0; Z(QANS); Z(ERRB); SNAPSH=0; SPOOL_ts=NULL; SPOOL_n=0; SPOOL_a=NULL; Z(SIX); QIDX=0;
 }
 static int uscmp(const void *x, const void *y){ return strcmp(*(char*const*)x,*(char*const*)y); }
 /* memory budget (C only; export_kb3.py has none): an export whose state exceeds CPX_MAX_MB (default 4096, 0 = none)
@@ -1421,7 +1444,7 @@ static void hashcons(Buf *qs){
 /* ---- entry: program text -> dag, map, err (stderr lines). Caller's Bufs are plain malloc. ---- */
 int cpx_export(const char *text, Buf *dag, Buf *map, Buf *err){
   int otrack=cpx_track; cpx_track=1; state_zero(); cpx_term_reset(); int ret=0;
-  { const char *e=getenv("CPX_SNAP_SHARE"); SNAPSH=e&&!strcmp(e,"1"); } P5=envb("K3_P5"); P7_ON=envb("K3_P7"); P9=envb("K3_P9"); P2C=envb("K3_P2C"); FOLD_STRAT=envb("K3_FOLD_STRAT"); SHAPE_ALL=envb("K3_SHAPE_ALL");
+  SNAPSH=envb("CPX_SNAP_SHARE"); QIDX=envb("CPX_QINDEX");   /* p4d: both default on; =0 (any value but 1) turns either off */ P5=envb("K3_P5"); P7_ON=envb("K3_P7"); P9=envb("K3_P9"); P2C=envb("K3_P2C"); FOLD_STRAT=envb("K3_FOLD_STRAT"); SHAPE_ALL=envb("K3_SHAPE_ALL");
   P5_MAXC=envi("K3_P5_MAXC",4096); P5_MAXM=envi("K3_P5_MAXM",7); P57_BMIN=envi("K3_P57_BMIN",6); P57_BPER=envi("K3_P57_BPER",2);
   P9_MAX=envi("K3_P9_MAX",64); P9_BMIN=envi("K3_P9_BMIN",100); P9_BPER=envi("K3_P9_BPER",4); P9_DP=envi("K3_P9_DP",200000);
   Buf qs={0}, qm={0}; char t[64];
