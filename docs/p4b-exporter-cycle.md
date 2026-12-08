@@ -126,7 +126,8 @@ their gates pass 3/3. No note-derived content: the diff is code, scripts, a desi
 The chainer cannot be run "at budget B" on the production file without every earlier query's search warming its
 store (the production b100 run answers q11, a single-query b100 run does not). So each query runs alone:
 bench/sc1/p4b/w2_chain.sh writes p4b_q<i>_b<B>.metta = the production header + that one query with its budget
-replaced, and runs it at B = 100, 500, 1000, 2000 and 4000 (cetta 40a16c29, timeout 1800 s, 6 GB address-space cap).
+replaced, and runs it at B = 100, 500, 1000 and 2000 for all 14 queries, and at B = 4000 for the 8 queries whose answer
+changed between 1000 and 2000 (cetta 40a16c29, timeout 1800 s, 6 GB address-space cap, two runs at a time).
 Each single-query program is exported by main's exporter and by this branch's (the export depends on the budget only
 through the P9/P57 refusal gates, which w2 never reaches), and the closure value is pln_kernel4 --exact on that DAG.
 
@@ -154,7 +155,76 @@ This is P4A's traced proof. The fix puts it in the DAG.
 
 ### 5.3 Single-query runs, budgets 100-4000
 
-(table: section 8.2, evidence w2/w2_table.tsv)
+From evidence w2/w2_table.tsv (5 significant digits here; the TSV has the full values). b4000 only for the 8 queries
+whose answer changed between 1000 and 2000; q6 and q11 timed out there (rc 124, 1800 s). Main's DAG is MISSING on q11
+b2000, q13 b2000 and q13 b4000; the fixed DAG on none.
+
+| q | B | rc | s | chainer TV | main's DAG | fixed DAG | closure main | closure fixed |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 100 | 0 | 6 | - | no answer | no answer | 0.99996/0.015075 | 0.99996/0.015075 |
+| 0 | 500 | 0 | 19 | 0.99992/0.014180 | CONTAINED | CONTAINED | 0.99996/0.015075 | 0.99996/0.015075 |
+| 0 | 1000 | 0 | 53 | 0.99992/0.014180 | CONTAINED | CONTAINED | 0.99996/0.015075 | 0.99996/0.015075 |
+| 0 | 2000 | 0 | 183 | 0.99992/0.014180 | CONTAINED | CONTAINED | 0.99996/0.015075 | 0.99996/0.015075 |
+| 1 | 100 | 0 | 6 | 0.99997/0.0015840 | CONTAINED | CONTAINED | 0.99996/0.016574 | 0.66399/0.081381 |
+| 1 | 500 | 0 | 23 | 0.99996/0.018114 | CONTAINED | CONTAINED | 0.99996/0.016574 | 0.66399/0.081381 |
+| 1 | 1000 | 0 | 79 | 0.99996/0.018114 | CONTAINED | CONTAINED | 0.99996/0.016574 | 0.66399/0.081381 |
+| 1 | 2000 | 0 | 336 | 0.99997/0.018114 | CONTAINED | CONTAINED | 0.99996/0.016574 | 0.66399/0.081381 |
+| 1 | 4000 | 0 | 1094 | 0.99997/0.018114 | CONTAINED | CONTAINED | 0.99996/0.016574 | 0.66399/0.081381 |
+| 2 | 100 | 0 | 5 | - | no answer | no answer | 0.71755/0.88461 | 0.71755/0.88461 |
+| 2 | 500 | 0 | 25 | 0.73799/0.097575 | CONTAINED | CONTAINED | 0.71755/0.88461 | 0.71755/0.88461 |
+| 2 | 1000 | 0 | 108 | 0.62870/0.89996 | CONTAINED | CONTAINED | 0.71755/0.88461 | 0.71755/0.88461 |
+| 2 | 2000 | 0 | 312 | 0.64053/0.56582 | CONTAINED | CONTAINED | 0.71755/0.88461 | 0.71755/0.88461 |
+| 2 | 4000 | 0 | 995 | 0.66259/0.43977 | CONTAINED | CONTAINED | 0.71755/0.88461 | 0.71755/0.88461 |
+| 3 | 100 | 0 | 4 | - | no answer | no answer | 0.71755/0.88472 | 0.71755/0.88472 |
+| 3 | 500 | 0 | 23 | 0.75471/0.10565 | CONTAINED | CONTAINED | 0.71755/0.88472 | 0.71755/0.88472 |
+| 3 | 1000 | 0 | 106 | 0.65240/0.89997 | CONTAINED | CONTAINED | 0.71755/0.88472 | 0.71755/0.88472 |
+| 3 | 2000 | 0 | 327 | 0.66348/0.58691 | CONTAINED | CONTAINED | 0.71755/0.88472 | 0.71755/0.88472 |
+| 3 | 4000 | 0 | 959 | 0.68430/0.46089 | CONTAINED | CONTAINED | 0.71755/0.88472 | 0.71755/0.88472 |
+| 4 | 100 | 0 | 4 | 0.99999/0.0016164 | CONTAINED | CONTAINED | 0.99996/0.018331 | 0.99996/0.018331 |
+| 4 | 500 | 0 | 16 | 0.99996/0.018331 | CONTAINED | CONTAINED | 0.99996/0.018331 | 0.99996/0.018331 |
+| 4 | 1000 | 0 | 55 | 0.99996/0.018331 | CONTAINED | CONTAINED | 0.99996/0.018331 | 0.99996/0.018331 |
+| 4 | 2000 | 0 | 119 | 0.99996/0.018331 | CONTAINED | CONTAINED | 0.99996/0.018331 | 0.99996/0.018331 |
+| 5 | 100 | 0 | 4 | 0.99997/0.0018331 | CONTAINED | CONTAINED | 0.99996/0.018114 | 0.99996/0.018114 |
+| 5 | 500 | 0 | 18 | 0.99996/0.018114 | CONTAINED | CONTAINED | 0.99996/0.018114 | 0.99996/0.018114 |
+| 5 | 1000 | 0 | 65 | 0.99996/0.018114 | CONTAINED | CONTAINED | 0.99996/0.018114 | 0.99996/0.018114 |
+| 5 | 2000 | 0 | 287 | 0.99996/0.018114 | CONTAINED | CONTAINED | 0.99996/0.018114 | 0.99996/0.018114 |
+| 6 | 100 | 0 | 4 | - | no answer | no answer | 0.99998/0.025889 | 0.66399/0.081389 |
+| 6 | 500 | 0 | 24 | 0.99997/0.017029 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.99998/0.025889 | 0.66399/0.081389 |
+| 6 | 1000 | 0 | 122 | 0.76228/0.023192 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.99998/0.025889 | 0.66399/0.081389 |
+| 6 | 2000 | 0 | 486 | 0.75474/0.024193 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.99998/0.025889 | 0.66399/0.081389 |
+| 6 | 4000 | 124 | 1800 | - | timeout | timeout | 0.99998/0.025889 | 0.66399/0.081389 |
+| 7 | 100 | 0 | 5 | 0.99997/0.0014021 | CONTAINED | CONTAINED | 0.99996/0.015446 | 0.99996/0.015446 |
+| 7 | 500 | 0 | 17 | 0.99996/0.015446 | CONTAINED | CONTAINED | 0.99996/0.015446 | 0.99996/0.015446 |
+| 7 | 1000 | 0 | 68 | 0.99996/0.015446 | CONTAINED | CONTAINED | 0.99996/0.015446 | 0.99996/0.015446 |
+| 7 | 2000 | 0 | 134 | 0.99996/0.015446 | CONTAINED | CONTAINED | 0.99996/0.015446 | 0.99996/0.015446 |
+| 8 | 100 | 0 | 4 | - | no answer | no answer | 0.71755/0.88526 | 0.71755/0.88526 |
+| 8 | 500 | 0 | 22 | 0.84744/0.17533 | CONTAINED | CONTAINED | 0.71755/0.88526 | 0.71755/0.88526 |
+| 8 | 1000 | 0 | 130 | 0.78380/0.89998 | CONTAINED | CONTAINED | 0.71755/0.88526 | 0.71755/0.88526 |
+| 8 | 2000 | 0 | 257 | 0.79069/0.70485 | CONTAINED | CONTAINED | 0.71755/0.88526 | 0.71755/0.88526 |
+| 8 | 4000 | 0 | 993 | 0.80353/0.60101 | CONTAINED | CONTAINED | 0.71755/0.88526 | 0.71755/0.88526 |
+| 9 | 100 | 0 | 4 | 0.99999/0.012459 | CONTAINED | CONTAINED | 0.99999/0.080174 | 0.99999/0.080174 |
+| 9 | 500 | 0 | 18 | 0.99999/0.080174 | CONTAINED | CONTAINED | 0.99999/0.080174 | 0.99999/0.080174 |
+| 9 | 1000 | 0 | 55 | 0.99999/0.080174 | CONTAINED | CONTAINED | 0.99999/0.080174 | 0.99999/0.080174 |
+| 9 | 2000 | 0 | 118 | 0.99999/0.080174 | CONTAINED | CONTAINED | 0.99999/0.080174 | 0.99999/0.080174 |
+| 10 | 100 | 0 | 4 | - | no answer | no answer | 0.64951/0.058929 | 0.64951/0.058929 |
+| 10 | 500 | 0 | 33 | - | no answer | no answer | 0.64951/0.058929 | 0.64951/0.058929 |
+| 10 | 1000 | 0 | 100 | - | no answer | no answer | 0.64951/0.058929 | 0.64951/0.058929 |
+| 10 | 2000 | 0 | 211 | - | no answer | no answer | 0.64951/0.058929 | 0.64951/0.058929 |
+| 11 | 100 | 0 | 5 | - | no answer | no answer | noproof | 0.44998/0.054482 |
+| 11 | 500 | 0 | 19 | 0.81788/0.0030997 | CONTAINED-SKELETON | CONTAINED-SKELETON | noproof | 0.44998/0.054482 |
+| 11 | 1000 | 0 | 73 | 0.65026/0.029767 | CONTAINED-SKELETON | CONTAINED-SKELETON | noproof | 0.44998/0.054482 |
+| 11 | 2000 | 0 | 323 | 0.71923/0.022648 | MISSING | CONTAINED-SKELETON | noproof | 0.44998/0.054482 |
+| 11 | 4000 | 124 | 1800 | - | timeout | timeout | noproof | 0.44998/0.054482 |
+| 12 | 100 | 0 | 4 | - | no answer | no answer | 0.70916/0.073765 | 0.70916/0.073765 |
+| 12 | 500 | 0 | 24 | 0.37373/0.20938 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.70916/0.073765 | 0.70916/0.073765 |
+| 12 | 1000 | 0 | 83 | 0.37495/0.20835 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.70916/0.073765 | 0.70916/0.073765 |
+| 12 | 2000 | 0 | 139 | 0.67275/0.048650 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.70916/0.073765 | 0.70916/0.073765 |
+| 12 | 4000 | 0 | 1653 | 0.67210/0.048744 | CONTAINED-SKELETON | CONTAINED-SKELETON | 0.70916/0.073765 | 0.70916/0.073765 |
+| 13 | 100 | 0 | 5 | - | no answer | no answer | noproof | 0.66396/0.081316 |
+| 13 | 500 | 0 | 39 | 0.57606/0.063768 | CONTAINED-SKELETON | CONTAINED-SKELETON | noproof | 0.66396/0.081316 |
+| 13 | 1000 | 0 | 176 | 0.60069/0.065799 | CONTAINED-SKELETON | CONTAINED-SKELETON | noproof | 0.66396/0.081316 |
+| 13 | 2000 | 0 | 244 | 0.62918/0.10626 | MISSING | CONTAINED-SKELETON | noproof | 0.66396/0.081316 |
+| 13 | 4000 | 0 | 1325 | 0.62941/0.10730 | MISSING | CONTAINED-SKELETON | noproof | 0.66396/0.081316 |
 
 ### 5.4 Where the closure is the chainer's limit, and the exception
 
@@ -170,8 +240,8 @@ has found so far, so they move with the budget. The exporter's base rates are fi
 (fold_br, "KB facts are fixed once parsing is done"). Evidence:
 
 - the same proof text gets different TVs at different budgets (evidence w2/w2_tvdrift.txt). For example, q2's single
-  proof prints 0.738/0.098 at b500, 0.6287/0.89996 at b1000 and 0.6405/0.566 at b2000. q1's proof has 4 TVs at 4
-  budgets. Only the base rates can differ between those runs;
+  proof prints 0.738/0.098 at b500, 0.6287/0.89996 at b1000 and 0.6405/0.566 at b2000. q1's proof has 5 TVs at 5
+  budgets (b100-b4000), and q2's 4 at b500-b4000 (0.43977 at b4000). Only the base rates can differ between those runs;
 - q6, q11, q12 and q13 are CONTAINED-SKELETON: the printed fold elements include derived members;
 - the witness TVs for q1, q2, q3 and q8 (fully CONTAINED) differ from the chainer's, and q11's witness is empty
   (fact-only base rates make that inversion inconsistent).
@@ -180,7 +250,8 @@ So on q1, q2, q3, q6, q8, q11, q12 and q13 the closure contains the chainer's pr
 evaluates the same derivation with search-dependent base rates, and its answer is not monotone in the budget (q2's
 confidence goes 0.098, 0.900, 0.566). No exporter memo can close that gap. It needs a base-rate model: either the
 exporter's fold counts derived members (a fixpoint, because base rates feed the inversions that derive members), or
-the contract declares fact-only base rates as part of its observation. Section 9 proposes it as a follow-up.
+the contract declares fact-only base rates as part of its observation. The result report (evidence/p4b-2026-12-07/RESULT.md,
+"Open") proposes it as a decision.
 
 ## 6. P4A's certificates on the fixed DAG
 

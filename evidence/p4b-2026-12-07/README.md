@@ -26,6 +26,10 @@ Branch hive/t-2026-12-07-cettapack-sc-p4b-exporter-cycle, from cettapack main 57
 - w2: scripts in bench/sc1/p4b; chainer outputs (the answer line), rc and time per run in w2/chain; containment per run
   in w2/contain (old = main's exporter, new = this branch's); the production b100 run in w2/prod; the table
   w2/w2_table.tsv; same-proof TV drift w2/w2_tvdrift.txt; witness evaluations w2/w2_witness.tsv.
+  Budgets: 100, 500, 1000, 2000 for all 14 queries (w2_chain.sh IMG OUT 2 "100 500 1000 2000"); 4000 for q1, q2, q3,
+  q6, q8, q11, q12, q13 (QS="1 2 3 6 8 11 12 13" w2_chain.sh IMG OUT 2 4000), TMO 1800 s, VMEM 6 GB. q6 and q11 timed
+  out at 4000 (rc 124). Tables regenerated after the b4000 runs (w2_table.sh, w2_witness.sh, tvdrift.py); rows below
+  4000 unchanged. w2/chain/killed/README: one early q0 b4000 run killed by hand, not a result.
 - Acceptance: scripts/chain.sh (P4A's chain with this task's paths), then scripts/collect.sh.
 
 ## Sanity gate (docs/EXPERIMENT_SANITY_GATE.md)
