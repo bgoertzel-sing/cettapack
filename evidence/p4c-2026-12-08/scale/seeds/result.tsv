@@ -1,0 +1,14 @@
+k_claimed_no_prune	PRUNE_RULE	PRUNE_RULE
+exact_value_1ulp	EXACT_MISMATCH	EXACT_MISMATCH
+root_interval_changed	ROOT_MISMATCH	ROOT_MISMATCH
+mass_over_budget	MASS_OVER_BUDGET	MASS_OVER_BUDGET
+E_s_over_eps	EPS_EXCEEDED	EPS_EXCEEDED
+node_record_dropped	PRUNE_RULE	PRUNE_RULE
+box_conf_lower_raised_1ulp	IV_NOT_CONTAINED	IV_NOT_CONTAINED
+mass_understated	MASS_UNDERSTATED	MASS_UNDERSTATED
+influence_understated	MASS_UNDERSTATED	MASS_UNDERSTATED
+E_s_understated	COMPOSED_BOUND	COMPOSED_BOUND
+E_s_below_root_width	MASS_UNDERSTATED	MASS_UNDERSTATED
+box_node_claimed_pruned	PRUNE_RULE	PRUNE_RULE
+null_eps	ACCEPT	ACCEPT
+null_force	ACCEPT	ACCEPT

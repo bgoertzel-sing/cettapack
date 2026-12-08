@@ -1,0 +1,48 @@
+METTA hadamard2 rc=0 lines=4 fx=4 sha=5dc153c1b6e88e24
+EXPECT hadamard2 numerators coherent (4,0) measured (2,2) over 4; MeTTa: coherent [4, 0] measured [2, 2]
+DECL ops=gate+gate+path-merge -> contract=ordered-stream weight=signed scope=any scope_by= obs=-
+CHECK covers(contract=ordered-stream scope=any obs=-; require=ordered-stream use=closed) -> OK OK
+CHECK merge(weight=signed, 4 items) -> OK
+CASE hadamard2 H1 coherent, signed merge of the 4 paths: expect=ACCEPT verdict=ACCEPT (OK/OK) served=[4, 0] exact=[4, 0] -> PASS
+DECL ops=gate+measure+gate+path-merge -> contract=ordered-stream weight=counting scope=closed scope_by=rule:measure:*:measurement obs=-
+CHECK covers(contract=ordered-stream scope=closed obs=-; require=ordered-stream use=closed) -> OK OK
+CHECK merge(weight=counting, 4 items) -> OK
+CASE hadamard2 H2 measured, counting merge of the probability configurations: expect=ACCEPT verdict=ACCEPT (OK/OK) served=[2, 2] exact=[2, 2] -> PASS
+CHECK dedup(weight=signed) -> REFUSED dedup on a signed-domain pack (a+a != a)
+CASE hadamard2 H3 coherent, dedup pass (one path per basis state): expect=REFUSE verdict=REFUSE (dedup on a signed-domain pack (a+a != a)) served=None exact=[4, 0] counterfactual=[2, 2] (differs from exact) -> PASS
+CHECK merge(weight=counting, 4 items) -> REFUSED negative weight in a counting-domain pack (signed amplitudes are not multiplicities)
+CASE hadamard2 H4 coherent pack declared counting (amplitudes taken as multiplicities): expect=REFUSE verdict=REFUSE (negative weight in a counting-domain pack (signed amplitudes are not multiplicities)) served=None exact=[4, 0] counterfactual=[4, 4] (differs from exact) -> PASS
+METTA ancilla rc=0 lines=3 fx=3 sha=5f29b97f9d3855c2
+DECL ops=gate+anc-drop -> contract=ordered-stream weight=signed scope=closed scope_by=rule:anc-drop:*:clean-ancilla obs=-
+CHECK covers(contract=ordered-stream scope=closed obs=-; require=ordered-stream use=closed) -> OK OK
+CASE ancilla A1 clean ancilla (|0>, prepared by this program): drop CX(a->d), closed use: expect=ACCEPT verdict=ACCEPT (OK) served=[1, 0, 0, 0] exact=[1, 0, 0, 0] -> PASS
+CHECK covers(contract=ordered-stream scope=closed obs=-; require=ordered-stream use=open) -> REFUSED scope:closed:rule:anc-drop:*:clean-ancilla
+CASE ancilla A2 dirty ancilla (|+>, supplied by the caller): reuse of the same rewrite, open use: expect=REFUSE verdict=REFUSE (scope:closed:rule:anc-drop:*:clean-ancilla) served=None exact=[1, 0, 0, 1] counterfactual=[1, 1, 0, 0] (differs from exact) -> PASS
+DECL ops=gate+cxcx -> contract=ordered-stream weight=signed scope=any scope_by= obs=-
+CHECK covers(contract=ordered-stream scope=any obs=-; require=ordered-stream use=open) -> OK OK
+CASE ancilla A3 control: CX;CX = I on the dirty ancilla, open use: expect=ACCEPT verdict=ACCEPT (OK) served=[1, 1, 0, 0] exact=[1, 1, 0, 0] -> PASS
+METTA bell rc=0 lines=4 fx=4 sha=f062185decbfddad
+EXPECT bell joint (2,0,0,2)/4, product of marginals (1,1,1,1)/4, marginals equal; MeTTa: bell [2, 0, 0, 2] product [1, 1, 1, 1]
+DECL ops=gate+gate+marg -> contract=observation:marginals weight=signed scope=any scope_by= obs=marginals
+CHECK covers(contract=observation:marginals scope=any obs=marginals; require=observation:marginals use=closed) -> OK OK
+CASE bell B1 marginal readout: replace the Bell state by the product of its marginals: expect=ACCEPT verdict=ACCEPT (OK) served=[[2, 2], [2, 2]] exact=[[2, 2], [2, 2]] -> PASS
+CHECK covers(contract=observation:marginals scope=any obs=marginals; require=ordered-stream use=closed) -> REFUSED scope-observation:marginals
+CASE bell B2 joint distribution required: the same projection pass: expect=REFUSE verdict=REFUSE (scope-observation:marginals) served=None exact=[2, 0, 0, 2] counterfactual=[1, 1, 1, 1] (differs from exact) -> PASS
+METTA godel rc=0 lines=3 fx=3 sha=3256cc3c11d8e9fd
+DECL ops=gate+phase-drop+measure -> contract=observation:readout weight=signed scope=closed scope_by=rule:measure:*:measurement obs=readout
+CHECK covers(contract=observation:readout scope=closed obs=readout; require=observation:readout use=closed) -> OK OK
+CASE godel G1 compile 1, with a measurement: readout-only rewrite drop U: expect=ACCEPT verdict=ACCEPT (OK) served=[1, 1] exact=[1, 1] -> PASS
+DECL ops=gate+minus-i -> contract=ordered-stream weight=signed scope=any scope_by= obs=-
+CHECK covers(contract=observation:readout scope=closed obs=readout; require=ordered-stream use=closed) -> REFUSED scope-observation:readout
+CHECK covers(contract=ordered-stream scope=any obs=-; require=ordered-stream use=closed) -> OK OK
+CASE godel G2 compile 2, without a measurement: first accepted candidate rewrite (U=-I): expect=ACCEPT verdict=ACCEPT (drop-U:scope-observation:readout U=-I:OK) served=[-1, -1] exact=[-1, -1] -> PASS
+CHECK covers(contract=observation:readout scope=closed obs=readout; require=ordered-stream use=open) -> REFUSED scope-observation:readout
+CASE godel G3 reuse of compile 1's readout-only rewrite under coherent control: expect=REFUSE verdict=REFUSE (scope-observation:readout) served=None exact=[0, 4] counterfactual=[4, 0] (differs from exact) -> PASS
+CHECK covers(contract=ordered-stream scope=any obs=-; require=ordered-stream use=open) -> OK OK
+CASE godel-control GC control (not counted): compile 2's exact rewrite reused under coherent control: expect=ACCEPT verdict=ACCEPT (OK) served=[0, 4] exact=[0, 4] -> PASS
+NOTE godel compile 2 readout rewrite would serve amplitudes [1, 1] against exact [-1, -1] (global phase)
+QFIX_HADAMARD two Hadamards 2/2 correct (H1 coherent [4, 0], H2 measured [2, 2]); unsound merges refused: dedup REFUSE, counting REFUSE
+QFIX_ANCILLA clean ACCEPT, dirty REFUSE, control ACCEPT
+QFIX_BELL Bell vs product: marginal context ACCEPT, joint context REFUSE (the projection that equates them refused: True)
+QFIX_GODEL accept 2, reject 1 (expected accept 2, reject 1)
+QFIX_VERDICT PASS cases=13 pass=13 checks_disabled=False

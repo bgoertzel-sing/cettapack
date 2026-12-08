@@ -1,0 +1,6 @@
+rv1 start 04:46:47 head=90112a3 load=2.49 2.22 2.30
+hc0 start 04:46:47 load=2.49 2.22 2.30
+hc0 rc=0 05:03:15
+hc1 start 05:03:15 load=2.71 2.90 2.76
+hc1 rc=0 05:20:59
+RV1_DONE

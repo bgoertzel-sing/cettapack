@@ -1,0 +1,32 @@
+# p4c_scale 2026-12-08T03:19:15Z head=ebe64a7 dirty=0 load=2.84 3.22 3.15 host=pop-os cpus=8
+binaries t_exp=40537a6f0f0d03f0 pln_kernel4=755a16e634f5b485 pln_prune=d6378d7a06b48876 gcc=11
+canary w4 sha256 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4 (expected 45a0711ab32ba365a9cee984e3ca8fcb145b079eae5792fbdb098a4a4814afb4)
+canary CPX_SNAP_SHARE byte-identical on w4: yes
+canary table rc=0 SUMMARY canary-w4 answers=20 pruned_answers=0 contained=20/20 err_s<=E_s=20/20 bound_fail=0 exact_kernel_bits_equal_oracle=yes max_E_s=0 max_cwidth=0
+family gen_w4.py --paths 100 seed=20261201 gen_w4.py sha256 20b94ecea78f543a91ae9def436e0900f7a053d94a6dca98553c8585b99e35a7 gen_workloads.py sha256 f78a857731bebb7f67ad48f5a34a383829b37acd1a9bee474ca2b3a9fe1de932
+family sha256 fb1a275c448a710f22dfd4ef9f82b2ad4662724a5949272447d6b2d7ceb39af2 compileadds 399200 queries 200
+export hashcons=1 rc=0 ms=11099 maxrss_kb=664136 N 16100 ops:    4000 A    8100 L    4000 M     200 Q  dag_sha256=baab80915fced003
+export hashcons=0 rc=0 ms=11534 maxrss_kb=656444 N 32200 ops:    8000 A   16200 L    8000 M     200 Q  dag_sha256=7cb3f3caa08115ff
+family values hashcons on = off: 200 answers bit-identical
+oracle answers 200 empty 0
+round 1 load=3.29 exact_ms=0.585 pruned_ms=1.330 pruned_frechet_ms=1.379 strength_only_ms=0.137
+round 2 load=3.26 exact_ms=0.527 pruned_ms=1.246 pruned_frechet_ms=1.243 strength_only_ms=0.135
+round 3 load=3.26 exact_ms=0.527 pruned_ms=1.243 pruned_frechet_ms=1.249 strength_only_ms=0.145
+table product rc=0
+table frechet rc=0
+table force2 product rc=0
+table force2 frechet rc=0
+table force4 product rc=0
+table force4 frechet rc=0
+table force6 product rc=0
+table force6 frechet rc=0
+replay eps_product rc=0 ms=1034 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/eps_product.cert and=product force=0 eps_s=0.001 eps_c=0.001 answers=200 accepted=200 rejected=0
+replay eps_frechet rc=0 ms=704 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/eps_frechet.cert and=frechet force=0 eps_s=0.001 eps_c=0.001 answers=200 accepted=200 rejected=0
+replay force2_product rc=0 ms=2698 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force2_product.cert and=product force=2 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+replay force2_frechet rc=0 ms=2689 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force2_frechet.cert and=frechet force=2 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+replay force4_product rc=0 ms=10468 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force4_product.cert and=product force=4 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+replay force4_frechet rc=0 ms=9685 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force4_frechet.cert and=frechet force=4 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+replay force6_product rc=0 ms=30420 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force6_product.cert and=product force=6 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+replay force6_frechet rc=0 ms=30960 SUMMARY /home/openclaw/research-agent/projects/cettapack/scratch/p4c/scale/rp/force6_frechet.cert and=frechet force=6 eps_s=0 eps_c=0 answers=200 accepted=200 rejected=0
+seeds 14/14 with the expected verdict (12 bad certificates rejected with the expected reason, 2 nulls accepted)
+P4C_SCALE_DONE 2026-12-08T03:22:28Z

@@ -1,0 +1,11 @@
+# export scaling 2026-12-08T03:23:05Z head=ebe64a7 cap_kb=3000000 load=3.87
+paths=10 compileadds=39920 snap_share=0 rc=0 ms=3002 maxrss_kb=461904 N 1610 err=
+paths=10 compileadds=39920 snap_share=1 rc=0 ms=408 maxrss_kb=67824 N 1610 err=
+paths=10 snap_share byte-identical: yes
+paths=20 compileadds=79840 snap_share=0 rc=0 ms=13260 maxrss_kb=1761616 N 3220 err=
+paths=20 compileadds=79840 snap_share=1 rc=0 ms=964 maxrss_kb=133508 N 3220 err=
+paths=20 snap_share byte-identical: yes
+paths=40 compileadds=159680 snap_share=0 rc=134 ms=32179 maxrss_kb=2896740  err=
+paths=40 compileadds=159680 snap_share=1 rc=0 ms=2696 maxrss_kb=264372 N 6440 err=
+paths=100 compileadds=399200 snap_share=0 rc=134 ms=3321 maxrss_kb=2203084  err=
+paths=100 compileadds=399200 snap_share=1 rc=0 ms=11568 maxrss_kb=664152 N 16100 err=

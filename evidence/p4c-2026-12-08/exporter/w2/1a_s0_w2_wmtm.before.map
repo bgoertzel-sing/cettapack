@@ -1,0 +1,2049 @@
+0 hyp = (Inheritance HYP* e_nested)
+1 mii mem_nested = (Inheritance HYP* c_under)
+2 by ii:inh_under
+3 by note9_impl
+4 by note0_impl = (Inheritance HYP* c_fermentation)
+5 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+6 by ii:inh_longer
+7 by note0_impl = (Inheritance HYP* c_fermentation)
+8 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+9 by note5_impl
+10 by note0_impl = (Inheritance HYP* c_fermentation)
+11 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+12 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+13 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+14 by note1_impl
+15 rev = (Inheritance HYP* c_telescope)
+16 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+17 by note4_impl = (Inheritance HYP* c_noisy)
+18 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+19 by note5_impl
+20 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+21 by note1_impl
+22 rev = (Inheritance HYP* c_telescope)
+23 by note6_impl
+24 rev = (Inheritance HYP* c_method)
+25 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+26 by note3_impl = (Inheritance HYP* c_next)
+27 by ii:inh_next
+28 rev = (Inheritance HYP* c_arcminutes)
+29 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+30 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+31 by note0_impl
+32 by note9_impl = (Inheritance HYP* c_arcminutes)
+33 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+34 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+35 rev = (Inheritance HYP* c_fermentation)
+36 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+37 by note5_impl
+38 by note0_impl
+39 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+40 rev = (Inheritance HYP* c_fermentation)
+41 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+42 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+43 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+44 by note1_impl
+45 by note9_impl
+46 by ii:inh_longer
+47 rev = (Inheritance HYP* c_arcminutes)
+48 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+49 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller) = (Inheritance HYP* c_came)
+50 by ii:inh_came = (Inheritance HYP* c_method)
+51 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+52 rev = (Inheritance HYP* c_telescope)
+53 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+54 by note4_impl
+55 by note5_impl
+56 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+57 by note1_impl
+58 rev = (Inheritance HYP* c_telescope)
+59 by note6_impl
+60 by ii:inh_came
+61 rev = (Inheritance HYP* c_method)
+62 by ii:inh_method
+63 rev = (Inheritance HYP* c_noisy)
+64 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+65 rev = (Inheritance HYP* c_tracking)
+66 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+67 by ii:inh_promoted
+68 mii mem_nested = (Inheritance HYP* c_under)
+69 by note9_impl
+70 by note0_impl
+71 by ii:inh_under = (Inheritance HYP* c_tracking)
+72 by note7_impl = (Inheritance HYP* c_noisy)
+73 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+74 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+75 by note7_impl = (Inheritance HYP* c_noisy)
+76 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+77 by ii:inh_much
+78 rev = (Inheritance HYP* c_telescope)
+79 by ii:inh_telescope
+80 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+81 by ii:inh_worm
+82 rev = (Inheritance HYP* c_soil)
+83 by ii:inh_soil
+84 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+85 by ii:inh_much
+86 rev = (Inheritance HYP* c_telescope)
+87 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+88 by ii:inh_panel
+89 rev = (Inheritance HYP* c_fermentation)
+90 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+91 by ii:inh_longer
+92 by ii:inh_under
+93 by note5_impl
+94 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+95 by note1_impl
+96 rev = (Inheritance HYP* c_telescope)
+97 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+98 by note4_impl
+99 by note6_impl = (Inheritance HYP* c_method)
+100 by ii:inh_method
+101 rev = (Inheritance HYP* c_noisy)
+102 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+103 rev = (Inheritance HYP* c_tracking)
+104 by note2_impl = (Inheritance HYP* c_reduced)
+105 by ii:inh_reduced
+106 rev = (Inheritance HYP* c_arcminutes)
+107 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+108 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+109 by ii:inh_under
+110 by note9_impl
+111 by ii:inh_longer
+112 rev = (Inheritance HYP* c_arcminutes)
+113 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+114 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+115 rev = (Inheritance HYP* c_tracking)
+116 by note7_impl
+117 mii mem_nested = (Inheritance HYP* c_under)
+118 by note0_impl
+119 by note9_impl
+120 by note2_impl = (Inheritance HYP* c_reduced)
+121 by ii:inh_reduced
+122 rev = (Inheritance HYP* c_arcminutes)
+123 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+124 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+125 rev = (Inheritance HYP* c_fermentation)
+126 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+127 by note5_impl
+128 by note0_impl
+129 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+130 rev = (Inheritance HYP* c_fermentation)
+131 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+132 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+133 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+134 by note1_impl
+135 rev = (Inheritance HYP* c_telescope)
+136 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+137 by note4_impl
+138 rev = (Inheritance HYP* c_noisy)
+139 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+140 mii mem_nested = (Inheritance HYP* c_under)
+141 by note0_impl
+142 by note9_impl
+143 by ii:inh_under = (Inheritance HYP* c_tracking)
+144 by note2_impl = (Inheritance HYP* c_reduced)
+145 by ii:inh_reduced
+146 rev = (Inheritance HYP* c_arcminutes)
+147 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+148 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+149 rev = (Inheritance HYP* c_fermentation)
+150 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+151 by note5_impl
+152 by note0_impl
+153 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+154 rev = (Inheritance HYP* c_fermentation)
+155 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+156 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+157 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+158 by note1_impl
+159 by note7_impl = (Inheritance HYP* c_noisy)
+160 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+161 by ii:inh_much
+162 rev = (Inheritance HYP* c_telescope)
+163 by note6_impl
+164 rev = (Inheritance HYP* c_method)
+165 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+166 rev = (Inheritance HYP* c_came)
+167 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+168 by ii:inh_carbon = (Inheritance HYP* c_clear)
+169 by ii:inh_clear
+170 rev = (Inheritance HYP* c_tower)
+171 hyp = (Inheritance HYP* e_savings)
+172 mii mem_savings = (Inheritance HYP* c_much)
+173 by ii:inh_much
+174 by note4_impl = (Inheritance HYP* c_noisy)
+175 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+176 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+177 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+178 by note3_impl = (Inheritance HYP* c_next)
+179 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+180 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+181 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+182 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+183 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+184 by ii:inh_carbon = (Inheritance HYP* c_clear)
+185 by ii:inh_clear = (Inheritance HYP* c_tower)
+186 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+187 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+188 rev = (Inheritance HYP* c_tracking)
+189 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+190 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+191 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+192 rev = (Inheritance HYP* c_tracking)
+193 by note2_impl = (Inheritance HYP* c_reduced)
+194 by ii:inh_reduced
+195 by note4_impl = (Inheritance HYP* c_noisy)
+196 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+197 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+198 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+199 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+200 by ii:inh_promoted = (Inheritance HYP* c_tower)
+201 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+202 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+203 by note8_impl
+204 rev = (Inheritance HYP* c_came)
+205 by note3_impl = (Inheritance HYP* c_next)
+206 by ii:inh_next
+207 rev = (Inheritance HYP* c_arcminutes)
+208 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+209 rev = (Inheritance HYP* c_under)
+210 by note0_impl
+211 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+212 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+213 rev = (Inheritance HYP* c_tracking)
+214 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+215 by note9_impl
+216 by note4_impl = (Inheritance HYP* c_noisy)
+217 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+218 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+219 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+220 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+221 by ii:inh_carbon = (Inheritance HYP* c_clear)
+222 by ii:inh_clear = (Inheritance HYP* c_tower)
+223 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+224 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+225 rev = (Inheritance HYP* c_tracking)
+226 by note2_impl = (Inheritance HYP* c_reduced)
+227 by ii:inh_reduced
+228 by note4_impl = (Inheritance HYP* c_noisy)
+229 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+230 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+231 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+232 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+233 by ii:inh_promoted = (Inheritance HYP* c_tower)
+234 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+235 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+236 by note8_impl
+237 rev = (Inheritance HYP* c_came)
+238 by note3_impl = (Inheritance HYP* c_next)
+239 by ii:inh_next
+240 rev = (Inheritance HYP* c_arcminutes)
+241 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+242 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+243 rev = (Inheritance HYP* c_fermentation)
+244 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+245 by note5_impl
+246 by note4_impl = (Inheritance HYP* c_noisy)
+247 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+248 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+249 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+250 by note9_impl
+251 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+252 by note2_impl = (Inheritance HYP* c_reduced)
+253 by ii:inh_reduced
+254 by note0_impl = (Inheritance HYP* c_fermentation)
+255 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+256 by ii:inh_longer
+257 rev = (Inheritance HYP* c_arcminutes)
+258 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+259 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+260 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+261 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+262 by ii:inh_promoted = (Inheritance HYP* c_tower)
+263 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+264 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+265 by note8_impl
+266 rev = (Inheritance HYP* c_came)
+267 by ii:inh_came
+268 rev = (Inheritance HYP* c_method)
+269 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+270 rev = (Inheritance HYP* c_telescope)
+271 by ii:inh_telescope
+272 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+273 by ii:inh_worm
+274 by ii:inh_much
+275 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+276 by note9_impl
+277 by ii:inh_reduced
+278 rev = (Inheritance HYP* c_arcminutes)
+279 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+280 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+281 by note8_impl
+282 rev = (Inheritance HYP* c_came)
+283 by ii:inh_came
+284 rev = (Inheritance HYP* c_method)
+285 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+286 rev = (Inheritance HYP* c_telescope)
+287 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+288 by ii:inh_panel
+289 mii mem_savings = (Inheritance HYP* c_much)
+290 by note4_impl
+291 by ii:inh_much = (Inheritance HYP* c_telescope)
+292 by note6_impl = (Inheritance HYP* c_method)
+293 by ii:inh_method
+294 rev = (Inheritance HYP* c_noisy)
+295 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+296 by note6_impl
+297 by note4_impl = (Inheritance HYP* c_noisy)
+298 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+299 rev = (Inheritance HYP* c_method)
+300 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+301 by note3_impl = (Inheritance HYP* c_next)
+302 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+303 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+304 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+305 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+306 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+307 by ii:inh_carbon = (Inheritance HYP* c_clear)
+308 by ii:inh_clear = (Inheritance HYP* c_tower)
+309 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+310 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+311 rev = (Inheritance HYP* c_tracking)
+312 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+313 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+314 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+315 rev = (Inheritance HYP* c_tracking)
+316 by note2_impl = (Inheritance HYP* c_reduced)
+317 by ii:inh_reduced
+318 by note6_impl
+319 mii mem_savings = (Inheritance HYP* c_much)
+320 by note4_impl = (Inheritance HYP* c_noisy)
+321 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+322 rev = (Inheritance HYP* c_method)
+323 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+324 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+325 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+326 by ii:inh_promoted = (Inheritance HYP* c_tower)
+327 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+328 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+329 by note8_impl
+330 rev = (Inheritance HYP* c_came)
+331 by note3_impl = (Inheritance HYP* c_next)
+332 by ii:inh_next
+333 rev = (Inheritance HYP* c_arcminutes)
+334 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+335 rev = (Inheritance HYP* c_under)
+336 by note0_impl
+337 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+338 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+339 rev = (Inheritance HYP* c_tracking)
+340 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+341 by note9_impl
+342 mii mem_savings = (Inheritance HYP* c_much)
+343 by note4_impl
+344 by note6_impl = (Inheritance HYP* c_method)
+345 by ii:inh_method
+346 rev = (Inheritance HYP* c_noisy)
+347 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+348 by note6_impl
+349 by note4_impl = (Inheritance HYP* c_noisy)
+350 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+351 rev = (Inheritance HYP* c_method)
+352 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+353 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+354 by ii:inh_carbon = (Inheritance HYP* c_clear)
+355 by ii:inh_clear = (Inheritance HYP* c_tower)
+356 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+357 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+358 rev = (Inheritance HYP* c_tracking)
+359 by note2_impl = (Inheritance HYP* c_reduced)
+360 by ii:inh_reduced
+361 by note6_impl
+362 by note4_impl = (Inheritance HYP* c_noisy)
+363 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+364 rev = (Inheritance HYP* c_method)
+365 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+366 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+367 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+368 by ii:inh_promoted = (Inheritance HYP* c_tower)
+369 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+370 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+371 by note8_impl
+372 rev = (Inheritance HYP* c_came)
+373 by note3_impl = (Inheritance HYP* c_next)
+374 by ii:inh_next
+375 rev = (Inheritance HYP* c_arcminutes)
+376 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+377 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+378 rev = (Inheritance HYP* c_fermentation)
+379 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel)
+380 rev = (Inheritance HYP* c_soil)
+381 hyp = (Inheritance HYP* e_item)
+382 mii mem_item = (Inheritance HYP* c_came)
+383 by ii:inh_came
+384 by note3_impl = (Inheritance HYP* c_next)
+385 by ii:inh_next
+386 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+387 by ii:inh_carbon = (Inheritance HYP* c_clear)
+388 by ii:inh_clear = (Inheritance HYP* c_tower)
+389 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+390 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+391 by note2_impl = (Inheritance HYP* c_reduced)
+392 by ii:inh_reduced
+393 rev = (Inheritance HYP* c_arcminutes)
+394 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+395 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+396 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+397 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+398 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+399 rev = (Inheritance HYP* c_tracking)
+400 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+401 rev = (Inheritance HYP* c_under)
+402 by note0_impl
+403 by ii:inh_next
+404 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+405 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+406 by note9_impl
+407 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+408 by note2_impl = (Inheritance HYP* c_reduced)
+409 by ii:inh_reduced
+410 rev = (Inheritance HYP* c_arcminutes)
+411 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+412 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+413 rev = (Inheritance HYP* c_fermentation)
+414 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+415 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+416 by note1_impl
+417 by note0_impl
+418 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+419 rev = (Inheritance HYP* c_fermentation)
+420 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+421 by note5_impl
+422 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+423 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+424 rev = (Inheritance HYP* c_telescope)
+425 by note6_impl
+426 rev = (Inheritance HYP* c_method)
+427 by ii:inh_method
+428 by ii:inh_came = (Inheritance HYP* c_method)
+429 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+430 mii mem_item = (Inheritance HYP* c_came)
+431 by note3_impl = (Inheritance HYP* c_next)
+432 by ii:inh_next
+433 mii mem_item = (Inheritance HYP* c_came)
+434 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+435 by ii:inh_carbon = (Inheritance HYP* c_clear)
+436 by ii:inh_clear = (Inheritance HYP* c_tower)
+437 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+438 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+439 by note2_impl = (Inheritance HYP* c_reduced)
+440 by ii:inh_reduced
+441 rev = (Inheritance HYP* c_arcminutes)
+442 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+443 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+444 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+445 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+446 mii mem_item = (Inheritance HYP* c_came)
+447 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+448 by ii:inh_carbon = (Inheritance HYP* c_clear)
+449 by ii:inh_clear = (Inheritance HYP* c_tower)
+450 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+451 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+452 rev = (Inheritance HYP* c_tracking)
+453 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+454 rev = (Inheritance HYP* c_under)
+455 by note0_impl
+456 mii mem_item = (Inheritance HYP* c_came)
+457 by note3_impl = (Inheritance HYP* c_next)
+458 by ii:inh_next
+459 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+460 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+461 by note9_impl
+462 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+463 by note2_impl = (Inheritance HYP* c_reduced)
+464 by ii:inh_reduced
+465 rev = (Inheritance HYP* c_arcminutes)
+466 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+467 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+468 rev = (Inheritance HYP* c_fermentation)
+469 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+470 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+471 by note1_impl
+472 by note0_impl
+473 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+474 rev = (Inheritance HYP* c_fermentation)
+475 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+476 by note5_impl
+477 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+478 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+479 rev = (Inheritance HYP* c_telescope)
+480 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+481 by note4_impl
+482 mii mem_item = (Inheritance HYP* c_came)
+483 by note3_impl = (Inheritance HYP* c_next)
+484 by ii:inh_next
+485 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+486 by ii:inh_telescope
+487 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+488 by ii:inh_worm
+489 rev = (Inheritance HYP* c_soil)
+490 by ii:inh_soil
+491 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+492 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+493 by ii:inh_panel
+494 rev = (Inheritance HYP* c_fermentation)
+495 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+496 by note9_impl
+497 by ii:inh_soil
+498 by ii:inh_panel
+499 rev = (Inheritance HYP* c_fermentation)
+500 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+501 by ii:inh_longer
+502 rev = (Inheritance HYP* c_arcminutes)
+503 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+504 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+505 by ii:inh_next
+506 by ii:inh_longer
+507 rev = (Inheritance HYP* c_arcminutes)
+508 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+509 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+510 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+511 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+512 by ii:inh_soil
+513 by ii:inh_panel
+514 rev = (Inheritance HYP* c_fermentation)
+515 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+516 rev = (Inheritance HYP* c_under)
+517 by ii:inh_under
+518 mii mem_item = (Inheritance HYP* c_came)
+519 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+520 by ii:inh_carbon = (Inheritance HYP* c_clear)
+521 by ii:inh_clear = (Inheritance HYP* c_tower)
+522 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+523 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+524 rev = (Inheritance HYP* c_tracking)
+525 by note7_impl
+526 rev = (Inheritance HYP* c_noisy)
+527 hyp = (Inheritance HYP* e_percent)
+528 mii mem_percent = (Inheritance HYP* c_came)
+529 by ii:inh_came
+530 by note3_impl = (Inheritance HYP* c_next)
+531 by ii:inh_next
+532 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+533 by ii:inh_carbon = (Inheritance HYP* c_clear)
+534 by ii:inh_clear = (Inheritance HYP* c_tower)
+535 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+536 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+537 by note2_impl = (Inheritance HYP* c_reduced)
+538 by ii:inh_reduced
+539 rev = (Inheritance HYP* c_arcminutes)
+540 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+541 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+542 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+543 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+544 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+545 rev = (Inheritance HYP* c_tracking)
+546 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+547 rev = (Inheritance HYP* c_under)
+548 by note0_impl
+549 by ii:inh_next
+550 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+551 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+552 by note9_impl
+553 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+554 by note2_impl = (Inheritance HYP* c_reduced)
+555 by ii:inh_reduced
+556 rev = (Inheritance HYP* c_arcminutes)
+557 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+558 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+559 rev = (Inheritance HYP* c_fermentation)
+560 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+561 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+562 by note1_impl
+563 by note0_impl
+564 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+565 rev = (Inheritance HYP* c_fermentation)
+566 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+567 by note5_impl
+568 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+569 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+570 rev = (Inheritance HYP* c_telescope)
+571 by note6_impl
+572 rev = (Inheritance HYP* c_method)
+573 by ii:inh_method
+574 by ii:inh_came = (Inheritance HYP* c_method)
+575 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+576 mii mem_percent = (Inheritance HYP* c_came)
+577 by note3_impl = (Inheritance HYP* c_next)
+578 by ii:inh_next
+579 mii mem_percent = (Inheritance HYP* c_came)
+580 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+581 by ii:inh_carbon = (Inheritance HYP* c_clear)
+582 by ii:inh_clear = (Inheritance HYP* c_tower)
+583 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+584 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+585 by note2_impl = (Inheritance HYP* c_reduced)
+586 by ii:inh_reduced
+587 rev = (Inheritance HYP* c_arcminutes)
+588 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+589 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+590 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+591 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+592 mii mem_percent = (Inheritance HYP* c_came)
+593 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+594 by ii:inh_carbon = (Inheritance HYP* c_clear)
+595 by ii:inh_clear = (Inheritance HYP* c_tower)
+596 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+597 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+598 rev = (Inheritance HYP* c_tracking)
+599 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+600 rev = (Inheritance HYP* c_under)
+601 by note0_impl
+602 mii mem_percent = (Inheritance HYP* c_came)
+603 by note3_impl = (Inheritance HYP* c_next)
+604 by ii:inh_next
+605 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+606 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+607 by note9_impl
+608 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+609 by note2_impl = (Inheritance HYP* c_reduced)
+610 by ii:inh_reduced
+611 rev = (Inheritance HYP* c_arcminutes)
+612 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+613 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+614 rev = (Inheritance HYP* c_fermentation)
+615 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+616 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+617 by note1_impl
+618 by note0_impl
+619 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+620 rev = (Inheritance HYP* c_fermentation)
+621 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+622 by note5_impl
+623 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+624 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+625 rev = (Inheritance HYP* c_telescope)
+626 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+627 by note4_impl
+628 mii mem_percent = (Inheritance HYP* c_came)
+629 by note3_impl = (Inheritance HYP* c_next)
+630 by ii:inh_next
+631 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+632 by ii:inh_telescope
+633 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+634 by ii:inh_worm
+635 rev = (Inheritance HYP* c_soil)
+636 by ii:inh_soil
+637 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+638 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+639 by ii:inh_panel
+640 rev = (Inheritance HYP* c_fermentation)
+641 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+642 by note9_impl
+643 by ii:inh_soil
+644 by ii:inh_panel
+645 rev = (Inheritance HYP* c_fermentation)
+646 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+647 by ii:inh_longer
+648 rev = (Inheritance HYP* c_arcminutes)
+649 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+650 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+651 by ii:inh_next
+652 by ii:inh_longer
+653 rev = (Inheritance HYP* c_arcminutes)
+654 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+655 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+656 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+657 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+658 by ii:inh_soil
+659 by ii:inh_panel
+660 rev = (Inheritance HYP* c_fermentation)
+661 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+662 rev = (Inheritance HYP* c_under)
+663 by ii:inh_under
+664 mii mem_percent = (Inheritance HYP* c_came)
+665 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+666 by ii:inh_carbon = (Inheritance HYP* c_clear)
+667 by ii:inh_clear = (Inheritance HYP* c_tower)
+668 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+669 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+670 rev = (Inheritance HYP* c_tracking)
+671 by note7_impl
+672 rev = (Inheritance HYP* c_noisy)
+673 hyp = (Inheritance HYP* e_resets)
+674 mii mem_resets = (Inheritance HYP* c_timing)
+675 by ii:inh_timing = (Inheritance HYP* c_promoted)
+676 by ii:inh_promoted
+677 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+678 by note7_impl
+679 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+680 by note2_impl = (Inheritance HYP* c_reduced)
+681 by ii:inh_reduced = (Inheritance HYP* c_arcminutes)
+682 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+683 rev = (Inheritance HYP* c_under)
+684 by note0_impl
+685 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+686 by note9_impl
+687 by ii:inh_reduced
+688 rev = (Inheritance HYP* c_arcminutes)
+689 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+690 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+691 rev = (Inheritance HYP* c_fermentation)
+692 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+693 by note5_impl
+694 by note0_impl
+695 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+696 rev = (Inheritance HYP* c_fermentation)
+697 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+698 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+699 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+700 by note1_impl
+701 rev = (Inheritance HYP* c_telescope)
+702 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+703 by note4_impl
+704 rev = (Inheritance HYP* c_noisy)
+705 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+706 by note7_impl = (Inheritance HYP* c_noisy)
+707 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+708 by ii:inh_much
+709 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+710 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+711 by note2_impl = (Inheritance HYP* c_reduced)
+712 by ii:inh_reduced = (Inheritance HYP* c_arcminutes)
+713 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+714 rev = (Inheritance HYP* c_under)
+715 by note0_impl
+716 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+717 by note9_impl
+718 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+719 by note2_impl = (Inheritance HYP* c_reduced)
+720 by ii:inh_reduced
+721 rev = (Inheritance HYP* c_arcminutes)
+722 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+723 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+724 rev = (Inheritance HYP* c_fermentation)
+725 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+726 by note5_impl
+727 by note0_impl
+728 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+729 rev = (Inheritance HYP* c_fermentation)
+730 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+731 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+732 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+733 by note1_impl
+734 rev = (Inheritance HYP* c_telescope)
+735 by note6_impl
+736 rev = (Inheritance HYP* c_method)
+737 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+738 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+739 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+740 by note7_impl = (Inheritance HYP* c_noisy)
+741 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+742 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+743 by note7_impl = (Inheritance HYP* c_noisy)
+744 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+745 by ii:inh_much
+746 rev = (Inheritance HYP* c_telescope)
+747 by ii:inh_telescope
+748 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+749 by ii:inh_worm
+750 rev = (Inheritance HYP* c_soil)
+751 by ii:inh_soil
+752 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+753 by ii:inh_much
+754 rev = (Inheritance HYP* c_telescope)
+755 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+756 by ii:inh_panel
+757 rev = (Inheritance HYP* c_fermentation)
+758 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+759 rev = (Inheritance HYP* c_under)
+760 by note9_impl
+761 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+762 by note2_impl = (Inheritance HYP* c_reduced)
+763 by ii:inh_reduced
+764 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+765 by note0_impl
+766 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+767 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+768 by note7_impl = (Inheritance HYP* c_noisy)
+769 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+770 by ii:inh_much
+771 rev = (Inheritance HYP* c_telescope)
+772 by ii:inh_telescope
+773 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+774 by ii:inh_worm
+775 rev = (Inheritance HYP* c_soil)
+776 by ii:inh_soil
+777 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+778 by ii:inh_much
+779 rev = (Inheritance HYP* c_telescope)
+780 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+781 by ii:inh_panel
+782 rev = (Inheritance HYP* c_fermentation)
+783 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+784 by ii:inh_longer
+785 rev = (Inheritance HYP* c_arcminutes)
+786 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+787 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+788 rev = (Inheritance HYP* c_came)
+789 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+790 by ii:inh_carbon = (Inheritance HYP* c_clear)
+791 by ii:inh_clear
+792 rev = (Inheritance HYP* c_tower)
+793 hyp = (Inheritance HYP* e_turning)
+794 mii mem_turning = (Inheritance HYP* c_carbon)
+795 by ii:inh_carbon = (Inheritance HYP* c_clear)
+796 by ii:inh_clear
+797 mii mem_turning = (Inheritance HYP* c_carbon)
+798 by note8_impl = (Inheritance HYP* c_came)
+799 by ii:inh_came
+800 by note3_impl = (Inheritance HYP* c_next)
+801 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+802 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+803 by note0_impl
+804 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+805 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+806 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+807 rev = (Inheritance HYP* c_fermentation)
+808 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+809 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+810 by note1_impl
+811 by note0_impl
+812 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+813 rev = (Inheritance HYP* c_fermentation)
+814 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+815 by note5_impl
+816 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+817 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+818 rev = (Inheritance HYP* c_telescope)
+819 by note6_impl
+820 rev = (Inheritance HYP* c_method)
+821 by ii:inh_method
+822 by ii:inh_came = (Inheritance HYP* c_method)
+823 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+824 by note8_impl = (Inheritance HYP* c_came)
+825 by note3_impl = (Inheritance HYP* c_next)
+826 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+827 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+828 by note0_impl
+829 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+830 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+831 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+832 rev = (Inheritance HYP* c_fermentation)
+833 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+834 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+835 by note1_impl
+836 by note0_impl
+837 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+838 rev = (Inheritance HYP* c_fermentation)
+839 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+840 by note5_impl
+841 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+842 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+843 rev = (Inheritance HYP* c_telescope)
+844 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+845 by note4_impl
+846 rev = (Inheritance HYP* c_noisy)
+847 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+848 by note8_impl = (Inheritance HYP* c_came)
+849 by note3_impl = (Inheritance HYP* c_next)
+850 by ii:inh_next
+851 by note8_impl = (Inheritance HYP* c_came)
+852 by ii:inh_came = (Inheritance HYP* c_method)
+853 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+854 by ii:inh_method = (Inheritance HYP* c_noisy)
+855 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+856 by ii:inh_much
+857 rev = (Inheritance HYP* c_telescope)
+858 by ii:inh_telescope
+859 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+860 by ii:inh_worm
+861 rev = (Inheritance HYP* c_soil)
+862 by ii:inh_soil
+863 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+864 by ii:inh_much
+865 rev = (Inheritance HYP* c_telescope)
+866 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+867 by ii:inh_panel
+868 rev = (Inheritance HYP* c_fermentation)
+869 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+870 by note9_impl
+871 by ii:inh_soil
+872 by ii:inh_panel
+873 rev = (Inheritance HYP* c_fermentation)
+874 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+875 by ii:inh_longer
+876 rev = (Inheritance HYP* c_arcminutes)
+877 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+878 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+879 by ii:inh_next
+880 by ii:inh_longer
+881 rev = (Inheritance HYP* c_arcminutes)
+882 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+883 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+884 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+885 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+886 by note8_impl = (Inheritance HYP* c_came)
+887 by ii:inh_came = (Inheritance HYP* c_method)
+888 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+889 by ii:inh_much
+890 rev = (Inheritance HYP* c_telescope)
+891 by ii:inh_telescope
+892 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+893 by ii:inh_worm
+894 rev = (Inheritance HYP* c_soil)
+895 by ii:inh_soil
+896 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+897 by ii:inh_much
+898 rev = (Inheritance HYP* c_telescope)
+899 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+900 by ii:inh_panel
+901 rev = (Inheritance HYP* c_fermentation)
+902 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+903 rev = (Inheritance HYP* c_under)
+904 by ii:inh_under
+905 rev = (Inheritance HYP* c_tracking)
+906 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+907 by ii:inh_promoted
+908 rev = (Inheritance HYP* c_tower)
+909 hyp = (Inheritance HYP* e_with)
+910 mii mem_with = (Inheritance HYP* c_worm)
+911 by ii:inh_worm
+912 by note1_impl = (Inheritance HYP* c_telescope)
+913 by ii:inh_telescope
+914 rev = (Inheritance HYP* c_soil)
+915 by ii:inh_soil
+916 mii mem_with = (Inheritance HYP* c_worm)
+917 by note1_impl
+918 by ii:inh_worm = (Inheritance HYP* c_soil)
+919 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+920 rev = (Inheritance HYP* c_telescope)
+921 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+922 by ii:inh_panel
+923 by note1_impl
+924 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+925 rev = (Inheritance HYP* c_telescope)
+926 by note6_impl
+927 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+928 by note4_impl = (Inheritance HYP* c_noisy)
+929 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+930 rev = (Inheritance HYP* c_method)
+931 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+932 by note1_impl
+933 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+934 rev = (Inheritance HYP* c_telescope)
+935 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+936 by note4_impl
+937 by note6_impl = (Inheritance HYP* c_method)
+938 by ii:inh_method
+939 rev = (Inheritance HYP* c_noisy)
+940 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+941 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+942 by ii:inh_promoted = (Inheritance HYP* c_tower)
+943 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+944 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+945 by note8_impl
+946 rev = (Inheritance HYP* c_came)
+947 by note3_impl = (Inheritance HYP* c_next)
+948 by ii:inh_next
+949 by note1_impl
+950 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+951 rev = (Inheritance HYP* c_telescope)
+952 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+953 by note4_impl
+954 by note1_impl
+955 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+956 rev = (Inheritance HYP* c_telescope)
+957 by note6_impl = (Inheritance HYP* c_method)
+958 by ii:inh_method
+959 rev = (Inheritance HYP* c_noisy)
+960 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+961 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+962 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+963 by ii:inh_carbon = (Inheritance HYP* c_clear)
+964 by ii:inh_clear = (Inheritance HYP* c_tower)
+965 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+966 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+967 rev = (Inheritance HYP* c_tracking)
+968 by note2_impl = (Inheritance HYP* c_reduced)
+969 by ii:inh_reduced
+970 rev = (Inheritance HYP* c_arcminutes)
+971 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+972 by note1_impl
+973 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+974 rev = (Inheritance HYP* c_telescope)
+975 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+976 by note4_impl
+977 by note6_impl = (Inheritance HYP* c_method)
+978 by ii:inh_method
+979 rev = (Inheritance HYP* c_noisy)
+980 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+981 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+982 by note3_impl = (Inheritance HYP* c_next)
+983 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+984 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+985 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+986 by note1_impl
+987 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+988 rev = (Inheritance HYP* c_telescope)
+989 by note6_impl
+990 by note4_impl = (Inheritance HYP* c_noisy)
+991 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+992 rev = (Inheritance HYP* c_method)
+993 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+994 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+995 by ii:inh_carbon = (Inheritance HYP* c_clear)
+996 by ii:inh_clear = (Inheritance HYP* c_tower)
+997 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+998 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+999 rev = (Inheritance HYP* c_tracking)
+1000 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1001 rev = (Inheritance HYP* c_under)
+1002 by note0_impl
+1003 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1004 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1005 rev = (Inheritance HYP* c_tracking)
+1006 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1007 by note9_impl
+1008 by note1_impl
+1009 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1010 rev = (Inheritance HYP* c_telescope)
+1011 by note6_impl
+1012 by note4_impl = (Inheritance HYP* c_noisy)
+1013 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1014 rev = (Inheritance HYP* c_method)
+1015 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1016 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1017 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1018 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1019 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1020 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1021 by note8_impl
+1022 rev = (Inheritance HYP* c_came)
+1023 by note3_impl = (Inheritance HYP* c_next)
+1024 by ii:inh_next
+1025 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1026 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1027 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1028 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1029 by ii:inh_clear = (Inheritance HYP* c_tower)
+1030 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1031 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1032 rev = (Inheritance HYP* c_tracking)
+1033 by note2_impl = (Inheritance HYP* c_reduced)
+1034 by ii:inh_reduced
+1035 rev = (Inheritance HYP* c_arcminutes)
+1036 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1037 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1038 rev = (Inheritance HYP* c_fermentation)
+1039 hyp = (Inheritance HYP* e_similar)
+1040 mii mem_similar = (Inheritance HYP* c_carbon)
+1041 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1042 by ii:inh_clear
+1043 mii mem_similar = (Inheritance HYP* c_carbon)
+1044 by note8_impl = (Inheritance HYP* c_came)
+1045 by ii:inh_came
+1046 by note3_impl = (Inheritance HYP* c_next)
+1047 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1048 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+1049 by note0_impl
+1050 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1051 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1052 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1053 rev = (Inheritance HYP* c_fermentation)
+1054 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1055 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1056 by note1_impl
+1057 by note0_impl
+1058 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1059 rev = (Inheritance HYP* c_fermentation)
+1060 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1061 by note5_impl
+1062 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1063 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1064 rev = (Inheritance HYP* c_telescope)
+1065 by note6_impl
+1066 rev = (Inheritance HYP* c_method)
+1067 by ii:inh_method
+1068 by ii:inh_came = (Inheritance HYP* c_method)
+1069 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1070 by note8_impl = (Inheritance HYP* c_came)
+1071 by note3_impl = (Inheritance HYP* c_next)
+1072 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1073 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+1074 by note0_impl
+1075 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1076 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1077 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1078 rev = (Inheritance HYP* c_fermentation)
+1079 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1080 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1081 by note1_impl
+1082 by note0_impl
+1083 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1084 rev = (Inheritance HYP* c_fermentation)
+1085 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1086 by note5_impl
+1087 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1088 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1089 rev = (Inheritance HYP* c_telescope)
+1090 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1091 by note4_impl
+1092 rev = (Inheritance HYP* c_noisy)
+1093 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1094 by note8_impl = (Inheritance HYP* c_came)
+1095 by note3_impl = (Inheritance HYP* c_next)
+1096 by ii:inh_next
+1097 by note8_impl = (Inheritance HYP* c_came)
+1098 by ii:inh_came = (Inheritance HYP* c_method)
+1099 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1100 by ii:inh_method = (Inheritance HYP* c_noisy)
+1101 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1102 by ii:inh_much
+1103 rev = (Inheritance HYP* c_telescope)
+1104 by ii:inh_telescope
+1105 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1106 by ii:inh_worm
+1107 rev = (Inheritance HYP* c_soil)
+1108 by ii:inh_soil
+1109 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1110 by ii:inh_much
+1111 rev = (Inheritance HYP* c_telescope)
+1112 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1113 by ii:inh_panel
+1114 rev = (Inheritance HYP* c_fermentation)
+1115 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+1116 by note9_impl
+1117 by ii:inh_soil
+1118 by ii:inh_panel
+1119 rev = (Inheritance HYP* c_fermentation)
+1120 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1121 by ii:inh_longer
+1122 rev = (Inheritance HYP* c_arcminutes)
+1123 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1124 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1125 by ii:inh_next
+1126 by ii:inh_longer
+1127 rev = (Inheritance HYP* c_arcminutes)
+1128 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1129 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1130 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1131 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1132 by note8_impl = (Inheritance HYP* c_came)
+1133 by ii:inh_came = (Inheritance HYP* c_method)
+1134 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1135 by ii:inh_much
+1136 rev = (Inheritance HYP* c_telescope)
+1137 by ii:inh_telescope
+1138 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1139 by ii:inh_worm
+1140 rev = (Inheritance HYP* c_soil)
+1141 by ii:inh_soil
+1142 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1143 by ii:inh_much
+1144 rev = (Inheritance HYP* c_telescope)
+1145 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1146 by ii:inh_panel
+1147 rev = (Inheritance HYP* c_fermentation)
+1148 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+1149 rev = (Inheritance HYP* c_under)
+1150 by ii:inh_under
+1151 rev = (Inheritance HYP* c_tracking)
+1152 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1153 by ii:inh_promoted
+1154 rev = (Inheritance HYP* c_tower)
+1155 hyp = (Inheritance HYP* e_equatorial)
+1156 mii mem_equatorial = (Inheritance HYP* c_came)
+1157 by ii:inh_came
+1158 by note3_impl = (Inheritance HYP* c_next)
+1159 by ii:inh_next
+1160 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1161 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1162 by ii:inh_clear = (Inheritance HYP* c_tower)
+1163 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1164 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1165 by note2_impl = (Inheritance HYP* c_reduced)
+1166 by ii:inh_reduced
+1167 rev = (Inheritance HYP* c_arcminutes)
+1168 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1169 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1170 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1171 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1172 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1173 rev = (Inheritance HYP* c_tracking)
+1174 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1175 rev = (Inheritance HYP* c_under)
+1176 by note0_impl
+1177 by ii:inh_next
+1178 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1179 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1180 by note9_impl
+1181 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1182 by note2_impl = (Inheritance HYP* c_reduced)
+1183 by ii:inh_reduced
+1184 rev = (Inheritance HYP* c_arcminutes)
+1185 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1186 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1187 rev = (Inheritance HYP* c_fermentation)
+1188 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1189 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1190 by note1_impl
+1191 by note0_impl
+1192 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1193 rev = (Inheritance HYP* c_fermentation)
+1194 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1195 by note5_impl
+1196 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1197 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1198 rev = (Inheritance HYP* c_telescope)
+1199 by note6_impl
+1200 rev = (Inheritance HYP* c_method)
+1201 by ii:inh_method
+1202 by ii:inh_came = (Inheritance HYP* c_method)
+1203 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1204 mii mem_equatorial = (Inheritance HYP* c_came)
+1205 by note3_impl = (Inheritance HYP* c_next)
+1206 by ii:inh_next
+1207 mii mem_equatorial = (Inheritance HYP* c_came)
+1208 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1209 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1210 by ii:inh_clear = (Inheritance HYP* c_tower)
+1211 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1212 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1213 by note2_impl = (Inheritance HYP* c_reduced)
+1214 by ii:inh_reduced
+1215 rev = (Inheritance HYP* c_arcminutes)
+1216 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1217 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1218 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1219 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1220 mii mem_equatorial = (Inheritance HYP* c_came)
+1221 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1222 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1223 by ii:inh_clear = (Inheritance HYP* c_tower)
+1224 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1225 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1226 rev = (Inheritance HYP* c_tracking)
+1227 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1228 rev = (Inheritance HYP* c_under)
+1229 by note0_impl
+1230 mii mem_equatorial = (Inheritance HYP* c_came)
+1231 by note3_impl = (Inheritance HYP* c_next)
+1232 by ii:inh_next
+1233 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1234 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1235 by note9_impl
+1236 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1237 by note2_impl = (Inheritance HYP* c_reduced)
+1238 by ii:inh_reduced
+1239 rev = (Inheritance HYP* c_arcminutes)
+1240 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1241 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1242 rev = (Inheritance HYP* c_fermentation)
+1243 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1244 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1245 by note1_impl
+1246 by note0_impl
+1247 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1248 rev = (Inheritance HYP* c_fermentation)
+1249 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1250 by note5_impl
+1251 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1252 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1253 rev = (Inheritance HYP* c_telescope)
+1254 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1255 by note4_impl
+1256 mii mem_equatorial = (Inheritance HYP* c_came)
+1257 by note3_impl = (Inheritance HYP* c_next)
+1258 by ii:inh_next
+1259 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+1260 by ii:inh_telescope
+1261 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1262 by ii:inh_worm
+1263 rev = (Inheritance HYP* c_soil)
+1264 by ii:inh_soil
+1265 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+1266 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1267 by ii:inh_panel
+1268 rev = (Inheritance HYP* c_fermentation)
+1269 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+1270 by note9_impl
+1271 by ii:inh_soil
+1272 by ii:inh_panel
+1273 rev = (Inheritance HYP* c_fermentation)
+1274 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1275 by ii:inh_longer
+1276 rev = (Inheritance HYP* c_arcminutes)
+1277 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1278 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1279 by ii:inh_next
+1280 by ii:inh_longer
+1281 rev = (Inheritance HYP* c_arcminutes)
+1282 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1283 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1284 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1285 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1286 by ii:inh_soil
+1287 by ii:inh_panel
+1288 rev = (Inheritance HYP* c_fermentation)
+1289 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+1290 rev = (Inheritance HYP* c_under)
+1291 by ii:inh_under
+1292 mii mem_equatorial = (Inheritance HYP* c_came)
+1293 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1294 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1295 by ii:inh_clear = (Inheritance HYP* c_tower)
+1296 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1297 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1298 rev = (Inheritance HYP* c_tracking)
+1299 by note7_impl
+1300 rev = (Inheritance HYP* c_noisy)
+1301 hyp = (Inheritance HYP* e_kestrels)
+1302 mii mem_kestrels = (Inheritance HYP* c_carbon)
+1303 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1304 by ii:inh_clear
+1305 mii mem_kestrels = (Inheritance HYP* c_carbon)
+1306 by note8_impl = (Inheritance HYP* c_came)
+1307 by ii:inh_came
+1308 by note3_impl = (Inheritance HYP* c_next)
+1309 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1310 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+1311 by note0_impl
+1312 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1313 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1314 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1315 rev = (Inheritance HYP* c_fermentation)
+1316 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1317 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1318 by note1_impl
+1319 by note0_impl
+1320 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1321 rev = (Inheritance HYP* c_fermentation)
+1322 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1323 by note5_impl
+1324 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1325 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1326 rev = (Inheritance HYP* c_telescope)
+1327 by note6_impl
+1328 rev = (Inheritance HYP* c_method)
+1329 by ii:inh_method
+1330 by ii:inh_came = (Inheritance HYP* c_method)
+1331 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1332 by note8_impl = (Inheritance HYP* c_came)
+1333 by note3_impl = (Inheritance HYP* c_next)
+1334 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1335 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_under)
+1336 by note0_impl
+1337 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1338 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1339 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1340 rev = (Inheritance HYP* c_fermentation)
+1341 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1342 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1343 by note1_impl
+1344 by note0_impl
+1345 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1346 rev = (Inheritance HYP* c_fermentation)
+1347 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1348 by note5_impl
+1349 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1350 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1351 rev = (Inheritance HYP* c_telescope)
+1352 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1353 by note4_impl
+1354 rev = (Inheritance HYP* c_noisy)
+1355 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1356 by note8_impl = (Inheritance HYP* c_came)
+1357 by note3_impl = (Inheritance HYP* c_next)
+1358 by ii:inh_next
+1359 by note8_impl = (Inheritance HYP* c_came)
+1360 by ii:inh_came = (Inheritance HYP* c_method)
+1361 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1362 by ii:inh_method = (Inheritance HYP* c_noisy)
+1363 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1364 by ii:inh_much
+1365 rev = (Inheritance HYP* c_telescope)
+1366 by ii:inh_telescope
+1367 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1368 by ii:inh_worm
+1369 rev = (Inheritance HYP* c_soil)
+1370 by ii:inh_soil
+1371 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1372 by ii:inh_much
+1373 rev = (Inheritance HYP* c_telescope)
+1374 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1375 by ii:inh_panel
+1376 rev = (Inheritance HYP* c_fermentation)
+1377 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+1378 by note9_impl
+1379 by ii:inh_soil
+1380 by ii:inh_panel
+1381 rev = (Inheritance HYP* c_fermentation)
+1382 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1383 by ii:inh_longer
+1384 rev = (Inheritance HYP* c_arcminutes)
+1385 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1386 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1387 by ii:inh_next
+1388 by ii:inh_longer
+1389 rev = (Inheritance HYP* c_arcminutes)
+1390 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1391 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1392 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1393 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1394 by note8_impl = (Inheritance HYP* c_came)
+1395 by ii:inh_came = (Inheritance HYP* c_method)
+1396 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1397 by ii:inh_much
+1398 rev = (Inheritance HYP* c_telescope)
+1399 by ii:inh_telescope
+1400 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1401 by ii:inh_worm
+1402 rev = (Inheritance HYP* c_soil)
+1403 by ii:inh_soil
+1404 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1405 by ii:inh_much
+1406 rev = (Inheritance HYP* c_telescope)
+1407 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1408 by ii:inh_panel
+1409 rev = (Inheritance HYP* c_fermentation)
+1410 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+1411 rev = (Inheritance HYP* c_under)
+1412 by ii:inh_under
+1413 rev = (Inheritance HYP* c_tracking)
+1414 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1415 by ii:inh_promoted
+1416 rev = (Inheritance HYP* c_tower)
+1417 hyp = (Inheritance HYP* e_nested)
+1418 mii mem_nested = (Inheritance HYP* c_under)
+1419 by note9_impl
+1420 by note0_impl
+1421 by ii:inh_under = (Inheritance HYP* c_tracking)
+1422 by note7_impl = (Inheritance HYP* c_noisy)
+1423 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+1424 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1425 by note7_impl = (Inheritance HYP* c_noisy)
+1426 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1427 by ii:inh_much
+1428 rev = (Inheritance HYP* c_telescope)
+1429 by ii:inh_telescope
+1430 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1431 by ii:inh_worm
+1432 rev = (Inheritance HYP* c_soil)
+1433 by ii:inh_soil
+1434 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1435 by ii:inh_much
+1436 rev = (Inheritance HYP* c_telescope)
+1437 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1438 by ii:inh_panel
+1439 rev = (Inheritance HYP* c_fermentation)
+1440 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1441 by ii:inh_longer
+1442 by ii:inh_under
+1443 by note0_impl = (Inheritance HYP* c_fermentation)
+1444 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1445 by note5_impl
+1446 by note0_impl = (Inheritance HYP* c_fermentation)
+1447 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1448 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1449 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1450 by note1_impl
+1451 rev = (Inheritance HYP* c_telescope)
+1452 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1453 by note4_impl
+1454 by note5_impl
+1455 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1456 by note1_impl
+1457 rev = (Inheritance HYP* c_telescope)
+1458 by note6_impl = (Inheritance HYP* c_method)
+1459 by ii:inh_method
+1460 rev = (Inheritance HYP* c_noisy)
+1461 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1462 rev = (Inheritance HYP* c_tracking)
+1463 by note2_impl = (Inheritance HYP* c_reduced)
+1464 by ii:inh_reduced
+1465 rev = (Inheritance HYP* c_arcminutes)
+1466 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+1467 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+1468 mii mem_nested = (Inheritance HYP* c_under)
+1469 by ii:inh_under
+1470 by note9_impl
+1471 by note0_impl = (Inheritance HYP* c_fermentation)
+1472 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1473 by ii:inh_longer
+1474 rev = (Inheritance HYP* c_arcminutes)
+1475 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1476 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1477 rev = (Inheritance HYP* c_tracking)
+1478 by note7_impl
+1479 mii mem_nested = (Inheritance HYP* c_under)
+1480 by note0_impl
+1481 by note9_impl
+1482 by note2_impl = (Inheritance HYP* c_reduced)
+1483 by ii:inh_reduced
+1484 rev = (Inheritance HYP* c_arcminutes)
+1485 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1486 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1487 rev = (Inheritance HYP* c_fermentation)
+1488 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1489 by note5_impl
+1490 by note0_impl
+1491 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1492 rev = (Inheritance HYP* c_fermentation)
+1493 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1494 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1495 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1496 by note1_impl
+1497 rev = (Inheritance HYP* c_telescope)
+1498 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1499 by note4_impl
+1500 rev = (Inheritance HYP* c_noisy)
+1501 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1502 mii mem_nested = (Inheritance HYP* c_under)
+1503 by note0_impl
+1504 by note9_impl
+1505 by ii:inh_under = (Inheritance HYP* c_tracking)
+1506 by note2_impl = (Inheritance HYP* c_reduced)
+1507 by ii:inh_reduced
+1508 rev = (Inheritance HYP* c_arcminutes)
+1509 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1510 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1511 rev = (Inheritance HYP* c_fermentation)
+1512 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1513 by note5_impl
+1514 by note0_impl
+1515 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1516 rev = (Inheritance HYP* c_fermentation)
+1517 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1518 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1519 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1520 by note1_impl
+1521 by note7_impl = (Inheritance HYP* c_noisy)
+1522 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1523 by ii:inh_much
+1524 rev = (Inheritance HYP* c_telescope)
+1525 by note6_impl
+1526 rev = (Inheritance HYP* c_method)
+1527 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1528 rev = (Inheritance HYP* c_came)
+1529 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent)
+1530 mii mem_nested = (Inheritance HYP* c_under)
+1531 by ii:inh_under
+1532 by note9_impl
+1533 by note0_impl = (Inheritance HYP* c_fermentation)
+1534 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1535 by ii:inh_longer
+1536 by note4_impl = (Inheritance HYP* c_noisy)
+1537 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1538 by note5_impl
+1539 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1540 by note1_impl
+1541 rev = (Inheritance HYP* c_telescope)
+1542 by note6_impl
+1543 rev = (Inheritance HYP* c_method)
+1544 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1545 by note3_impl = (Inheritance HYP* c_next)
+1546 by ii:inh_next
+1547 rev = (Inheritance HYP* c_arcminutes)
+1548 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1549 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1550 by note0_impl
+1551 by note9_impl = (Inheritance HYP* c_arcminutes)
+1552 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1553 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1554 rev = (Inheritance HYP* c_fermentation)
+1555 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+1556 by note5_impl
+1557 by note0_impl
+1558 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1559 rev = (Inheritance HYP* c_fermentation)
+1560 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1561 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1562 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1563 by note1_impl
+1564 by note9_impl
+1565 by ii:inh_longer
+1566 rev = (Inheritance HYP* c_arcminutes)
+1567 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+1568 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller) = (Inheritance HYP* c_came)
+1569 by ii:inh_came = (Inheritance HYP* c_method)
+1570 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1571 rev = (Inheritance HYP* c_telescope)
+1572 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1573 by note4_impl
+1574 by note5_impl
+1575 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1576 by note1_impl
+1577 rev = (Inheritance HYP* c_telescope)
+1578 by note6_impl
+1579 by ii:inh_came
+1580 rev = (Inheritance HYP* c_method)
+1581 by ii:inh_method
+1582 rev = (Inheritance HYP* c_noisy)
+1583 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1584 rev = (Inheritance HYP* c_tracking)
+1585 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1586 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1587 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1588 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon)
+1589 rev = (Inheritance HYP* c_carbon)
+1590 hyp = (Inheritance HYP* e_savings)
+1591 mii mem_savings = (Inheritance HYP* c_much)
+1592 by ii:inh_much
+1593 by note4_impl = (Inheritance HYP* c_noisy)
+1594 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1595 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+1596 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1597 by note3_impl = (Inheritance HYP* c_next)
+1598 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1599 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1600 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1601 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1602 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1603 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1604 by ii:inh_clear = (Inheritance HYP* c_tower)
+1605 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1606 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1607 rev = (Inheritance HYP* c_tracking)
+1608 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1609 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1610 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1611 rev = (Inheritance HYP* c_tracking)
+1612 by note2_impl = (Inheritance HYP* c_reduced)
+1613 by ii:inh_reduced
+1614 by note4_impl = (Inheritance HYP* c_noisy)
+1615 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+1616 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1617 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1618 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1619 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1620 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1621 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1622 by note8_impl
+1623 rev = (Inheritance HYP* c_came)
+1624 by note3_impl = (Inheritance HYP* c_next)
+1625 by ii:inh_next
+1626 rev = (Inheritance HYP* c_arcminutes)
+1627 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1628 rev = (Inheritance HYP* c_under)
+1629 by note0_impl
+1630 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1631 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1632 rev = (Inheritance HYP* c_tracking)
+1633 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1634 by note9_impl
+1635 by note4_impl = (Inheritance HYP* c_noisy)
+1636 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1637 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+1638 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1639 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1640 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1641 by ii:inh_clear = (Inheritance HYP* c_tower)
+1642 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1643 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1644 rev = (Inheritance HYP* c_tracking)
+1645 by note2_impl = (Inheritance HYP* c_reduced)
+1646 by ii:inh_reduced
+1647 by note4_impl = (Inheritance HYP* c_noisy)
+1648 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method) = (Inheritance HYP* c_method)
+1649 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1650 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1651 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1652 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1653 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1654 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1655 by note8_impl
+1656 rev = (Inheritance HYP* c_came)
+1657 by note3_impl = (Inheritance HYP* c_next)
+1658 by ii:inh_next
+1659 rev = (Inheritance HYP* c_arcminutes)
+1660 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1661 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1662 rev = (Inheritance HYP* c_fermentation)
+1663 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1664 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+1665 by note1_impl
+1666 by note4_impl = (Inheritance HYP* c_noisy)
+1667 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1668 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1669 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1670 by note9_impl
+1671 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1672 by note2_impl = (Inheritance HYP* c_reduced)
+1673 by ii:inh_reduced
+1674 by note0_impl = (Inheritance HYP* c_fermentation)
+1675 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1676 by ii:inh_longer
+1677 rev = (Inheritance HYP* c_arcminutes)
+1678 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+1679 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+1680 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1681 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1682 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1683 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1684 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1685 by note8_impl
+1686 rev = (Inheritance HYP* c_came)
+1687 by ii:inh_came
+1688 rev = (Inheritance HYP* c_method)
+1689 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1690 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+1691 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+1692 rev = (Inheritance HYP* c_telescope)
+1693 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much)
+1694 by ii:inh_much
+1695 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1696 by note9_impl
+1697 by ii:inh_reduced
+1698 rev = (Inheritance HYP* c_arcminutes)
+1699 inverted ii:inh_next with (foldall-proof inh_controller) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_next)
+1700 inverted note3_impl with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_controller)
+1701 by note8_impl
+1702 rev = (Inheritance HYP* c_came)
+1703 by ii:inh_came
+1704 rev = (Inheritance HYP* c_method)
+1705 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1706 rev = (Inheritance HYP* c_telescope)
+1707 by ii:inh_telescope
+1708 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1709 by ii:inh_worm
+1710 rev = (Inheritance HYP* c_soil)
+1711 by ii:inh_soil
+1712 mii mem_savings = (Inheritance HYP* c_much)
+1713 by note4_impl
+1714 by ii:inh_much = (Inheritance HYP* c_telescope)
+1715 by note6_impl = (Inheritance HYP* c_method)
+1716 by ii:inh_method
+1717 rev = (Inheritance HYP* c_noisy)
+1718 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1719 by note6_impl
+1720 by note4_impl = (Inheritance HYP* c_noisy)
+1721 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1722 rev = (Inheritance HYP* c_method)
+1723 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1724 by note3_impl = (Inheritance HYP* c_next)
+1725 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1726 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1727 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1728 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1729 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1730 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1731 by ii:inh_clear = (Inheritance HYP* c_tower)
+1732 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1733 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1734 rev = (Inheritance HYP* c_tracking)
+1735 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1736 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1737 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1738 rev = (Inheritance HYP* c_tracking)
+1739 by note2_impl = (Inheritance HYP* c_reduced)
+1740 by ii:inh_reduced
+1741 by note6_impl
+1742 mii mem_savings = (Inheritance HYP* c_much)
+1743 by note4_impl = (Inheritance HYP* c_noisy)
+1744 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1745 rev = (Inheritance HYP* c_method)
+1746 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1747 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1748 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1749 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1750 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1751 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1752 by note8_impl
+1753 rev = (Inheritance HYP* c_came)
+1754 by note3_impl = (Inheritance HYP* c_next)
+1755 by ii:inh_next
+1756 rev = (Inheritance HYP* c_arcminutes)
+1757 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1758 rev = (Inheritance HYP* c_under)
+1759 by note0_impl
+1760 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1761 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1762 rev = (Inheritance HYP* c_tracking)
+1763 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1764 by note9_impl
+1765 mii mem_savings = (Inheritance HYP* c_much)
+1766 by note4_impl
+1767 by note6_impl = (Inheritance HYP* c_method)
+1768 by ii:inh_method
+1769 rev = (Inheritance HYP* c_noisy)
+1770 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1771 by note6_impl
+1772 by note4_impl = (Inheritance HYP* c_noisy)
+1773 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1774 rev = (Inheritance HYP* c_method)
+1775 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_came)
+1776 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1777 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1778 by ii:inh_clear = (Inheritance HYP* c_tower)
+1779 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1780 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1781 rev = (Inheritance HYP* c_tracking)
+1782 by note2_impl = (Inheritance HYP* c_reduced)
+1783 by ii:inh_reduced
+1784 by note6_impl
+1785 by note4_impl = (Inheritance HYP* c_noisy)
+1786 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1787 rev = (Inheritance HYP* c_method)
+1788 inverted ii:inh_came with (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) (foldall-proof inh_came inh_pair)
+1789 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method) = (Inheritance HYP* c_tracking)
+1790 by ii:inh_tracking = (Inheritance HYP* c_promoted)
+1791 by ii:inh_promoted = (Inheritance HYP* c_tower)
+1792 inverted ii:inh_clear with (foldall-proof inh_carbon) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_clear)
+1793 inverted ii:inh_carbon with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof inh_carbon) = (Inheritance HYP* c_carbon)
+1794 by note8_impl
+1795 rev = (Inheritance HYP* c_came)
+1796 by note3_impl = (Inheritance HYP* c_next)
+1797 by ii:inh_next
+1798 rev = (Inheritance HYP* c_arcminutes)
+1799 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1800 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1801 rev = (Inheritance HYP* c_fermentation)
+1802 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel)
+1803 rev = (Inheritance HYP* c_panel)
+1804 hyp = (Inheritance HYP* e_item)
+1805 mii mem_item = (Inheritance HYP* c_came)
+1806 by note3_impl = (Inheritance HYP* c_next)
+1807 by ii:inh_next
+1808 mii mem_item = (Inheritance HYP* c_came)
+1809 by ii:inh_came = (Inheritance HYP* c_method)
+1810 by ii:inh_method
+1811 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+1812 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1813 by note4_impl
+1814 rev = (Inheritance HYP* c_noisy)
+1815 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1816 mii mem_item = (Inheritance HYP* c_came)
+1817 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1818 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1819 by ii:inh_clear = (Inheritance HYP* c_tower)
+1820 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1821 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1822 rev = (Inheritance HYP* c_tracking)
+1823 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1824 mii mem_item = (Inheritance HYP* c_came)
+1825 by ii:inh_came
+1826 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1827 by note7_impl = (Inheritance HYP* c_noisy)
+1828 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1829 rev = (Inheritance HYP* c_method)
+1830 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1831 by ii:inh_came = (Inheritance HYP* c_method)
+1832 by ii:inh_method
+1833 by note7_impl
+1834 rev = (Inheritance HYP* c_noisy)
+1835 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1836 by ii:inh_much
+1837 rev = (Inheritance HYP* c_telescope)
+1838 by ii:inh_telescope
+1839 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1840 by ii:inh_worm
+1841 rev = (Inheritance HYP* c_soil)
+1842 by ii:inh_soil
+1843 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1844 by ii:inh_much
+1845 rev = (Inheritance HYP* c_telescope)
+1846 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1847 by ii:inh_panel
+1848 rev = (Inheritance HYP* c_fermentation)
+1849 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+1850 rev = (Inheritance HYP* c_under)
+1851 by note9_impl
+1852 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1853 by note0_impl
+1854 mii mem_item = (Inheritance HYP* c_came)
+1855 by ii:inh_came
+1856 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1857 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1858 by ii:inh_clear = (Inheritance HYP* c_tower)
+1859 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1860 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1861 by note7_impl = (Inheritance HYP* c_noisy)
+1862 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1863 rev = (Inheritance HYP* c_method)
+1864 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1865 by ii:inh_came = (Inheritance HYP* c_method)
+1866 by ii:inh_method
+1867 mii mem_item = (Inheritance HYP* c_came)
+1868 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1869 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1870 by ii:inh_clear = (Inheritance HYP* c_tower)
+1871 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1872 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking) = (Inheritance HYP* c_tracking)
+1873 by note7_impl
+1874 rev = (Inheritance HYP* c_noisy)
+1875 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1876 by ii:inh_much
+1877 rev = (Inheritance HYP* c_telescope)
+1878 by ii:inh_telescope
+1879 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1880 by ii:inh_worm
+1881 rev = (Inheritance HYP* c_soil)
+1882 by ii:inh_soil
+1883 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1884 by ii:inh_much
+1885 rev = (Inheritance HYP* c_telescope)
+1886 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1887 by ii:inh_panel
+1888 rev = (Inheritance HYP* c_fermentation)
+1889 by ii:inh_fermentation = (Inheritance HYP* c_longer)
+1890 by ii:inh_longer
+1891 by ii:inh_came = (Inheritance HYP* c_method)
+1892 by ii:inh_method
+1893 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair) = (Inheritance HYP* c_telescope)
+1894 inverted ii:inh_much with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_much) = (Inheritance HYP* c_much)
+1895 by note4_impl
+1896 rev = (Inheritance HYP* c_noisy)
+1897 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1898 by ii:inh_came = (Inheritance HYP* c_method)
+1899 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1900 by ii:inh_method = (Inheritance HYP* c_noisy)
+1901 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+1902 by ii:inh_much
+1903 rev = (Inheritance HYP* c_telescope)
+1904 by ii:inh_telescope
+1905 inverted note1_impl with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_much) = (Inheritance HYP* c_worm)
+1906 by ii:inh_worm
+1907 rev = (Inheritance HYP* c_soil)
+1908 by ii:inh_soil
+1909 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1910 by ii:inh_much
+1911 rev = (Inheritance HYP* c_telescope)
+1912 inverted note5_impl with (foldall-proof mem_reads mem_german) (foldall-proof inh_much) = (Inheritance HYP* c_panel)
+1913 by ii:inh_panel
+1914 rev = (Inheritance HYP* c_fermentation)
+1915 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_under)
+1916 by ii:inh_under
+1917 mii mem_item = (Inheritance HYP* c_came)
+1918 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1919 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1920 by ii:inh_clear = (Inheritance HYP* c_tower)
+1921 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1922 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1923 rev = (Inheritance HYP* c_tracking)
+1924 by note2_impl = (Inheritance HYP* c_reduced)
+1925 by ii:inh_reduced
+1926 rev = (Inheritance HYP* c_arcminutes)
+1927 inverted ii:inh_five with (foldall-proof mem_sensor mem_redone mem_being mem_birdwatching mem_gear) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_five)
+1928 hyp = (Inheritance HYP* e_percent)
+1929 mii mem_percent = (Inheritance HYP* c_came)
+1930 by ii:inh_came
+1931 by note3_impl = (Inheritance HYP* c_next)
+1932 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1933 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1934 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1935 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1936 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1937 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1938 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation) = (Inheritance HYP* c_fermentation)
+1939 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+1940 rev = (Inheritance HYP* c_under)
+1941 by ii:inh_under
+1942 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1943 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1944 by ii:inh_clear = (Inheritance HYP* c_tower)
+1945 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1946 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1947 rev = (Inheritance HYP* c_tracking)
+1948 by note7_impl = (Inheritance HYP* c_noisy)
+1949 inverted ii:inh_method with (foldall-proof inh_came inh_pair) (foldall-proof inh_method)
+1950 rev = (Inheritance HYP* c_method)
+1951 inverted note6_impl with (foldall-proof inh_much) (foldall-proof inh_came inh_pair)
+1952 mii mem_percent = (Inheritance HYP* c_came)
+1953 by note3_impl = (Inheritance HYP* c_next)
+1954 by ii:inh_next
+1955 by ii:inh_came = (Inheritance HYP* c_method)
+1956 by ii:inh_method = (Inheritance HYP* c_noisy)
+1957 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1958 mii mem_percent = (Inheritance HYP* c_came)
+1959 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1960 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1961 by ii:inh_clear = (Inheritance HYP* c_tower)
+1962 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1963 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1964 rev = (Inheritance HYP* c_tracking)
+1965 by note2_impl = (Inheritance HYP* c_reduced)
+1966 by ii:inh_reduced
+1967 rev = (Inheritance HYP* c_arcminutes)
+1968 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+1969 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1970 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+1971 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+1972 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+1973 mii mem_percent = (Inheritance HYP* c_came)
+1974 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+1975 by ii:inh_carbon = (Inheritance HYP* c_clear)
+1976 by ii:inh_clear = (Inheritance HYP* c_tower)
+1977 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+1978 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1979 rev = (Inheritance HYP* c_tracking)
+1980 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under)
+1981 rev = (Inheritance HYP* c_under)
+1982 by note0_impl
+1983 mii mem_percent = (Inheritance HYP* c_came)
+1984 by note3_impl = (Inheritance HYP* c_next)
+1985 by ii:inh_next
+1986 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1987 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1988 rev = (Inheritance HYP* c_tracking)
+1989 inverted ii:inh_under with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_under) = (Inheritance HYP* c_under)
+1990 by note9_impl
+1991 inverted note7_impl with (foldall-proof inh_under) (foldall-proof inh_method)
+1992 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+1993 rev = (Inheritance HYP* c_tracking)
+1994 by note2_impl = (Inheritance HYP* c_reduced)
+1995 by ii:inh_reduced
+1996 rev = (Inheritance HYP* c_arcminutes)
+1997 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+1998 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+1999 rev = (Inheritance HYP* c_fermentation)
+2000 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+2001 inverted ii:inh_worm with (foldall-proof mem_with mem_watchdog) (foldall-proof inh_telescope inh_worm) = (Inheritance HYP* c_worm)
+2002 by note1_impl
+2003 by note0_impl
+2004 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation)
+2005 rev = (Inheritance HYP* c_fermentation)
+2006 inverted ii:inh_panel with (foldall-proof mem_reads mem_german) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_panel)
+2007 by note5_impl
+2008 inverted ii:inh_soil with (foldall-proof inh_telescope inh_worm) (foldall-proof inh_soil inh_maybe inh_panel) = (Inheritance HYP* c_soil)
+2009 inverted ii:inh_telescope with (foldall-proof inh_much) (foldall-proof inh_telescope inh_worm)
+2010 by ii:inh_method
+2011 mii mem_percent = (Inheritance HYP* c_came)
+2012 by note3_impl = (Inheritance HYP* c_next)
+2013 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+2014 inverted ii:inh_reduced with (foldall-proof mem_pile mem_true mem_same) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_reduced)
+2015 inverted note2_impl with (foldall-proof inh_under) (foldall-proof mem_pile mem_true mem_same)
+2016 by ii:inh_next = (Inheritance HYP* c_arcminutes)
+2017 inverted note9_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_longer inh_next inh_five inh_reduced)
+2018 inverted ii:inh_longer with (foldall-proof inh_fermentation) (foldall-proof inh_longer inh_next inh_five inh_reduced) = (Inheritance HYP* c_longer)
+2019 inverted ii:inh_fermentation with (foldall-proof inh_soil inh_maybe inh_panel) (foldall-proof inh_fermentation) = (Inheritance HYP* c_fermentation)
+2020 inverted note0_impl with (foldall-proof mem_stays mem_nested mem_core) (foldall-proof inh_soil inh_maybe inh_panel)
+2021 rev = (Inheritance HYP* c_under)
+2022 by ii:inh_under
+2023 mii mem_percent = (Inheritance HYP* c_came)
+2024 inverted note8_impl with (foldall-proof mem_about mem_kestrels mem_turning mem_similar) (foldall-proof mem_item mem_higher mem_firmware mem_drift mem_equatorial mem_request mem_percent) = (Inheritance HYP* c_carbon)
+2025 by ii:inh_carbon = (Inheritance HYP* c_clear)
+2026 by ii:inh_clear = (Inheritance HYP* c_tower)
+2027 inverted ii:inh_promoted with (foldall-proof inh_timing inh_tracking) (foldall-proof inh_promoted inh_clear) = (Inheritance HYP* c_promoted)
+2028 inverted ii:inh_tracking with (foldall-proof inh_under) (foldall-proof inh_timing inh_tracking)
+2029 rev = (Inheritance HYP* c_tracking)
+2030 by note7_impl
+2031 rev = (Inheritance HYP* c_noisy)
+2032 inverted note4_impl with (foldall-proof mem_valve mem_savings mem_every mem_output) (foldall-proof inh_method) = (Inheritance HYP* c_much)
+2033 by ii:inh_much
+2034 rev = (Inheritance HYP* c_telescope)
+Q 0 wmtmKb@q0 (Inheritance e_nested c_tower) exp []
+Q 1 wmtmKb@q1 (Inheritance e_savings c_soil) exp []
+Q 2 wmtmKb@q2 (Inheritance e_item c_noisy) exp []
+Q 3 wmtmKb@q3 (Inheritance e_percent c_noisy) exp []
+Q 4 wmtmKb@q4 (Inheritance e_resets c_tower) exp []
+Q 5 wmtmKb@q5 (Inheritance e_turning c_tower) exp []
+Q 6 wmtmKb@q6 (Inheritance e_with c_fermentation) exp []
+Q 7 wmtmKb@q7 (Inheritance e_similar c_tower) exp []
+Q 8 wmtmKb@q8 (Inheritance e_equatorial c_noisy) exp []
+Q 9 wmtmKb@q9 (Inheritance e_kestrels c_tower) exp []
+Q 10 wmtmKb@q10 (Inheritance e_nested c_carbon) exp []
+Q 11 wmtmKb@q11 (Inheritance e_savings c_panel) exp []
+Q 12 wmtmKb@q12 (Inheritance e_item c_five) exp []
+Q 13 wmtmKb@q13 (Inheritance e_percent c_telescope) exp []

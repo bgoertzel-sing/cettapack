@@ -1,0 +1,8 @@
+AB pair=1 hashcons=0 explicit_exists after=probe8 KEEP n=9 median=1.061 lcb=0.981 ucb=1.141 from=probation why=undecided_at_nmax
+AB pair=1 hashcons=0 negated_evidence_merge after=r3 ROUTE n=6 median=1.181 lcb=1.102 ucb=1.259 from=route why=median>=1_stay
+AB pair=1 hashcons=1 explicit_exists after=probe8 KEEP n=9 median=1.006 lcb=0.949 ucb=1.063 from=probation why=undecided_at_nmax
+AB pair=1 hashcons=1 negated_evidence_merge after=r3 ROUTE n=6 median=1.161 lcb=1.058 ucb=1.265 from=route why=median>=1_stay
+AB pair=2 hashcons=1 explicit_exists after=probe8 KEEP n=9 median=1.072 lcb=1.027 ucb=1.116 from=probation why=undecided_at_nmax
+AB pair=2 hashcons=1 negated_evidence_merge after=r3 ROUTE n=6 median=1.183 lcb=1.054 ucb=1.312 from=route why=median>=1_stay
+AB pair=2 hashcons=0 explicit_exists after=probe8 KEEP n=9 median=1.074 lcb=1.046 ucb=1.103 from=probation why=undecided_at_nmax
+AB pair=2 hashcons=0 negated_evidence_merge after=r3 ROUTE n=6 median=1.232 lcb=1.168 ucb=1.297 from=route why=median>=1_stay

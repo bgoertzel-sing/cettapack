@@ -1,0 +1,3 @@
+P4A_PROFILE parse_us=708.0
+P4A_PROFILE exact_eval_us=762.8
+P4A_PROFILE ladder_and_print_us=6020.1
